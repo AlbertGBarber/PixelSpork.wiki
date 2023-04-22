@@ -1,7 +1,6 @@
 <details>
-  <summary>Starter Guide</summary>
-  
-  ### Heading
+  <summary>##Starter Guide</summary>
+
   * Basic Setup
   * More Advanced
   * Palettes and Utils
@@ -9,9 +8,8 @@
 
 </details>
 <details>
-  <summary>Segments</summary>
+  <summary>##Segments</summary>
   
-  ### Heading
   * Segment Basics
   * Section Types
   * Single Segments
