@@ -1,5 +1,5 @@
 <details open>
-  <summary><b><u><font size="+1">Starter Guide</font></u></b></summary>
+  <summary><b><u><font size="+2">Starter Guide</font></u></b></summary>
 
   * Basic Setup
   * More Advanced
@@ -8,7 +8,7 @@
 
 </details>
 <details>
-  <summary>Segments</summary>
+  <summary><b><u><font size="+2">Segments</font></u></b></summary>
   
   * Segment Basics
   * Section Types
