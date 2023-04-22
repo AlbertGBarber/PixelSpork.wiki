@@ -1,5 +1,5 @@
-<b><u>Home</u></b>
-<details open>
+<summary><b><u>Home</u></b></summary>
+<!--<details open></details>-->
   <summary><b><u>Starter Guide</u></b></summary>
 
   * Basic Setup
@@ -7,10 +7,8 @@
   * Palettes and Utils
   * Beyond
 
-</details>
-<details>
-  <summary><b><u><font size="+2">Segments</font></u></b></summary>
-  
+  <summary><b><u>Segments</u></b></summary>
+
   * Segment Basics
   * Section Types
   * Single Segments
@@ -19,4 +17,12 @@
   * Dummy Leds
   * Segment Vars & Functions
 
-</details>
+<summary><b><u>Palettes and Patterns</u></b></summary>
+
+<summary><b><u>Utilities</u></b></summary>
+
+<summary><b><u>Effects</u></b></summary>
+
+
+
+
