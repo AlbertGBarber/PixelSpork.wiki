@@ -2,7 +2,7 @@
 <!--<details open></details>-->
   <summary><b><u>Starter Guide</u></b></summary>
 
-  * Basic Setup
+  * Basic Setup And Wiring Leds
   * More Advanced
   * Palettes and Utils
   * Beyond
