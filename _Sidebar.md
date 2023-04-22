@@ -1,10 +1,11 @@
 <details open>
-  <summary>Starter Guide</summary>
+  <summary><h3>Starter Guide</h3></summary>
 
   * Basic Setup
   * More Advanced
   * Palettes and Utils
   * Beyond
+
 </details>
 <details>
   <summary>Segments</summary>
