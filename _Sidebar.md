@@ -1,5 +1,7 @@
 <details open>
-  <summary><h3>Starter Guide</h3></summary>
+  <summary> 
+    ##Starter Guide 
+  </summary>
 
   * Basic Setup
   * More Advanced
