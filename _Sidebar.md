@@ -1,5 +1,5 @@
 <details>
-  <summary>**Starter Guide**</summary>
+  <summary open>Starter Guide</summary>
 
   * Basic Setup
   * More Advanced
