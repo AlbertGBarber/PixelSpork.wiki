@@ -16,13 +16,21 @@
   * Brightness
   * Dummy Leds
   * Segment Vars & Functions
-  * Segment Drawing Functions
 
 <summary><b><u>Palettes and Patterns</u></b></summary>
 
 <summary><b><u>Utilities</u></b></summary>
 
 <summary><b><u>Effects</u></b></summary>
+
+<summary><b><u>Functions for Drawing and More</u></b></summary>
+
+  * Segment Drawing Functions
+  * Palette Utils
+  * Pattern Utils
+  * Color Utils
+  * General Utils
+  * Math Utils
 
 
 
