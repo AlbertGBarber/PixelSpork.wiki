@@ -5,7 +5,6 @@
   * More Advanced
   * Palettes and Utils
   * Beyond
-
 </details>
 <details>
   <summary>Segments</summary>
