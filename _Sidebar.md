@@ -1,5 +1,5 @@
 <details open>
-  <summary>Starter Guide</summary>
+  <summary><b><u><font size="+1">Starter Guide</font></u></b></summary>
 
   * Basic Setup
   * More Advanced
