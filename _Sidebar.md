@@ -8,7 +8,7 @@
 
 </details>
 <details>
-  <summary>Segments</summary>
+  <summary><h3>Segments</h3></summary>
   
   * Segment Basics
   * Section Types
