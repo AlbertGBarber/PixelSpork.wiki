@@ -1,5 +1,5 @@
 <details open>
-  <summary><h3>Starter Guide</h3></summary>
+  <summary>Starter Guide</summary>
 
   * Basic Setup
   * More Advanced
@@ -8,7 +8,7 @@
 
 </details>
 <details>
-  <summary><h3>Segments</h3></summary>
+  <summary>Segments</summary>
   
   * Segment Basics
   * Section Types
