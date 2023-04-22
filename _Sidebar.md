@@ -11,11 +11,12 @@
 
   * Segment Basics
   * Section Types
-  * Single Segments
   * Rainbows and Gradients
+  * Single Segments
   * Brightness
   * Dummy Leds
   * Segment Vars & Functions
+  * Segment Drawing Functions
 
 <summary><b><u>Palettes and Patterns</u></b></summary>
 
