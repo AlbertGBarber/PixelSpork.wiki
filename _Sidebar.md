@@ -37,6 +37,7 @@
 
   * Effects Basics
   * Color Modes
+  * Effect Advanced (multiple effects)
   * Effect Utility Classes
     * Effect Set
     * Effect Set Fader
@@ -47,59 +48,59 @@
 
   * Breath
   * Breath Eye **_Seg Line_**
+  * Color Melt **_Seg Line_**
+  * Color Mode Fill **_Seg Line or Seg_**
+  * Color Wipe **_Seg Line or Seg_**
+  * Color Wipe **_Secs_**
+  * Cross-Fade Cycle
+  * Dissolve **_Seg Line_**
+  * Edge Burst **_Seg Line_**
+  * Fairy Lights **_Seg Line or Seg_**
+  * Fire2012 **_Seg_**
+  * Fire2012 **_Seg Line_**
+  * Fireflies **_Seg Line_**
+  * Fireworks
+  * Glimmer **_Seg Line_**
+  * Gradient Cycle **_Seg Line_**
+  * Gradient Cycle Fast **_Seg Line_**
+  * Larson Scanner **_Seg Line_**
+  * Lava
+  * Noise16
+  * Noise **_Seg Line_**
+  * Noise Gradient **_Seg Line_**
+  * Noise Waves **_Seg Line_**
+  * Pacifica
+  * Pacifica Hue **_Seg Line_**  
+  * Particles **_Seg Line_**
+  * Pattern Shifter **_Seg Line_**
+  * Pattern Shifter **_Seg_**
+  * Plasma **_Seg Line_**
+  * Police Strobe **_Seg Line_**
+  * Pride With Pal **_Seg Line_**
+  * Pride With Pal 2 **_Seg Line_**
   * Rainbow Cycle
-  * Rainbow Cycle **_Seg Line + Seg_**
-  * Cross Fade Cycle
+  * Rainbow Cycle **_Seg Line or Seg_**
+  * Rainbow Fonts **_Seg Line_**
+  * Rain **_Seg_**
+  * Rain **_Seg Line_**
+  * Rolling Waves **_Seg Line_**
+  * Rolling Waves Fast **_Seg Line_**
+  * Rolling Waves 2 **_Seg Line_**
+  * Scanner **_Seg Line_**
+  * Segment Waves **_Seg_**
+  * Segment Waves Fast **_Seg_**
+  * Shifting Sea **_Seg Line_**
+  * Shifting Rainbow Sea **_Seg Line_**
+  * Shimmer **_Seg Line_**
+  * Soft Twinkle **_Seg Line_**
+  * Streamer **_Seg Line_**
+  * Streamer Fast **_Seg Line_**
+  * Strobe **_Seg Line or Seg_**
+  * Theater Chase **_Seg Line_**
   * Twinkle **_Seg Line_**
-  * Twinkle2 _Seg Line + Seg_
-  * Twinkle Fast _Seg Line + Seg_
-  * Shifting Sea _Seg Line_
-#include "Effects/ShiftingRainbowSeaSL/ShiftingRainbowSeaSL.h"
-#include "Effects/FairyLightsSLSeg/FairyLightsSLSeg.h"
-#include "Effects/DissolveSL/DissolveSL.h"
-#include "Effects/SoftTwinkleSL/SoftTwinkleSL.h"
-#include "Effects/GlimmerSL/GlimmerSL.h"
-#include "Effects/ShimmerSL/ShimmerSL.h"
-#include "Effects/TheaterChaseSL/TheaterChaseSL.h"
-#include "Effects/GradientCycleSL/GradientCycleSL.h"
-#include "Effects/GradientCycleFastSL/GradientCycleFastSL.h"
-#include "Effects/StreamerSL/StreamerSL.h"
-#include "Effects/StreamerFastSL/StreamerFastSL.h"
-#include "Effects/RollingWavesSL/RollingWavesSL.h"
-#include "Effects/RollingWavesFastSL/RollingWavesFastSL.h"
-#include "Effects/RollingWavesSL2/RollingWavesSL2.h"
-#include "Effects/ParticlesSL/ParticlesSL.h"
-#include "Effects/LarsonScannerSL/LarsonScannerSL.h"
-#include "Effects/PoliceStrobeSL/PoliceStrobeSL.h"
-#include "Effects/StrobeSLSeg/StrobeSLSeg.h"
-#include "Effects/Fire2012Seg/Fire2012Seg.h"
-#include "Effects/Fire2012SL/Fire2012SL.h"
-#include "Effects/PrideWPalSL/PrideWPalSL.h"
-#include "Effects/PrideWPalSL2/PrideWPalSL2.h"
-#include "Effects/RainSeg/RainSeg.h"
-#include "Effects/RainSL/RainSL.h"
-#include "Effects/Pacifica/PacificaPS.h"
-#include "Effects/PacificaHueSL/PacificaHueSL.h"
-#include "Effects/Lava/LavaPS.h"
-#include "Effects/PlasmaSL/PlasmaSL.h"
-#include "Effects/Noise16/Noise16PS.h"
-#include "Effects/NoiseSL/NoiseSL.h"
-#include "Effects/NoiseWavesSL/NoiseWavesSL.h"
-#include "Effects/NoiseGradSL/NoiseGradSL.h"
-#include "Effects/Fireworks/FireworksPS.h"
-#include "Effects/FirefliesSL/FirefliesSL.h"
-#include "Effects/EdgeBurstSL/EdgeBurstSL.h"
-#include "Effects/ColorMeltSL/ColorMeltSL.h"
-#include "Effects/RainbowFontsSL/RainbowFontsSL.h"
-#include "Effects/SegWaves/SegWaves.h"
-#include "Effects/SegWavesFast/SegWavesFast.h"
-#include "Effects/ScannerSL/ScannerSL.h"
-#include "Effects/Breath/BreathPS.h"
-#include "Effects/BreathEyeSL/BreathEyeSL.h"
-#include "Effects/PatternShifterSL/PatternShifterSL.h"
-#include "Effects/PatternShifterSeg/PatternShifterSeg.h"
-#include "Effects/ColorWipeSLSeg/ColorWipeSLSeg.h"
-#include "Effects/ColorWipeSec/ColorWipeSec.h"
+  * Twinkle Fast **_Seg Line or Seg_**
+  * Twinkle 2 **_Seg Line or Seg_**
+
 </details>
 
 <summary><b><u>Other Utility Classes</u></b></summary>
@@ -111,7 +112,6 @@
   * Rate Randomizer
   * Segment Set Check
   * Segment Offset Cycler 
-  * Color Mode Fill
 
 <summary><b><u>Utility Function Sets</u></b></summary>
 
