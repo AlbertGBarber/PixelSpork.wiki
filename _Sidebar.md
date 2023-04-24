@@ -46,14 +46,14 @@
 <details><summary>Show/Hide List</summary>
 
   * Breath
-  * Breath Eye _Seg line_
+  * Breath Eye **_Seg Line_**
   * Rainbow Cycle
-  * Rainbow Cycle _Seg line + Seg_
+  * Rainbow Cycle **_Seg Line + Seg_**
   * Cross Fade Cycle
-  * Twinkle _Seg line_
-  * Twinkle2 _Seg line + Seg_
-  * Twinkle Fast _Seg line + Seg_
-  * Shifting Sea _Seg line_
+  * Twinkle **_Seg Line_**
+  * Twinkle2 _Seg Line + Seg_
+  * Twinkle Fast _Seg Line + Seg_
+  * Shifting Sea _Seg Line_
 #include "Effects/ShiftingRainbowSeaSL/ShiftingRainbowSeaSL.h"
 #include "Effects/FairyLightsSLSeg/FairyLightsSLSeg.h"
 #include "Effects/DissolveSL/DissolveSL.h"
