@@ -42,13 +42,12 @@
     * Effect Set Fader
     * Effect Fader
 
-  * <details>
-    <summary><b><u>Effect List</u></b></summary>
+<summary><b><u>Effect List</u></b></summary>
+<details><summary>Show/Hide List</summary>
 
-     * Breath
-     * Breath Eye SL
-     
-    </details>
+  * Breath
+  * Breath Eye SL
+</details>
 
 <summary><b><u>Other Utility Classes</u></b></summary>
  
