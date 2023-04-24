@@ -108,7 +108,7 @@
   * Utility Classes Basics
   * Add Glitter
   * Rate Ctrl
-  * Rand Rate Ctrl
+  * Random Rate Ctrl
   * Rate Randomizer
   * Segment Set Check
   * Segment Offset Cycler 
