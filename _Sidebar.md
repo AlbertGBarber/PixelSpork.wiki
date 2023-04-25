@@ -1,4 +1,4 @@
-<summary><b><u>Home</u></b></summary>
+<summary><b><u>[Home](https://github.com/AlbertGBarber/PixelSpork/wiki)</u></b></summary>
 <!--<details open></details>-->
 <summary><b><u>Starter Guide</u></b></summary>
 
