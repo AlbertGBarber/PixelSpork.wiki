@@ -1,132 +1,132 @@
-<summary><b><u>[Home](https://github.com/AlbertGBarber/PixelSpork/wiki)</u></b></summary>
+<summary><b><u>Home</u></b></summary>
 <!--<details open></details>-->
 <summary><b><u>Starter Guide</u></b></summary>
 
-  * Specs Overview and Wiring LEDs
-  * Basic Setup
-  * 2D Effects
-  * More Advanced
-  * Palettes and Util Classes
-  * Beyond
+  * [Specs and Wiring LEDs](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-and-Wiring-LEDs)
+  * [Basic Setup](https://github.com/AlbertGBarber/PixelSpork/wiki/Basic-Setup)
+  * [Creating 2D Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Creating-2D-Effects)
+  * [Advanced Effect Control](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Effect-Control)
+  * [Palettes and Util Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palettes-and-Util-Classes)
+  * [Beyond](https://github.com/AlbertGBarber/PixelSpork/wiki/Beyond)
 
 <summary><b><u>Segments</u></b></summary>
 
-  * Segment Basics
-  * Section Types
-  * Rainbows and Gradients (color modes)
-  * Advanced Segment Usage (single, bri, DLED) 
-  * Segment Vars & Functions
-  * Segment Drawing Functions
+  * [Segment Basics
+  * [Section Types
+  * [Rainbows and Gradients (color modes)
+  * [Advanced Segment Usage (single, bri, DLED) 
+  * [Segment Vars & Functions
+  * [Segment Drawing Functions
 
 <summary><b><u>Palettes</u></b></summary>
 
-  * Palette Basics
-  * Palette Functions
-  * Palette Utility Classes
-    * Palette Blender
-    * Palette Cycle
-    * Palette Single Cycle
-    * Palette Slider
-    * Palette Noise
+  * [Palette Basics
+  * [Palette Functions
+  * [Palette Utility Classes
+    * [Palette Blender
+    * [Palette Cycle
+    * [Palette Single Cycle
+    * [Palette Slider
+    * [Palette Noise
 
 <summary><b><u>Patterns</u></b></summary> 
 
-   * Pattern Basics
-   * Pattern Functions
+   * [Pattern Basics
+   * [Pattern Functions
 
 <summary><b><u>Effects</u></b></summary> 
 
-  * Effects Basics
-  * Color Modes
-  * Effect Advanced (multiple effects)
-  * Effect Utility Classes
-    * Effect Set
-    * Effect Set Fader
-    * Effect Fader
+  * [Effects Basics
+  * [Color Modes
+  * [Effect Advanced (multiple effects)
+  * [Effect Utility Classes
+    * [Effect Set
+    * [Effect Set Fader
+    * [Effect Fader
 
 <summary><b><u>Effect List</u></b></summary>
 <details><summary>Show/Hide List</summary>
 
-  * Breath
-  * Breath Eye **_Seg Line_**
-  * Color Melt **_Seg Line_**
-  * Color Mode Fill **_Seg Line or Seg_**
-  * Color Wipe **_Seg Line or Seg_**
-  * Color Wipe **_Secs_**
-  * Cross-Fade Cycle
-  * Dissolve **_Seg Line_**
-  * Edge Burst **_Seg Line_**
-  * Fairy Lights **_Seg Line or Seg_**
-  * Fire2012 **_Seg_**
-  * Fire2012 **_Seg Line_**
-  * Fireflies **_Seg Line_**
-  * Fireworks
-  * Glimmer **_Seg Line_**
-  * Gradient Cycle **_Seg Line_**
-  * Gradient Cycle Fast **_Seg Line_**
-  * Larson Scanner **_Seg Line_**
-  * Lava
-  * Noise16
-  * Noise **_Seg Line_**
-  * Noise Gradient **_Seg Line_**
-  * Noise Waves **_Seg Line_**
-  * Pacifica
-  * Pacifica Hue **_Seg Line_**  
-  * Particles **_Seg Line_**
-    * Particle Struct Info
-  * Pattern Shifter **_Seg Line_**
-    * Shift Patterns
-  * Pattern Shifter **_Seg_**
-  * Plasma **_Seg Line_**
-  * Police Strobe **_Seg Line_**
-  * Pride With Pal **_Seg Line_**
-  * Pride With Pal 2 **_Seg Line_**
-  * Rainbow Cycle
-  * Rainbow Cycle **_Seg Line or Seg_**
-  * Rainbow Fonts **_Seg Line_**
-  * Rain **_Seg_**
-  * Rain **_Seg Line_**
-  * Rolling Waves **_Seg Line_**
-  * Rolling Waves Fast **_Seg Line_**
-  * Rolling Waves 2 **_Seg Line_**
-  * Scanner **_Seg Line_**
-  * Segment Waves **_Seg_**
-  * Segment Waves Fast **_Seg_**
-  * Shifting Sea **_Seg Line_**
-  * Shifting Rainbow Sea **_Seg Line_**
-  * Shimmer **_Seg Line_**
-  * Soft Twinkle **_Seg Line_**
-  * Streamer **_Seg Line_**
-  * Streamer Fast **_Seg Line_**
-  * Strobe **_Seg Line or Seg_**
-  * Theater Chase **_Seg Line_**
-  * Twinkle **_Seg Line_**
-  * Twinkle Fast **_Seg Line or Seg_**
-  * Twinkle 2 **_Seg Line or Seg_**
+  * [Breath
+  * [Breath Eye **_Seg Line_**
+  * [Color Melt **_Seg Line_**
+  * [Color Mode Fill **_Seg Line or Seg_**
+  * [Color Wipe **_Seg Line or Seg_**
+  * [Color Wipe **_Secs_**
+  * [Cross-Fade Cycle
+  * [Dissolve **_Seg Line_**
+  * [Edge Burst **_Seg Line_**
+  * [Fairy Lights **_Seg Line or Seg_**
+  * [Fire2012 **_Seg_**
+  * [Fire2012 **_Seg Line_**
+  * [Fireflies **_Seg Line_**
+  * [Fireworks
+  * [Glimmer **_Seg Line_**
+  * [Gradient Cycle **_Seg Line_**
+  * [Gradient Cycle Fast **_Seg Line_**
+  * [Larson Scanner **_Seg Line_**
+  * [Lava
+  * [Noise16
+  * [Noise **_Seg Line_**
+  * [Noise Gradient **_Seg Line_**
+  * [Noise Waves **_Seg Line_**
+  * [Pacifica
+  * [Pacifica Hue **_Seg Line_**  
+  * [Particles **_Seg Line_**
+    * [Particle Struct Info
+  * [Pattern Shifter **_Seg Line_**
+    * [Shift Patterns
+  * [Pattern Shifter **_Seg_**
+  * [Plasma **_Seg Line_**
+  * [Police Strobe **_Seg Line_**
+  * [Pride With Pal **_Seg Line_**
+  * [Pride With Pal 2 **_Seg Line_**
+  * [Rainbow Cycle
+  * [Rainbow Cycle **_Seg Line or Seg_**
+  * [Rainbow Fonts **_Seg Line_**
+  * [Rain **_Seg_**
+  * [Rain **_Seg Line_**
+  * [Rolling Waves **_Seg Line_**
+  * [Rolling Waves Fast **_Seg Line_**
+  * [Rolling Waves 2 **_Seg Line_**
+  * [Scanner **_Seg Line_**
+  * [Segment Waves **_Seg_**
+  * [Segment Waves Fast **_Seg_**
+  * [Shifting Sea **_Seg Line_**
+  * [Shifting Rainbow Sea **_Seg Line_**
+  * [Shimmer **_Seg Line_**
+  * [Soft Twinkle **_Seg Line_**
+  * [Streamer **_Seg Line_**
+  * [Streamer Fast **_Seg Line_**
+  * [Strobe **_Seg Line or Seg_**
+  * [Theater Chase **_Seg Line_**
+  * [Twinkle **_Seg Line_**
+  * [Twinkle Fast **_Seg Line or Seg_**
+  * [Twinkle 2 **_Seg Line or Seg_**
 
 </details>
 
 <summary><b><u>Other Utility Classes</u></b></summary>
  
-  * Utility Classes Basics
-  * Add Glitter
-  * Rate Ctrl
-  * Random Rate Ctrl
-  * Rate Randomizer
-  * Segment Set Check
-  * Segment Offset Cycler 
+  * [Utility Classes Basics
+  * [Add Glitter
+  * [Rate Ctrl
+  * [Random Rate Ctrl
+  * [Rate Randomizer
+  * [Segment Set Check
+  * [Segment Offset Cycler 
 
 <summary><b><u>Utility Function Sets</u></b></summary>
 
-  * Utility Functions Basics
-  * Color Utils
-  * General Utils
-  * Math Utils
+  * [Utility Functions Basics
+  * [Color Utils
+  * [General Utils
+  * [Math Utils
 
 <summary><b><u>Contributing</u></b></summary>
 
-  * Creating Your Own Effects
-  * More
+  * [Creating Your Own Effects
+  * [More
 
 
 
