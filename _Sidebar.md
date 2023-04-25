@@ -15,20 +15,20 @@
 
 <summary><b><u>Segments</u></b></summary>
 
-  * [Segment Basics
-  * [Section Types
-  * [Rainbows and Gradients (color modes)
-  * [Advanced Segment Usage (single, bri, DLED) 
-  * [Segment Vars & Functions
-  * [Segment Drawing Functions
+  * [Segment Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics)
+  * [Section Types](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Sections-Types)
+  * [Rainbows and Gradients (color modes)](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Rainbows-and-Gradients)
+  * [Advanced Segment Usage (single, bri, DLED)](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage)
+  * [Segment Vars & Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Vars-and-Functions)
+  * [Segment Drawing Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions)
 
 <summary><b><u>Palettes</u></b></summary>
 
-  * [Palette Basics
-  * [Palette Functions
-  * [Palette Utility Classes
-    * [Palette Blender
-    * [Palette Cycle
+  * [Palette Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics)
+  * [Palette Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions)
+  * [Palette Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics)
+    * [Palette Blender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender)
+    * [Palette Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Cycle)
     * [Palette Single Cycle
     * [Palette Slider
     * [Palette Noise
@@ -43,7 +43,7 @@
   * [Effects Basics
   * [Color Modes
   * [Effect Advanced (multiple effects)
-  * [Effect Utility Classes
+  * [Effect Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics)
     * [Effect Set
     * [Effect Set Fader
     * [Effect Fader
@@ -112,7 +112,7 @@
 
 <summary><b><u>Other Utility Classes</u></b></summary>
  
-  * [Utility Classes Basics
+  * [Utility Classes Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics)
   * [Add Glitter
   * [Rate Ctrl
   * [Random Rate Ctrl
