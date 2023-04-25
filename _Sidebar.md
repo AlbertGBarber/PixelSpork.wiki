@@ -29,24 +29,24 @@
   * [Palette Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics)
     * [Palette Blender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender)
     * [Palette Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Cycle)
-    * [Palette Single Cycle
-    * [Palette Slider
-    * [Palette Noise
+    * [Palette Single Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Single-Cycle)
+    * [Palette Slider](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Slider)
+    * [Palette Noise](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Noise)
 
 <summary><b><u>Patterns</u></b></summary> 
 
-   * [Pattern Basics
-   * [Pattern Functions
+   * [Pattern Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics)
+   * [Pattern Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Functions)
 
 <summary><b><u>Effects</u></b></summary> 
 
-  * [Effects Basics
-  * [Color Modes
-  * [Effect Advanced (multiple effects)
+  * [Effect Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics)
+  * [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)
+  * [Effects Advanced (multiple effects)](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced)
   * [Effect Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics)
-    * [Effect Set
-    * [Effect Set Fader
-    * [Effect Fader
+    * [Effect Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set)
+    * [Effect Set Fader](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set-Fader)
+    * [Effect Fader](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Fader)
 
 <summary><b><u>Effect List</u></b></summary>
 <details><summary>Show/Hide List</summary>
@@ -113,12 +113,12 @@
 <summary><b><u>Other Utility Classes</u></b></summary>
  
   * [Utility Classes Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics)
-  * [Add Glitter
-  * [Rate Ctrl
-  * [Random Rate Ctrl
-  * [Rate Randomizer
-  * [Segment Set Check
-  * [Segment Offset Cycler 
+  * [Add Glitter](https://github.com/AlbertGBarber/PixelSpork/wiki/Add-Glitter)
+  * [Rate Ctrl](https://github.com/AlbertGBarber/PixelSpork/wiki/Rate-Ctrl)
+  * [Random Rate Ctrl](https://github.com/AlbertGBarber/PixelSpork/wiki/Rand-Rate-Ctrl)
+  * [Rate Randomizer](https://github.com/AlbertGBarber/PixelSpork/wiki/Rate-Randomizer)
+  * [Segment Set Check](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Check)
+  * [Segment Offset Cycler](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Offset-Cycler)
 
 <summary><b><u>Utility Function Sets</u></b></summary>
 
