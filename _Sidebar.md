@@ -1,5 +1,9 @@
-<summary><b><u>Home</u></b></summary>
 <!--<details open></details>-->
+<summary>
+
+<b>[Home](https://github.com/AlbertGBarber/PixelSpork/wiki/)</b>
+</summary>
+
 <summary><b><u>Starter Guide</u></b></summary>
 
   * [Specs and Wiring LEDs](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-and-Wiring-LEDs)
