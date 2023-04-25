@@ -4,6 +4,7 @@
 
   * Specs Overview and Wiring LEDs
   * Basic Setup
+  * 2D Effects
   * More Advanced
   * Palettes and Util Classes
   * Beyond
@@ -72,7 +73,9 @@
   * Pacifica
   * Pacifica Hue **_Seg Line_**  
   * Particles **_Seg Line_**
+    * Particle Struct Info
   * Pattern Shifter **_Seg Line_**
+    * Shift Patterns
   * Pattern Shifter **_Seg_**
   * Plasma **_Seg Line_**
   * Police Strobe **_Seg Line_**
