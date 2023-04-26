@@ -1,4 +1,3 @@
-
 ### Description:
 A classic effect. 
 
@@ -26,26 +25,21 @@ RainbowCyclePS(SegmentSet &SegSet, bool Direction, uint16_t Rate);
 //Adding length as an input:
 RainbowCyclePS(SegmentSet &SegSet, uint16_t Length, bool Direction, uint16_t Rate);  
 ```
- 
 ### Constructor Inputs:
-| Input | Description |
-| --- | --- |
-| length (optional) | The length of each rainbow, if omitted, the rainbow will be set to the default of 255 |
-| direction | The direction the rainbows will move in (true is forward) |
-| rate | Update rate (ms) |
+
+* length (optional) -- The length of each rainbow, if omitted, the rainbow will be set to the default of 255 
+* direction -- The direction the rainbows will move in (true is forward) 
+* rate -- Update rate (ms) 
 
 ### Class Functions:
-| Function Name | Description |
-| --- | --- |
-| setLength(uint16_t newLength) | Sets a new rainbow length |
+
+* `setLength(uit16_t newLength)` -- Sets a new rainbow length
 
 ### Other Settings:
-| Var Name | Description |
-| --- | --- |
-| satur (default 255) | Rainbow saturation value |
-| value (default 255) | Rainbow value value |
+
+* satur (default 255) -- Rainbow saturation value
+* value (default 255) -- Rainbow value value
 
 ### Reference Vars:
-| Var Name | Description |
-| --- | --- |
-| length | The length of the rainbow. Set using setLength(). |
+
+* length -- The length of the rainbow. Set using setLength(). |
