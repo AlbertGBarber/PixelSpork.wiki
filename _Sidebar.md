@@ -48,7 +48,7 @@
     * [Effect Set Fader](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set-Fader)
     * [Effect Fader](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Fader)
 
-<summary><b><u>Effect List</u></b></summary>
+<summary><b><u>Effect List</u></b> <a href ="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes"> Documentation Notes</a></summary>
 <details><summary>Show/Hide List</summary>
 
   * [Breath](https://github.com/AlbertGBarber/PixelSpork/wiki/Breath)
