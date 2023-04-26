@@ -76,37 +76,36 @@
   * [Noise Waves](https://github.com/AlbertGBarber/PixelSpork/wiki/Noise-Waves-(Seg-Line)) **_Seg Line_**
   * [Pacifica](https://github.com/AlbertGBarber/PixelSpork/wiki/Pacifica)
   * [Pacifica Hue](https://github.com/AlbertGBarber/PixelSpork/wiki/Pacifica-Hue-(Seg-Line)) **_Seg Line_**  
-  * [Particles **_Seg Line_**
-    * [Particle Struct Info
-  * [Pattern Shifter **_Seg Line_**
-    * [Shift Patterns
-  * [Pattern Shifter **_Seg_**
-  * [Plasma **_Seg Line_**
-  * [Police Strobe **_Seg Line_**
-  * [Pride With Pal **_Seg Line_**
-  * [Pride With Pal 2 **_Seg Line_**
-  * [Rainbow Cycle
-  * [Rainbow Cycle **_Seg Line or Seg_**
-  * [Rainbow Fonts **_Seg Line_**
-  * [Rain **_Seg_**
-  * [Rain **_Seg Line_**
-  * [Rolling Waves **_Seg Line_**
-  * [Rolling Waves Fast **_Seg Line_**
-  * [Rolling Waves 2 **_Seg Line_**
-  * [Scanner **_Seg Line_**
-  * [Segment Waves **_Seg_**
-  * [Segment Waves Fast **_Seg_**
-  * [Shifting Sea **_Seg Line_**
-  * [Shifting Rainbow Sea **_Seg Line_**
-  * [Shimmer **_Seg Line_**
-  * [Soft Twinkle **_Seg Line_**
-  * [Streamer **_Seg Line_**
-  * [Streamer Fast **_Seg Line_**
-  * [Strobe **_Seg Line or Seg_**
-  * [Theater Chase **_Seg Line_**
-  * [Twinkle **_Seg Line_**
-  * [Twinkle Fast **_Seg Line or Seg_**
-  * [Twinkle 2 **_Seg Line or Seg_**
+  * [Particles](https://github.com/AlbertGBarber/PixelSpork/wiki/Particles-(Seg-Line)) **_Seg Line_**
+    * [Particle Struct Info](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Struct-Info)
+  * [Pattern Shifter](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Shifter-(Seg-Line)) **_Seg Line_**
+    * [Shift Patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Shift-Patterns)
+  * [Pattern Shifter](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Shifter-(Seg)) **_Seg_**
+  * [Plasma](https://github.com/AlbertGBarber/PixelSpork/wiki/Plasma-(Seg-Line)) **_Seg Line_**
+  * [Police Strobe](https://github.com/AlbertGBarber/PixelSpork/wiki/Police-Strobe-(Seg-Line)) **_Seg Line_**
+  * [Pride With Pal](https://github.com/AlbertGBarber/PixelSpork/wiki/Pride-With-Pal-(Seg-Line)) **_Seg Line_**
+  * [Pride With Pal 2](https://github.com/AlbertGBarber/PixelSpork/wiki/Pride-With-Pal-2-(Seg-Line)) **_Seg Line_**
+  * [Rainbow Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle)
+  * [Rainbow Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle-(Seg-Line-or-Seg) **_Seg Line or Seg_**
+  * [Rainbow Fonts](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Fonts-(Seg-Line)) **_Seg Line_**
+  * [Rain](https://github.com/AlbertGBarber/PixelSpork/wiki/Rain-(Seg)) **_Seg_**
+  * [Rain](https://github.com/AlbertGBarber/PixelSpork/wiki/Rain-(Seg-Line)) **_Seg Line_**
+  * [Rolling Waves](https://github.com/AlbertGBarber/PixelSpork/wiki/Rolling-Waves-(Seg-Line)) **_Seg Line_**
+  * [Rolling Waves Fast](https://github.com/AlbertGBarber/PixelSpork/wiki/Rolling-Waves-Fast-(Seg-Line)) **_Seg Line_**
+  * [Scanner](https://github.com/AlbertGBarber/PixelSpork/wiki/Scanner-(Seg-Line)) **_Seg Line_**
+  * [Segment Waves](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Waves-(Seg)) **_Seg_**
+  * [Segment Waves Fast](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Waves-Fast-(Seg)) **_Seg_**
+  * [Shifting Sea](https://github.com/AlbertGBarber/PixelSpork/wiki/Shifting-Sea-(Seg-Line)) **_Seg Line_**
+  * [Shifting Rainbow Sea](https://github.com/AlbertGBarber/PixelSpork/wiki/Shifting-Rainbow-Sea-(Seg-Line)) **_Seg Line_**
+  * [Shimmer](https://github.com/AlbertGBarber/PixelSpork/wiki/Shimmer-(Seg-Line)) **_Seg Line_**
+  * [Soft Twinkle](https://github.com/AlbertGBarber/PixelSpork/wiki/Soft-Twinkle-(Seg-Line)) **_Seg Line_**
+  * [Streamer](https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-(Seg-Line)) **_Seg Line_**
+  * [Streamer Fast](https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-Fast-(Seg-Line)) **_Seg Line_**
+  * [Strobe](https://github.com/AlbertGBarber/PixelSpork/wiki/Strobe-(Seg-Line)) **_Seg Line or Seg_**
+  * [Theater Chase](https://github.com/AlbertGBarber/PixelSpork/wiki/Theater-Chase-(Seg-Line)) **_Seg Line_**
+  * [Twinkle](https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-(Seg-Line)) **_Seg Line_**
+  * [Twinkle Fast](https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-Fast-(Seg-Line-or-Seg)) **_Seg Line or Seg_**
+  * [Twinkle 2](https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-2-(Seg-Line-or-Seg)) **_Seg Line or Seg_**
 
 </details>
 
