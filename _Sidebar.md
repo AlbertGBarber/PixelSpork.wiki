@@ -56,7 +56,7 @@
   * [Color Melt](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Melt-(Seg-Line)) **_Seg Line_**
   * [Color Mode Fill](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Mode-Fill-(Seg-Line-or-Seg)) **_Seg Line or Seg_**
   * [Color Wipe](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Wipe-(Seg-Line-or-Seg)) **_Seg Line or Seg_**
-  * [Color Wipe](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Wipe-(Sections)) **_Secs_**
+  * [Color Wipe](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Wipe-(Sections)) **_Seg Sections_**
   * [Cross-Fade Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Cross-Fade-Cycle)
   * [Dissolve](https://github.com/AlbertGBarber/PixelSpork/wiki/Dissolve-(Seg-Line)) **_Seg Line_**
   * [Edge Burst](https://github.com/AlbertGBarber/PixelSpork/wiki/Edge-Burst-(Seg-Line)) **_Seg Line_**
