@@ -86,7 +86,7 @@
   * [Pride With Pal](https://github.com/AlbertGBarber/PixelSpork/wiki/Pride-With-Pal-(Seg-Line)) **_Seg Line_**
   * [Pride With Pal 2](https://github.com/AlbertGBarber/PixelSpork/wiki/Pride-With-Pal-2-(Seg-Line)) **_Seg Line_**
   * [Rainbow Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle)
-  * [Rainbow Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle-(Seg-Line-or-Seg) **_Seg Line or Seg_**
+  * [Rainbow Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle-(Seg-Line-or-Seg)) **_Seg Line or Seg_**
   * [Rainbow Fonts](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Fonts-(Seg-Line)) **_Seg Line_**
   * [Rain](https://github.com/AlbertGBarber/PixelSpork/wiki/Rain-(Seg)) **_Seg_**
   * [Rain](https://github.com/AlbertGBarber/PixelSpork/wiki/Rain-(Seg-Line)) **_Seg Line_**
