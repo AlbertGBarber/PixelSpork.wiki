@@ -33,7 +33,7 @@ RainbowCyclePS(SegmentSet &SegSet, uint16_t Length, bool Direction, uint16_t Rat
 | direction | The direction the rainbows will move in (true is forward) |
 | rate | Update rate (ms) |
 
-### Functions:
+### Class Functions:
 | Function Name | Description |
 | --- | --- |
 | setLength(uint16_t newLength) | Sets a new rainbow length |
