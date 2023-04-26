@@ -51,31 +51,31 @@
 <summary><b><u>Effect List</u></b></summary>
 <details><summary>Show/Hide List</summary>
 
-  * [Breath
-  * [Breath Eye **_Seg Line_**
-  * [Color Melt **_Seg Line_**
-  * [Color Mode Fill **_Seg Line or Seg_**
-  * [Color Wipe **_Seg Line or Seg_**
-  * [Color Wipe **_Secs_**
-  * [Cross-Fade Cycle
-  * [Dissolve **_Seg Line_**
-  * [Edge Burst **_Seg Line_**
-  * [Fairy Lights **_Seg Line or Seg_**
-  * [Fire2012 **_Seg_**
-  * [Fire2012 **_Seg Line_**
-  * [Fireflies **_Seg Line_**
-  * [Fireworks
-  * [Glimmer **_Seg Line_**
-  * [Gradient Cycle **_Seg Line_**
-  * [Gradient Cycle Fast **_Seg Line_**
-  * [Larson Scanner **_Seg Line_**
-  * [Lava
-  * [Noise16
-  * [Noise **_Seg Line_**
-  * [Noise Gradient **_Seg Line_**
-  * [Noise Waves **_Seg Line_**
-  * [Pacifica
-  * [Pacifica Hue **_Seg Line_**  
+  * [Breath](https://github.com/AlbertGBarber/PixelSpork/wiki/Breath)
+  * [Breath Eye](https://github.com/AlbertGBarber/PixelSpork/wiki/Breath-Eye-(Seg-Line)) **_Seg Line_**
+  * [Color Melt](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Melt-(Seg-Line)) **_Seg Line_**
+  * [Color Mode Fill](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Mode-Fill-(Seg-Line-or-Seg)) **_Seg Line or Seg_**
+  * [Color Wipe](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Wipe-(Seg-Line-or-Seg)) **_Seg Line or Seg_**
+  * [Color Wipe](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Wipe-(Sections)) **_Secs_**
+  * [Cross-Fade Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Cross-Fade-Cycle)
+  * [Dissolve](https://github.com/AlbertGBarber/PixelSpork/wiki/Dissolve-(Seg-Line)) **_Seg Line_**
+  * [Edge Burst](https://github.com/AlbertGBarber/PixelSpork/wiki/Edge-Burst-(Seg-Line)) **_Seg Line_**
+  * [Fairy Lights](https://github.com/AlbertGBarber/PixelSpork/wiki/Fairy-Lights-(Seg-Line-or-Seg)) **_Seg Line or Seg_**
+  * [Fire2012](https://github.com/AlbertGBarber/PixelSpork/wiki/Fire2012-(Seg)) **_Seg_**
+  * [Fire2012](https://github.com/AlbertGBarber/PixelSpork/wiki/Fire2012-(Seg-Line)) **_Seg Line_**
+  * [Fireflies](https://github.com/AlbertGBarber/PixelSpork/wiki/Fireflies-(Seg-Line)) **_Seg Line_**
+  * [Fireworks](https://github.com/AlbertGBarber/PixelSpork/wiki/Fireworks)
+  * [Glimmer](https://github.com/AlbertGBarber/PixelSpork/wiki/Glimmer-(Seg-Line)) **_Seg Line_**
+  * [Gradient Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Gradient-Cycle-(Seg-Line)) **_Seg Line_**
+  * [Gradient Cycle Fast](https://github.com/AlbertGBarber/PixelSpork/wiki/Gradient-Cycle-Fast-(Seg-Line)) **_Seg Line_**
+  * [Larson Scanner](https://github.com/AlbertGBarber/PixelSpork/wiki/Larson-Scanner-(Seg-Line)) **_Seg Line_**
+  * [Lava](https://github.com/AlbertGBarber/PixelSpork/wiki/Lava)
+  * [Noise16](https://github.com/AlbertGBarber/PixelSpork/wiki/Noise16)
+  * [Noise](https://github.com/AlbertGBarber/PixelSpork/wiki/Noise-(Seg-Line)) **_Seg Line_**
+  * [Noise Gradient](https://github.com/AlbertGBarber/PixelSpork/wiki/Noise-Gradient-(Seg-Line)) **_Seg Line_**
+  * [Noise Waves](https://github.com/AlbertGBarber/PixelSpork/wiki/Noise-Waves-(Seg-Line)) **_Seg Line_**
+  * [Pacifica](https://github.com/AlbertGBarber/PixelSpork/wiki/Pacifica)
+  * [Pacifica Hue](https://github.com/AlbertGBarber/PixelSpork/wiki/Pacifica-Hue-(Seg-Line)) **_Seg Line_**  
   * [Particles **_Seg Line_**
     * [Particle Struct Info
   * [Pattern Shifter **_Seg Line_**
@@ -122,10 +122,9 @@
 
 <summary><b><u>Utility Function Sets</u></b></summary>
 
-  * [Utility Functions Basics
-  * [Color Utils
-  * [General Utils
-  * [Math Utils
+  * [Color Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Utils)
+  * [General Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/General-Utils)
+  * [Math Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Math-Utils)
 
 <summary><b><u>Contributing</u></b></summary>
 
