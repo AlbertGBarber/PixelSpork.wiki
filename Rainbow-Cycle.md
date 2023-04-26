@@ -8,19 +8,23 @@ This is the 1D version of the effect. See [Rainbow Cycle (Seg Line or Seg)](http
 Comparing the two may help you learn how drawing on segment lines works.
 
 ### Example Calls: 
-    RainbowCyclePS(mainSegments, 30, true, 80); 
-    //Will draw rainbows of length 30, moving towards the end of the SegmentSet, at 80ms
+``` C
+RainbowCyclePS(mainSegments, 30, true, 80); 
+//Will draw rainbows of length 30, moving towards the end of the SegmentSet, at 80ms
 
-    RainbowCyclePS(mainSegments, true, 80); 
-    //Will draw rainbows of length 255 (the length is set to 255 by default b/c it is omitted from the constructor),
-    //moving towards the end of the SegmentSet, at 80ms
+RainbowCyclePS(mainSegments, true, 80); 
+//Will draw rainbows of length 255 (the length is set to 255 by default b/c it is omitted from the constructor),
+//moving towards the end of the SegmentSet, at 80ms
+```
 
 ### Constructor Definitions:
-     //Using a default rainbow length of 255:
-     RainbowCyclePS(SegmentSet &SegSet, bool Direction, uint16_t Rate);
+``` C
+//Using a default rainbow length of 255:
+RainbowCyclePS(SegmentSet &SegSet, bool Direction, uint16_t Rate);
         
-     //Adding length as an input:
-     RainbowCyclePS(SegmentSet &SegSet, uint16_t Length, bool Direction, uint16_t Rate);  
+//Adding length as an input:
+RainbowCyclePS(SegmentSet &SegSet, uint16_t Length, bool Direction, uint16_t Rate);  
+```
  
 ### Constructor Inputs:
 | Input | Description |
