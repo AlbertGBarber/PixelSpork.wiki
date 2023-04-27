@@ -33,7 +33,7 @@ RainbowCyclePS(SegmentSet &SegSet, uint16_t Length, bool Direction, uint16_t Rat
 
 ### Class Functions:
 
-* `setLength(uit16_t newLength)` -- Sets a new rainbow length
+* `setLength(uint16_t newLength)` -- Sets a new rainbow length
 * `update()` -- updates the effect 
 
 ### Other Settings:
