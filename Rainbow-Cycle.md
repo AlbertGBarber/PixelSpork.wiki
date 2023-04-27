@@ -43,4 +43,4 @@ RainbowCyclePS(SegmentSet &SegSet, uint16_t Length, bool Direction, uint16_t Rat
 
 ### Reference Vars:
 
-* length -- The length of the rainbow. Set using setLength(). |
+* length -- The length of the rainbow. Set using setLength().
