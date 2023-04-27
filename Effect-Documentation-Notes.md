@@ -41,10 +41,10 @@ Using [Rainbow Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-C
 
 ``` C
 //Using a default rainbow length of 255:
-RainbowCyclePS(SegmentSet &SegSet, bool Direction, uint16_t Rate);
+RainbowCyclePS(SegmentSet &SegSet, bool Direct, uint16_t Rate);
         
 //Adding length as an input:
-RainbowCyclePS(SegmentSet &SegSet, uint16_t Length, bool Direction, uint16_t Rate);  
+RainbowCyclePS(SegmentSet &SegSet, uint16_t Length, bool Direct, uint16_t Rate);  
 ```
 Usually any omitted variables will have some default value, or be set automatically in some other way, which will be indicated in the following sections.
 
