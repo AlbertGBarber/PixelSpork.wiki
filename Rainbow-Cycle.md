@@ -20,10 +20,10 @@ RainbowCyclePS rainbowCycle(mainSegments, true, 80);
 ### Constructor Definitions:
 ``` C
 //Using a default rainbow length of 255:
-RainbowCyclePS(SegmentSet &SegSet, bool Direction, uint16_t Rate);
+RainbowCyclePS(SegmentSet &SegSet, bool Direct, uint16_t Rate);
         
 //Adding length as an input:
-RainbowCyclePS(SegmentSet &SegSet, uint16_t Length, bool Direction, uint16_t Rate);  
+RainbowCyclePS(SegmentSet &SegSet, uint16_t Length, bool Direct, uint16_t Rate);  
 ```
 ### Constructor Inputs:
 
