@@ -3,7 +3,10 @@ This is a guide to understanding the documentation for effects (see the Effect L
 Below, I'll go over each of the effect documentation sections, and their purpose.
 
 ### Effect Description:
-This is a general description of the effect, and will usually include any additional notes or gotchas you may need to be aware of. 
+This is a general description of the effect, and will usually include any additional notes or gotchas you should be aware of. 
+
+### Inputs Guide:
+This section is used in more complex effects to explain how a set of effect variables influences how the effect looks. I generally include this section if I feel that understanding the variables is critical to adjusting how the effect looks.
 
 ### Example Calls:
 
@@ -43,14 +46,37 @@ RainbowCyclePS(SegmentSet &SegSet, bool Direction, uint16_t Rate);
 //Adding length as an input:
 RainbowCyclePS(SegmentSet &SegSet, uint16_t Length, bool Direction, uint16_t Rate);  
 ```
-
+Usually any omitted variables will have some default value, or be set automatically in some other way, which will be indicated in the following sections.
 
 ### Constructor Inputs:
+This section lists all the possible constructor arguments along with a description of what the argument does. An argument tagged with (optional) means that it isn't needed in at least one constructor. 
+
+Most constructor args are also variables within the effect, which you are usually free to adjust after the effect is created.
+
+For example, using the `rainbowCycle` instance from the **Example Calls** above, you could add `rainbowCycle.direct = false;` to your Arduino setup() or loop() to reverse the rainbow's movement direction.
 
 ### Class Functions:
+This section lists the functions you can call after the effect has been created, along with a short description of what the function does. Usually they change a single or set of effect variables to change the effect. 
+
+For example, the [Rainbow Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle/) has a function: `setLength(uint16_t newLength)`, which changes the rainbow's length.
+
+Using the `rainbowCycle` instance from the **Example Calls** above, you could add `rainbowCycle.setLength(30);` to your Arduino setup() or loop() to reverse the rainbow's length to 30 from 255.
 
 ### Other Settings:
+This section lists any other effect variables that are not included in the constructors. They will have a default value listed, along with a short description of what their purpose. Usually these are lower priority variables, that you may only need to change in specific circumstances. 
 
-### Flags
+### Flags:
+This section lists variables that are set by the effect after certain actions have been done. These are more common for Effect Utils. For example, an `EffectFaderPS` will set its `done` to true once it's finished its fade.
+
+These **should not** be set manually unless you know what you're doing. 
 
 ### Reference Vars:
+This section lists **read-only** variables that may be useful for monitoring the effect. 
+
+**Do Not change these variables directly.**
+
+If any of these varaibles c 
+
+### Final Note:
+
+While I always try to fully explain an effect, some effects can be very complicated. If you are finding an effect hard to understand, I encourage you to look at the effect's code in the library files. The code should be fully commented, and may help you understand how the effect works. Each effect is stored in its own labeled folder within the "Effects" folder of the library files.
