@@ -9,10 +9,10 @@ Comparing the two may help you learn how drawing on segment lines works.
 
 ### Example Calls: 
 ``` C
-RainbowCyclePS(mainSegments, 30, true, 80); 
+RainbowCyclePS rainbowCycle(mainSegments, 30, true, 80); 
 //Will draw rainbows of length 30, moving towards the end of the SegmentSet, at 80ms
 
-RainbowCyclePS(mainSegments, true, 80); 
+RainbowCyclePS rainbowCycle(mainSegments, true, 80); 
 //Will draw rainbows of length 255 (the length is set to 255 by default b/c it is omitted from the constructor),
 //moving towards the end of the SegmentSet, at 80ms
 ```
@@ -28,12 +28,13 @@ RainbowCyclePS(SegmentSet &SegSet, uint16_t Length, bool Direction, uint16_t Rat
 ### Constructor Inputs:
 
 * length (optional) -- The length of each rainbow, if omitted, the rainbow will be set to the default of 255 
-* direction -- The direction the rainbows will move in (true is forward) 
+* direct-- The direction the rainbows will move in (true is forward) 
 * rate -- Update rate (ms) 
 
 ### Class Functions:
 
 * `setLength(uit16_t newLength)` -- Sets a new rainbow length
+* `update()` -- updates the effect 
 
 ### Other Settings:
 
