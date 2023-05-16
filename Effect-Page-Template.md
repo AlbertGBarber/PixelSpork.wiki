@@ -13,7 +13,7 @@
 ```
 ### Constructor Inputs:
 
-* rate -- Update rate (ms) 
+* `rate` -- Update rate (ms) 
 
 ### Class Functions:
 
@@ -21,12 +21,12 @@
 
 ### Other Settings:
 
-* var (default 255) -- desc
+* `var` (default 255) -- desc
 
 ### Reference Vars:
 
-* var -- desc
+* `var` -- desc
 
 ### Flags:
 
-* var -- desc
+* `var` -- desc
