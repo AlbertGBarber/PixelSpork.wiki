@@ -73,7 +73,9 @@ These **should not** be set manually unless you know what you're doing.
 ### Reference Vars:
 This section lists **read-only** variables that may be useful for monitoring the effect. 
 
-**Do Not change these variables directly.** If a variable is adjustable, it will have an accompanying function to change it. 
+**<ul>DO NOT</ul> change these variables directly.** 
+
+If a variable is adjustable, it will have an accompanying function to change it. 
 
 ### Final Note:
 
