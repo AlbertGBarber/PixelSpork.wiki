@@ -21,6 +21,7 @@
 
 ### Other Settings:
 
+* `bgColorOrig` -- The default target of the effect's bgColor pointer variable. Will be set to the passed in bgColor from the constructor.
 * `var` (default 255) -- desc
 
 ### Reference Vars:
