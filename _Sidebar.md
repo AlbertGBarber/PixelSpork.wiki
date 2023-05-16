@@ -32,6 +32,7 @@
     * [Palette Single Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Single-Cycle)
     * [Palette Slider](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Slider)
     * [Palette Noise](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Noise)
+  * [Built-in Palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Built-in-Palettes)
 
 <summary><b><u>Patterns</u></b></summary> 
 
