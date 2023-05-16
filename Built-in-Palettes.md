@@ -1,1 +1,1 @@
-b
+Built-in palettes are stored in `paletteList.h` in the library code.
