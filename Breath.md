@@ -1,3 +1,5 @@
+See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
+
 ### Description:
 Classic breathing/heartbeat effect. The segment set slowly fades between a main color and a background color. The effect is set to use multiple colors based on a given pattern and palette. The effect will cycle through the colors with each "breath". There are also a few random color modes and a rainbow mode (more on those below).
 
