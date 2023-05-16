@@ -1,3 +1,5 @@
+See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
+
 ### Description:
 
 Similar to the classic [breathing/heartbeat effect](https://github.com/AlbertGBarber/PixelSpork/wiki/Breath) where segment set slowly fades between a main color and a background color. But instead of the whole segment set being one color, a gradient is used from a central point. This creates something akin to a robotic glowing eye that fades in and out. Other than that, the effect is largely identical to [BreathPS](https://github.com/AlbertGBarber/PixelSpork/wiki/Breath). With the addition of being able to set the eye's center position and how large it is.
@@ -31,25 +33,25 @@ Note that you can change variables freely while the effect is running.
 Does not work with color modes from segDrawUtils::setPixelColor().
 
 `randModes`:
-* 0: Colors will be choosen in order from the pattern (not random)
-* 1: Colors will be choosen completely at random
-* 2: Colors will be choosen randomly from the palette (not allowing repeats)
-* 3: Colors will be choosen randomly from the palette (allowing repeats)
-* 4: Colors will be from the rainbow (the hue is offset by rainbowRate each time a color is choosen)
+* 0: Colors will be chosen in order from the pattern (not random)
+* 1: Colors will be chosen completely at random
+* 2: Colors will be chosen randomly from the palette (not allowing repeats)
+* 3: Colors will be chosen randomly from the palette (allowing repeats)
+* 4: Colors will be from the rainbow (the hue is offset by `rainbowRate` each time a color is chosen)
 
 ### Example Calls: 
 ``` C
     uint8_t pattern_arr = {0, 1, 4};
     patternPS pattern = {pattern_arr, SIZE(pattern_arr)};
 
-    BreathEyeSL breathEye(mainSegments, pattern, palette3, 0, 10, true, true, 10, 50);
-    /* Does a breathing cycle using the colors from palette3, following the pattern above
+    BreathEyeSL breathEye(mainSegments, pattern, cybPnkPal, 0, 10, true, true, 10, 50);
+    /* Does a breathing cycle using the colors from cybPnkPal, following the pattern above
     The background is blank
     The eyeHalfSize is 10, the eye wraps, and the eye position will be set randomly for each cycle.
     The breathFreq is 10, the effect updates at 50ms */
 
-    BreathEyeSL breathEye(mainSegments, palette3, 0, 8, true, false, 5, 50);
-    /* Does a breathing cycle using the colors from palette3 in order
+    BreathEyeSL breathEye(mainSegments, cybPnkPal, 0, 8, true, false, 5, 50);
+    /* Does a breathing cycle using the colors from cybPnkPal in order
     The background is blank
     The eyeHalfSize is 8, the eye wraps,
     The eye position will be fixed (defaulting to the center point of the longest segment),
