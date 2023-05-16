@@ -12,6 +12,8 @@ This section is used in more complex effects to explain how a set of effect vari
 
 This section will list a declaration(s) of the effect class in real, usable code. The intent is that you can copy-and-paste this code to test the effect without having to read/understand all the inputs. I usually include an example for each unique constructor, as well as a brief description of the args, and how they will influence the final effect. 
 
+Note that if the effect requires a palette or pattern, you may need to create one yourself. (see [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics) and [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics) for more)
+
 For example, with [Rainbow Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle/), an example call is: 
 
 ``` C
