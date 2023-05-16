@@ -20,24 +20,24 @@ Note that you can change variables freely while the effect is running.
 Does not work with color modes from `segDrawUtils::setPixelColor()`.
 
 `randModes`:
-  * 0: Colors will be choosen in order from the pattern (not random)
-  * 1: Colors will be choosen completely at random
-  * 2: Colors will be choosen randomly from the palette (not allowing repeats)
-  * 3: Colors will be choosen randomly from the palette (allowing repeats)
-  * 4: Colors will be from the rainbow (the hue is offset by rainbowRate each time a color is choosen)
+  * 0: Colors will be chosen in order from the pattern (not random)
+  * 1: Colors will be chosen completely at random
+  * 2: Colors will be chosen randomly from the palette (not allowing repeats)
+  * 3: Colors will be chosen randomly from the palette (allowing repeats)
+  * 4: Colors will be from the rainbow (the hue is offset by `rainbowRate` each time a color is chosen)
 
 ### Example Calls: 
 ``` C
     uint8_t pattern_arr = {0, 1, 4};
     patternPS pattern = {pattern_arr, SIZE(pattern_arr)};
 
-    BreathPS breath(mainSegments, pattern, palette3, 0, 10, 50);
-    //Does a breathing cycle using the colors from palette3, following the pattern above
+    BreathPS breath(mainSegments, pattern, cybPnkPal, 0, 10, 50);
+    //Does a breathing cycle using the colors from the cybPnkPal, following the pattern above
     //The background is blank
     //The breathFreq is 10, the effect updates at 50ms
 
-    BreathPS breath(mainSegments, palette3, 0, 5, 50);
-    //Does a breathing cycle using the colors from palette3 in order
+    BreathPS breath(mainSegments, cybPnkPal, 0, 5, 50);
+    //Does a breathing cycle using the colors from cybPnkPal in order
     //The background is blank
     //The breathFreq is 5, the effect updates at 50ms
 
