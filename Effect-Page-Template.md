@@ -1,3 +1,4 @@
+See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 ### Description:
 
 ### Inputs Guide & Notes:
