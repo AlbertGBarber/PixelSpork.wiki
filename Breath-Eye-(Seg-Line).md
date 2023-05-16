@@ -8,7 +8,7 @@ Similar to the classic [breathing/heartbeat effect](https://github.com/AlbertGBa
 
 Note that the effect uses segment lines, so the eye will be 2d for a set with multiple segments.
 
-The eye is made of a center point and two "arms" sprouting from each side. The two arms fade to the background as towards their ends, while the center eye is fully bright (up to the current breath value). You can set the center point with `eyePos`, the center point size with `eyeCenterSize` (the actual center size will be double the value), and the arm length with `eyeHalfSize`. The `eyePos` can be set to be chosen randomly after every fade, making the eye jump around. If it's not chosen randomly, the `eyePos` will be defaulted to the center point of the longest segment. The `centerEyeSize` will be defaulted to 1/8 the `eyeHalfSize` (see `init()`), which seemed to look good in my tests.
+The eye is made of a center point and two "arms" sprouting from each side. The two arms fade to the background at their ends, while the center eye is fully bright (up to the current breath value). You can set the center point with `eyePos`, the center point size with `eyeCenterSize` (the actual center size will be double the value), and the arm length with `eyeHalfSize`. The `eyePos` can be set to be chosen randomly after every fade, making the eye jump around. If it's not chosen randomly, the `eyePos` will be defaulted to the center point of the longest segment. The `centerEyeSize` will be defaulted to 1/8 the `eyeHalfSize` (see `init()`), which seemed to look good in my tests.
 
 * Note that the total size of the eye is `eyeHalfSize * 2` (the arms always start from the eye center pos, so they will be overlapped if the `eyeCenterSize` is > 0)
 
