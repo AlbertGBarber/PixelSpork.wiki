@@ -101,10 +101,10 @@ Does not work with color modes from segDrawUtils::setPixelColor().
                                          !!Must be greater than minBreath (default 60, see other settings below).
 * `rainbowRate` (optional, default 20) -- How the rainbow's color changes with each breath, out of 255.
                                          Only used for the rainbow randColor mode (4).
-* `bgColor`-- The color that the breaths will fade to (usually blank).
-* `eyeHalfSize`-- How long each arm of the eye is (see effect description above).
-* `wrap`-- If the eye wraps or is cut off at either end of the segment set.
-* `randEyePos`-- If the eye position is chosen randomly each cycle (if not, it will default to the center point of the longest segment).
+* `bgColor` -- The color that the breaths will fade to (usually blank).
+* `eyeHalfSize` -- How long each arm of the eye is (see effect description above).
+* `wrap` -- If the eye wraps or is cut off at either end of the segment set.
+* `randEyePos` -- If the eye position is chosen randomly each cycle (if not, it will default to the center point of the longest segment).
 * `breathFreq` -- The speed of the breathing, between 5 and 20 works well.
 * `rate` -- Update rate (ms) 
 
