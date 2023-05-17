@@ -1,8 +1,7 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 ### Description:
 
-Not a full effect, but could be used as one
-Fills in the Segment Set using the specified `colorMode` (see [colorModes ](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)) at the specified rate. Useful for drawing simple rainbow shifting effects on the segment set using the color modes or filling in a background before drawing an effect.
+Not a full effect, but could be used as one. Fills in the Segment Set using the specified `colorMode` (see [colorModes ](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)) at the specified rate. Useful for drawing simple rainbow shifting effects on the segment set using the color modes or filling in a background before drawing an effect.
 
 ### Example Calls: 
 ``` C
