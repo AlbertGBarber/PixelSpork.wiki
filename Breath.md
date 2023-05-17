@@ -17,7 +17,7 @@ You can also set how far the breath fades by setting `maxBreath` (default 255) t
 
 Note that you can change variables freely while the effect is running.
 
-Does not work with color modes from `segDrawUtils::setPixelColor()`.
+Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes).
 
 `randModes`:
   * 0: Colors will be chosen in order from the pattern (not random)
@@ -28,7 +28,7 @@ Does not work with color modes from `segDrawUtils::setPixelColor()`.
 
 ### Example Calls: 
 ``` C
-    uint8_t pattern_arr = {0, 1, 4};
+    uint8_t pattern_arr = {0, 1, 2};
     patternPS pattern = {pattern_arr, SIZE(pattern_arr)};
 
     BreathPS breath(mainSegments, pattern, cybPnkPal, 0, 10, 50);
