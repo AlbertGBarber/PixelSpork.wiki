@@ -2,12 +2,6 @@ Intro:
 
 Pointers are certainly one of the more intimidatng aspects of C/C++, especially for newer programmers. In this library, I try to shield you from having to work with pointers as much as possible, but there are occasions where they are needed, so I am providing this guide to pointers within the context of the library. 
 
-Why Pointers:
-
-Pointers allow you to directly reference sections of memory. This is useful is a number of ways:
-1. You can pass a pointer to an object (such as an array) to a function/class to give the function/class access to the object. No only does this same memory because the function/class doesn't need to copy the object, the function/class can also modify the object, changing it for the whole program.
-2. You can 
-
 Pointer Basics:
 
 You can skip this section if you are already familiar with pointers.
@@ -34,22 +28,47 @@ For Example:
 
 `foo = *bar;` will set `foo` equal to the value pointed to by `bar`. Using the house example, it's like copying the color of the couch.
 
-Combining these allows you to store variables remotly using pointers:
+Combining these allows you to store variables remotely using pointers:
 
 For Example:
 
-  `myVar = 10;`
-  `*ptr = &myVar;`
+          myVar = 10;
+          *ptr = &myVar;
 
 If we output `*ptr` we get 10, but critically, because `ptr` is tied to the address of `myVar`, if `myVar` is changed, the value of *ptr also changes.
 Returning to the house example, if the couch color is changed, and I ask you to use the note, then you'll report the changed couch color. 
+
+Not only that, but you can use the pointer to change the value of myVar:
+
+`*ptr = 20;` 
+
+Will change the value of myVar to 20. In the house example, I can ask you to change the color of the couch on the note (assuming you can do that!)
 
 This is even more useful in the case of arrays:
 
 For example, say we have an array:
 
-myArray[3] = {1, 2, 3};
+`myArray[3] = {1, 2, 3};`
 
-Pointers are always  
+If we want to pass this array to function like `myFunt(myArray)`, we'd need to copy the whole array into the function. Not only is this slow, and a waste of memory to store the copy, it also prevents you from changing the original array, because you only have a local copy. 
+
+Instead, if create a pointer to the array, and pass it to the function:
+
+      *ptr = &myArray;
+       myFunct(ptr); 
+
+We can not access and change the array from the function. In Arduino, this would look like:
+
+To read a value:
+     myVar = *ptr[0]; 
+Where [0] indicates the value of the array at the 0th index.
+
+To write a value:
+     *ptr[0] = 5; 
+Would set the 0th array index to 5.
+
+Pointers are always typed to match what they're pointing at. This tells the how to read what at the pointer's address. 
+
+Common Bugs:
 
 Common Pointer Usage in This Library:
