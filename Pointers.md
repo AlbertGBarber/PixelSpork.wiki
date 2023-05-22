@@ -77,7 +77,7 @@ For pointers to objects other than arrays, you use (->) to access the object mem
 
 For example, say I have a pointer to a SegmentSet:
 
-    *ptr = &mySegmentSet;
+     *ptr = &mySegmentSet;
 
 I'd access the segmentSet's variables via (->):
      
@@ -86,13 +86,13 @@ I'd access the segmentSet's variables via (->):
 Pointers are always typed to match what they're pointing at. This tells the program how to read what's at the pointer's address. 
 For example:
 
-int *ptr;
+    int *ptr;
 
 Declares a pointer to an int, while:
 
-SegmentSet *segSetPtr;
+    SegmentSet *segSetPtr;
 
-Declares a pointer to a segmentSet.
+Declares a pointer to a `segmentSet`.
 
 Using the house and note example again, I would tell you that the note was for a couch, not for some other piece of furniture. So, when you went to the location on the note, you'd know to look for a couch.
 
@@ -102,12 +102,17 @@ Common Bugs:
 
 By design, pointers don't have a lot of safeguards. This allows you to create some truly mysterious bugs. 
 
-The most common bug is creating a pointer without an address (ie `int *ptr`;). The address will default to whatever random value is in memory at the time, causing the pointer to point to a random bit of memory. Reading the pointer is still fairly harmless, you just get random junk back, but trying to change what's at the pointer's address is where it's get messy. Maybe you get lucky, and you write to an empty bit of memory, or maybe you write over any existing variable, and everything breaks. 
+The most common bug is creating a pointer without an address (ie `int *ptr;`). The address will default to whatever random value is in memory at the time, causing the pointer to point to a random bit of memory. Reading the pointer is still fairly harmless, you just get random junk back, but trying to change what's at the pointer's address is where it's get messy. Maybe you get lucky, and you write to an empty bit of memory, or maybe you write over any existing variable, and everything breaks. 
 
 Due to the randomness, a program may appear to work fine, even for a long time, but then mysteriously crashes, or, even worse, everything does continue to work, but a rogue pointer mysteriously changes a variable, causing unexpected behavior (and often tricking you into trying to de-bug a section of perfectly functioning code, while the actual bug is the pointer elsewhere). 
 
-The simple way to avoid these types of bugs is to **always set a pointer's address when creating it. If there is nothing for it to point to, set it to  nullptr (NULL)**. Having a null pointer may still cause your program to crash, but it will be predictable, and at the exact point where you try to use the pointer. 
+The simple way to avoid these types of bugs is to **always set a pointer's address when creating it. If there is nothing for it to point to, set it to  `nullptr` (NULL)**. Having a null pointer may still cause your program to crash, but it will be predictable, and at the exact point where you try to use the pointer. 
 
 There are a number of other common bugs, but you're less likely to encounter them when using this library. You can read more about them [here](https://www.acodersjourney.com/top-20-c-pointer-mistakes/).
 
 Common Pointer Usage in This Library:
+
+There are three common ways you may encounter or use pointers in this library:
+1. When creating effects for use with an [EffectSet](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set)
+2. When creating more complex objects, such as [SegmentsSet](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics), [paletteSets](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics), [particleSets](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Struct-Info), etc.
+3. For pointing an effect variable, such as a background color, the update rate, etc to a variable outside the effect. 
