@@ -20,7 +20,9 @@ A pointer using the Address-of Operator (&) will have the value of the address i
 
 For Example:
 
-`foo = &bar;` will set the value of `foo` to the address of `bar`. Using the house example, it's like copying the couch note. 
+`foo = &bar;`
+
+Will set the value of `foo` to the address of `bar`. Using the house example, it's like copying the couch note. 
 
 A pointer using the Dereference operator (*) stores the value at the address.
 
@@ -50,25 +52,62 @@ For example, say we have an array:
 
 `myArray[3] = {1, 2, 3};`
 
-If we want to pass this array to function like `myFunt(myArray)`, we'd need to copy the whole array into the function. Not only is this slow, and a waste of memory to store the copy, it also prevents you from changing the original array, because you only have a local copy. 
+If we want to pass this array to function like `myFunt(myArray)`, we'd need to copy the whole array into the function. Not only is this slow, and a waste of memory to store the copy, but it also prevents you from changing the original array, because you only have a local copy. 
 
-Instead, if create a pointer to the array, and pass it to the function:
+Instead, if we create a pointer to the array, and pass it to the function:
 
-      *ptr = &myArray;
+       *ptr = myArray; //Note that we don't use &myArray here, this is a specific interaction in C for arrays.
        myFunct(ptr); 
 
-We can not access and change the array from the function. In Arduino, this would look like:
+We can access and change the array from the function. In Arduino, this would look like:
 
 To read a value:
-     myVar = *ptr[0]; 
+
+     myVar = ptr[0]; 
+
 Where [0] indicates the value of the array at the 0th index.
 
 To write a value:
-     *ptr[0] = 5; 
+
+     ptr[0] = 5; 
+
 Would set the 0th array index to 5.
 
-Pointers are always typed to match what they're pointing at. This tells the how to read what at the pointer's address. 
+For pointers to objects other than arrays, you use (->) to access the object members.
+
+For example, say I have a pointer to a SegmentSet:
+
+    *ptr = &mySegmentSet;
+
+I'd access the segmentSet's variables via (->):
+     
+    ptr->numSegs; //numSegs is a variable in the mySegmentSet object
+
+Pointers are always typed to match what they're pointing at. This tells the program how to read what's at the pointer's address. 
+For example:
+
+int *ptr;
+
+Declares a pointer to an int, while:
+
+SegmentSet *segSetPtr;
+
+Declares a pointer to a segmentSet.
+
+Using the house and note example again, I would tell you that the note was for a couch, not for some other piece of furniture. So, when you went to the location on the note, you'd know to look for a couch.
+
+In most cases, if a pointer is declared incorrectly, the Arduino compiler will let you know, usually by telling you the types don't match.
 
 Common Bugs:
+
+By design, pointers don't have a lot of safeguards. This allows you to create some truly mysterious bugs. 
+
+For example, pointers can be created without an address (ie `int *ptr`;). The address will default to whatever random value is in memory at the time, causing the pointer to point to a random bit of memory. Reading the pointer is still fairly harmless, you just get random junk back, but trying to change what's at the pointer's address is where it's get messy. Maybe you get lucky, and you write to an empty bit of memory, or maybe you write over any existing variable, and everything breaks. 
+
+Due to the randomness, a program may appear to work fine, even for a long time, but then mysteriously crashes, or, even worse, everything does continue to work, but a rogue pointer mysteriously changes a variable, causing unexpected behavior (and often tricking you into trying to de-bug a section of perfectly functioning code, while the actual bug is the pointer elsewhere). 
+
+The simple way to avoid these types of bugs is to **always set a pointer's address when creating it. If there is nothing for it to point to, set it to  nullptr (NULL)**. Having a null pointer may still cause your program to crash, but it will be predictable, and at the exact point where you try to use the pointer. 
+
+The other type
 
 Common Pointer Usage in This Library:
