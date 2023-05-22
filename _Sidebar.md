@@ -79,6 +79,7 @@
   * [Pacifica Hue](https://github.com/AlbertGBarber/PixelSpork/wiki/Pacifica-Hue-(Seg-Line)) **_Seg Line_**  
   * [Particles](https://github.com/AlbertGBarber/PixelSpork/wiki/Particles-(Seg-Line)) **_Seg Line_**
     * [Particle Struct Info](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Struct-Info)
+    * [Particle Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils)
   * [Pattern Shifter](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Shifter-(Seg-Line)) **_Seg Line_**
     * [Shift Patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Shift-Patterns)
   * [Pattern Shifter](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Shifter-(Seg)) **_Seg_**
