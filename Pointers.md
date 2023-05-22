@@ -46,13 +46,13 @@ Not only that, but you can use the pointer to change the value of myVar:
 
 Will change the value of myVar to 20. In the house example, I can ask you to change the color of the couch on the note (assuming you can do that!)
 
-This is even more useful in the case of arrays:
+This is even more useful in the case of arrays and other objects:
 
 For example, say we have an array:
 
 `myArray[3] = {1, 2, 3};`
 
-If we want to pass this array to function like `myFunt(myArray)`, we'd need to copy the whole array into the function. Not only is this slow, and a waste of memory to store the copy, but it also prevents you from changing the original array, because you only have a local copy. 
+If we want to pass this array to function like `myFunt(myArray)`, we'd need to copy the whole array object into the function. Not only is this slow, and a waste of memory to store the copy, but it also prevents you from changing the original array, because you only have a local copy. 
 
 Instead, if we create a pointer to the array, and pass it to the function:
 
