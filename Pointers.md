@@ -102,12 +102,12 @@ Common Bugs:
 
 By design, pointers don't have a lot of safeguards. This allows you to create some truly mysterious bugs. 
 
-For example, pointers can be created without an address (ie `int *ptr`;). The address will default to whatever random value is in memory at the time, causing the pointer to point to a random bit of memory. Reading the pointer is still fairly harmless, you just get random junk back, but trying to change what's at the pointer's address is where it's get messy. Maybe you get lucky, and you write to an empty bit of memory, or maybe you write over any existing variable, and everything breaks. 
+The most common bug is creating a pointer without an address (ie `int *ptr`;). The address will default to whatever random value is in memory at the time, causing the pointer to point to a random bit of memory. Reading the pointer is still fairly harmless, you just get random junk back, but trying to change what's at the pointer's address is where it's get messy. Maybe you get lucky, and you write to an empty bit of memory, or maybe you write over any existing variable, and everything breaks. 
 
 Due to the randomness, a program may appear to work fine, even for a long time, but then mysteriously crashes, or, even worse, everything does continue to work, but a rogue pointer mysteriously changes a variable, causing unexpected behavior (and often tricking you into trying to de-bug a section of perfectly functioning code, while the actual bug is the pointer elsewhere). 
 
 The simple way to avoid these types of bugs is to **always set a pointer's address when creating it. If there is nothing for it to point to, set it to  nullptr (NULL)**. Having a null pointer may still cause your program to crash, but it will be predictable, and at the exact point where you try to use the pointer. 
 
-The other type
+There are a number of other common bugs, but you're less likely to encounter them when using this library. You can read more about them [here](https://www.acodersjourney.com/top-20-c-pointer-mistakes/).
 
 Common Pointer Usage in This Library:
