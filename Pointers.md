@@ -112,6 +112,63 @@ There are a number of other common bugs, but you're less likely to encounter the
 ### Common Pointer Usage in This Library:
 
 There are three common ways you may encounter or use pointers in this library:
-1. When creating effects for use with an [EffectSet](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set)
+
+#### 1. When creating effects for use with an [EffectSet](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set)
+
+An `EffectSet` contains an array of pointers to effects. When the set is updated, the update() functions of all of the effects in the array are called, making it easy to update groups of effects at once. 
+
+To create the array of pointers, we start by declaring the array:
+
+      EffectBasePS *effArray[2] = {nullptr, nullptr}; //an effect array of length 2, space for 2 effects
+
+Note that the array has the type `EffectBasePS`, this the base object that all effects inherit from. Also note that we initialize both the array's pointers to `nullptr`. Even though we will fill them in, it's good practice to initialize them to null to prevent bugs. 
+
+Next we declare a two effects. This can be done in a couple of ways: 
+
+#### A. Declare the effect before the Arduino Setup() function. 
+
+This pre-allocates the memory for the effect during compile, and is best used for utility effects, such as palette blending, update rate controls, etc, because you may want to keep them active for multiple effects.
+
+For example, declaring a palette blender: 
+
+      PaletteBlenderPS paletteBlender(palette1, palette2, true, 30, 100);
+
+To add it to the `effArray`, we need to add it by address as part of the Arduino Setup() function:
+    
+      effArray[0] = &paletteBlender;
+
+#### B. Declare the effect during runtime using `new`.
+
+This creates the effect dynamically by allocating memory for the effect during runtime. Once an effect is finished, you can free it (using functions from the EffectSet), freeing the memory, giving you more room for more effects. 
+
+For example, to declare a RainbowCyclePS we create a pointer for it before the Arduino Setup() function: 
+
+       RainbowCyclePS *rainbowCycle;
+
+Then in the Arduino loop(), we create a `rainbowCycle` using `new`, bind the pointer to it, and add it to the `effArray`: 
+      
+       rainbowCycle = new RainbowCyclePS(mainSegments, 30, true, 80); 
+       effArray[1] = rainbowCycle;
+
+Note that using this alone will just keep creating RainbowCycles until the Arduino runs out of memory. For a full setup guide, see [Advanced Effect Control](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Effect-Control).
+
 2. When creating more complex objects, such as [SegmentsSet](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics), [paletteSets](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics), [particleSets](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Struct-Info), etc.
+
+In some cases, we need to store an array of objects, like an array of Segments. The easiest way to do this is with an array of pointers. Each pointer in the array points to an object. 
+
+These complex arrays will usually be declared in a similar way. Using a SegmentSet as an example:
+```C
+   const PROGMEM segmentSecCont mainSec[] = {{0, NUM_LEDs}};
+   Segment mainSegment = { mainSec, SIZE(mainSec), true };
+   Segment *main_arr[] = { &mainSegment };
+   SegmentSet mainSegments(leds, NUM_LEDs, main_arr, SIZE(main_arr) );
+```
+For the purposes of this example, you can ignore all but line 3 (the other lines are there for context): 
+
+   Segment *main_arr[] = { &mainSegment };
+
+Here we create an array of Segment pointers, and 
+
 3. For pointing an effect variable, such as a background color, the update rate, etc to a variable outside the effect. 
+
+
