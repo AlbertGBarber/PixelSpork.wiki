@@ -1,8 +1,8 @@
-Intro:
+### Intro:
 
 Pointers are certainly one of the more intimidatng aspects of C/C++, especially for newer programmers. In this library, I try to shield you from having to work with pointers as much as possible, but there are occasions where they are needed, so I am providing this guide to pointers within the context of the library. 
 
-Pointer Basics:
+### Pointer Basics:
 
 You can skip this section if you are already familiar with pointers.
 
@@ -16,21 +16,19 @@ Pointers also allow you to change the variable they're pointing at. I could ask 
 
 Pointers come in two flavors, the Address-of Operator (&) and Dereference operator (*). 
 
-A pointer using the Address-of Operator (&) will have the value of the address itself.
+#### A pointer using the Address-of Operator (&) will have the value of the address itself.
 
 For Example:
 
-`foo = &bar;`
+`foo = &bar;` Will set the value of `foo` to the address of `bar`. Using the house example, it's like copying the couch note. 
 
-Will set the value of `foo` to the address of `bar`. Using the house example, it's like copying the couch note. 
-
-A pointer using the Dereference operator (*) stores the value at the address.
+#### A pointer using the Dereference operator (*) stores the value at the address.
 
 For Example:
 
 `foo = *bar;` will set `foo` equal to the value pointed to by `bar`. Using the house example, it's like copying the color of the couch.
 
-Combining these allows you to store variables remotely using pointers:
+#### Combining these allows you to store variables remotely using pointers:
 
 For Example:
 
@@ -46,7 +44,7 @@ Not only that, but you can use the pointer to change the value of myVar:
 
 Will change the value of myVar to 20. In the house example, I can ask you to change the color of the couch on the note (assuming you can do that!)
 
-This is even more useful in the case of arrays and other objects:
+#### This is even more useful in the case of arrays and other objects:
 
 For example, say we have an array:
 
@@ -73,7 +71,7 @@ To write a value:
 
 Would set the 0th array index to 5.
 
-For pointers to objects other than arrays, you use (->) to access the object members.
+#### For pointers to objects other than arrays, you use (->) to access the object members.
 
 For example, say I have a pointer to a SegmentSet:
 
@@ -83,7 +81,8 @@ I'd access the segmentSet's variables via (->):
      
     ptr->numSegs; //numSegs is a variable in the mySegmentSet object
 
-Pointers are always typed to match what they're pointing at. This tells the program how to read what's at the pointer's address. 
+####Pointers are always typed to match what they're pointing at. This tells the program how to read what's at the pointer's address. 
+
 For example:
 
     int *ptr;
@@ -98,7 +97,7 @@ Using the house and note example again, I would tell you that the note was for a
 
 In most cases, if a pointer is declared incorrectly, the Arduino compiler will let you know, usually by telling you the types don't match.
 
-Common Bugs:
+### Common Bugs:
 
 By design, pointers don't have a lot of safeguards. This allows you to create some truly mysterious bugs. 
 
@@ -110,7 +109,7 @@ The simple way to avoid these types of bugs is to **always set a pointer's addre
 
 There are a number of other common bugs, but you're less likely to encounter them when using this library. You can read more about them [here](https://www.acodersjourney.com/top-20-c-pointer-mistakes/).
 
-Common Pointer Usage in This Library:
+### Common Pointer Usage in This Library:
 
 There are three common ways you may encounter or use pointers in this library:
 1. When creating effects for use with an [EffectSet](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set)
