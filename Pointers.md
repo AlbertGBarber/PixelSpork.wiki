@@ -1,10 +1,10 @@
 ### Intro:
 
-Pointers are certainly one of the more intimidatng aspects of C/C++, especially for newer programmers. In this library, I try to shield you from having to work with pointers as much as possible, but there are occasions where they are needed, so I am providing this guide to pointers within the context of the library. 
+Pointers are certainly one of the more intimidating aspects of C/C++, especially for newer programmers. In this library, I try to shield you from having to work with pointers directly as much as possible, but there are occasions where they are needed, so I am providing this guide to some of their more common uses.
 
 ### Pointer Basics:
 
-You can skip this section if you are already familiar with pointers.
+You can skip this section if you are already familiar with pointers ([skip](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#common-pointer-usage-in-this-library)).
 
 When you upload a program to a micro-controller, you are storing the program in it's memory. This includes all the programs variables, and any that may be created as the program runs. These variables all have an address that tells the program where the variable is actually stored in the memory. So when the program asks for the value of a variable, it's actually asking to read the value of memory at the address of the variable. For most variables the address is the variable's name. 
 
