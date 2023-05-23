@@ -45,6 +45,7 @@
   * [Effect Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics)
   * [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)
   * [Effects Advanced (multiple effects)](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced)
+  * [Pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers)
   * [Effect Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics)
     * [Effect Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set)
     * [Effect Set Fader](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set-Fader)
