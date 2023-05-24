@@ -113,7 +113,7 @@ The simple way to avoid these types of bugs is to **always set a pointer's addre
 
 There are a number of other common bugs, but you're less likely to encounter them when using this library. You can read more about them [here](https://www.acodersjourney.com/top-20-c-pointer-mistakes/).
 
-## Common Pointer Usage in This Library:
+## Common Pointer Usage in PixelSpork:
 
 There are four common ways you may encounter or use pointers in this library:
 
