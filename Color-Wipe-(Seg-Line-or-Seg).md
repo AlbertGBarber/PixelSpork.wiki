@@ -139,7 +139,7 @@ The only restriction are the `wipeLength` and `segMode`, which must be set using
 * `alternate` -- If true, wipes will alternate directions (ie if one wipe is going forward, the next will reverse).
 * `wipeDirect` -- The direction of the first wipe, true is forward.
 * `segMode` -- If true, the wipes will use whole segments, otherwise they'll use segment lines.
-* `rate` -- Update rate (ms) 
+* `rate` -- Update rate (ms). See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more.
 
 ## Class Functions:
 * `reset()` -- Resets the effect vars, restarting the wipes.
