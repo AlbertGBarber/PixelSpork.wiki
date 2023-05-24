@@ -15,7 +15,7 @@ Not a full effect, but could be used as one. Fills in the Segment Set using the 
 ```
 ### Constructor Inputs:
 * `colorMode` -- The colorMode that will be used.
-* `rate` -- Update rate (ms) 
+* `rate` -- Update rate (ms). See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more.
 
 ### Class Functions:
 
