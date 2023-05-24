@@ -2,16 +2,37 @@
 
 While each effect is different, there are some frequently repeated settings and functions, which I will group together here (rather than repeating them on every wiki page). Using common variable names also helps make it easier to understand effects. 
 
+* `drawNow` (default true): All effects have this setting. If false, then the effect will be updated as normal, but it will skip writing the color data out the the physical pixels (ie it does not call FastLED show()) (the color data is still written to FastLED's led color buffer array). This is useful when optimizing multiple effects with different update rates by minimizing how often you write out pixel data. Writing out pixel data takes time, particularly when you have a large number of pixels. With multiple effects, you only need to write out the data for your fastest effect, with all others having `drawNow` set false. 
+
 * `rate`: This sets the effect's update interval in ms. Every effect has a rate. Note that the rate is a pointer, so that you can tie it to an external variable. This is explained in more detail in [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
 
-* `drawNow` (default true): All effects have this setting. If false, then the effect will be updated as normal, but it will skip writing the color data out the the physical pixels (ie it does not call FastLED show()) (the color data is still written to FastLED's led color buffer array). This is useful when optimizing multiple effects with different update rates by minimizing how often you write out pixel data. Writing out pixel data takes time, particularly when you have a large number of pixels. With multiple effects, you only need to write out the data for your fastest effect, with all others having `drawNow` set false. 
+*`palette`: This is the set of colors that an effect will use when drawing. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics) for more info. Note that the `palette` variable is almost always a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#2-object-pointers-within-effect-such-as-palettes-patterns-etc).
+
+**`pattern`: Is the pattern used for drawing the palette colors. See [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics) for more info. Note that the `pattern` variable is almost always a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#2-object-pointers-within-effect-such-as-palettes-patterns-etc).
+
+* `bgColor` and `bgColorOrig`: The background color for an effect. Note that the `bgColor` is usually a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). By default it's pointed to `bgColorOrig` during construction:
+
+    bgColorOrig = BgColor; //BgColor is provided as a constructor argument        
+    bgColor = &bgColorOrig; //Bind the bgColor pointer to bgColorOrig
+
+To change the bgColor, you can either change the bgColorOrig: 
+
+    yourEffect.bgColorOrig = newColor;
+
+Or change where it points to:
+
+    yourEffect.bgColor = &newColor;
+
+See [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers) for more details.
 
 * `colorMode` and `bgColorMode` (default 0): Sets the [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) that will be used with either the drawn or background pixels. The distinction between drawn and background pixels, is generally that drawn pixels have been modified by the effect, while background pixels have not. This probably more easily understood by viewing an effect rather than in words. _A lot_ of effects have these settings. The default of 0 means the effects will just use colors as they normally would (from a palette, chosen at random, etc). 
 
 * `fillBg` (usually default false): Some effects only modify a small number of pixels at a time. This is helpful for keeping the program fast, but in some cases, particularly when using an animated background via a [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes), you want to re-draw all the pixels. Setting this true will fill in all the pixels (usually with a background color and mode) every update cycle. Note that for large amounts of pixels, this may decrease performance.
 
-* `hangTime` (default 0): Mostly used in [Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics). Will pause the effect for the `hangTime` in ms after the effect has finished some action. For example, the [PaletteBlender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender) utility has an optional `hangTime` that starts once it has finished blending from one palette to the next. 
+* `randMode` (or similar): Some times an effect will have multiple ways for choosing colors, which will usually be selected by a mode value. The effect wiki page will have a list of the modes, but usually 0 will draw the effect as normal, 1 will use completely random colors, and 2/3 will pick colors from the palette (if there is one) at random, one mode allowing the same color to be chosen repeatedly, with the other keeping colors unique. 
 
 * `setPaletteAsPattern()`: Only featured in effects that use patterns. Sets the effect [pattern](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics) to match the current effect [palette](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). For example, for a palette length 5, the pattern would be {0, 1, 2, 3, 4}, which is each color in the palette in order. 
 
-* `numCycles` (or similar): 
+* `pauseTime` and `paused` (default 0 and false): Mostly used in [Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics). Will pause the effect for the `pauseTime` in ms after the effect has finished some action, at which point the `paused` flag will be set true. For example, the [PaletteBlender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender) utility has an optional `hangTime` that starts once it has finished blending from one palette to the next, once the pause time is over, the blender will start blending to the next palette. 
+
+* `numCycles` (or similar): This is usually a reference variable that tracks how many update cycles an effect has completed. 
