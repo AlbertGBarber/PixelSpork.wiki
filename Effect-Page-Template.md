@@ -4,20 +4,20 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 
 The color pattern the effect will use. See [Patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics).
 
-### Description:
+## Description:
 
-### Inputs Guide & Notes:
+## Inputs Guide & Notes:
 
-### Example Calls: 
+## Example Calls: 
 ``` C
 
 ```
 
-### Constructor Definitions:
+## Constructor Definitions:
 ``` C
 
 ```
-### Constructor Inputs:
+## Constructor Inputs:
 
 * `rate` -- Update rate (ms) 
 
@@ -25,17 +25,17 @@ The color pattern the effect will use. See [Patterns](https://github.com/AlbertG
 
 * `update()` -- Updates the effect. 
 
-### Other Settings:
+## Other Settings:
 
 * `colorMode` (default 0) -- sets the color mode for the waves (see [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes))
 * `bgColorMode` (default 0) -- sets the color mode for the spacing pixels (see [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes))
 * `bgColorOrig` -- The default target of the effect's bgColor pointer variable. Will be set to the passed in bgColor from the constructor.
 * `var` (default 255) -- desc
 
-### Reference Vars:
+## Reference Vars:
 
 * `var` -- desc
 
-### Flags:
+## Flags:
 
 * `var` -- desc
