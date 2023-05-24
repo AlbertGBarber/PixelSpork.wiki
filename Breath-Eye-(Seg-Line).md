@@ -108,7 +108,7 @@ Does not work with color modes from segDrawUtils::setPixelColor().
 * `wrap` -- If the eye wraps or is cut off at either end of the segment set.
 * `randEyePos` -- If the eye position is chosen randomly each cycle (if not, it will default to the center point of the longest segment).
 * `breathFreq` -- The speed of the breathing, between 5 and 20 works well.
-* `rate` -- Update rate (ms) 
+* `rate` -- Update rate (ms). See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more.
 
 ## Class Functions:
 * `setPaletteAsPattern()` -- Sets the effect pattern to match the current palette
