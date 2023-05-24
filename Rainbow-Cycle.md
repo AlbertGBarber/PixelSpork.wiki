@@ -29,7 +29,7 @@ RainbowCyclePS(SegmentSet &SegSet, uint16_t Length, bool Direct, uint16_t Rate);
 
 * length (optional) -- The length of each rainbow, if omitted, the rainbow will be set to the default of 255 
 * direct-- The direction the rainbows will move in (true is forward) 
-* rate -- Update rate (ms) 
+* rate -- Update rate (ms). See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. 
 
 ### Class Functions:
 
