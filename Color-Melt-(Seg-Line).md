@@ -51,7 +51,7 @@ The effect is adapted to work on segment lines for 2D use, but you can keep it 1
                  Recommend values between 1 - 5.
                  Passing in 0 to constructor will set phaseEnable to false.
 * `briInvert` -- If true, then the brightness wave will be inverted, producing larger areas of color (see intro above).
-* `rate` -- Update rate (ms) 
+* `rate` -- Update rate (ms). See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more.
 
 ## Class Functions:
 
