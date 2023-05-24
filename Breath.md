@@ -5,7 +5,7 @@ Classic breathing/heartbeat effect. The segment set slowly fades between a main 
 
 Based on code by found [ldirko](https://www.reddit.com/user/ldirko/) code found here: https://pastebin.com/gqxUnmMa
 
-The background color is a pointer so you can bind it to an external variable. By default it is bound to `bgColorOrig`.
+The background color is a pointer so you can bind it to an external variable. By default it is bound to `bgColorOrig`. See [Pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
 
 The speed of the breathing is set by `breathFreq`. I've set this to be a pointer like the effect update rate. So you can bind it externally. By default the `breathFreq` will be bound to `breathFreqOrig`, so change that if you want to change the speed directly.
 
