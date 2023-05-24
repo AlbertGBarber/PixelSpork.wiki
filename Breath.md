@@ -86,7 +86,7 @@ Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki
                                          Only used for the rainbow randColor mode (4).
 * `bgColor`-- The color that the breaths will fade to (usually blank).
 * `breathFreq`-- The speed of the breathing, between 5 and 20 works well.
-* `rate`-- Update rate (ms) 
+* `rate`-- Update rate (ms). See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more.
 
 ## Class Functions:
 * `setPaletteAsPattern()` -- Sets the effect pattern to match the current palette.
