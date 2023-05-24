@@ -165,7 +165,11 @@ For example:
 
 Will change your lava effect palette to point to the cybPnkPal, which will then be used for the effect's colors. As with other pointers, if you change the colors in the cybPnkPal, these will also be reflected in the effect. 
 
-A similar case will be true for most objects passed via pointer (ie using a & or *). For instance a pattern will be tied to a pattern pointer.
+You can also change an effect's palette using any [palette function](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions). For example, to shuffle the lava effect's palette you would:
+
+        paletteUtilsPS::shuffle(*yourLavaEffect.palette); //shuffle(&palette), where *yourLavaEffect.palette is the address of the lava effect's palette
+
+A similar case will be true for most objects passed via pointer (ie using a & or *). For instance a pattern will be tied to a pattern pointer, and could be modified using [pattern functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Functions).
 
 ### 3. Pointers are used when creating more complex objects, such as [SegmentsSet](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics), [paletteSets](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics), [particleSets](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Struct-Info), etc.
 
