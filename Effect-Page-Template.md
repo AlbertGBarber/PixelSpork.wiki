@@ -29,7 +29,7 @@ The color pattern the effect will use. See [Patterns](https://github.com/AlbertG
 
 * `colorMode` (default 0) -- sets the color mode for the waves (see [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes))
 * `bgColorMode` (default 0) -- sets the color mode for the spacing pixels (see [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes))
-* `bgColorOrig` -- The default target of the effect's bgColor pointer variable. Will be set to the passed in bgColor from the constructor.
+* `bgColorOrig` -- The default target of the effect's bgColor pointer variable. Will be set to the passed in bgColor from the constructor. See [Pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers)
 * `var` (default 255) -- desc
 
 ## Reference Vars:
