@@ -116,7 +116,7 @@ Does not work with color modes from segDrawUtils::setPixelColor().
 * `update()` -- updates the effect 
 
 ## Other Settings:
-* `bgColorOrig` -- The default target of the effect's bgColor pointer variable. Will be set to the passed in bgColor from the constructor.
+* `bgColorOrig` -- The default target of the effect's bgColor pointer variable. Will be set to the passed in bgColor from the constructor. See [Pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers).
 * `eyePos` -- The center position of the eye, defaulted to the center of the longest segment.
 * `eyeHalfSizeMax` (default to eyeHalfSize) -- The upper limit of the eyeHalfSize, only used if randEyeSize is set to true.
 * `eyeCenterSize` (default 1/8 of the eyeHalfSize) -- The size of the center eye portion (see description above).
