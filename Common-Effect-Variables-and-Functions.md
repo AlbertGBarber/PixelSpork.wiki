@@ -6,24 +6,24 @@ While each effect is different, there are some frequently repeated settings and 
 
 * `rate`: This sets the effect's update interval in ms. Every effect has a rate. Note that the rate is a pointer, so that you can tie it to an external variable. This is explained in more detail in [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
 
-*`palette`: This is the set of colors that an effect will use when drawing. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics) for more info. Note that the `palette` variable is almost always a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#2-object-pointers-within-effect-such-as-palettes-patterns-etc).
+* `palette`: This is the set of colors that an effect will use when drawing. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics) for more info. Note that the `palette` variable is almost always a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#2-object-pointers-within-effect-such-as-palettes-patterns-etc).
 
-**`pattern`: Is the pattern used for drawing the palette colors. See [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics) for more info. Note that the `pattern` variable is almost always a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#2-object-pointers-within-effect-such-as-palettes-patterns-etc).
+* `pattern`: Is the pattern used for drawing the palette colors. See [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics) for more info. Note that the `pattern` variable is almost always a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#2-object-pointers-within-effect-such-as-palettes-patterns-etc).
 
 * `bgColor` and `bgColorOrig`: The background color for an effect. Note that the `bgColor` is usually a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). By default it's pointed to `bgColorOrig` during construction:
-
+```
     bgColorOrig = BgColor; //BgColor is provided as a constructor argument        
     bgColor = &bgColorOrig; //Bind the bgColor pointer to bgColorOrig
-
-To change the bgColor, you can either change the bgColorOrig: 
-
+```
+  To change the bgColor, you can either change the bgColorOrig: 
+```
     yourEffect.bgColorOrig = newColor;
 
-Or change where it points to:
-
+  Or change where it points to:
+```
     yourEffect.bgColor = &newColor;
-
-See [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers) for more details.
+```
+  See [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers) for more details.
 
 * `colorMode` and `bgColorMode` (default 0): Sets the [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) that will be used with either the drawn or background pixels. The distinction between drawn and background pixels, is generally that drawn pixels have been modified by the effect, while background pixels have not. This probably more easily understood by viewing an effect rather than in words. _A lot_ of effects have these settings. The default of 0 means the effects will just use colors as they normally would (from a palette, chosen at random, etc). 
 
