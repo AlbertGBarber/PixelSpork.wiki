@@ -1,6 +1,6 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
-### Description:
+## Description:
 
 An effect that colors one segment line, (or segment) in after another until all lines/segments are colored. The effect can be configured to wipe in specific lengths (these being repeated down the segment set). Ie you could have a segment set with 24 lines, and use a wipe length of 6, producing 24/6 = 4 wipes. The wipes can be set to either all happen simultaneously or in sequence. The effect can either be configured to wipe whole segments, or segment lines one by one (see segMode notes below)
 
@@ -12,7 +12,7 @@ The effect can also be set to loop, repeating the wipes continuously, with a var
 
 The effect uses a pattern and palette for colors and various styles to display them:
 
-_Styles_:
+####_Styles_:
 * 0: The colors alternate with each wipe. Ie if you have 4 wipe sections, each will be a different color from the pattern
 * 1: The colors alternates with each segment line.
 * 2: The colors alternate with each segment.
@@ -23,7 +23,7 @@ The effect is compatible with [colorModes](https://github.com/AlbertGBarber/Pixe
 
 Once all the wipes are finished, the `done` flag will be set, and the effect is is over until it is reset.
 
-### Inputs Guide & Notes:
+## Inputs Guide & Notes:
 
 #### SegMode, Wipe Lengths, and Update Rates:
 
@@ -87,7 +87,7 @@ By default it is bound to `bgColorOrig`, which is set to 0 (blank color).
 You can adjust most of the effect variables (`wipeDirect`, `simult`, etc) on the fly. 
 The only restriction are the `wipeLength` and `segMode`, which must be set using `setWipeLength()`, and `setSegMode()`.
 
-### Example Calls: 
+## Example Calls: 
 ``` C
     ColorWipeSLSeg colorWipeSL(mainSegments, cybPnkPal, 0, 1, false, false, true, false, 140);
     /* Will do a color wipe along mainSegment's lines using colors from cybPnkPal
@@ -116,7 +116,7 @@ The only restriction are the `wipeLength` and `segMode`, which must be set using
     The first wipe will move in the negative direction, updating at 140ms */
 ```
 
-### Constructor Definitions:
+## Constructor Definitions:
 ``` C
     //Constructor using pattern and palette
     ColorWipeSLSeg(SegmentSet &SegSet, palettePS &Palette, patternPS &Pattern, uint16_t WipeLength, uint8_t Style, bool Simult, bool Alternate, bool WipeDirect, bool SegMode, uint16_t Rate);  
@@ -127,7 +127,7 @@ The only restriction are the `wipeLength` and `segMode`, which must be set using
     //Constructor for a single color wipe
     ColorWipeSLSeg(SegmentSet &SegSet, CRGB WipeColor, uint16_t WipeLength, uint8_t Style, bool Simult, bool Alternate, bool WipeDirect, bool SegMode, uint16_t Rate); 
 ```
-### Constructor Inputs:
+## Constructor Inputs:
 
 * `palette` (optional, see constructors) -- The set of colors that color wipes will use
 * `pattern` (optional, see constructors) -- The color pattern the effect will use. See [Patterns](https://github.com/AlbertGBarber/PixelSpork    /wiki/Pattern-Basics).
@@ -141,7 +141,7 @@ The only restriction are the `wipeLength` and `segMode`, which must be set using
 * `segMode` -- If true, the wipes will use whole segments, otherwise they'll use segment lines.
 * `rate` -- Update rate (ms) 
 
-### Class Functions:
+## Class Functions:
 * `reset()` -- Resets the effect vars, restarting the wipes.
 * `setPaletteAsPattern()` -- Sets the effect pattern to match the current palette.
 * `setWipeLength(uint16_t newWipeLength)` -- Sets the wipe length, does NOT restart the effect.
@@ -150,7 +150,7 @@ The only restriction are the `wipeLength` and `segMode`, which must be set using
 * `setUpLoop(bool nLooped, uint8_t nBgLoopFreq, bool nBgLoop, uint8_t nLoopFreq, bool nShiftPatLoop, bool nAltWipeDirLoop, bool nBgAltLoop, bool nAltSegDirLoop, bool nAltSegModeLoop)` -- A quick way of setting all the loop variables (see intro for notes on loops)
 * `update()` -- updates the effect 
 
-### Other Settings:
+## Other Settings:
 
 * `colorMode` (default 0) -- sets the color mode for the waves (see [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)).
 * `bgColorMode` (default 0) -- sets the color mode for the spacing pixels (see [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)).
@@ -162,13 +162,13 @@ The only restriction are the `wipeLength` and `segMode`, which must be set using
 
 For looping vars, see looping notes above.
 
-### Reference Vars:
+## Reference Vars:
 
 * `loopCount` -- How many full wipe cycles we've done, useful for tracking wipes when looping.
 * `wipeLength` -- The length of each wipe (set using `setWipeLength()`).
 * `segMode` -- (see segMode notes above) (set using `setSegMode()`).
 * `patOffset` -- The current offset of the pattern. Used to shift the pattern colors. Only used when looping.
 
-### Flags:
+## Flags:
 
 * `done` -- Set true when the wipe cycle is finished. Not set if we're looping.
