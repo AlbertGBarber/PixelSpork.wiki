@@ -1,6 +1,6 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
-### Description:
+## Description:
 Classic breathing/heartbeat effect. The segment set slowly fades between a main color and a background color. The effect is set to use multiple colors based on a given pattern and palette. The effect will cycle through the colors with each "breath". There are also a few random color modes and a rainbow mode (more on those below).
 
 Based on code by found [ldirko](https://www.reddit.com/user/ldirko/) code found here: https://pastebin.com/gqxUnmMa
@@ -19,14 +19,14 @@ Note that you can change variables freely while the effect is running.
 
 Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes).
 
-`randModes`:
+#### `randModes`:
   * 0: Colors will be chosen in order from the pattern (not random)
   * 1: Colors will be chosen completely at random
   * 2: Colors will be chosen randomly from the palette (not allowing repeats)
   * 3: Colors will be chosen randomly from the palette (allowing repeats)
   * 4: Colors will be from the rainbow (the hue is offset by `rainbowRate` each time a color is chosen)
 
-### Example Calls: 
+## Example Calls: 
 ``` C
     uint8_t pattern_arr = {0, 1, 2};
     patternPS pattern = {pattern_arr, SIZE(pattern_arr)};
@@ -55,7 +55,7 @@ Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki
     //The breathFreq is 10, the effect updates at 50ms
 ```
 
-### Constructor Definitions:
+## Constructor Definitions:
 ``` C
      //Constructor for using a pattern and palette
      BreathPS(SegmentSet &SegSet, patternPS &Pattern, palettePS &Palette, CRGB BgColor, uint8_t BreathFreq, uint16_t Rate);
@@ -69,7 +69,7 @@ Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki
      //Constructor for rainbow mode
      BreathPS(SegmentSet &SegSet, CRGB BgColor, uint8_t RainbowRate, uint8_t BreathFreq, uint16_t Rate);
 ```
-### Constructor Inputs:
+## Constructor Inputs:
 
 * `pattern`(optional, see constructors) -- A pattern is struct made from a 1-d array of palette indexes ie {0, 1, 3, 6, 7} 
                                           and the length of the array. 
@@ -88,12 +88,12 @@ Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki
 * `breathFreq`-- The speed of the breathing, between 5 and 20 works well.
 * `rate`-- Update rate (ms) 
 
-### Class Functions:
+## Class Functions:
 * `setPaletteAsPattern()` -- Sets the effect pattern to match the current palette.
 * `reset()` -- Restarts the effect. Note that the effect may start mid breath after resetting.
 * `update()` -- Updates the effect.
 
-### Other Settings:
+## Other Settings:
 * `bgColorOrig` -- The default target of the effect's bgColor pointer variable.
                    Will be set to the passed in bgColor from the constructor. 
 * `randMode`(default 0, unless set by a constructor) -- see mode notes above
@@ -107,6 +107,6 @@ Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki
 * `rainbowSat` (default 255) -- The saturation of the rainbow mode.
 * `rainbowVal` (default 255) -- The value of the rainbow mode (as part of setting the rainbow color).
 
-### Reference Vars:
+## Reference Vars:
 
 * `breathCount` -- The number of breath cycles we've gone through.
