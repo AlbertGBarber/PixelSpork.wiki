@@ -18,7 +18,7 @@ You can also have the `eyeHalfSize` be set randomly for each eye cycle by settin
 
 You can either have the eye wrap or end if it runs off either end of the segment set. 
 
-The background color is a pointer so you can bind it to an external variable.
+The background color is a pointer so you can bind it to an external variable. See [Pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
 
 The speed of the breathing is set by `breathFreq`. I've set this to be a pointer like the effect update rate. So you can bind it externally.  By default the `breathFreq` will be bound to `breathFreqOrig`, so change that if you want to change the speed directly.
 
