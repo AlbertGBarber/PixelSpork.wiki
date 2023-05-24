@@ -82,7 +82,7 @@ The Loop Options:
                       It seemed weird to want to switch segModes for multiple loops, you might as well just create two different `ColorWipes`.   
                     
 The `bgColor` is a pointer, so you can bind it to an external color variable.
-By default it is bound to `bgColorOrig`, which is set to 0 (blank color). See [Pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
+By default it is bound to `bgColorOrig`, which is set to 0 (blank color). See [Pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect) and [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more details.
 
 You can adjust most of the effect variables (`wipeDirect`, `simult`, etc) on the fly. 
 The only restriction are the `wipeLength` and `segMode`, which must be set using `setWipeLength()`, and `setSegMode()`.
@@ -155,7 +155,7 @@ The only restriction are the `wipeLength` and `segMode`, which must be set using
 * `colorMode` (default 0) -- sets the color mode for the waves (see [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)).
 * `bgColorMode` (default 0) -- sets the color mode for the spacing pixels (see [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)).
 * `bgColor` (default 0) -- See intro notes under looping.
-* `bgColorOrig` (default blank color) -- The default target of the effect's `bgColor` pointer variable. See [Pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
+* `bgColorOrig` (default blank color) -- The default target of the effect's `bgColor` pointer variable. See [Pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect) and [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more details.
 * `segDirect` (default true) -- The direction of the segments for the wipe, ie if false, the first line will be treated as the last line, etc.
 * `lineWipeLen` (default 0) -- The length for line wipes (`segMode` false), (see `segMode` Notes above).
 * `segWipeLen` (default 0) -- The length for seg wipes (`segMode` true), (see `segMode` Notes above).
