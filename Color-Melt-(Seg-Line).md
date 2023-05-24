@@ -1,6 +1,6 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
-### Description:
+## Description:
 An effect based on the `RainbowMelt` pattern in [PixelBlaze](https://electromage.com/patterns) which produces rainbow bands that shift in an out. Basically a whole mess of rainbows. You can also supply your own colors with a palette. The effect is mostly the same as the original, but I've added the ability to change the melting frequency to speed up or slow down the melts, and also to slowly shift the melts across the strip.
 
 The melt shifting can cause some weirdness so you can disable it completely with `phaseEnable = false` or by setting the `phaseFreq = 0` in the constructor.
@@ -9,7 +9,7 @@ As part of the effect, colors are dimmed in accordance with a wave, leaving larg
 
 The effect is adapted to work on segment lines for 2D use, but you can keep it 1D by passing in a SegmentSet with only one segment containing the whole strip.
 
-### Example Calls: 
+## Example Calls: 
 ``` C
     ColorMeltSL colorMelt(mainSegments, 15, 3, true, 80);
     /* Will do a melt with a meltFreq of 15 and a phaseFreq of 3
@@ -31,7 +31,7 @@ The effect is adapted to work on segment lines for 2D use, but you can keep it 1
     The effect updates at 80ms */
 ```
 
-### Constructor Definitions:
+## Constructor Definitions:
 ``` C
    //Constructor for rainbow mode
    ColorMeltSL(SegmentSet &SegSet, uint8_t MeltFreq, uint8_t PhaseFreq, bool BriInvert, uint16_t Rate);  
@@ -42,7 +42,7 @@ The effect is adapted to work on segment lines for 2D use, but you can keep it 1
    //Constructor for a randomly created palette
    ColorMeltSL(SegmentSet &SegSet, uint8_t numColors, uint8_t MeltFreq, uint8_t PhaseFreq, bool BriInvert, uint16_t Rate);
 ```
-### Constructor Inputs:
+## Constructor Inputs:
 
 * `palette` (optional, see constructors) -- A custom palette passed to the effect for colors.
 * `numColors` (optional, see constructors) -- How many colors will be in the randomly created palette.
@@ -53,11 +53,11 @@ The effect is adapted to work on segment lines for 2D use, but you can keep it 1
 * `briInvert` -- If true, then the brightness wave will be inverted, producing larger areas of color (see intro above).
 * `rate` -- Update rate (ms) 
 
-### Class Functions:
+## Class Functions:
 
 * `update()` -- updates the effect 
 
-### Other Settings:
+## Other Settings:
 
 * `phaseEnable` (default true) -- Allows the phase to shift over time at the phaseFreq.
 * `phase` -- The phase offset. This is changed over time when phaseEnable is true, but you can 
