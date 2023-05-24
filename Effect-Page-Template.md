@@ -19,7 +19,7 @@ The color pattern the effect will use. See [Patterns](https://github.com/AlbertG
 ```
 ## Constructor Inputs:
 
-* `rate` -- Update rate (ms) 
+* `rate` -- Update rate (ms). See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more.
 
 ### Class Functions:
 
