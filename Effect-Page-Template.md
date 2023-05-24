@@ -23,6 +23,7 @@ The color pattern the effect will use. See [Patterns](https://github.com/AlbertG
 
 ### Class Functions:
 
+* `setPaletteAsPattern()`: Sets the effect pattern to match the current effect palette. See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. 
 * `update()` -- Updates the effect. 
 
 ## Other Settings:
