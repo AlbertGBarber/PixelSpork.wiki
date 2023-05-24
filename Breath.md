@@ -95,7 +95,7 @@ Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki
 
 ## Other Settings:
 * `bgColorOrig` -- The default target of the effect's bgColor pointer variable.
-                   Will be set to the passed in bgColor from the constructor. 
+                   Will be set to the passed in bgColor from the constructor. See [Pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
 * `randMode`(default 0, unless set by a constructor) -- see mode notes above
 * `minBreath` (default 60, min 0) -- The minimum breath fade amount. Should be less than maxBreath (see constructors above).
                                      60 was taken from the original code by ldirko.
