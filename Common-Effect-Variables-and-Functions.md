@@ -33,6 +33,8 @@ While each effect is different, there are some frequently repeated settings and 
 
 * `setPaletteAsPattern()`: Only featured in effects that use patterns. Sets the effect [pattern](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics) to match the current effect [palette](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). For example, for a palette length 5, the pattern would be {0, 1, 2, 3, 4}, which is each color in the palette in order. 
 
+* `reset()`: Usually calling this function restarts the effect from the beginning.
+
 * `pauseTime` and `paused` (default 0 and false): Mostly used in [Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics). Will pause the effect for the `pauseTime` in ms after the effect has finished some action, at which point the `paused` flag will be set true. For example, the [PaletteBlender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender) utility has an optional `hangTime` that starts once it has finished blending from one palette to the next, once the pause time is over, the blender will start blending to the next palette. 
 
 * `numCycles` (or similar): This is usually a reference variable that tracks how many update cycles an effect has completed. 
