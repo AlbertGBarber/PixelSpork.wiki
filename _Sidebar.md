@@ -118,11 +118,12 @@
  
   * [Utility Classes Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics)
   * [Add Glitter](https://github.com/AlbertGBarber/PixelSpork/wiki/Add-Glitter)
-  * [Rate Ctrl](https://github.com/AlbertGBarber/PixelSpork/wiki/Rate-Ctrl)
-  * [Random Rate Ctrl](https://github.com/AlbertGBarber/PixelSpork/wiki/Rand-Rate-Ctrl)
-  * [Rate Randomizer](https://github.com/AlbertGBarber/PixelSpork/wiki/Rate-Randomizer)
   * [Segment Set Check](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Check)
   * [Segment Offset Cycler](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Offset-Cycler)
+  * Rate Utilities:
+    * [Rate Ctrl](https://github.com/AlbertGBarber/PixelSpork/wiki/Rate-Ctrl)
+    * [Random Rate Ctrl](https://github.com/AlbertGBarber/PixelSpork/wiki/Rand-Rate-Ctrl)
+    * [Rate Randomizer](https://github.com/AlbertGBarber/PixelSpork/wiki/Rate-Randomizer)
 
 <summary><b><u>Utility Function Sets</u></b></summary>
 
