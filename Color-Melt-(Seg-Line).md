@@ -44,26 +44,31 @@ The effect is adapted to work on segment lines for 2D use, but you can keep it 1
 ```
 ## Constructor Inputs:
 
-* `palette` (optional, see constructors) -- A custom palette passed to the effect for colors.
+* `palette` (optional, see constructors) -- The set of colors the effect will use. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
+
 * `numColors` (optional, see constructors) -- How many colors will be in the randomly created palette.
+
 * `meltFreq` -- How fast the melts happen, recommend value of 8 - 20, (min 1) (lower is faster).
+
 * `phaseFreq` -- How quickly the melts are shifted around, can cause weirdness.
                  Recommend values between 1 - 5.
-                 Passing in 0 to constructor will set phaseEnable to false.
+                 Passing in 0 to constructor will set `phaseEnable` to false.
+
 * `briInvert` -- If true, then the brightness wave will be inverted, producing larger areas of color (see intro above).
-* `rate` -- Update rate (ms). See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more.
+
+* `rate` -- Update rate (ms). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
 
 ## Class Functions:
 
-* `update()` -- updates the effect 
+* `update()` -- Updates the effect.
 
 ## Other Settings:
 
-* `phaseEnable` (default true) -- Allows the phase to shift over time at the phaseFreq.
-* `phase` -- The phase offset. This is changed over time when phaseEnable is true, but you can 
-             set it to a specific value if you like.
-* `rainbowMode` (default false) -- If true, colors from the rainbow will be used. This is set automatically
-                                   to true for the rainbow mode constructor.
-* `hlDiv` (default 2) -- Sets the melt divisions, the default of 2 is taken from the original effect.
-                         It's hard to describe what this does, but increasing it sort of shortens the melt waves.
+* `phaseEnable` (default true) -- Allows the phase to shift over time at the `phaseFreq`.
+
+* `phase` -- The phase offset. This is changed over time when `phaseEnable` is true, but you can set it to a specific value if you like.
+
+* `rainbowMode` (default false) -- If true, colors from the rainbow will be used. This is set automatically to true for the rainbow mode constructor.
+
+* `hlDiv` (default 2) -- Sets the melt divisions, the default of 2 is taken from the original effect. It's hard to describe what this does, but increasing it sort of shortens the melt waves.
 
