@@ -129,8 +129,8 @@ The only restriction are the `wipeLength` and `segMode`, which must be set using
 ```
 ## Constructor Inputs:
 
-* `palette` (optional, see constructors) -- The set of colors that color wipes will use
-* `pattern` (optional, see constructors) -- The color pattern the effect will use. See [Patterns](https://github.com/AlbertGBarber/PixelSpork    /wiki/Pattern-Basics).
+* `palette` (optional, see constructors) -- The set of colors the effect will use. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
+* `pattern` (optional, see constructors) -- The color pattern the effect will use. See [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
 * `color` (optional, see constructors) -- A single color for all the wipes.
 * `wipeLength` -- Set how long each wipe is. The effect will always do enough wipes to fill the segment set
                   (passing 0 in as the wipe length automatically sets the wipe length to the number of lines in the segment set).
@@ -139,11 +139,11 @@ The only restriction are the `wipeLength` and `segMode`, which must be set using
 * `alternate` -- If true, wipes will alternate directions (ie if one wipe is going forward, the next will reverse).
 * `wipeDirect` -- The direction of the first wipe, true is forward.
 * `segMode` -- If true, the wipes will use whole segments, otherwise they'll use segment lines.
-* `rate` -- Update rate (ms). See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more.
+* `rate` -- Update rate (ms). See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
 
 ## Class Functions:
 * `reset()` -- Resets the effect vars, restarting the wipes.
-* `setPaletteAsPattern()` -- Sets the effect pattern to match the current palette.
+* `setPaletteAsPattern()` -- Sets the effect pattern to match the current effect palette. See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. 
 * `setWipeLength(uint16_t newWipeLength)` -- Sets the wipe length, does NOT restart the effect.
 * `setSegMode(bool newSegMode)` -- Changes the segMode and changes the wipeLength to either segWipeLen or lineWipeLen (recalculating numWipes) (see segMode notes above).
 * `resetLoop()` -- Resets the current loop, will switch to the next loop, only relevant when looping (you shouldn't need to call this)
