@@ -116,7 +116,7 @@
 
 <summary><b><u>Other Utility Classes</u></b></summary>
  
-  * [General Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics)
+  * [Drawing and General Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics)
     * [Add Glitter](https://github.com/AlbertGBarber/PixelSpork/wiki/Add-Glitter)
     * [Segment Set Check](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Check)
     * [Segment Offset Cycler](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Offset-Cycler)
