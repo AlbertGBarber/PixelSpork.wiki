@@ -14,8 +14,9 @@ Not a full effect, but could be used as one. Fills in the Segment Set using the 
     ColorModeFillPS(SegmentSet &SegSet, uint8_t ColorMode, uint16_t Rate);  
 ```
 ### Constructor Inputs:
-* `colorMode` -- The colorMode that will be used.
-* `rate` -- Update rate (ms). See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more.
+* `colorMode` -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) use for the effect.
+
+* `rate` -- Update rate (ms). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
 
 ### Class Functions:
 
