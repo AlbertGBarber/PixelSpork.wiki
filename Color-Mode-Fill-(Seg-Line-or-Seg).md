@@ -20,7 +20,7 @@ Not a full effect, but could be used as one. Fills in the Segment Set using the 
 
 ### Class Functions:
 
-* `update()` -- updates the effect 
+* `update()` -- Updates the effect.
 
 ### Other Settings:
 
