@@ -116,11 +116,11 @@
 
 <summary><b><u>Other Utility Classes</u></b></summary>
  
-  * [Utility Classes Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics)
-  * [Add Glitter](https://github.com/AlbertGBarber/PixelSpork/wiki/Add-Glitter)
-  * [Segment Set Check](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Check)
-  * [Segment Offset Cycler](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Offset-Cycler)
-  * Rate Utilities:
+  * [General Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics)
+    * [Add Glitter](https://github.com/AlbertGBarber/PixelSpork/wiki/Add-Glitter)
+    * [Segment Set Check](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Check)
+    * [Segment Offset Cycler](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Offset-Cycler)
+  * [Rate Utilities] (https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics)
     * [Rate Ctrl](https://github.com/AlbertGBarber/PixelSpork/wiki/Rate-Ctrl)
     * [Random Rate Ctrl](https://github.com/AlbertGBarber/PixelSpork/wiki/Rand-Rate-Ctrl)
     * [Rate Randomizer](https://github.com/AlbertGBarber/PixelSpork/wiki/Rate-Randomizer)
