@@ -152,21 +152,33 @@ The only restriction are the `wipeLength` and `segMode`, which must be set using
 
 ## Class Functions:
 * `reset()` -- Resets the effect vars, restarting the wipes.
+
 * `setPaletteAsPattern()` -- Sets the effect pattern to match the current effect palette. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. 
+
 * `setWipeLength(uint16_t newWipeLength)` -- Sets the wipe length, does NOT restart the effect.
+
 * `setSegMode(bool newSegMode)` -- Changes the segMode and changes the wipeLength to either segWipeLen or lineWipeLen (recalculating numWipes) (see segMode notes above).
-* `resetLoop()` -- Resets the current loop, will switch to the next loop, only relevant when looping (you shouldn't need to call this)
-* `setUpLoop(bool nLooped, uint8_t nBgLoopFreq, bool nBgLoop, uint8_t nLoopFreq, bool nShiftPatLoop, bool nAltWipeDirLoop, bool nBgAltLoop, bool nAltSegDirLoop, bool nAltSegModeLoop)` -- A quick way of setting all the loop variables (see intro for notes on loops)
-* `update()` -- updates the effect 
+
+* `resetLoop()` -- Resets the current loop, will switch to the next loop, only relevant when looping (you shouldn't need to call this).
+
+* `setUpLoop(bool nLooped, uint8_t nBgLoopFreq, bool nBgLoop, uint8_t nLoopFreq, bool nShiftPatLoop, bool nAltWipeDirLoop, bool nBgAltLoop, bool nAltSegDirLoop, bool nAltSegModeLoop)` -- A quick way of setting all the loop variables (see intro for notes on loops).
+
+* `update()` -- Updates the effect.
 
 ## Other Settings:
 
 * `colorMode` (default 0) -- sets the color mode for the waves (see [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)).
+
 * `bgColorMode` (default 0) -- sets the color mode for the spacing pixels (see [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)).
+
 * `bgColor` (default 0) -- See intro notes under looping.
+
 * `bgColorOrig` (default blank color) -- The default target of the effect's `bgColor` pointer variable. See [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect) and [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more details.
+
 * `segDirect` (default true) -- The direction of the segments for the wipe, ie if false, the first line will be treated as the last line, etc.
+
 * `lineWipeLen` (default 0) -- The length for line wipes (`segMode` false), (see `segMode` Notes above).
+
 * `segWipeLen` (default 0) -- The length for seg wipes (`segMode` true), (see `segMode` Notes above).
 
 For looping vars, see looping notes above.
@@ -174,8 +186,11 @@ For looping vars, see looping notes above.
 ## Reference Vars:
 
 * `loopCount` -- How many full wipe cycles we've done, useful for tracking wipes when looping.
+
 * `wipeLength` -- The length of each wipe (set using `setWipeLength()`).
+
 * `segMode` -- (see segMode notes above) (set using `setSegMode()`).
+
 * `patOffset` -- The current offset of the pattern. Used to shift the pattern colors. Only used when looping.
 
 ## Flags:
