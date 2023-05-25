@@ -167,9 +167,9 @@ The only restriction are the `wipeLength` and `segMode`, which must be set using
 
 ## Other Settings:
 
-* `colorMode` (default 0) -- sets the color mode for the waves (see [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)).
+* `colorMode` (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) use for the effect.
 
-* `bgColorMode` (default 0) -- sets the color mode for the spacing pixels (see [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)).
+* `bgColorMode` (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) used for the background pixels.
 
 * `bgColor` (default 0) -- See intro notes under looping.
 
