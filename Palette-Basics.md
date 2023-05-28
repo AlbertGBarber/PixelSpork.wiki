@@ -72,6 +72,27 @@ Note that because effects point to a palette, changing the palette will also cha
 
 * The palette get and set functions prevent you from reading off the end of a palette by wrapping. For example if we try to get the third color from a palette with two colors by calling `paletteUtils::getPaletteColor(yourPalette, 2)`, we will get the first (0th index) color instead. The "2" index is wrapped back round to 0 via `inputIndex % paletteLength`. This helps prevent program crashes, and makes working with palettes a little more flexible. 
 
-* Because the palette `length` is defined manually you can play some tricks 
+* Because a palette's `length` is defined manually, a trick you can do is set the length to a smaller value than the actual color array. The palette will act as a smaller palette, but you can increase its `length` at any time and "reveal" more colors. However, most effects don't expect the palette length to change, so it may cause bugs depending on the effect. 
 
 ## Palette Sets
+
+A `paletteSetPS` is a struct for storing an array of palette pointers. A set contains a pointer to a palette pointer array and the length of the array (number of palettes). The struct's structure is very similar to a palette itself, having both an array and a `length`, but instead of storing colors, the array stores whole palettes (in pointer form). This struct is mainly used for the [palette cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Cycle) utility class.
+
+Example declaration:
+```C 
+    //(assuming you've already declared palette 1 and 2, etc)
+    palettePS *paletteArr[] = { &palette1, &palette2, etc}; //Create an array of palette pointers (using the address of palettes you've already created)
+    paletteSetPS paletteSet = {paletteArr, SIZE(paletteArr)}; //Create the PaletteSetPS struct, named "paletteSet"
+```
+
+The struct has a single function, `getPalette(uint8_t index)`, which returns a pointer to the palette at the `index` in the set's palette array. Most effects use palette pointers, so returning a pointer is more useful than returning the palette itself.
+
+Example:
+
+    palettePS *palettePtr = yourPaletteSet.getPalette(0);
+
+The line above sets `palettePtr`'s address to the first (0th index) palette in the set. You could then use the palette in an effect (assuming the effect uses a palette) via:
+
+    yourEffect.palette = palettePtr;
+
+At this time, there are no additional helper functions for managing palette sets. It's assumed that you'll use the [palette cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Cycle) utility class to cycle between palettes.
