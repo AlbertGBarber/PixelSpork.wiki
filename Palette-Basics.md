@@ -13,6 +13,8 @@ In the above example, the first line defines an array of CRGB colors, storing re
 
 Note that we use the build-in macro, SIZE(), to determine the array's length. This makes our code easier to adjust in the future. For example, if we were using "3", for the palette length input, we would have to change it if we ever added or removed colors from our palette. To make things worst, this would not be caught by the compiler, so if you forgot to change it, you could easily try to read off the end of the array. 
 
+The palette's length is stored in its `length` variable, ie `rgbPalette.length` is 3.
+
 As you can see, defining palettes is pretty easy, just stuff some colors in an array and you're ready to go. Palettes can store up to 255 colors, but I recommend staying between 2-5 colors, which seems to work well with most effects. 
 
 > Note that PixelSpork palettes are not the same as FastLED palettes. I found FastLED palettes to be a bit tricky to define and work with, so I opted to create my own. It should be fairly straight forward to translate a FastLED palette to PixelSpork; for any gradient palette, pick the "main" colors, and use them in the PixelSpork palette. For example, if you had a FastLED palette that was a gradient from orange to purple, you would create a PixelSpork palette using the orange and purple end colors. You can always tweak the palette by adding more mid-gradient colors. In PixelSpork, color gradients are controlled by effects themselves, or are managed by one of the [palette utility classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics).
@@ -40,10 +42,36 @@ A full list of helper functions is available [here](https://github.com/AlbertGBa
 
 ### Palette Utilities:
 
+To create palettes that blend or change over time you'll want to use a palette utility class. These are explained in more detail [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics), including examples. 
+
+The current list of palette utilities includes:
+
+* [Palette Blender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender) -- Produces a palette that blends from one palette to another over time. Has additional options for looping and randomizing the palettes. 
+
+* [Palette Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Cycle) -- Similar to Palette Blender, but takes a list of palettes and cycles though them. 
+
+* [Palette Single Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Single-Cycle) -- Takes a single palette and shifts the colors over time, ie a palette of {red, green, blue} would shift to {blue, red, green}, each color is shifted forward by one. Lots of different options for shifting, adding random colors, etc.
+
+* [Palette Slider](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Slider) -- Produces a palette that is a shifting subset of an original palette. For example, using a palette of {red, green, blue, yellow}, we could produce a palette that starts as {red, green}, then shifts to {green, blue}, then to {blue, yellow}, etc. Several different options for shifting. 
+
+* [Palette Noise](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Noise) -- Produces a palette where the colors vary using FastLED noise, centered around a central hue. Allows easy creation of "theme" or "mood" palette, for example a green based forest palette, or blue/teal ocean palette. 
+
+These are also listed of in the slide-bar on the right-hand side of this wiki page via palettes -> palette utility classes.
+
 ## Using Palettes:
 
-If an effect uses a palette, it will probably be required in its constructor. In most effects, the effect's palette is a pointer, which is tied to the palette you provide in the constructor. This is covered in more detail [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers). As part of the magic of pointers, if to change a color in the effect
+If an effect uses a palette, it will probably be required in its constructor. In most effects, the effect's palette is a pointer, which is tied to the palette you provide in the constructor. This is covered in more detail [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers). To change an effect's palette you would: 
+
+    yourEffect.palette = &yourNewPalette; 
+
+This changes the effect's palette address to be `yourNewPalette`. For some effects, you may need to use one of the effect's functions to change the palette. This should be specified in the effect's documentation. 
+
+Note that because effects point to a palette, changing the palette will also change it for the effect. For example if we changed the last color in the `rgbPalette` to red, this would also change it for any effects using `rgbPalette`. 
 
 ## Advanced Stuff:
+
+* The palette get and set functions prevent you from reading off the end of a palette by wrapping. For example if we try to get the third color from a palette with two colors by calling `paletteUtils::getPaletteColor(yourPalette, 2)`, we will get the first (0th index) color instead. The "2" index is wrapped back round to 0 via `inputIndex % paletteLength`. This helps prevent program crashes, and makes working with palettes a little more flexible. 
+
+* Because the palette `length` is defined manually you can play some tricks 
 
 ## Palette Sets
