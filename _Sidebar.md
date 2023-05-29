@@ -12,7 +12,7 @@
   * [Advanced Effect Control](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Effect-Control)
   * [Palettes and Util Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palettes-and-Util-Classes)
   * [Common Variables](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions)
-  * [Effect Documentation Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes)
+  * [Class Documentation Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes)
   * [Beyond](https://github.com/AlbertGBarber/PixelSpork/wiki/Beyond)
 
 <summary><b><u>Segments</u></b></summary>
