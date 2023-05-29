@@ -1,6 +1,8 @@
 ## Common Variables and Functions:
 
-While each effect is different, there are some frequently repeated settings and functions, which I will group together here (rather than repeating them on every wiki page). Using common variable names also helps make it easier to understand effects. 
+While each effect and utility is different, there are some frequently repeated settings and functions, which I will group together here (rather than repeating them on every wiki page). Using common variable names also helps make it easier to understand effects. 
+
+### Common Variables:
 
 * `drawNow` (default true): All effects have this setting. If false, then the effect will be updated as normal, but it will skip writing the color data out the the physical pixels (ie it does not call FastLED show()) (the color data is still written to FastLED's led color buffer array). This is useful when optimizing multiple effects with different update rates by minimizing how often you write out pixel data. Writing out pixel data takes time, particularly when you have a large number of pixels. With multiple effects, you only need to write out the data for your fastest effect, with all others having `drawNow` set false. 
 
@@ -31,10 +33,14 @@ While each effect is different, there are some frequently repeated settings and 
 
 * `randMode` (or similar): Some times an effect will have multiple ways for choosing colors, which will usually be selected by a mode value. The effect wiki page will have a list of the modes, but usually 0 will draw the effect as normal, 1 will use completely random colors, and 2/3 will pick colors from the palette (if there is one) at random, one mode allowing the same color to be chosen repeatedly, with the other keeping colors unique. 
 
+* `pauseTime` and `paused` (default 0 and false): Mostly used in [Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics). Will pause the effect for the `pauseTime` in ms after the effect has finished some action, at which point the `paused` flag will be set true. For example, the [PaletteBlender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender) utility has an optional `hangTime` that starts once it has finished blending from one palette to the next, once the pause time is over, the blender will start blending to the next palette. 
+
+* `numCycles` (or similar): This is usually a reference variable that tracks how many update cycles an effect has completed. 
+
+### Common Functions:
+
 * `setPaletteAsPattern()`: Only featured in effects that use patterns. Sets the effect [pattern](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics) to match the current effect [palette](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). For example, for a palette length 5, the pattern would be {0, 1, 2, 3, 4}, which is each color in the palette in order. 
 
 * `reset()`: Usually calling this function restarts the effect from the beginning.
 
-* `pauseTime` and `paused` (default 0 and false): Mostly used in [Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics). Will pause the effect for the `pauseTime` in ms after the effect has finished some action, at which point the `paused` flag will be set true. For example, the [PaletteBlender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender) utility has an optional `hangTime` that starts once it has finished blending from one palette to the next, once the pause time is over, the blender will start blending to the next palette. 
-
-* `numCycles` (or similar): This is usually a reference variable that tracks how many update cycles an effect has completed. 
+## Common Objects and Structs:
