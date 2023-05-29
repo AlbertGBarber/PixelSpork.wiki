@@ -73,7 +73,7 @@ Note that because effects point to a palette, changing the palette will also cha
 
 * The color array is tied to the palette using a pointer, `paletteArr`, whose address is set to the color array's when the palette is created. This means that any changes to the original color array will be reflected in the palette (the palette's color array and the original color array being one and the same).
 
-* Because a palette's `length` is defined manually, a trick you can do is set the length to a smaller value than the actual color array. The palette will act as a smaller palette, but you can increase its `length` at any time and "reveal" more colors. However, most effects don't expect the palette length to change, so it may cause bugs depending on the effect. 
+* Because a palette's `length` is defined manually, a trick you can do is set the length to a smaller value than the actual color array. The palette will act as a smaller palette, but you can increase its `length` at any time and "reveal" more colors. However, most effects don't expect the palette length to change, so it may cause bugs. 
 
 ## Palette Sets
 
