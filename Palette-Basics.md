@@ -65,7 +65,7 @@ If an effect uses a palette, it will probably be required in its constructor. In
 
 This changes the effect's palette address to be `yourNewPalette`. For some effects, you may need to use one of the effect's functions to change the palette. This should be specified in the effect's documentation. 
 
-Note that because effects point to a palette, changing the palette will also change it for the effect. For example if we changed the last color in the `rgbPalette` to red, this would also change it for any effects using `rgbPalette`. This is also true for the original color array: if you change the last color in the rgbPal_arr above, it will also be changed for the palette.
+Note that because effects point to a palette, changing the palette will also change it for the effect. For example if we changed the last color in the `rgbPalette` to red, this would also change it for any effects using `rgbPalette`. This is also true for the original color array: if you change the last color in the rgbPal_arr above, it will also be changed for the palette itself.
 
 ## Advanced Stuff:
 
