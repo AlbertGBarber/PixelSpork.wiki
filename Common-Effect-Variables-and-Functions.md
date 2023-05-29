@@ -44,3 +44,4 @@ While each effect and utility is different, there are some frequently repeated s
 * `reset()`: Usually calling this function restarts the effect from the beginning.
 
 ## Common Objects and Structs:
+For structs mention nullptr.
