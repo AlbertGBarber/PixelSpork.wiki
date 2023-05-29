@@ -7,8 +7,8 @@ In code, patterns are a struct that stores an array of palette indexes. Patterns
 For example, lets assume we have a simple palette consisting of red, green, and blue in that order (ie {red, green, blue} in array form). We could create a pattern for this palette like:
 
 ```C
-   //uint8_t pattern_arr[] = {0, 2, 1}; //Create an array of palette indexes, which set the order of the palette colors
-   //patternPS rgbPattern = { pattern_arr, SIZE(pattern_arr) }; //Create the pattern using the index array and the array's length.
+   uint8_t pattern_arr[] = {0, 2, 1}; //Create an array of palette indexes, which set the order of the palette colors
+   patternPS rgbPattern = { pattern_arr, SIZE(pattern_arr) }; //Create the pattern using the index array and the array's length.
 ```
 
 The first line above defines an array of uint8_t palette indexes. Each of the indexes correspond to a color in the palette's color array (see [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics/) for more info). In this example, using the palette colors, we have set the pattern to be red, blue, green by swapping the second and last index of the palette. 
