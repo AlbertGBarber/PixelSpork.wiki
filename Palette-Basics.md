@@ -8,8 +8,7 @@ For example, to define a palette using red, green, and blue for colors you would
    CRGB rgbPal_arr[] = { CRGB::Red, CRGB::Green, CRGB::Blue }; //create an array of CRGB colors
    palettePS rgbPalette = {rgbPal_arr, SIZE(rgbPal_arr)}; //Create the palette using the CRGB array and the array's length
 ```
-
-In the above example, the first line defines an array of CRGB colors, storing red, green, blue. The second line creates our palette, named `rgbPalette`, using the CRGB array and the array's length, 3. 
+The first line above defines an array of CRGB colors, storing red, green, blue. The second line creates our palette, named `rgbPalette`, using the CRGB array and the array's length, 3. 
 
 Note that we use the build-in macro, SIZE(), to determine the array's length. This makes our code easier to adjust in the future. For example, if we were using "3", for the palette length input, we would have to change it if we ever added or removed colors from our palette. To make things worst, this would not be caught by the compiler, so if you forgot to change it, you could easily try to read off the end of the array. 
 
@@ -66,11 +65,13 @@ If an effect uses a palette, it will probably be required in its constructor. In
 
 This changes the effect's palette address to be `yourNewPalette`. For some effects, you may need to use one of the effect's functions to change the palette. This should be specified in the effect's documentation. 
 
-Note that because effects point to a palette, changing the palette will also change it for the effect. For example if we changed the last color in the `rgbPalette` to red, this would also change it for any effects using `rgbPalette`. 
+Note that because effects point to a palette, changing the palette will also change it for the effect. For example if we changed the last color in the `rgbPalette` to red, this would also change it for any effects using `rgbPalette`. This is also true for the original color array: if you change the last color in the rgbPal_arr above, it will also be changed for the palette.
 
 ## Advanced Stuff:
 
 * The palette get and set functions prevent you from reading off the end of a palette by wrapping. For example if we try to get the third color from a palette with two colors by calling `paletteUtils::getPaletteColor(yourPalette, 2)`, we will get the first (0th index) color instead. The "2" index is wrapped back round to 0 via `inputIndex % paletteLength`. This helps prevent program crashes, and makes working with palettes a little more flexible. 
+
+* The color array is tied to the palette using a pointer, `paletteArr`, whose address is set to the color array's when the palette is created. This means that any changes to the original color array will be reflected in the palette (the palette's color array and the original color array being one and the same).
 
 * Because a palette's `length` is defined manually, a trick you can do is set the length to a smaller value than the actual color array. The palette will act as a smaller palette, but you can increase its `length` at any time and "reveal" more colors. However, most effects don't expect the palette length to change, so it may cause bugs depending on the effect. 
 
