@@ -14,7 +14,7 @@ Utility classes are helpers for your effects or overall program. While they are 
 
 * Other/General Utilities: Anything that doesn't fit into the above categories. Probably modifies a specific effect or segment set variable.
 
-Note that each utility is explained in detail on it's own wiki page.
+Note that each utility is explained in detail on it's own wiki page. They are also listed in the slide-bar on the right-hand side of this wiki page, organized into the sub-categories: Palette Utility Classes, Effect Utility Classes, Drawing and General Utility Classes, and Update Rate Utility Classes.
 
 ## Using Utility Classes
 
