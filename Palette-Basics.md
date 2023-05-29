@@ -10,9 +10,9 @@ For example, to define a palette using red, green, and blue for colors you would
 ```
 The first line above defines an array of CRGB colors, storing red, green, blue. The second line creates our palette, named `rgbPalette`, using the CRGB array and the array's length, 3. 
 
-> Note that we use the build-in macro, SIZE(), to determine the array's length. This makes our code easier to adjust in the future. For example, if we were using "3", for the palette length input, we would have to change it if we ever added or removed colors from our palette. To make things worst, this would not be caught by the compiler, so if you forgot to change it, you could easily try to read off the end of the array. 
-
 The palette's length is stored in its `length` variable, ie `rgbPalette.length` is 3.
+
+> Note that we use the built-in macro, `SIZE()`, to determine the array's length. This makes our code easier to adjust in the future. For example, if we were using "3", for the palette length input, we would have to change it if we ever added or removed colors from our palette. To make things worse, this would not be caught by the compiler, so if you forgot to change it, you could easily try to read off the end of the palette. 
 
 As you can see, defining palettes is pretty easy, just stuff some colors in an array and you're ready to go. Palettes can store up to 255 colors, but I recommend staying between 2-5 colors, which seems to work well with most effects. 
 
@@ -22,7 +22,7 @@ As you can see, defining palettes is pretty easy, just stuff some colors in an a
 
 ### Palette Functions:
 
-In general you don't change palettes directly, rather you use helper functions or utility classes to manage them. A list of helper functions is available [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions). As an example, we will swap the first and last colors in the rgbPalette above:
+In general you don't change palettes directly, rather you use helper functions or utility classes to manage them. A list of helper functions is available [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions). As an example, we will swap the first and last colors in the `rgbPalette` above:
 
 ```C
    //Below we will swap the the first and last colors in rgbPalette 
@@ -33,9 +33,9 @@ In general you don't change palettes directly, rather you use helper functions o
    paletteUtils::setColor(rgbPalette, lastColor, 0); //Store the lastColor in at the start of the palette
 ```
 
-The first two lines use the palette helper function namespace, paletteUtils, to store the colors at the start and end of the palette in `firstColor` and `lastColor` by using the `getPaletteColor()` helper function. This function takes a palette and an index (uint8_t) as an argument. The index is the position in the palette's array that we want the color from. In this case 0 (the first index) and `rgbPalette.length - 1` (2) (the last index).
+The first two lines use the palette helper function namespace, `paletteUtilsPS`, to store the colors at the start and end of the palette in `firstColor` and `lastColor` by using the `getPaletteColor()` helper function. This function takes a palette and an index (uint8_t) as an argument. The index is the position in the palette's array that we want the color from. In this case 0 (the first index) and `rgbPalette.length - 1` (2) (the last index).
 
-The next two lines, use the `setColor()` helper function to set the colors at the first and last index of rgbPalette. It works much the same way as `getPaletteColor()`, taking the palette, the color we want to set, and the index that we want to set it at and arguments. 
+The next two lines, use the `setColor()` helper function to set the colors at the first and last index of `rgbPalette`. It works much the same way as `getPaletteColor()`, taking the palette, the color we want to set, and the index that we want to set it at as arguments. 
 
 A full list of helper functions is available [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions), however a lot of common palette tasks can be automated using palette utility functions, as explained below.
 
@@ -53,9 +53,9 @@ The current list of palette utilities includes:
 
 * [Palette Slider](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Slider) -- Produces a palette that is a shifting subset of an original palette. For example, using a palette of {red, green, blue, yellow}, we could produce a palette that starts as {red, green}, then shifts to {green, blue}, then to {blue, yellow}, etc. Several different options for shifting. 
 
-* [Palette Noise](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Noise) -- Produces a palette where the colors vary using FastLED noise, centered around a central hue. Allows easy creation of "theme" or "mood" palette, for example a green based forest palette, or blue/teal ocean palette. 
+* [Palette Noise](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Noise) -- Produces a palette where the colors vary using FastLED Perlin noise, centered around a central hue. Allows easy creation of "theme" or "mood" palette, for example a green-based forest palette, or blue/teal ocean palette. 
 
-These are also listed of in the slide-bar on the right-hand side of this wiki page via palettes -> palette utility classes.
+These are also listed in the slide-bar on the right-hand side of this wiki page via palettes -> palette utility classes.
 
 ## Using Palettes:
 
@@ -65,7 +65,7 @@ If an effect uses a palette, it will probably be required in its constructor. In
 
 This changes the effect's palette address to be `yourNewPalette`. For some effects, you may need to use one of the effect's functions to change the palette. This should be specified in the effect's documentation. 
 
-Note that because effects point to a palette, changing the palette will also change it for the effect. For example if we changed the last color in the `rgbPalette` to red, this would also change it for any effects using `rgbPalette`. This is also true for the original color array: if you change the last color in the rgbPal_arr above, it will also be changed for the palette itself.
+Note that because effects point to a palette, changing the original palette will also change it for the effect. For example if we changed the last color in the `rgbPalette` to red, this would also change it for any effects using `rgbPalette`. This is also true for the original color array: if you change the last color in the rgbPal_arr above, it will also be changed for the palette itself.
 
 ## Advanced Stuff:
 
@@ -77,16 +77,20 @@ Note that because effects point to a palette, changing the palette will also cha
 
 ## Palette Sets
 
-A `paletteSetPS` is a struct for storing an array of palette pointers. A set contains a pointer to a palette pointer array and the length of the array (number of palettes). The struct's structure is very similar to a palette itself, having both an array and a `length`, but instead of storing colors, the array stores whole palettes (in pointer form). This struct is mainly used for the [palette cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Cycle) utility class.
+A `paletteSetPS` is a struct for storing an array of palette pointers. A set contains a pointer to an array of palette addresses and the length of the array (number of palettes). The struct's structure is very similar to a palette itself, having both an array and a `length`, but instead of storing colors, the array stores whole palettes (in address form). This struct is mainly used for the [palette cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Cycle) utility class.
+
+Having a pointer to an array of addresses may sound complicated, but in practice, defining a paletteSet is fairly straight-forward, as shown in the example below:
 
 Example declaration:
 ```C 
-    //(assuming you've already declared palette 1 and 2, etc)
+    //(assuming you've already created palette 1 and 2, etc)
     palettePS *paletteArr[] = { &palette1, &palette2, etc}; //Create an array of palette pointers (using the address of palettes you've already created)
     paletteSetPS paletteSet = {paletteArr, SIZE(paletteArr)}; //Create the PaletteSetPS struct, named "paletteSet"
 ```
 
-The struct has a single function, `getPalette(uint8_t index)`, which returns a pointer to the palette at the `index` in the set's palette array. Most effects use palette pointers, so returning a pointer is more useful than returning the palette itself.
+The struct has two functions, `getPalette(uint8_t index)` and `setPalette(palettePS &palette, uint8_t index)`.
+
+`getPalette(uint8_t index)` returns a pointer to the palette at the `index` in the set's palette array. Most effects use palette pointers, so returning a pointer is more useful than returning the palette itself.
 
 Example:
 
@@ -95,5 +99,13 @@ Example:
 The line above sets `palettePtr`'s address to the first (0th index) palette in the set. You could then use the palette in an effect (assuming the effect uses a palette) via:
 
     yourEffect.palette = palettePtr;
+
+`setPalette(palettePS &palette, uint8_t index)` replaces the palette in the array at index with the new palette.
+
+Example: 
+
+    yourPaletteSet.setPalette(yourPalette, 0);
+
+The line above sets the first (0th) palette in the set to be `yourPalette`.
 
 At this time, there are no additional helper functions for managing palette sets. It's assumed that you'll use the [palette cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Cycle) utility class to cycle between palettes.
