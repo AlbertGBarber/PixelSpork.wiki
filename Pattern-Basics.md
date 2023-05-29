@@ -23,6 +23,16 @@ The pattern's length is stored in its `length` variable, ie `rgbPattern.length` 
 
 ## Pattern Functions:
 
+In general you don't change patterns directly, rather you use helper functions to manage them. A list of helper functions is available [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Functions). As an example, we will shuffle the indexes of the `rgbPattern` above:
+
+```C
+   patternUtilsPS::shuffle(rgbPattern); 
+```
+
+In code above, use the `shuffle()` function on `rgbPattern`. `shuffle(patternPS &pattern)`, takes a pattern as an argument and randomly re-arranges it. Note that `shuffle()` is a member of the `patternUtilsPS` namespace, which is the namespace container for all pattern functions. 
+
+A full list of helper functions is available [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions).
+
 ## Patterns in Effects:
 
 If an effects that uses a pattern, it will probably be required in its constructor along with a palette. In most effects, the effect's pattern is a pointer, which is tied to the pattern you provide in the constructor. This is covered in more detail [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers). Often times there will be an option to just use a palette. In this case, a pattern is still being used internally, but it is being set to match the palette. 
@@ -36,3 +46,11 @@ To change an effect's pattern you would:
 This changes the effect's pattern address to be `yourNewPattern`. For some effects, you may need to use one of the effect's functions to change the pattern. This should be specified in the effect's documentation. 
 
 Note that because effects point to a pattern, changing the pattern will also change it for the effect. For example if we changed the last color in the `rgbPattern` to red, this would also change it for any effects using `rgbPattern`. This is also true for the original index array: if you change the last index in the pattern_arr above, it will also be changed for the pattern itself.
+
+## Advanced Stuff:
+
+* The pattern get and set functions (in [paletteUtilsPS](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions)) prevent you from reading off the end of a pattern by wrapping. For example if we try to get the color index from a pattern with two indexes by calling `paletteUtilsPS::getPatternVal(yourPattern, 2)`, we will get the first (0th index) color instead. The "2" index is wrapped back round to 0 via `inputIndex % patternLength`. This helps prevent program crashes, and makes working with patterns a little more flexible. 
+
+* The index array is tied to the palette using a pointer, `patternArr`, whose address is set to the index array's when the pattern is created. This means that any changes to the original index array will be reflected in the pattern (the pattern's index array and the original index array being one and the same).
+
+* Because a patterns's `length` is defined manually, a trick you can do is set the length to a smaller value than the actual index array. The pattern will act as a smaller pattern, but you can increase its `length` at any time and "reveal" more colors. However, most effects don't expect the pattern length to change, so it may cause bugs. 
