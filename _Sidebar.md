@@ -11,6 +11,7 @@
   * [Creating 2D Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Creating-2D-Effects)
   * [Advanced Effect Control](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Effect-Control)
   * [Palettes and Util Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palettes-and-Util-Classes)
+  * [Common Variables](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions)
   * [Beyond](https://github.com/AlbertGBarber/PixelSpork/wiki/Beyond)
 
 <summary><b><u>Segments</u></b></summary>
@@ -45,7 +46,7 @@
   * [Effect Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics)
   * [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)
   * [Effects Advanced (multiple effects)](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced)
-  * [Common Effect Variables](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions)
+  * [Common Variables](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions)
   * [Pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers)
   * [Effect Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics)
     * [Effect Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set)
