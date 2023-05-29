@@ -15,7 +15,7 @@ The first line above defines an array of uint8_t palette indexes. Each of the in
 
 The second line in the example, creates our pattern, named `rgbPattern`, using the index array and the array's length, 3. The pattern's length is stored in its `length` variable, ie `rgbPattern.length` is 3. 
 
-> Note that we use the build-in macro, `SIZE()`, to determine the array's length. This makes our code easier to adjust in the future. For example, if we were using "3", for the pattern length input, we would have to change it if we ever added or removed colors from our pattern. To make things worse, this would not be caught by the compiler, so if you forgot to change it, you could easily try to read off the end of the array. 
+> Note that we use the built-in macro, `SIZE()`, to determine the array's length. This makes our code easier to adjust in the future. For example, if we were using "3", for the pattern length input, we would have to change it if we ever added or removed colors from our pattern. To make things worse, this would not be caught by the compiler, so if you forgot to change it, you could easily try to read off the end of the pattern. 
 
 You can use the palette colors in any combination you wish, the only limitation is that you must use color indexes from the palette. For instance, we could make a pattern of two blues and two greens like: {1, 1, 2, 2}, but we should not make a pattern like {0, 1, 5}, because the palette doesn't have 5th index (ie, a sixth color). Technically, the code will still function, but the "5" will be treated as a "2", as explained in the advanced section below.
 
