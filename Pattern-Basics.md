@@ -1,1 +1,38 @@
-p
+## Patterns:
+
+Patterns are used in certain effects to allow you to customize how colors are arranged. Patterns are always used in combination with a [palette](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics/). The pattern sets the order for the colors, while the palette stores the actual [CRGB colors](https://github.com/FastLED/FastLED/wiki/Pixel-reference). 
+
+In code, patterns are a struct that stores an array of palette indexes. Patterns have a maximum length of 65535 indexes (not that you'll probably even need that many!)
+
+For example, lets assume we have a simple palette consisting of red, green, and blue in that order (ie {red, green, blue} in array form). We could create a pattern for this palette like:
+
+```C
+   //uint8_t pattern_arr[] = {0, 2, 1}; //Create an array of palette indexes, which set the order of the palette colors
+   //patternPS rgbPattern = { pattern_arr, SIZE(pattern_arr) }; //Create the pattern using the index array and the array's length.
+```
+
+The first line above defines an array of uint8_t palette indexes. Each of the indexes correspond to a color in the palette's color array (see [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics/) for more info). In this example, using the palette colors, we have set the pattern to be red, blue, green by swapping the second and last index of the palette. 
+
+You can use the palette colors in any combination you wish, the only limitation is that you must use color indexes from the palette. For instance, we could make pattern of two blues and two greens like: {1, 1, 2, 2}, but we should not make a pattern like {0, 1, 5}, because the palette doesn't have an index 5 (a six color). Technically, this will still work, but the 5 will be treated as a 2, as explained in the advanced section below.
+
+The second line in the example, creates our pattern, named `rgbPattern`, using the index array and the array's length, 3. 
+
+Note that we use the build-in macro, SIZE(), to determine the array's length. This makes our code easier to adjust in the future. For example, if we were using "3", for the pattern length input, we would have to change it if we ever added or removed colors from our pattern. To make things worst, this would not be caught by the compiler, so if you forgot to change it, you could easily try to read off the end of the array. 
+
+The pattern's length is stored in its `length` variable, ie `rgbPattern.length` is 3.
+
+## Pattern Functions:
+
+## Patterns in Effects:
+
+If an effects that uses a pattern, it will probably be required in its constructor along with a palette. In most effects, the effect's pattern is a pointer, which is tied to the pattern you provide in the constructor. This is covered in more detail [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers). Often times there will be an option to just use a palette. In this case, a pattern is still being used internally, but it is being set to match the palette. 
+
+For example, for a palette length 5, the pattern would be set to {0, 1, 2, 3, 4}, which is each color in the palette in order.
+
+To change an effect's pattern you would: 
+
+    yourEffect.pattern = &yourNewPattern; 
+
+This changes the effect's pattern address to be `yourNewPattern`. For some effects, you may need to use one of the effect's functions to change the pattern. This should be specified in the effect's documentation. 
+
+Note that because effects point to a pattern, changing the pattern will also change it for the effect. For example if we changed the last color in the `rgbPattern` to red, this would also change it for any effects using `rgbPattern`. This is also true for the original index array: if you change the last index in the pattern_arr above, it will also be changed for the pattern itself.
