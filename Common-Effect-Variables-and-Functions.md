@@ -43,5 +43,21 @@ While each effect and utility is different, there are some frequently repeated s
 
 * `reset()`: Usually calling this function restarts the effect from the beginning.
 
-## Common Objects and Structs:
-For structs mention nullptr.
+## A Common Struct:
+
+Unlike in many newer programming languages, arrays in C simply consist of the array itself, rather than storing extra information, such as the array's length. This makes it somewhat annoying to pass arrays to functions and classes because you need to pass the array and its length as separate arguments.  
+
+In PixelSpork, rather than using arrays directly, I typically use a struct consisting of a pointer to the array, and the array's length. 
+
+A generic setup is shown below:
+
+```C
+struct myStruct {
+  uint8_t *myArray; //pointer to an array of uint8_t's 
+  uint8_t myArrayLength; //The array's length
+} ;
+```
+
+The struct can be passed to functions and classes, giving them access to the array and its length in one package. Note that I use a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers) to target the array, which keeps memory low by keeping the struct small (only storing the array's address) and ensures that there's only one copy of the array for the whole program, rather than a new copy for each struct. 
+
+You'll see this kind of structure repeated numerous times for [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics), [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics), etc.
