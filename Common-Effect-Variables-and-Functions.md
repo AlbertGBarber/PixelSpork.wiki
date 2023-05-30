@@ -53,7 +53,7 @@ A generic setup is shown below:
 
 ```C
 struct myStruct {
-  uint8_t *myArray; //pointer to an array of uint8_t's 
+  uint8_t *structArr; //pointer to an array of uint8_t's 
   uint8_t myArrayLength; //The array's length
 } ;
 ```
@@ -61,3 +61,21 @@ struct myStruct {
 The struct can be passed to functions and classes, giving them access to the array and its length in one package. Note that I use a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers) to target the array, which keeps memory low by keeping the struct small (only storing the array's address) and ensures that there's only one copy of the array for the whole program, rather than a new copy for each struct. 
 
 You'll see this kind of structure repeated numerous times for [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics), [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics), etc.
+
+To create an instance of the struct you would:
+
+    uint8_t myArray[] = { 1, 2, 3 }; //Create an array of uint8_t's
+    myStruct newStruct = { myArray, SIZE(myArray) } //Create the struct using the array and its length
+
+Where the first line creates an array of uint8_t's, and the second creates the struct, `newStruct`, by tying the struct's `structArr` to `myArray`'s address and setting the `length` equal to the array's length.
+
+> Note that we use the built-in macro, `SIZE()`, to determine the array's length. This makes our code easier to adjust in the future. For example, if we were using "3", for the pattern length input, we would have to change it if we ever added or removed colors from our pattern. To make things worse, this would not be caught by the compiler, so if you forgot to change it, you could easily try to read off the end of the pattern.
+
+**Warning: if you need to create a struct before you've created the array, use `nullptr` for the array's address and 0 for its length, ie `{ nullptr, 0 }`. This will help prevent and catch bugs.**
+
+Usually access to the struct's members will be provided by helper functions, but you can access them directly like:
+
+```C
+  myStruct.structArr[0] = 5; //set the value of the 0th array member to 0
+  uint8_t len = myStruct.length; //Store the struct's length in len
+```
