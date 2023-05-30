@@ -4,7 +4,7 @@ Pointers are certainly one of the more intimidating aspects of C/C++, especially
 
 ## Pointer Basics:
 
-You can skip this section if you are already familiar with pointers ([skip](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#common-pointer-usage-in-this-library)).
+> You can skip this section if you are already familiar with pointers ([skip](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#common-pointer-usage-in-this-library)).
 
 When you upload a program to a micro-controller, you are storing the program in it's memory. This includes all the program's variables, and any that may be created as the program runs. These variables all have an address that tells the program where the variable is physically stored in memory. So when the program asks for the value of a variable, it's actually asking to read the value of memory at the address of the variable. For most variables, the address is the variable's name. 
 
