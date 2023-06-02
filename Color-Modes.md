@@ -56,7 +56,7 @@ Color Mode list:
 
 * 4 or 9 -- A single color that cycles through the rainbow or gradient at the segment set's `offsetRate`. Note that 256 steps are used for the rainbow/gradient.
 
-* 5 or 10 --  Same as mode 4 & 9, but the direction of the gradient is reversed.
+* 5 or 10 -- Same as mode 4 & 9, but the direction of the gradient is reversed.
 
 To set the color mode for an effect, you change its `colorMode` variable:
 
@@ -68,4 +68,4 @@ Each effect's wiki page will state if it supports colorModes.
 
 ## Custom Gradients:
 
-## Moving Gradients:
+## Shifting Gradients Over Time:
