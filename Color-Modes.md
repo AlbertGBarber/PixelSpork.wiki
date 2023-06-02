@@ -48,17 +48,17 @@ Note that the modes come in pairs. Each pair does the same type of gradient, but
 
 ### Color Mode list:
 
-* 0 (default) -- No rainbow gradient is used; the effect uses colors as normal.
+* **0** (default) -- No rainbow gradient is used; the effect uses colors as normal.
 
-* 1 or 6 -- The rainbow/gradient is spread across all _pixels_ in the segment set. Uses the set's `gradLenVal` for length.
+* **1 or 6** -- The rainbow/gradient is spread across all _pixels_ in the segment set. Uses the set's `gradLenVal` for length.
 
-* 2 or 7 -- The rainbow/gradient is spread across all _segments_ in the set (each segment will be a single color). Uses the set's `gradSegVal` for length.
+* **2 or 7** -- The rainbow/gradient is spread across all _segments_ in the set (each segment will be a single color). Uses the set's `gradSegVal` for length.
 
-* 3 or 8 -- The rainbow/gradient is spread across all _segment lines_ in the set (each segment line will be a single color). Uses the set's `gradLineVal` for length.
+* **3 or 8** -- The rainbow/gradient is spread across all _segment lines_ in the set (each segment line will be a single color). Uses the set's `gradLineVal` for length.
 
-* 4 or 9 -- A single color that cycles through the rainbow or gradient at the segment set's `offsetRate`. Note that 256 steps are used for the rainbow/gradient.
+* **4 or 9** -- A single color that cycles through the rainbow or gradient at the segment set's `offsetRate`. Note that 256 steps are used for the rainbow/gradient.
 
-* 5 or 10 -- Same as mode 4 & 9, but the direction of the gradient is reversed.
+* **5 or 10** -- Same as mode 4 & 9, but the direction of the gradient is reversed.
 
 ***
 
