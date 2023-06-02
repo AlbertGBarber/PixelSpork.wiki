@@ -46,7 +46,7 @@ There are 10 different color modes in total (5 unique modes doubled up for both 
 
 Note that the modes come in pairs. Each pair does the same type of gradient, but the higher mode value will use the segment set's custom gradient palette for the colors (more on that below).
 
-Color Mode list:
+### Color Mode list:
 
 * 0 (default) -- No rainbow gradient is used; the effect uses colors as normal.
 
@@ -59,6 +59,8 @@ Color Mode list:
 * 4 or 9 -- A single color that cycles through the rainbow or gradient at the segment set's `offsetRate`. Note that 256 steps are used for the rainbow/gradient.
 
 * 5 or 10 -- Same as mode 4 & 9, but the direction of the gradient is reversed.
+
+***
 
 To set the color mode for an effect, you change its `colorMode` variable:
 
