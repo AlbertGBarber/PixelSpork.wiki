@@ -29,16 +29,42 @@ The defaults of each of these settings are set so that one whole rainbow fits ac
 
 For the time varying gradient:
 
-* `*offsetRate` and `offsetRateOrig` (default 30ms) -- `offsetRate` is the speed, in ms, at which the time-based gradient changes color. Note that offset rate is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect), by default it is bound to `offsetRateOrig`.
+* `*offsetRate` and `offsetRateOrig` (default 30ms) -- `offsetRate` is the speed, in ms, at which the time-based gradient changes color. Note that offset rate is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect), by default it is bound to `offsetRateOrig`. Note that 256 steps will be used for the rainbow/gradient. 
 
 You can change these settings in the segment set, for example, 
 
     yourSegmentSet.gradLineVal = 50; //Changes the gradLenVal (the gradient length for the linear gradient) to 50
     yourSegmentSet.offsetRateOrig = 60; //Changes the offsetRate for the time-based gradient to 60ms
 
-The gradients can have any positive length you wish, up to 65535. However, in PixelSpork and FastLED, a rainbow contains a maximum of 255 unique colors, so extending the gradient lengths past 255 will start to "stretch" rainbow out into areas where the color doesn't change. 
+The gradients can have any positive length you wish, up to 65535. However, in PixelSpork and FastLED, a rainbow contains a maximum of 256 unique colors, so extending the gradient lengths past 255 will start to "stretch" rainbow out into areas where the color doesn't change. 
 
 ## The Color Modes:
+
+There are 10 different color modes in total (5 unique modes doubled up for both rainbow and custom gradients). Each effect can use any color mode (if supported), although, as stated above, the length of each color mode gradient is tied to the effect's segment set. 
+
+Note that the modes come in pairs. Each pair does the same type of gradient, but the higher mode value will use the segment set's custom gradient palette for the colors (more on that below).
+
+Color Mode list:
+
+* 0 (default) -- No rainbow gradient is used; the effect uses colors as normal.
+
+* 1 or 6 -- The rainbow/gradient is spread across all _pixels_ in the segment set. Uses the set's `gradLenVal` for length.
+
+* 2 or 7 -- The rainbow/gradient is spread across all _segments_ in the set (each segment will be a single color). Uses the set's `gradSegVal` for length.
+
+* 3 or 8 -- The rainbow/gradient is spread across all _segment lines_ in the set (each segment line will be a single color). Uses the set's `gradLineVal` for length.
+
+* 4 or 9 -- A single color that cycles through the rainbow or gradient at the segment set's `offsetRate`. Note that 256 steps are used for the rainbow/gradient.
+
+* 5 or 10 --  Same as mode 4 & 9, but the direction of the gradient is reversed.
+
+To set the color mode for an effect, you change its `colorMode` variable:
+
+    yourEffect.colorMode = 1; //Change the colorMode to 1
+
+Some effects also have a `bgColorMode` setting. This is exactly the same as the `colorMode`, but is applied to the effect's background pixels. 
+
+Each effect's wiki page will state if it supports colorModes. 
 
 ## Custom Gradients:
 
