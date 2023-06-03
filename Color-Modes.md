@@ -4,6 +4,7 @@
 
 Color modes are a special setting included in many effects. They replace the effect's colors with either a rainbow or custom gradient. See the video below for an example of an effect using a color mode. 
 
+<video here>
 
 Before continuing, you should be familiar with [Segment Sets](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics).
 
@@ -46,7 +47,7 @@ You can change the rainbow's [HSV](https://github.com/FastLED/FastLED/wiki/FastL
 
 There are 10 different color modes in total (5 unique modes doubled up for both rainbow and custom gradients). Each effect can use any color mode (if supported), although, as stated above, the length of each color mode gradient is tied to the effect's segment set. 
 
-Note that the modes come in pairs. Each pair does the same type of gradient, but the higher mode value will use the segment set's custom gradient palette for the colors (more on that below).
+Note that the modes come in pairs. Each pair does the same type of gradient, but the higher mode value will use the segment set's custom gradient palette for the colors (more on that [below](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#custom-gradients)).
 
 ### Color Mode list:
 
@@ -78,4 +79,12 @@ You also have the option of using a palette to create a custom gradient. Like wi
 
 Gradient lengths (`gradLenVal`, `gradLineVal`, `gradSegVal`) apply just as they do for rainbow gradients, with gradient transitioning through the whole palette across the gradient length. 
 
+Note that using custom gradients is more computationally heavy than using rainbow gradients. 
+
 ## Shifting Gradients Over Time:
+
+To make your effects even more flashy, you can have your rainbow/custom gradient move over time (doesn't apply to the time-based modes: 4, 5, 9, 10). 
+
+Setting `runOffset` in your segment set to true will set your gradient to move at the segment set's 'offsetRate` (see notes in overview). By default, the gradient will shift positively along your segment set, this can be changed by using `offsetDirect` in the segment set (true is positive, false is negative). 
+
+All of the buxy work of shifting the gradient is taken care of when your effect updates. 
