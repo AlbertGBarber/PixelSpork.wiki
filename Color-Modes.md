@@ -20,7 +20,9 @@ The rainbow/custom gradient can be set to extend across the effect's segment set
 
 Color modes work best for segment sets with multiple segments because you have more options for 2D gradients. For segment sets with a single segment, you can really only use a linear or time-based gradient (radial and gradients along segment lines will look the same as time based or linear gradients). 
 
-The gradient direction/type is set in each effect, while the length of the gradient is set in each segment set. This was done to minimize the number of variables in each effect. The segment set length settings are:
+The gradient direction/type is set in each effect, while the length of the gradient is set in each segment set. This was done to minimize the number of variables in each effect. 
+
+### The segment set length settings are:
 
 * `gradLenVal` -- The gradient length for linear gradients. Defaults to the number of LEDs in the segment set.
 
@@ -30,15 +32,17 @@ The gradient direction/type is set in each effect, while the length of the gradi
 
 The defaults of each of these settings are set so that one whole rainbow fits across the segment set. You can reset to the defaults at anytime by calling: `yourSegmentSet.resetGradVals();`
 
-Gradients can have any positive length you wish, up to 65535. However, in PixelSpork and FastLED, a rainbow contains a maximum of 256 unique colors, so extending the gradient lengths past 255 will start to "stretch" rainbow out into areas where the color doesn't change. 
+Gradients can have any positive length you wish, up to 65535. For example, lets say your segment set is has 50 LEDs, but you set its `gradLenVal` to 100. This means that only half the rainbow gradient would show up on the set. You can change what portion this is using offsets, see shifting gradients over time below.
+
+> Note that in PixelSpork and FastLED, a rainbow contains a maximum of 256 unique colors, so extending the gradient lengths past 255 will start to "stretch" rainbow out into areas where the color doesn't change. I've also applied this max to custom gradient palettes, so a custom gradient will have 255 color "steps" no matter how many colors it has. This should be okay for palettes containing less than 12ish colors. I did this to make rainbow and custom gradients behave similarly for the same settings (esp when shifting gradients, see below). I have left comments in segDrawUtils.h -> getPixelColor() to set the max to segment set length setting, which gives you more flexibility.
 
 You can also change the rainbow's [HSV](https://github.com/FastLED/FastLED/wiki/FastLED-HSV-Colors) saturation and value via the `rainbowSatur` and `rainbowVal` in the segment set. Both are defaulted to 255 for a full strength rainbow. 
 
-For the time varying gradient:
+### For the time varying gradient:
 
 * `*offsetRate` and `offsetRateOrig` (default 30ms) -- `offsetRate` is the speed, in ms, at which the time-based gradient changes color. Note that offset rate is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect), by default it is bound to `offsetRateOrig`. Note that 256 steps will be used for the rainbow/gradient. 
 
-You can change all gradient settings in the segment set, for example, 
+### You can change all gradient settings in the segment set, for example: 
 
     yourSegmentSet.gradLineVal = 50; //Changes the gradLenVal (the gradient length for the linear gradient) to 50
     yourSegmentSet.offsetRateOrig = 60; //Changes the offsetRate for the time-based gradient to 60ms
@@ -83,12 +87,14 @@ Note that using custom gradients is more computationally heavy than using rainbo
 
 ## Shifting Gradients Over Time:
 
-To make your effects even more flashy, you can have your rainbow/custom gradient move over time (doesn't apply to the time-based modes: 4, 5, 9, 10). 
+Each segment set has a `gradOffset` variable (default value of 0). This sets a constant offset for rainbows and gradients. So, lets say your segment set is has 50 LEDs, but you set its `gradLenVal` to 100. By default, only the first half of the rainbow will be shown, 0 to 49, to shown the second half instead, we can changing the `gradOffset` to 50, shifting the starting point for the rainbow. 
+
+By itself, `gradOffset` is only marginally useful. However, by varying it with time, you can create a flashy moving rainbow/gradient. 
+
+> Note that this doesn't apply to the time-based modes: 4, 5, 9, 10. 
 
 Setting `runOffset` in your segment set to `true` will set your gradient to move at the segment set's 'offsetRate` (see notes in overview). By default, the gradient will shift positively along your segment set, this can be changed by using `offsetDirect` in the segment set (`true` is positive, `false` is negative). 
 
-mention grad offset.
-
-The gradient's are updated whenever an effect using a color mode (other than 0) is updated. This is great because you get cool shifting rainbows for very little extra code, but you can only shift gradients at the same rate as your effect updates. Most of the time that's fine, but occasionally you might want to speed up your gradients. This is especially common for rainbows, because they
+The gradient's are updated whenever an effect is updated (if it's using a color mode other than 0). This is great because you get cool shifting rainbows for very little extra code, but you can only shift gradients at the same rate as your effect updates. Most of the time that's fine, but occasionally you might want to speed up your gradients. 
 
 You have two 
