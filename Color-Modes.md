@@ -40,6 +40,8 @@ You can change these settings in the segment set, for example,
 
 The gradients can have any positive length you wish, up to 65535. However, in PixelSpork and FastLED, a rainbow contains a maximum of 256 unique colors, so extending the gradient lengths past 255 will start to "stretch" rainbow out into areas where the color doesn't change. 
 
+You can change the rainbow's [HSV](https://github.com/FastLED/FastLED/wiki/FastLED-HSV-Colors) saturation and value via the `rainbowSatur` and `rainbowVal` in the segment set. Both are defaulted to 255 for a full strength rainbow. 
+
 ## The Color Modes:
 
 There are 10 different color modes in total (5 unique modes doubled up for both rainbow and custom gradients). Each effect can use any color mode (if supported), although, as stated above, the length of each color mode gradient is tied to the effect's segment set. 
@@ -71,5 +73,9 @@ Some effects also have a `bgColorMode` setting. This is exactly the same as the 
 Each effect's wiki page will state if it supports colorModes. 
 
 ## Custom Gradients:
+
+You also have the option of using a palette to create a custom gradient. Like with the gradient lengths, the gradient palette, `gradPalette`, is part of the segment set. As with other effect palettes, `gradPalette` is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#2-object-pointers-within-effect-such-as-palettes-patterns-etc), by default, it is bound to `paletteTemp` within the segment set. 
+
+Gradient lengths (`gradLenVal`, `gradLineVal`, `gradSegVal`) apply just as they do for rainbow gradients, with gradient transitioning through the whole palette across the gradient length. 
 
 ## Shifting Gradients Over Time:
