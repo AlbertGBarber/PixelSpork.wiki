@@ -19,7 +19,10 @@
 
   * [Segment Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics)
   * [Ring Segments Example](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example)
-  * [Section Types](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Sections-Types)
+  * Segment Classes Info
+    * [Segment Set Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes)
+    * [Segment Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes)
+    * [Section Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes)
   * [Rainbows and Gradients (color modes)](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Rainbows-and-Gradients)
   * [Advanced Segment Usage (single, bri, DLED)](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage)
   * [Segment Vars & Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Vars-and-Functions)
