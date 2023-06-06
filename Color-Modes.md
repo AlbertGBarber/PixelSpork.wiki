@@ -85,13 +85,13 @@ Note that using custom gradients is more computationally heavy than using rainbo
 
 ## Gradient Limits:
 
-In PixelSpork and FastLED, a rainbow contains a maximum of 256 unique colors, so extending the gradient lengths past 255 will start to "stretch" rainbow out into areas where the color doesn't change. For example, setting `gradLenVal` to 510 (double 255) will stretch each rainbow color to occupy two pixels. 
+In PixelSpork and FastLED, a rainbow contains a maximum of 256 unique colors, so extending the gradient lengths past 255 will start to "stretch out" the rainbow into areas where colors don't change. For example, setting `gradLenVal` to 510 (double 255) will stretch each rainbow color to occupy two pixels. 
 
-For custom gradients, you can adjust the
+Custom gradients can have more than 256 unique colors depending on how many colors they have and how different the colors are. By default, custom gradients are given 256 gradient steps, just like rainbows. These are spread equally between all the colors in the palette, so each color will have  gradient of `256 / (number of colors in the palette)` steps. In my experience, 20+ gradient steps per color looks fine, so 256 should be enough for palettes with up to 13 colors (13 ~= 256/20). You can change the number of gradient steps by adjusting the segment set's `gradOffsetMax` (default 256) setting. **This only applies to custom gradients!** 
 
 ## Shifting Gradients Over Time:
 
-Each segment set has a `gradOffset` variable (default value of 0). This sets a constant offset for rainbows and gradients by changing what gradient step each pixel is on. For rainbows there are 255 gradient steps, while the number of steps for custom gradients is set by `gradOffsetMax` (see above). For example, to shift a gradient half-way along your segment set, you would set `gradOffset` to 127 (255/2) for rainbows or `gradOffsetMax/2` for custom gradients. This changes the first pixel to have a gradient step of 127, the next, 128, etc. The gradient steps cycle back to 0 once they hit the final step, which causes the gradient to wrap. 
+Each segment set has a `gradOffset` variable (default value of 0). This sets a constant offset for rainbows and gradients by changing what gradient step each pixel is on. For rainbows there are 256 gradient steps, while the number of steps for custom gradients is set by `gradOffsetMax` (default 256) (see gradient limits above). For example, to shift a gradient half-way along your segment set, you would set `gradOffset` to 128 (256/2) for rainbows or `gradOffsetMax/2` for custom gradients. This changes the first pixel to have a gradient step of 128, the next, 129, etc. The gradient steps cycle back to 0 once they hit the final step, which causes the gradient to wrap. 
 
 By itself, `gradOffset` is only marginally useful. However, by varying it with time, you can create a flashy moving rainbow/gradient. 
 
