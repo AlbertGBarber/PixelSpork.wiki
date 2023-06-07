@@ -42,7 +42,7 @@ The defaults of each of these settings are set so that one whole rainbow fits ac
 
 Gradients can have any positive length you wish, up to 65535. For example, lets say your segment set is has 50 LEDs, but you set its `gradLenVal` to 100. This means that only half the rainbow gradient would be shown. On the other hand, setting `gradLenVal` to 25 would make two rainbows. However, note that there are only a limited number of unique colors in any rainbow/gradient, increasing you gradient length past this limit will "stretch" out the gradient. See [Gradient Limits](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#gradient-limits) below for more info.
 
-For gradient lengths greater than the default lengths stated above, you can change the visible portion of the gradient using `gradOffset` (see [Shifting Gradients Over Time](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#shifting-gradients-over-time) below. 
+For gradient lengths greater than the default lengths stated above, you can change the visible portion of the gradient using `gradOffset` (see [Shifting Gradients Over Time](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#shifting-gradients-over-time) below). 
 
 You can also change the rainbow's [HSV](https://github.com/FastLED/FastLED/wiki/FastLED-HSV-Colors) saturation and value via the `rainbowSatur` and `rainbowVal` in the segment set. Both are defaulted to 255, producing a fully bright rainbow. 
 
