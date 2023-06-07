@@ -1,3 +1,23 @@
+## Segment Sets:
+
+Every effect is drawn on a specific [Segment Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics), which is always supplied as an argument in the effect constructors (usually as the first argument). The segment set provides the led configuration that tells the effect where to draw. Think of the segment set as a blank canvas, and the effect, the paint. You need both paint and a canvas to make a painting, and both contribute to how the end painting looks. 
+
+Note that effects will be labeled with either **Seg Line**, **Seg**, or nothing at all in the wiki right-sidebar. These let you know at a glance how if the effect is "2D" and how it will be drawn:
+
+* **No label** -- Means the effect is 1D only, operating on each pixel individually. In code, these effects will have a "PS" at the end of their name, ie [FireworksPS](https://github.com/AlbertGBarber/PixelSpork/wiki/Fireworks).
+
+* **Seg Line** -- Means that the effect is "2D" and will be drawn on whole segment lines, treating each line as an individual pixel or independent line (for effects like [Fire2012 (Seg Line)](https://github.com/AlbertGBarber/PixelSpork/wiki/Fire2012-(Seg-Line)). In code, effects using seg lines will have "SL" at the end of their name, ie [TwinkleSL](https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-(Seg-Line)).
+
+* **Seg** -- Like Seg Line, but treating each entire segment as a single pixel or independent line (for effects like [Rain (Seg)](https://github.com/AlbertGBarber/PixelSpork/wiki/Rain-(Seg)) or [Fire2012 (Seg)](https://github.com/AlbertGBarber/PixelSpork/wiki/Fire2012-(Seg))). In code, effects using segments will have "Seg" at the end, ie `RainSeg`.
+
+* **Multiple Labels** -- Means the effect can be configured to use Segs, Seg Lines, or be 1D, usually via a `segMode` setting, depending on the effect. In code, these effects will have multiple labels at the end, ie [RainbowCycleSLSeg](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle-(Seg-Line-or-Seg)).
+
+See [Segment Sets](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics) of info on segment lines, etc.
+
+Note that it's possible to have a Seg Line based effect draw on whole segments by creating "single" segments, as explained in [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage).
+
+For most effects, it's safe to change the segment set after the effect has been created, although in a few cases it may require calling one of the effect's functions (this is specified in the effect's wiki documentation). 
+
 ## Creating Effects:
 
 In PixelSpork, every effect is contained in it's own class. To create an instance of an effect, you call it's constructor.
@@ -46,12 +66,6 @@ Note that not all effect settings can be changed directly, some may require a fu
 This changes the length of the rainbows to 50. Functions are usually needed when multiple variables need to be changed at once, often behind the scenes. These functions and settings are specified on the effect's wiki page. 
 
 Finally, some settings are stored as pointers. This is a more advanced subject, which is best explained on the [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect) page.
-
-## Segment Sets:
-
-Every effect is drawn on a specific [Segment Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics), which is always supplied as an argument in the effect constructors (usually as the first argument). The segment set provides the led configuration that tells the effect where to draw. Think of the segment set as a blank canvas, and the effect, the paint. You need both paint and a canvas to make a painting, and both contribute to how the end painting looks. 
-
-For most effects, it's safe to change the segment set after the effect has been created, although in a few cases it may require calling one of the effect's functions (this is specified in the effect's wiki documentation). 
 
 ## Common Variables:
 
