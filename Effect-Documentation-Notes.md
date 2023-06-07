@@ -7,9 +7,9 @@ This is a general description of the effect, and will usually include any additi
 
 Note that effects will be labeled with either **Seg Line**, **Seg**, or nothing at all in the wiki right-sidebar. These let you know at a glance how if the effect is "2D" and how it will be drawn:
 
-* **No label** means the effect is 1D only, operating on each pixel individually. In code, these effects will have a "PS" at the end of their name, Ie `[FireworksPS](https://github.com/AlbertGBarber/PixelSpork/wiki/Fireworks)`.
+* **No label** means the effect is 1D only, operating on each pixel individually. In code, these effects will have a "PS" at the end of their name, Ie [FireworksPS](https://github.com/AlbertGBarber/PixelSpork/wiki/Fireworks).
 
-* **Seg Line** means that the effect is "2D" and will be drawn on whole segment lines, treating each line as an individual pixel. In code, effects using seg lines will have "SL" at the end of their name, ie `[TwinkleSL](https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-(Seg-Line))`.
+* **Seg Line** means that the effect is "2D" and will be drawn on whole segment lines, treating each line as an individual pixel. In code, effects using seg lines will have "SL" at the end of their name, ie [TwinkleSL](https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-(Seg-Line)).
 
 * **Seg** means that the effect uses each whole segment individually, either treating each segment as a single pixel, or treating each segment as an independent line (for effects like [Rain (Seg)](https://github.com/AlbertGBarber/PixelSpork/wiki/Rain-(Seg)) or [Fire2012 (Seg)](https://github.com/AlbertGBarber/PixelSpork/wiki/Fire2012-(Seg))). Sort of "2D". In code, effects using segments will have "Seg" at the end, ie `RainSeg`.
 
