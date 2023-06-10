@@ -16,65 +16,67 @@ For a full description and tutorial of segment sets, see [segment basics](https:
 
 * leds -- The CRGB for storing color data for each LED. This is a [FastLED](https://github.com/FastLED/FastLED/wiki/Basic-usage) thing. Should be the same array as used in `FastLED.addLeds<Pixel Type, Data Pin>(leds, num of leds)` in your code.
 
-* ledArrSize -- The length of the `Leds` array. Usually NUM_LEDS if you're copying an example.
+* `ledArrSize` -- The length of the `Leds` array. Usually NUM_LEDS if you're copying an example.
 
-* segArr -- Pointer to the array of segments pointers that make up the segment set. 
+* `segArr` -- Pointer to the array of segments pointers that make up the segment set. 
 
-* numSegs -- How many segments are in the segment set (should be the length of the segArr).
+* `numSegs` -- How many segments are in the segment set (should be the length of the segArr).
 
-### Class Functions:
+### Class Functions: 
+
+> Note, these functions deal with the nitty-gritty of managing segments. With the exception of the direction getting/setting functions, and maybe `setbrightness()`, using these functions should be uncommon. Instead you should try to use the segment drawing functions [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions) if possible.
+
+_`segNum` is a segment's position in the segment set array, while `secNum` is a section's position in a segment's array_
 
 #### Segment Direction Setting and Getting Functions:
 
-* `getSegDirection(uint16_t segNum)` -- returns a bool direction of the specified segment
+* `getSegDirection(uint16_t segNum)` -- Returns the direction of the specified segment (bool).
 
-* `setSegDirection(uint16_t segNum, bool direct)` -- sets the direction of the specified segment to the specified direction 
+* `setSegDirection(uint16_t segNum, bool direct)` -- Sets the direction of the specified segment.
 
-* `flipSegDirects()` -- Flips the direction of all the segments in the segment set, ie all segments with direct = true become false, and visa versa
+* `flipSegDirects(void)` -- Flips the direction of all the segments in the segment set, ie all segments with direct = true become false, and visa versa.
 
-* `setAllSegDirection(bool direct)` -- sets all the segments in the SegmentSet to the specified direction
+* `setAllSegDirection(bool direct)` -- Sets all the segments in the segment set to the specified direction.
 
-* `setSegDirectionEvery(uint8_t freq, bool direction, bool startAtFirst)` -- sets the direction of every freq segment, starting with the first segment according to startAtFirst
+* `setSegDirectionEvery(uint8_t freq, bool direction, bool startAtFirst)` -- Sets the direction of every `freq` segment, starting with the first segment `startAtFirst` is true, skipping it if not.
 
-* `flipSegDirectionEvery(uint8_t freq, bool startAtFirst)` -- flips the direction of every freq segment, starting with the first segment according to startAtFirst
+* `flipSegDirectionEvery(uint8_t freq, bool startAtFirst)` -- Flips the direction of every `freq` segment, starting with the first segment `startAtFirst` is true, skipping it if not.
 
-#### Functions for Getting and Setting Segment Vars
+#### Functions for Getting and Setting Segment Vars:
 
-* `setBrightness(uint8_t newBrightness)` -- 
+* `setBrightness(uint8_t newBrightness)` -- Changes the segment set brightness (see `brightness` in reference vars below).
 
-* `getTotalSegLength(uint16_t segNum)` -- returns the totalLength of the segment specified by the array index (segNum is the section's position in the segment array)
+* `resetGradVals(void)` -- Resets the [color mode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#the-segment-set-length-settings-are) gradient length variables to their defaults.
 
-* `getTotalNumSec(uint16_t segNum)` -- returns the total number of sections in the segment specified by the array index.
+* `getTotalSegLength(uint16_t segNum)` -- Returns the `totalLength` of the specified segment.
 
-* `getSectionPtr(uint16_t segNum)` -- returns the pointer to the segment's sections array specified by the array index.
+* `getTotalNumSec(uint16_t segNum)` -- Returns the total number of sections in the specified segment.
 
-* `setNumLines(void)` -- 
+* `setNumLines(void)` -- Re-calculates the number of lines in the segment set. You only need to call this if you change what segments or segment sections are in the segment set.
 			
-* `setNumLeds(void)` -- 
+* `setNumLeds(void)` -- Re-calculates the number of leds in the segment set (taking account of any "single" sections). You only need to call this if you change what segments or segment sections are in the segment set.
 
 #### Functions for Getting Pixel Locations: 
 
-* `getSecStartPixel(uint16_t segNum, uint8_t secNum)` -- returns the start pixel of the specified section in the specified segment. (ie 
-getSecStartPixel(0, 0) would return the start pixel of the first section in the first segment in the segments array)
+* `getSecLength(uint16_t segNum, uint8_t secNum)` -- Returns the length of the specified section in the specified segment. Will return 1 if the segment is "single". Works for both continuous and mixed sections.
 
-* `getSecLength(uint16_t segNum, uint8_t secNum)` -- returns the length of the specified section in the specified segment. Will return 1 if the segment is "single"
+* `getSecStartPixel(uint16_t segNum, uint8_t secNum)` -- Returns the start pixel of the specified section in the specified segment. (ie 
+`getSecStartPixel(0, 0)` would return the start pixel of the first section in the first segment in the segment set). **(ONLY works for segments with continuous type sections!).**
 
-* `getSecMixPixel(uint16_t segNum, uint8_t secNum, uint16_t pixelNum)` -- returns the specified pixel in a mixed section.
+* `getSecMixPixel(uint16_t segNum, uint8_t secNum, uint16_t pixelNum)` -- Returns the physical address of the specified pixel in a mixed section **(ONLY works for segments with mixed type sections!).**
 
+* `getSecArrPtr(uint16_t segNum)` -- Returns a pointer to the segment's `segmentSecCont` section, returns null if there isn't one. Return type is `segmentSecCont`.
+
+* `getSecMixArrPtr(uint16_t segNum)` -- Returns a pointer to the segment's `segmentSecMix` section, returns null if there isn't one. Return type is `segmentSecMix`.
 
 #### Functions for dealing with "single" Segments: (See [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage))
 
-* `getSegHasSingle(uint16_t segNum)` -- Returns true if the segment has any "single" sections
+* `getSegHasSingle(uint16_t segNum)` -- Returns true if the segment has any "single" sections.
 						
-* `getSecIsSingle(uint16_t segNum, uint8_t secNum)` -- Returns true if the passed in section is "single"
+* `getSecIsSingle(uint16_t segNum, uint8_t secNum)` -- Returns true if the specified section is "single".
 
-* `getSecTrueLength(uint16_t segNum, uint8_t secNum)` -- returns the real length of the section, ignoring if the segment is "single"
-
-								
-
-* `resetGradVals(void)` --
-
-
+* `getSecTrueLength(uint16_t segNum, uint8_t secNum)` -- Returns the real length of the section, ignoring if the segment is "single".
+							
 ## Other Settings:
 
 * `colorMode` (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) use for the effect.
