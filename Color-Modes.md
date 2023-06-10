@@ -55,7 +55,7 @@ You can also change the rainbow's [HSV](https://github.com/FastLED/FastLED/wiki/
     yourSegmentSet.gradLineVal = 50; //Changes the gradLenVal (the gradient length for the linear gradient) to 50
     yourSegmentSet.offsetRateOrig = 60; //Changes the offsetRate for the time-based gradient to 60ms
 
-For a full list of gradient settings, see [segment set notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes).
+For a full list of gradient settings, see [segment set notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#other-settings).
 
 ## The Color Modes:
 
