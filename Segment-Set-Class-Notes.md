@@ -24,48 +24,56 @@ For a full description and tutorial of segment sets, see [segment basics](https:
 
 ### Class Functions:
 
+#### Segment Direction Setting and Getting Functions:
+
+* `getSegDirection(uint16_t segNum)` -- returns a bool direction of the specified segment
+
+* `setSegDirection(uint16_t segNum, bool direct)` -- sets the direction of the specified segment to the specified direction 
+
+* `flipSegDirects()` -- Flips the direction of all the segments in the segment set, ie all segments with direct = true become false, and visa versa
+
+* `setAllSegDirection(bool direct)` -- sets all the segments in the SegmentSet to the specified direction
+
+* `setSegDirectionEvery(uint8_t freq, bool direction, bool startAtFirst)` -- sets the direction of every freq segment, starting with the first segment according to startAtFirst
+
+* `flipSegDirectionEvery(uint8_t freq, bool startAtFirst)` -- flips the direction of every freq segment, starting with the first segment according to startAtFirst
+
+#### Functions for Getting and Setting Segment Vars
+
+* `setBrightness(uint8_t newBrightness)` -- 
+
 * `getTotalSegLength(uint16_t segNum)` -- returns the totalLength of the segment specified by the array index (segNum is the section's position in the segment array)
 
 * `getTotalNumSec(uint16_t segNum)` -- returns the total number of sections in the segment specified by the array index.
 
 * `getSectionPtr(uint16_t segNum)` -- returns the pointer to the segment's sections array specified by the array index.
 
-* `getSecStartPixel(uint16_t segNum, uint8_t secNum)` -- returns the start pixel of the specified section in the specified segment. (ie 
-getSecStartPixel(0, 0) would return the start pixel of the first section in the first segment in the segments array)
-
-* `getSecMixPixel(uint16_t segNum, uint8_t secNum, uint16_t pixelNum)` -- returns the specified pixel in a mixed section.
-
-* `getSecLength(uint16_t segNum, uint8_t secNum)` -- returns the length of the specified section in the specified segment. Will return 1 if the segment is "single"
-
-* `getSecTrueLength(uint16_t segNum, uint8_t secNum)` -- returns the real length of the section, ignoring if the segment is "single"
-
-* `getSegDirection(uint16_t segNum)` -- returns a bool direction of the specified segment
-
-* `setAllSegDirection(bool direct)` -- sets all the segments in the SegmentSet to the specified direction
-
-* `setSegDirection(uint16_t segNum, bool direct)` -- sets the direction of the specified segment to the specified direction 
-
-* `flipSegDirects()` -- Flips the direction of all the segments in the segment set, ie all segments with direct = true become false, and visa versa
-						
-* `flipSegDirectionEvery(uint8_t freq, bool startAtFirst)` -- flips the direction of every freq segment, starting with the first segment according to startAtFirst
-
-* `setSegDirectionEvery(uint8_t freq, bool direction, bool startAtFirst)` -- sets the direction of every freq segment, starting with the first segment according to startAtFirst
-						
-* `getSegHasSingle(uint16_t segNum)` -- Returns true if the segment has any "single" sections
-						
-* `getSecIsSingle(uint16_t segNum, uint8_t secNum)` -- Returns true if the passed in section is "single"
-
-* `resetGradVals(void)` --
-
 * `setNumLines(void)` -- 
 			
 * `setNumLeds(void)` -- 
 
-* `setBrightness(uint8_t newBrightness)` -- 
+#### Functions for Getting Pixel Locations: 
 
-* `getSecArrPtr(uint16_t segNum)` -- 
+* `getSecStartPixel(uint16_t segNum, uint8_t secNum)` -- returns the start pixel of the specified section in the specified segment. (ie 
+getSecStartPixel(0, 0) would return the start pixel of the first section in the first segment in the segments array)
 
-* `getSecMixArrPtr(uint16_t segNum)` --
+* `getSecLength(uint16_t segNum, uint8_t secNum)` -- returns the length of the specified section in the specified segment. Will return 1 if the segment is "single"
+
+* `getSecMixPixel(uint16_t segNum, uint8_t secNum, uint16_t pixelNum)` -- returns the specified pixel in a mixed section.
+
+
+#### Functions for dealing with "single" Segments: (See [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage))
+
+* `getSegHasSingle(uint16_t segNum)` -- Returns true if the segment has any "single" sections
+						
+* `getSecIsSingle(uint16_t segNum, uint8_t secNum)` -- Returns true if the passed in section is "single"
+
+* `getSecTrueLength(uint16_t segNum, uint8_t secNum)` -- returns the real length of the section, ignoring if the segment is "single"
+
+								
+
+* `resetGradVals(void)` --
+
 
 ## Other Settings:
 
