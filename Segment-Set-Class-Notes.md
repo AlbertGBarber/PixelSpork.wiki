@@ -1,7 +1,5 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
-(see [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes))
-
 ## Description:
 
 This page contains the raw technical specs for segment sets for reference. 
@@ -52,6 +50,8 @@ _`segNum` is a segment's position in the segment set array, while `secNum` is a 
 
 * `getTotalNumSec(uint16_t segNum)` -- Returns the total number of sections in the specified segment.
 
+* `getSegPtr(uint16_t segNum)` -- Returns a pointer to the specified segment object. Return type is a Segment.
+
 * `setNumLines(void)` -- Re-calculates the number of lines in the segment set. You only need to call this if you change what segments or segment sections are in the segment set.
 			
 * `setNumLeds(void)` -- Re-calculates the number of leds in the segment set (taking account of any "single" sections). You only need to call this if you change what segments or segment sections are in the segment set.
@@ -69,7 +69,7 @@ _`segNum` is a segment's position in the segment set array, while `secNum` is a 
 
 * `getSecMixArrPtr(uint16_t segNum)` -- Returns a pointer to the segment's `segmentSecMix` section, returns null if there isn't one. Return type is `segmentSecMix`.
 
-#### Functions for dealing with "single" Segments: (See [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage))
+#### Functions for Handling "single" Segments: (See [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage))
 
 * `getSegHasSingle(uint16_t segNum)` -- Returns true if the segment has any "single" sections.
 						
@@ -79,15 +79,42 @@ _`segNum` is a segment's position in the segment set array, while `secNum` is a 
 							
 ## Other Settings:
 
-* `colorMode` (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) use for the effect.
-* `bgColorMode` (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) used for the background pixels.
-* `bgColorOrig` -- The default target of the effect's `bgColor` pointer variable. Will be set to the passed in `bgColor` from the constructor. See [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect) and [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more details.
-* `var` (default 255) -- desc
+#### [Color Mode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) Settings:
+
+* `runOffset` (default false) -- If `true`, then the `gradOffset` will be shifted over time at the `offsetRate`.
+
+* `offsetDirect` (default true) -- Sets the direction of any color mode gradients. `True` means the gradient starts at the beginnign of the segment set and moves towards the end, `false` is the opposite. 
+
+* `rainbowVal` (default 255) -- HSV _value_ for any color mode rainbows.
+
+* `rainbowSatur` (default 255) -- HSV _saturation_ for any color mode rainbows.
+
+* `offsetStep` (default 3) -- The number of steps `gradOffset` is increased by when it updates. Larger values make your gradient move faster.
+
+* `offsetRateOrig `(default 30) -- The default target of the segment set's `offsetRate` pointer variable.
+ 
+* `offsetRate` (default bound to `offsetRateOrig`) -- The speed in ms that gradient's move at (effects modes 4, 5, 9, 10 directly). Is a pointer. See [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect) for more details.
+
+* `gradOffset` (default 0) -- Offsets the starting step of any color mode gradients. Will change over time if `runOffset` is true. 
+
+* `gradOffsetMax` (default 256) -- The maximum value of `gradOffset` (+ 1), ie the number of gradient steps. **ONLY APPLIES** for custom gradients, rainbows are locked to 256 steps.
+
+* `gradLenVal` (defaults to `numLeds`) -- The gradient length for linear color mode gradients.
+
+* `gradSegVal` (Defaults to `numSegs`) -- The gradient length for radial color mode gradients. 
+	
+* `gradLineVal` (Defaults to `numLines`) -- The gradient length for linear segment line color mode gradients.
+
+* `gradPalette` (defaults to a green and purple palette) -- The palette used for custom color mode gradients. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
 
 ## Reference Vars:
 
-* `var` -- desc
+* `brightness` (default 255) -- Brightness of the segment set. Set using `setbrightness()`. Is set relative to the brightness the FastLED global brightness value (set by `FastLED.setBrightness()` ). At 255, the segment set's brightness is the same as the global brightness, at 127 it's half as bright, at 0, it's off. DO NOT use this in effects, it is meant as a set-up once type of control. Note that [effect faders](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set-Fader) will change this value during fades (but should reset to the original value once finished).
 
-## Flags:
+* `numLines` -- The length of the longest segment in the set. Set using `setNumLines()`.
 
-* `var` -- desc
+* `segNumMaxNumLines` -- The segment array index of the longest segment in the set. (ie the 0th segment in the array).
+
+* `numLeds` -- The total number of pixels in the segment set (treating "single" sections as one pixel). Set using `setNumLeds()`.
+
+* `offsetUpdateTime` -- The last time (in ms) the gradOffset value was automatically updated.
