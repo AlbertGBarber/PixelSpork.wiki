@@ -171,7 +171,7 @@ The only restriction are the `wipeLength` and `segMode`, which must be set using
 
 * `bgColorMode` (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) used for the background pixels.
 
-* `bgColor` (default 0) -- See intro notes under looping.
+* `bgColor` (default bound to bgColorOrig (blank) ) -- See intro notes under looping.
 
 * `bgColorOrig` (default blank color) -- The default target of the effect's `bgColor` pointer variable. See [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect) and [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more details.
 
