@@ -24,7 +24,7 @@ For a full description and tutorial of segment sets, see [segment basics](https:
 
 > Note, these functions deal with the nitty-gritty of managing segments. With the exception of the direction getting/setting functions, and maybe `setbrightness()`, using these functions should be uncommon. Instead you should try to use the segment drawing functions [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions) if possible.
 
-_`segNum` is a segment's position in the segment set array, while `secNum` is a section's position in a segment's array_
+_`segNum` is a segment's position in the segment set segment array, while `secNum` is a section's position in a segment's section array_
 
 #### Segment Direction Setting and Getting Functions:
 
@@ -58,24 +58,23 @@ _`segNum` is a segment's position in the segment set array, while `secNum` is a 
 
 #### Functions for Getting Pixel Locations: 
 
-* `getSecLength(uint16_t segNum, uint8_t secNum)` -- Returns the length of the specified section in the specified segment. Will return 1 if the segment is "single". Works for both continuous and mixed sections.
+* `getSecLength(uint16_t segNum, uint8_t secNum)` -- Returns the length of the specified section in the specified segment. Will return 1 if the section is "single". Works for both continuous and mixed sections. Return type is int16_t.
 
-* `getSecStartPixel(uint16_t segNum, uint8_t secNum)` -- Returns the start pixel of the specified section in the specified segment. (ie 
-`getSecStartPixel(0, 0)` would return the start pixel of the first section in the first segment in the segment set). **(ONLY works for segments with continuous type sections!).**
+* `getSecStartPixel(uint16_t segNum, uint8_t secNum)` -- Returns the physical address of the first pixel in the specified section in the specified segment. (ie `getSecStartPixel(0, 0)` would return the address of the first pixel of the first section in the first segment in the segment set). **(ONLY works for segments with continuous type sections!).**
 
-* `getSecMixPixel(uint16_t segNum, uint8_t secNum, uint16_t pixelNum)` -- Returns the physical address of the specified pixel in a mixed section **(ONLY works for segments with mixed type sections!).**
+* `getSecMixPixel(uint16_t segNum, uint8_t secNum, uint16_t pixelNum)` -- Returns the physical address of the specified pixel in a mixed section. **(ONLY works for segments with mixed type sections!).**
 
-* `getSecArrPtr(uint16_t segNum)` -- Returns a pointer to the segment's `segmentSecCont` section, returns null if there isn't one. Return type is `segmentSecCont`.
+* `getSecContArrPtr(uint16_t segNum)` -- Returns a pointer to the segment's `secContPtr` section array, returns null if there isn't one. Return type is `segmentSecCont`.
 
-* `getSecMixArrPtr(uint16_t segNum)` -- Returns a pointer to the segment's `segmentSecMix` section, returns null if there isn't one. Return type is `segmentSecMix`.
+* `getSecMixArrPtr(uint16_t segNum)` -- Returns a pointer to the segment's `secMixPtr` section array, returns null if there isn't one. Return type is `segmentSecMix`.
 
 #### Functions for Handling "single" Segments: (See [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage))
 
 * `getSegHasSingle(uint16_t segNum)` -- Returns true if the segment has any "single" sections.
 						
-* `getSecIsSingle(uint16_t segNum, uint8_t secNum)` -- Returns true if the specified section is "single".
+* `getSecIsSingle(uint16_t segNum, uint8_t secNum)` -- Returns true if the specified section is "single". 
 
-* `getSecTrueLength(uint16_t segNum, uint8_t secNum)` -- Returns the real length of the section, ignoring if the segment is "single".
+* `getSecTrueLength(uint16_t segNum, uint8_t secNum)` -- Returns the real length of the section, ignoring if the segment is "single". Return type is int16_t.
 							
 ## Other Settings:
 
