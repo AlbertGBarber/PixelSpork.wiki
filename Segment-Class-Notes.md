@@ -44,10 +44,10 @@ _`secNum` is a section's position in a segment's section array_
 
 ## Reference Vars:
 
-* _bool_ `hasSingle` -- Is true if the segment has any "single" sections.
+*  [bool]() `hasSingle` -- Is true if the segment has any "single" sections.
 
-* `uint16_t totalLength` --Returns the total length of all sections, treating "single" sections as length 1.
+* [uint16_t]() `totalLength` --Returns the total length of all sections, treating "single" sections as length 1.
 
-* `secContPtr` (type segmentSecCont) -- Pointer the segment's continupus type section array. If the segment has mixed sections this will be null.
+*  [segmentSecCont]() `secContPtr` -- Pointer the segment's continupus type section array. If the segment has mixed sections this will be null.
 
-* `secMixPtr` (type segmentSecMix) -- Pointer the segment's mixed type section array. If the segment has continuous sections this will be null.
+*  [segmentSecMix]() `secMixPtr` -- Pointer the segment's mixed type section array. If the segment has continuous sections this will be null.
