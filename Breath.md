@@ -104,12 +104,9 @@ Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki
 
 * uint8_t **[minBreath]()** (default 60, min 0) -- The minimum breath fade amount. Should be less than `maxBreath` (see constructors above). 60 was taken from the original code by ldirko.
 
-* uint8_t **[breathFreqOrig]()** -- The default target of the effect's `breathFreq` pointer variable.
-                      Will be set to the passed in `breathFreq` from the constructor.
-                      (see `breathFreq` notes above).
+* uint8_t **[breathFreqOrig]()** -- The default target of the effect's `breathFreq` pointer variable. Will be set to the passed in `breathFreq` from the constructor. (see `breathFreq` notes above).
 
-* uint8_t **[breathEndOffset]()** (default 5) -- The brightness threshold difference from `maxBreath` for changing breath colors,
-                                   shouldn't need to change this, see comments in update() function.
+* uint8_t **[breathEndOffset]()** (default 5) -- The brightness threshold difference from `maxBreath` for changing breath colors, shouldn't need to change this, see comments in update() function in the code.
 
 * uint8_t **[rainbowSat]()** (default 255) -- The saturation of the rainbow mode.
 
