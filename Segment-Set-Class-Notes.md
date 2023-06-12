@@ -104,7 +104,7 @@ _`segNum` is a segment's position in the segment set segment array, while `secNu
 	
 * uint16_t **[gradLineVal]()** (defaults to `numLines`) -- The gradient length for linear segment line color mode gradients.
 
-* palette **[gradPalette]()** (defaults to a green and purple palette) -- The palette used for custom color mode gradients. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
+* palettePS **[gradPalette]()** (defaults to a green and purple palette) -- The palette used for custom color mode gradients. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
 
 ## Reference Vars:
 
