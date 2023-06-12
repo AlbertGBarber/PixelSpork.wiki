@@ -32,7 +32,7 @@ Note that you can change variables freely while the effect is running.
 
 Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes).
 
-#### `randModes`:
+#### `randModes` (uint8_t):
 * 0: Colors will be chosen in order from the pattern (not random)
 * 1: Colors will be chosen completely at random
 * 2: Colors will be chosen randomly from the palette (not allowing repeats)
