@@ -1,6 +1,6 @@
 ## Segment Sets and Effects:
 
-Every effect is drawn on a specific [Segment Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics), which is always supplied as an argument in the effect constructors (usually as the first argument). The segment set provides the led configuration that tells the effect where to draw. Think of the segment set as a blank canvas, and the effect, the paint. You need both paint and a canvas to make a painting, and both contribute to how the end painting looks. 
+Before jumping to creating effects, it's important to understand that every effect is drawn on a specific [Segment Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics), which is always supplied as an argument in the effect constructors (usually as the first argument). The segment set provides the led configuration that tells the effect where to draw. Think of the segment set as a blank canvas, and the effect, the paint. You need both paint and a canvas to make a painting, and both contribute to how the end painting looks. 
 
 Note that effects will be labeled with either **Seg Line**, **Seg**, or nothing at all in the wiki right-sidebar. These let you know at a glance how if the effect is "2D" and how it will be drawn:
 
