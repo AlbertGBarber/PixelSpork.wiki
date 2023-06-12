@@ -70,3 +70,7 @@ Finally, some settings are stored as pointers. This is a more advanced subject, 
 ## Common Variables:
 
 While each effect's wiki page specifies all it's settings, there are some variables that are common to most effects. Rather than explain them on every wiki page, i have grouped them together [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions).
+
+## "Fast" Effects:
+
+There are a number of effects that have "fast" included in their name. These effects will always be paired with a non-fast version. ie, [Gradient Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Gradient-Cycle-(Seg-Line)) and [Gradient Cycle Fast](https://github.com/AlbertGBarber/PixelSpork/wiki/Gradient-Cycle-Fast-(Seg-Line)). The "fast" version of the effect is designed to run faster and/or use less memory that the non-fast version, but has more restraints or fewer options than the non-fast version. Major differences should be called out on the effect's wiki page.
