@@ -12,9 +12,9 @@ For a full description and tutorial of segment sets, see [segment basics](https:
 ```
 ## Constructor Inputs:
 
-* [CRGB]() `leds` -- The CRGB for storing color data for each LED. This is a [FastLED](https://github.com/FastLED/FastLED/wiki/Basic-usage) thing. Should be the same array as used in `FastLED.addLeds<Pixel Type, Data Pin>(leds, num of leds)` in your code.
+* CRGB **[leds]()** -- The CRGB for storing color data for each LED. This is a [FastLED](https://github.com/FastLED/FastLED/wiki/Basic-usage) thing. Should be the same array as used in `FastLED.addLeds<Pixel Type, Data Pin>(leds, num of leds)` in your code.
 
-* [uint16_t]() `ledArrSize` -- The length of the `Leds` array. Usually NUM_LEDS if you're copying an example.
+* uint16_t **[ledArrSize]()** -- The length of the `Leds` array. Usually NUM_LEDS if you're copying an example.
 
 * [Segment]() `segArr` -- Pointer to the array of segments pointers that make up the segment set. 
 
@@ -30,7 +30,7 @@ _`segNum` is a segment's position in the segment set segment array, while `secNu
 
 * [bool]() `getSegDirection(uint16_t segNum)` -- Returns the direction of the specified segment (bool).
 
-* [void]() `setSegDirection(uint16_t segNum, bool direct)` -- Sets the direction of the specified segment.
+* void [setSegDirection(uint16_t segNum, bool direct)]() -- Sets the direction of the specified segment.
 
 * [void]() `flipSegDirects(void)` -- Flips the direction of all the segments in the segment set, ie all segments with direct = true become false, and visa versa.
 
