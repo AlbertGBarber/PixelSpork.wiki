@@ -16,7 +16,7 @@ In the example above, we were using this constructor from [Rainbow Cycle](https:
 
 You can match up the arguments with those in the example above, so our `rainbowCycle` will be drawn on `mainSegments`, the rainbows will be `length` 30, move in the "true" (positive) direction (`direct`), with an update `rate` of 80ms.
 
-Each effect has it's own dedicated wiki page that explains in detail what the effect does, its constructors, settings, etc. It also includes pre-filled constructor examples to help get you started. 
+Each effect has it's own dedicated wiki page that explains in detail what the effect does, its constructors, settings, etc. They also include pre-filled constructor examples to help get you started. 
 
 Note that there is an alternative way to create effects involving pointers, which is handy when managing multiple or temporary effects. This method is best explained in the [Effects Advanced](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced).
 
