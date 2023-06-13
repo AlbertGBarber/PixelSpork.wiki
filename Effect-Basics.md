@@ -2,7 +2,7 @@
 
 In PixelSpork, every effect is contained in it's own class. To create an instance of an effect, you call it's constructor.
 
-For example, to create an instance of the `RainbowCyclePS` effect you would write:
+For example, to create an instance of the [Rainbow Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle) effect you would write:
 
       RainbowCyclePS rainbowCycle(mainSegments, 30, true, 80); 
 
