@@ -65,19 +65,19 @@ For example, the [Rainbow Cycle](https://github.com/AlbertGBarber/PixelSpork/wik
 Using the `rainbowCycle` instance from the **Example Calls** above, you could add `rainbowCycle.setLength(30);` to your Arduino setup() or loop() to reverse the rainbow's length to 30 from 255.
 
 ## Other Settings:
-This section lists any other effect variables that are not included in the constructors. They will have a default value listed, along with a short description of what their purpose. Usually these are lower priority variables, that you may only need to change in specific circumstances. 
+This section lists any other effect variables that are not included in the constructors. They will have a default value listed, along with a short description of what their purpose. Usually these are lower priority variables, that you may only need to change in specific circumstances. These variables can usually be changed freely while the effect is running unless otherwise noted. 
+
+## Reference Vars (read-only):
+This section lists public **read-only** variables that may be useful for monitoring the effect.
+
+**<u>DO NOT</u> change these variables directly. Doing so may cause your program to crash.** 
+
+If a variable is adjustable, it will have an accompanying function to change it. 
 
 ## Flags (read-only):
 This section lists public variables that are set by the effect after certain actions have been done. These are more common for Effect Utils. For example, an `EffectFaderPS` will set its `done` to true once it has finished a fade.
 
 These **should not** be set manually unless you know what you're doing. 
-
-## Reference Vars (read-only):
-This section lists public **read-only** variables that may be useful for monitoring the effect.
-
-**<u>DO NOT</u> change these variables directly.** 
-
-If a variable is adjustable, it will have an accompanying function to change it. 
 
 ## Final Note:
 
