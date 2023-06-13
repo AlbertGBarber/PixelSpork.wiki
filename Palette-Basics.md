@@ -10,7 +10,7 @@ For example, to define a palette using red, green, and blue for colors you would
 ```
 The first line above defines an array of CRGB colors, storing red, green, blue. The second line creates our palette, named `rgbPalette`, using the CRGB array and the array's length, 3. 
 
-The palette's length is stored in its `length` variable, ie `rgbPalette.length` is 3.
+The palette's length is stored in its `length` (uint8_t) variable, ie `rgbPalette.length` is 3.
 
 > Note that we use the built-in macro, `SIZE()`, to determine the array's length. This makes our code easier to adjust in the future. For example, if we were using "3", for the palette length input, we would have to change it if we ever added or removed colors from our palette. To make things worse, this would not be caught by the compiler, so if you forgot to change it, you could easily try to read off the end of the palette. 
 
