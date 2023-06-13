@@ -26,7 +26,7 @@ For example:
 ```
 Creates a continuous section named `mySec` starting at LED 0, and running for 20 LEDS, ending at LED 19. The bool for the "single" section setting optional, and will default to false if omitted.
 
-Because sections are stored in programming memory, accessing their variables is more involved than with other structs. I recommend using the pre-built [segment](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Class-Notes#functions-for-getting-pixel-locations) or [segment set](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#functions-for-getting-pixel-locations) functions for data access. 
+Because sections are stored in programming memory, accessing their variables is more involved than with other structs. I recommend using the pre-built [segment drawing](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions), [segment](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Class-Notes#functions-for-getting-pixel-locations), or [segment set](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#functions-for-getting-pixel-locations) functions for data access. 
 
 Continuous section lengths can be negative to cover cases where a length of LEDs is physically facing the wrong way from the rest of the segment (yes, I've run into this! Check out my [infinity dodecahedron](https://github.com/AlbertGBarber/Infinity-Dodecahedron)). To create a "reversed" section, set the start pixel to the end of the section, and use a negative length value. IE a section starting at LED 19, with a length of -20 would end at LED 0. 
 
@@ -47,7 +47,7 @@ Creates a mixed section, `mySec`, of `length` 3, containing LEDs 0, 2, and 1 in 
 
 For this section, the first LED is 0, the next is 2, and 1 is last.
 
-Because sections are stored in programming memory, accessing their variables is more involved than with other structs. I recommend using the pre-built [segment](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Class-Notes#functions-for-getting-pixel-locations) or [segment set](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#functions-for-getting-pixel-locations) functions for data access. 
+Because sections are stored in programming memory, accessing their variables is more involved than with other structs. I recommend using the pre-built [segment drawing](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions), [segment](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Class-Notes#functions-for-getting-pixel-locations), or [segment set](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#functions-for-getting-pixel-locations) functions for data access. 
 
 
 
