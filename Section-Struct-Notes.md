@@ -8,6 +8,8 @@ For a full description and tutorial of sections, see [segment basics](https://gi
 
 There are two types of section: continuous (`segmentSecCont`), and mixed (`segmentSecCont`). A segment can only use one type of section. Both section types store pixel locations, but in slightly different ways, allowing you to optimize your segments for speed, memory usage, and readability. 
 
+The maximum number of pixels (`length`) in either section is 32,767. 
+
 Note that sections are stored in program memory, and so cannot be changed once a program is running.
 
 ## Continuous Sections:
