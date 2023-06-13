@@ -47,6 +47,8 @@ Note that because effects point to a pattern, changing the original pattern will
 
 * The pattern get and set functions (in [paletteUtilsPS](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions)) prevent you from reading off the end of a pattern by wrapping. For example if we try to get the color index from a pattern with two indexes by calling `paletteUtilsPS::getPatternVal(yourPattern, 2)`, we will get the first (0th index) color index instead. The "2" index is wrapped back round to 0 via `inputIndex % patternLength`. This helps prevent program crashes, and makes working with patterns a little more flexible. 
 
+* 255 is often used to indicate a blank space in a pattern so the 255th palette color may be ignored (why would you even have a palette with 255 colors!?).
+
 * The index array is tied to the palette using a pointer, `patternArr`, whose address is set to the index array's when the pattern is created. This means that any changes to the original index array will be reflected in the pattern (the pattern's index array and the original index array being one and the same).
 
 * Because a patterns's `length` is defined manually, a trick you can do is set the length to a smaller value than the actual index array. The pattern will act as a smaller pattern, but you can increase its `length` at any time and "reveal" more colors. However, most effects don't expect the pattern length to change, so it may cause bugs. 
