@@ -48,38 +48,28 @@ There are a various of options for configuring how the wipe loops, allowing you 
 The loop options give you a lot of flexibility in creating different effects, I encourage you to play with them! If you can't setup exactly what you want, you can always create multiple `ColorWipes`, and invoke them manually, swapping/resetting them out as they are `done`.
 
 The Loop Options: 
-* `looped` -- Sets if the wipes loop or not. Looping wipes automatically restart every time a wipe is finished.
-              The other variables are only relevant if the wipe is looping, because they modify subsequent loops.
-* `bgLoopFreq` (min 2) -- Sets how often a `bgWipe` is done. ie 2 will be every other loop, 3, every 3 loops, etc.
-                          The minimum is 2, because wiping the background every loop (1) isn't useful.
-                          Note that if `bgLoop` is false, no background wipes will be done!
-                          I suggest starting with this at 2.
-* `bgLoop` -- If true, then the background color (default 0) will be used as the color wipe every `bgLoopFreq` loop.
-              Ie, we wipe a color and then wipe off, looping.
-* `loopFreq` (min 1) -- Sets on what loops shiftPatLoop, altWipeDirLoop, and altSegDirLoop trigger.
-                        ie 1 will trigger them every loop, 2 every other loop, etc.
-                        This allows you to build some really neat effects just by changing the freq.
-                        I suggest starting with this at 1.
-* `shiftPatLoop` -- If true, the pattern will be shifted forward by 1 with every <<loopFreq>> loop, 
-                    changing the colors of each segment / line with each wipe
-                    (this is done with an offset, it does not change the existing pattern).
-* `altWipeDirLoop` -- If true, then the wipe direction will be flipped every <<loopFreq>> loop
-                      (note that this modifies the original startingDirect value).
-* `bgAltLoop` -- Only used if altWipeDirLoop is true. 
+* bool **[looped]()** -- Sets if the wipes loop or not. Looping wipes automatically restart every time a wipe is finished. The other variables are only relevant if the wipe is looping, because they modify subsequent loops.
+
+* uint8_t **[bgLoopFreq]()** (min 2) -- Sets how often a `bgWipe` is done. ie 2 will be every other loop, 3, every 3 loops, etc. The minimum is 2, because wiping the background every loop (1) isn't useful. Note that if `bgLoop` is false, no background wipes will be done! I suggest starting with this at 2.
+
+* bool **[bgLoop]()** -- If true, then the background color (default 0) will be used as the color wipe every `bgLoopFreq` loop. Ie, we wipe a color and then wipe off, looping.
+
+* uint8_t **[loopFreq]()** (min 1) -- Sets on what loops shiftPatLoop, altWipeDirLoop, and altSegDirLoop trigger. ie 1 will trigger them every loop, 2 every other loop, etc. This allows you to build some really neat effects just by changing the freq. I suggest starting with this at 1.
+
+* bool **[shiftPatLoop]()** -- If true, the pattern will be shifted forward by 1 with every `loopFreq` loop, changing the colors of each segment / line with each wipe (this is done with an offset, it does not change the existing pattern).
+
+* bool **[altWipeDirLoop]()** -- If true, then the wipe direction will be flipped every `loopFreq` loop (note that this modifies the original `startingDirect` value).
+
+* bool **[bgAltLoop]()** -- Only used if `altWipeDirLoop` is true. 
 
            If true, the the wipe direction will only swap on colored wipes, not on background ones.
            Ie colored wipe->background wipe->(wipe direction flips)->colored wipe->background wipe->(flip)->etc.
            If false, then the wipe direction will flip every loop.
            Ie colored wipe->(wipe direction flips)->background wipe->(wipe direction flips)->colored wipe->etc.
-* `altSegDirLoop` -- If true, then the segment set direction will be flipped every `loopFreq` loop.
-                     This is different than flipping the wipe direction, since it makes the first wipe
-                     start at the opposite end of the segment set, rather than having the wipe just move in the opposite direction.  
-* `altSegModeLoop` -- If true, will switch `segMode` setting the effect from wiping segment lines to whole segments, or visa versa.
-                      When swapping, the `wipeLength` will be set to `segWipeLen` or `lineWipeLen` depending on the `segMode`.
-                      see `setWipeLength()` for info on how these are set. 
-                      Note that `altSegModeLoop` triggers every loop. 
-                      For me, this seemed like the best option rather than tying it to a freq. 
-                      It seemed weird to want to switch segModes for multiple loops, you might as well just create two different `ColorWipes`.   
+
+* bool **[altSegDirLoop]()** -- If true, then the segment set direction will be flipped every `loopFreq` loop. This is different than flipping the wipe direction, since it makes the first wipe start at the opposite end of the segment set, rather than having the wipe just move in the opposite direction. 
+ 
+* bool **[altSegModeLoop]()** -- If true, will switch `segMode` setting the effect from wiping segment lines to whole segments, or visa versa. When swapping, the `wipeLength` will be set to `segWipeLen` or `lineWipeLen` depending on the `segMode`. See `setWipeLength()` for info on how these are set. Note that `altSegModeLoop` triggers every loop. For me, this seemed like the best option rather than tying it to a freq. It seemed weird to want to switch segModes for multiple loops, you might as well just create two different `ColorWipes`.   
                     
 The `bgColor` is a pointer, so you can bind it to an external color variable.
 By default it is bound to `bgColorOrig`, which is set to 0 (blank color). See [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect) and [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more details.
@@ -129,70 +119,72 @@ The only restriction are the `wipeLength` and `segMode`, which must be set using
 ```
 ## Constructor Inputs:
 
-* `palette` (optional, see constructors) -- The set of colors the effect will use. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
+* palettePS **[palette]()** (optional, see constructors) -- The set of colors the effect will use. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
 
-* `pattern` (optional, see constructors) -- The color pattern the effect will use. See [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
+* patternPS **[pattern]()** (optional, see constructors) -- The color pattern the effect will use. See [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
 
-* `color` (optional, see constructors) -- A single color for all the wipes.
+* CRGB **[color]()** (optional, see constructors) -- A single color for all the wipes.
 
-* `wipeLength` -- Set how long each wipe is. The effect will always do enough wipes to fill the segment set
+* uint16_t **[wipeLength]()** -- Set how long each wipe is. The effect will always do enough wipes to fill the segment set
                   (passing 0 in as the wipe length automatically sets the wipe length to the number of lines in the segment set).
 
-* `style` -- How the colors are displayed for the wipe(s) (see notes in intro above).
+* uint8_t **[style]()** -- How the colors are displayed for the wipe(s) (see notes in intro above).
 
-* `simult` -- If true, then all wipes will happen at the same time, otherwise they will happen one after another.
+* bool **[simult]()** -- If true, then all wipes will happen at the same time, otherwise they will happen one after another.
 
-* `alternate` -- If true, wipes will alternate directions (ie if one wipe is going forward, the next will reverse).
+* boo **[alternate]()** -- If true, wipes will alternate directions (ie if one wipe is going forward, the next will reverse).
 
-* `wipeDirect` -- The direction of the first wipe, true is forward.
+* bool **[wipeDirect]()** -- The direction of the first wipe, true is forward.
 
-* `segMode` -- If true, the wipes will use whole segments, otherwise they'll use segment lines.
+* bool **[segMode]()** -- If true, the wipes will use whole segments, otherwise they'll use segment lines.
 
-* `rate` -- Update rate (ms). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
+* uint16_t **[rate]()** -- Update rate (ms). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
 
 ## Class Functions:
-* `reset()` -- Resets the effect vars, restarting the wipes.
+* void **[reset()]()** -- Resets the effect vars, restarting the wipes.
 
-* `setPaletteAsPattern()` -- Sets the effect pattern to match the current effect palette. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. 
+* void **[setPaletteAsPattern()]()** -- Sets the effect pattern to match the current effect palette. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. 
 
-* `setWipeLength(uint16_t newWipeLength)` -- Sets the wipe length, does NOT restart the effect.
+* void **[setWipeLength( uint16_t newWipeLength )]()** -- Sets the wipe length, does NOT restart the effect.
 
-* `setSegMode(bool newSegMode)` -- Changes the segMode and changes the wipeLength to either segWipeLen or lineWipeLen (recalculating numWipes) (see segMode notes above).
+* void **[setSegMode( bool newSegMode )]()** -- Changes the segMode and changes the wipeLength to either segWipeLen or lineWipeLen (recalculating numWipes) (see segMode notes above).
 
-* `resetLoop()` -- Resets the current loop, will switch to the next loop, only relevant when looping (you shouldn't need to call this).
+* void **[resetLoop()]()** -- Resets the current loop, will switch to the next loop, only relevant when looping (you shouldn't need to call this).
 
-* `setUpLoop(bool nLooped, uint8_t nBgLoopFreq, bool nBgLoop, uint8_t nLoopFreq, bool nShiftPatLoop, bool nAltWipeDirLoop, bool nBgAltLoop, bool nAltSegDirLoop, bool nAltSegModeLoop)` -- A quick way of setting all the loop variables (see intro for notes on loops).
+* void **[setUpLoop( bool nLooped, uint8_t nBgLoopFreq, bool nBgLoop, uint8_t nLoopFreq, bool nShiftPatLoop, bool nAltWipeDirLoop, bool nBgAltLoop, bool nAltSegDirLoop, bool nAltSegModeLoop )]()** -- A quick way of setting all the loop variables (see intro for notes on loops).
 
-* `update()` -- Updates the effect.
+* void **[update()]()** -- Updates the effect.
 
 ## Other Settings:
 
-* `colorMode` (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) use for the effect.
+* uint8_t **[colorMode]()** (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) use for the effect.
 
-* `bgColorMode` (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) used for the background pixels.
+* uint8_t **[bgColorMode]()** (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) used for the background pixels.
 
-* `bgColor` (default bound to `bgColorOrig` (blank) ) -- See intro notes under looping.
+* CRGB **[bgColor]()** (default bound to `bgColorOrig` (blank) ) -- See intro notes under looping.
 
-* `bgColorOrig` (default blank color) -- The default target of the effect's `bgColor` pointer variable. See [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect) and [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more details.
+* CRGB **[bgColorOrig]()** (default blank color) -- The default target of the effect's `bgColor` pointer variable. See [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect) and [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more details.
 
-* `segDirect` (default true) -- The direction of the segments for the wipe, ie if false, the first line will be treated as the last line, etc.
+* bool **[segDirect]()** (default true) -- The direction of the segments for the wipe, ie if false, the first line will be treated as the last line, etc.
 
-* `lineWipeLen` (default 0) -- The length for line wipes (`segMode` false), (see `segMode` Notes above).
+* int16_t **[segRateAdj]()** (default 0) -- The adjustment rate for `segMode` (see `segMode` Notes above )
 
-* `segWipeLen` (default 0) -- The length for seg wipes (`segMode` true), (see `segMode` Notes above).
+* uint16_t **[lineWipeLen]()** (default 0) -- The length for line wipes (`segMode` false), (see `segMode` Notes above).
+
+* uint16_t **[segWipeLen]()** (default 0) -- The length for seg wipes (`segMode` true), (see `segMode` Notes above).
 
 For looping vars, see looping notes above.
 
 ## Reference Vars:
 
-* `loopCount` -- How many full wipe cycles we've done, useful for tracking wipes when looping.
+* uint16_t **[loopCount]()** -- How many full wipe cycles we've done, useful for tracking wipes when looping.
 
-* `wipeLength` -- The length of each wipe (set using `setWipeLength()`).
+* uint16_t **[wipeLength]()** -- The length of each wipe (set using `setWipeLength()`).
 
-* `segMode` -- (see segMode notes above) (set using `setSegMode()`).
+* bool **[segMode]()** -- (see segMode notes above) (set using `setSegMode()`).
 
-* `patOffset` -- The current offset of the pattern. Used to shift the pattern colors. Only used when looping.
+* uint16_t **[patOffset]()** -- The current offset of the pattern. Used to shift the pattern colors. Only used when looping.
 
 ## Flags:
 
-* `done` -- Set true when the wipe cycle is finished. Not set if we're looping.
+* bool **[done]()** -- Set true when the wipe cycle is finished. Not set if we're looping.
