@@ -10,7 +10,7 @@ The first part of this statement, `RainbowCyclePS`, is the effect name, while th
 
 You can have as many instances of an effect as you like (as long as you have enough memory). They would all be unique from one another, having their own settings, and being updated and drawn independently. For example, you could have two `RainbowCyclePS` effects, called `rainbow1` and `rainbow2`, that draw on different segment sets. Both effects operate independently, having no attachment to one another.
 
-In the example above, we were using this constructor from `RainbowCyclePS`:
+In the example above, we were using this constructor from [Rainbow Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle):
 
      RainbowCyclePS(SegmentSet &SegSet, uint16_t Length, bool Direct, uint16_t Rate);
 
