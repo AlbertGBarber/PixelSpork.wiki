@@ -13,7 +13,7 @@ For example, lets assume we have a simple palette consisting of red, green, and 
 
 The first line above defines an array of uint8_t palette indexes. Each of the indexes corresponds to a color in the palette's color array (see [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics/) for more info). In this example, using the palette colors, we have set the pattern to be red, blue, green by swapping the second and last index of the palette. 
 
-The second line in the example, creates our pattern, named `rgbPattern`, using the index array and the array's length, 3. The pattern's length is stored in its `length` variable, ie `rgbPattern.length` (uint8_t) is 3. 
+The second line in the example, creates our pattern, named `rgbPattern`, using the index array and the array's length, 3. The pattern's length is stored in its `length` (uint8_t) variable, ie `rgbPattern.length` is 3. 
 
 > Note that we use the built-in macro, `SIZE()`, to determine the array's length. This makes our code easier to adjust in the future. For example, if we were using "3", for the pattern length input, we would have to change it if we ever added or removed colors from our pattern. To make things worse, this would not be caught by the compiler, so if you forgot to change it, you could easily try to read off the end of the pattern. 
 
