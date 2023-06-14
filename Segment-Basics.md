@@ -7,7 +7,7 @@ Before writing this library, I looked into ways of virtually organizing my LEDs.
 Segments are my solution to virtually positioning LEDs. Instead of trying to "squeeze" you shape into a matrix, you define your shape by grouping sets of LEDs together, translating it directly from the physical to the virtual. For example, lets say you have a set of [nested led rings](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example), which you want to organize into a 2D disc, as shown below:
 
 <p align="center">
-   <img align="center" width="20%" src = "https://github.com/AlbertGBarber/PixelSpork/assets/12955564/e4b9d22e-aa48-4bee-a279-d807a8953f59">
+   <img align="center" width="20%" src = "https://github.com/AlbertGBarber/PixelSpork/assets/12955564/e4b9d22e-aa48-4bee-a279-d807a8953f59" alt="Set of Neopixel Rings">
 </p>
 
 Segments are mainly aimed at describing 2D shapes, but they work perfectly fine for simple lines as well.
