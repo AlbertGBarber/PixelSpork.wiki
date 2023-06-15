@@ -12,10 +12,13 @@ Segments are my solution to virtually arrange LEDs. Instead of trying to "squeez
 
 To create the disc shape, you would define a segment for each ring, and include all the ring's LEDs in that segment. You would then group the segments together using a Segment Set (more on that later), creating the disc. To me, this is intuitive because you are describing the shape as you see it. Hopefully it makes sense to you as well! For more help, I have a full example for the disc (with code) [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example). 
 
+While Segments are aimed at describing 2D shapes, they also work perfectly well for describing 1D shapes (ie a line of pixels). With the rings above, if I wanted to chain all the rings together into one line, I'd just use a single segment containing all the LEDs. 
+
 When the disc is used in effects, its 2D aspects are worked out on the fly -- the code determines how the rings "squeeze" into a 2D matrix. Not only does this mean that you don't have to do any of the squeezing, but you can also manipulate segments at run time -- swap them around, change their directions, brightness and more. Using segments also makes it easier to define more complex shapes, such as splitting the disc into two halves, each being their own segment.
 
-All of this does come at a cost however, while segments should take up less memory than a traditional matrix (except for small number of LEDs), they require more CPU performance because more work is being done at run time. In practice, this maybe limits you to around 1000 LEDs (when using a 32bit MC) before you start to see slow-downs. I believe this is acceptable, especially because micro-controllers are getting faster every year. 
-
-Finally, while segments are mainly aimed at describing 2D shapes, but they work perfectly fine for simple lines as well.
+All of this does come at a cost however, while segments should take up less memory than a traditional matrix (except for small numbers of LEDs), they require more CPU performance because more work is being done at run time. In general, the more complex your segments are, the larger the performance hit will be. In practice, when testing on an ESP8266 with a simple segment set, you can easily get above 1000 LEDs on a single pin before you start to see slow-downs (with a good chunk of the slow-down probably coming just from writing to the LEDs, but I need to do some proper testing.....). Overall, I believe this is acceptable, especially because micro-controllers are getting faster every year. 
 
 In the next sections, I'll describe each component of segment sets. 
+
+The Building Blocks of Segment Sets:
+
