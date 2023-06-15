@@ -4,7 +4,7 @@ Segments Sets are basically the reason for this library's existence. Many years 
 
 Before writing this library, I looked into ways of virtually organizing my LEDs. The most obvious solution was to use an array or 2D matrix to arrange the LEDs. This is fine, but defining the array is tedious because you have to list all the LEDs, and it takes up quite a bit of memory, with the problem only getting worse the more LEDs you have. Likewise, for 2D effects, I found matrices unintuitive. Sure, they work great if your LEDs are already arranged in an 8x8 or 16x16 matrix, but what if they're setup in rings, or as part of a complex shape like a [dodecahedron](https://www.instructables.com/Desktop-Sized-Infinity-Dodecahedron/). In these cases you have to "squeeze" the shape into a square matrix, usually by defining a bunch of virtual "dummy" LEDs to fill in gaps. For me, this wasn't a very satisfying solution. 
 
-Segments Sets are my solution to virtually arrange LEDs. Instead of trying to "squeeze" your shape into a matrix, you define your shape by grouping sets of LEDs together, translating it directly from the physical to the virtual. For example, lets say you have a set of nested led rings, which you want to organize into a 2D disc, as shown below:
+Segments Sets are my solution to virtually arrange LEDs. Instead of trying to "squeeze" your shape into a matrix, you define your shape by grouping sets of LEDs together, translating it directly from the physical to the virtual. For example, lets say you have a set of nested led rings, which you want to organize into a radial 2D disc, as shown below:
 
 <p align="center">
    <img align="left" width="25%" src = "https://github.com/AlbertGBarber/PixelSpork/assets/12955564/e4b9d22e-aa48-4bee-a279-d807a8953f59" alt="Set of Neopixel Rings">
@@ -12,27 +12,39 @@ Segments Sets are my solution to virtually arrange LEDs. Instead of trying to "s
 
 To create the disc shape, you would define a segment for each ring, and include all the ring's LEDs in that segment. You would then group the segments together using a Segment Set (more on that later), creating the disc. To me, this is intuitive because you are describing the shape as you see it. Hopefully it makes sense to you as well! For more help, I have a full example for the disc (with code) [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example). 
 
-While Segments are aimed at describing 2D shapes, they also work perfectly well for describing 1D shapes (ie a line of pixels). With the rings above, if I wanted to chain all the rings together into one line, I'd just use a single segment containing all the LEDs. 
+When the disc is used in effects, its 2D aspects are worked out on the fly -- the code determines how the rings "squeeze" into a 2D matrix. Not only does this mean that you don't have to do any of the squeezing, but you can also manipulate segments at run time -- swap them around, change their directions, brightness and more. Using Segments Sets also makes it easier to define more complex shapes, such as splitting the disc into two halves.
 
-When the disc is used in effects, its 2D aspects are worked out on the fly -- the code determines how the rings "squeeze" into a 2D matrix. Not only does this mean that you don't have to do any of the squeezing, but you can also manipulate segments at run time -- swap them around, change their directions, brightness and more. Using segments also makes it easier to define more complex shapes, such as splitting the disc into two halves, each being their own segment.
+While Segments Sets are aimed at describing 2D shapes, they also work perfectly well for describing 1D shapes (ie a line of pixels). With the rings above, if I wanted to chain all the rings together into one line, I'd just use a single segment containing all the LEDs. 
 
-All of this does come at a cost however, while segments should take up less memory than a traditional matrix (except for small numbers of LEDs), they require more CPU performance because more work is being done at run time. In general, the more complex your segments are, the larger the performance hit will be. In practice, when testing on an ESP8266 with a simple segment set, you can easily get above 1000 LEDs on a single pin before you start to see slow-downs (with a good chunk of the slow-down probably coming just from writing to the LEDs, but I need to do some proper testing.....). Overall, I believe this is acceptable, especially because micro-controllers are getting faster every year. 
+All of this does come at a cost however, while segments should take up less memory than a traditional matrix (except for small numbers of LEDs), they require more CPU performance because more work is being done at run time. In general, the more complex your segments are, the larger the performance hit will be. In practice, when testing on an ESP8266 with a simple segment et, you can easily get above 1000 LEDs on a single pin before you start to see slow-downs (with a good chunk of the slow-down probably coming just from writing to the LEDs, but I need to do some proper testing.....). Overall, I believe this is acceptable, especially because micro-controllers are getting faster every year. 
 
-In the next sections, I'll describe each component of segment sets. 
+In the next sections, I'll describe each component of Segment Sets. 
 
 ## The Building Blocks of Segment Sets:
 
-There are three levels to segment sets. A **Segment Set** is composed of a group of **Segments**, which are in turn composed of a group of **Sections**.
+Segment Sets Structure:
+
+A **Segment Set** is composed of a group of **Segments**, which are in turn composed of a group of **Sections**. A section is a group of LEDs.
 
 To illustrate this visually:
 ```mermaid
 graph TD;
     SegmentSet-->Segment1;
     SegmentSet-->Segment2;
-    Segment1-->Section1;
-    Segment1-->Section2;
-    Segment2-->Section3;
-    Segment2-->Section4;
+    Segment1-->Sec1(Section 1 - 1st group of LEDs);
+    Segment1-->Sec2(Section 2 - 2nd group of LEDs);
+    Segment2-->Sec3(Section 3 - 3rd group of LEDs);
+    Segment2-->Sec4(Section 4 - 4th group of LEDs);
 ```
+
+In the diagram above, the segment set has two segments, who each have two sections. Note that this is just an example; segments sets and segments can have more that two sub-components.
+
+Next I'll go over each level in detail. If you're feeling a little lost, that's okay, hopefully the next page sections will begin to tie everything together. 
+
+## Sections:
+
+
+
+
 
 
