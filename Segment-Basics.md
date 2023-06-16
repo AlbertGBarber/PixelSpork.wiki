@@ -41,7 +41,36 @@ In the diagram above, the segment set has two segments, who each have two sectio
 
 Next I'll go over each level in detail. If you're feeling a little lost, that's okay, hopefully the next page sections will begin to tie everything together. 
 
+For the full, raw code specs for each component, see [Segment Set Class Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes), [Segment Class Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Class-Notes), and [Section Struct Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Section-Struct-Notes).
+
+To jump into a fully worked example setup (using the LED rings pictured above), see [Ring Segments Example]([here](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example)).
+
 ## Sections:
+
+Segment sections are the basic building blocks of segment sets. A section is a group of LEDs, with one or more sections being strung together to form a segment. 
+
+Sections come in two flavors: continuous and mixed. Theses sections can be used interchangeably (you can represent the same group of LEDs using either section type). Each type is intended tackle a specific configuration situation:
+
+* Continuous sections work best when you have an unbroken length of multiple LEDs.
+* Mixed sections work best when you are grouping multiple LEDs together from different parts of the LED strip.
+
+Most of the time, the type of section you want to use should be fairly obvious, and should lead to better performance and lower memory usage. 
+
+Below I will go over each section type in more detail.
+
+#### Continuous Sections:
+
+Continuous sections are used to represent unbroken strings of LEDs. For example, if I wanted to store the entire LED strip, I would use a continuous section. 
+
+Continuos sections are represented by a starting pixel, and a length. The start pixel is where the section starts, and the length is how long the section is.
+
+For a code example, lets refer back to the LED rings image above. Lets say we wanted to make the outer (24 LED) ring into a segment. The ring's LEDs are all wired in order going from 0 to 23, so we can represent it as a single continuous section:
+
+```C
+const PROGMEM segmentSecCont ringSec0 = {0, 24}; //outer ring, 24 pixels
+```
+
+
 
 
 
