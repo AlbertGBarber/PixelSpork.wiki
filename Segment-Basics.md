@@ -84,7 +84,34 @@ Note that continuous sections have a max length of 32,767 LEDS. You can have rev
 
 Mixed sections are used to group LEDs that are in multiple separate parts of the strip. They are represented by an array that holds the LED locations, a length that indicates the number of LEDs. 
 
-For example, referring back to the LED rings, lets say I wanted to form a segment for the outer ring, but I wanted to skip the LEDs on the 0th, 6th, 12th, and 18th LEDs. 
+For example, referring back to the LED rings, lets say I wanted to form a segment for the outer ring, but I wanted to skip the LEDs on the 0th, 6th, 12th, and 18th LEDs. I could use a mixed section like:
+
+```C
+const PROGMEM uint16_t ringSec0_arr = {1, 2, 3, 4, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23}; //The array of LED locations 
+const PROGMEM segmentSecMix ringMixSec0 = { ringSec0_arr, SIZE(ringSec0_arr) }; //SIZE() gets the length of the array (19)
+```
+
+The first line creates an array of LED strip locations named `ringSec0_arr`. The array includes all the LEDs in the outer ring, except of those that we are skipping (0, 6, 12, 18). The second line creates the section, named `ringMixSec0`, taking the `ringSec0_arr` and its length as arguments. Note that we use the SIZE() macro to automatically get the length of the array (the number of LEDs in the section). This lets us add/remove LEDs later without having to update the length argument.
+
+Like with continuous sections, mixed sections are stored in programming memory, so they cannot be modified once the program is running.  
+
+#### Section Type Trade Offs:
+
+You may be looking at the mixed section example and thinking "hang on, you've just listed out the whole outer ring, save for the four skipped LEDs. Wouldn't it be better to use four continuous sections like so?"
+
+```C
+//Sections for the outer ring, skipping LEDs 0, 6, 12, 18
+const PROGMEM segmentSecCont ringSec1 = {1, 5};  //outer ring section 1 (LEDs 1 - 5)
+const PROGMEM segmentSecCont ringSec2 = {7, 5};  //outer ring section 2 (LEDs 7 - 11)
+const PROGMEM segmentSecCont ringSec3 = {13, 5}; //outer ring section 3 (LEDs 13 - 17)
+const PROGMEM segmentSecCont ringSec4 = {19, 5}; //outer ring section 4 (LEDs 19 - 23)
+```
+
+This representation is equivalent to the `ringMixSec0` we created before, but is it better? Yes and no. In general, having more segments 
+
+## Segments:
+
+## Segment Sets:
 
 
 
