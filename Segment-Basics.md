@@ -69,6 +69,7 @@ For a code example, lets refer back to the LED rings image above. Lets say we wa
 ```C
 const PROGMEM segmentSecCont ringSec0 = {0, 24}; //outer ring, 24 pixels
 ```
+The line above creates a continuous sections (`segmentSecCont`) named `ringSec0`. 
 
 
 
