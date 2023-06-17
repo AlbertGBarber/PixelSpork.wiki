@@ -62,14 +62,24 @@ Below I will go over each section type in more detail.
 
 Continuous sections are used to represent unbroken strings of LEDs. For example, if I wanted to store the entire LED strip, I would use a continuous section. 
 
-Continuos sections are represented by a starting pixel, and a length. The start pixel is where the section starts, and the length is how long the section is.
+Continuous sections are represented by a starting pixel, and a length. The start pixel is where the section starts, and the length is how long the section is.
 
 For a code example, lets refer back to the LED rings image above. Lets say we wanted to make the outer (24 LED) ring into a segment. The ring's LEDs are all wired in order going from 0 to 23, so we can represent it as a single continuous section:
 
 ```C
 const PROGMEM segmentSecCont ringSec0 = {0, 24}; //outer ring, 24 pixels
 ```
-The line above creates a continuous sections (`segmentSecCont`) named `ringSec0`. 
+The line above creates a continuous section (`segmentSecCont`) named `ringSec0`. The section starts at the first LED in the strip, and has a length of 24 LEDs. Note that sections are stored in program memory (instead of run time memory), as indicated by the `const PROGMEM`. This saves run time memory (which is typically much smaller than programming memory), but does prevent you from modifying sections while at run time. 
+
+For fun, let's also setup the next ring (16 LEDs) as a section. Lets also say that the 16 LED ring is connected to the outer ring, so that they form a single line of pixels. In other words, the 24th LED (counting from 0) is the first LED in the 16 pixel ring. 
+
+```C
+const PROGMEM segmentSecCont ringSec1 = {24, 16}; //inner ring 1, 16 pixels
+```
+Here we've created a section for the 16 LED ring, named `ringSec1`. It starts at LED 24, and has a length of 16 LEDs. Pay close attention to the starting number. At first glance you might think it will overlap with the last LED in the outer ring. However, this is not the case because we start counting LEDs from 0 instead of 1, so the first LED in the strip is LED 0. So, although the outer ring is 24 LEDs long, it actually ends at LED 23 (try counting the LEDs starting with 0, and you'll see what I mean). This "off-by-1" is a common programming gotcha that you have to keep in mind when creating sections. 
+
+#### Mixed Sections:
+
 
 
 
