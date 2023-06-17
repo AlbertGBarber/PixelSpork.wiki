@@ -78,8 +78,13 @@ const PROGMEM segmentSecCont ringSec1 = {24, 16}; //inner ring 1, 16 pixels
 ```
 Here we've created a section for the 16 LED ring, named `ringSec1`. It starts at LED 24, and has a length of 16 LEDs. Pay close attention to the starting number. At first glance you might think it will overlap with the last LED in the outer ring. However, this is not the case because we start counting LEDs from 0 instead of 1, so the first LED in the strip is LED 0. So, although the outer ring is 24 LEDs long, it actually ends at LED 23 (try counting the LEDs starting with 0, and you'll see what I mean). This "off-by-1" is a common programming gotcha that you have to keep in mind when creating sections. 
 
+Note that continuous sections have a max length of 32,767 LEDS. You can have reverse sections by setting the length negative, which is covered in [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage).
+
 #### Mixed Sections:
 
+Mixed sections are used to group LEDs that are in multiple separate parts of the strip. They are represented by an array that holds the LED locations, a length that indicates the number of LEDs. 
+
+For example, referring back to the LED rings, lets say I wanted to form a segment for the outer ring, but I wanted to skip the LEDs on the 0th, 6th, 12th, and 18th LEDs. 
 
 
 
