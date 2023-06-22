@@ -119,20 +119,32 @@ In general, the choice is easier for larger numbers of LEDs, because the swings 
 
 > For full technical specs see: [Segment Class Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Class-Notes).
 
-A segment is a group of sections that is treated as a continuous line of LEDs, going from one section to the next. A segment can either have continuous or mixed sections, not both at once. 
+A segment is a group of sections that is treated as a continuous line of LEDs, going from one section to the next. A segment can either have continuous or mixed sections, not both at once. Segments have a direction (`direct`), which sets their orientation. A value of `true` means the segment is oriented starting with the first LED in the first section and running to the last LED in the last section. A value of `false` reverses the direction, so the segment starts at the last LED in the last section and runs to the first LED in the first section. You can change a segment's direction freely during run time so you can reverse the direction of effects. 
 
-Segments are created using the `Segment` class. Segments are assembled from an array of sections, the array's length, and a direction. For example, let's create a segment for the outer ring of the LED disc pictured above (ie ringSec0 from the sections examples):
+Segments are created using the `Segment` class. Segments are assembled from an array of sections (up to 255 sections), the array's length (number of sections), and a direction. For example, let's create a segment for the outer ring of the LED disc pictured above (ie ringSec0 from the sections examples):
 
 ```C
-const PROGMEM segmentSecCont ringSec0[] = { {0, 24} }; //The outer ring section array (one section starting at the 0th LED, with length 24)
-Segment ringSeg0 = { ringSec0, SIZE(ringSec0), true); //The outer ring segment, containing the outer ring section array
+const PROGMEM segmentSecCont ringSec0_arr[] = { {0, 24} }; //The outer ring section array (one section starting at the 0th LED, with length 24)
+Segment ringSeg0 = { ringSec0_arr, SIZE(ringSec0_arr), true); //The outer ring segment, containing the outer ring section array
 ```
 
-The first line above creates an array of sections, `ringSec0`, for our segment. Within the array, we have a single section, starting at the 0th LED, and running 24 LEDs in length (ending as LED 23). Note that unlike the previous section example, 
+The first line above creates an array of sections, `ringSec0_arr`, for our segment. Within the array, we have a single section, starting at the 0th LED, and running 24 LEDs in length (ending at LED 23). Note that unlike the previous section examples, we've not created a specific variable for the individual section ( {0, 24} ), instead it's packaged into the array. This is a shortcut that saves us having to define a variable for each section in the array: ie creating the array like: `ringSec0_arr[] = { ringSec0 };`.
+
+The second line above creates the segment, `ringSeg0`, using the section array, the length of the array (1) (automatically calculated using the `SIZE()` macro), and the direction of the segment. 
+
+For completeness, lets create a segment with multiple sections using the example above where we created sections skipping LEDs 0, 6, 12, 18 in the outer ring. 
+
+```C
+const PROGMEM segmentSecCont ringSec0_arr[] = { {1, 5}, {7, 5}, {13, 5}, {19, 5} }; //The outer ring, split into sections, skipping LEDs 0, 6, 12, and 18
+Segment ringSeg0 = { ringSec0_arr, SIZE(ringSec0_arr), true); //The outer ring segment, containing the outer ring section array
+```
+Like, before, the first line creates the array of continuous sections, `ringSec0_arr`, while the second line creates the actual segment, `ringSeg0`. Each section is length 5, with their starting LEDs being set to skip over 0, 6, 12, and 18. Note that I've used the section shortcut by inserted the sections directly into the array, rather creating variables for each of them. 
 
 ## Segment Sets:
 
 > For full technical specs see: [Segment Class Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes).
+
+## Using Segment Sets:
 
 
 
