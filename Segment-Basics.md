@@ -128,7 +128,7 @@ const PROGMEM segmentSecCont ringSec0_arr[] = { {0, 24} }; //The outer ring sect
 Segment ringSeg0 = { ringSec0_arr, SIZE(ringSec0_arr), true); //The outer ring segment, containing the outer ring section array
 ```
 
-The first line above creates an array of sections, `ringSec0_arr`, for our segment. Within the array, we have a single section, starting at the 0th LED, and running 24 LEDs in length (ending at LED 23). Note that unlike the previous section examples, we've not created a specific variable for the individual section ( {0, 24} ), instead it's packaged into the array. This is a shortcut that saves us having to define a variable for each section in the array: ie creating the array like: `ringSec0_arr[] = { ringSec0 };`.
+The first line above creates an array of sections, `ringSec0_arr`, for our segment. Within the array, we have a single section, starting at the 0th LED, and running 24 LEDs in length (ending at LED 23). Note that unlike the previous section examples, we've not created a specific variable for the individual section ( {0, 24} ), instead it's packaged into the array. This is a shortcut that saves us having to define a variable for each section in the array: ie creating the array like: `ringSec0_arr[] = {ringSec0};`.
 
 The second line above creates the segment, `ringSeg0`, using the section array, the length of the array (1) (automatically calculated using the `SIZE()` macro), and the direction of the segment. 
 
