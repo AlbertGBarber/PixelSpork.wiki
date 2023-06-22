@@ -20,7 +20,7 @@ For a full description and tutorial of segment sets, see [segment basics](https:
 
 * uint8_t **[numSec]()** -- The number of sections in the section array. Usually you use `SIZE(yourSectionArray)` to get `numSections`. 
 
-* bool **[direct]()** (defaults to true) -- The direction of the segment set. `True` means the segment set starts at the first segment and ends at the last, `false` means the opposite. 
+* bool **[direct]()** (defaults to true) -- The direction of the segment set. `true` means the segment set starts at the first section and ends at the last, `false` means the opposite. 
 
 ### Class Functions:
 
