@@ -47,6 +47,8 @@ To jump into a fully worked example setup (using the LED rings pictured above), 
 
 ## Sections:
 
+> For full technical specs see: [Section Struct Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Section-Struct-Notes).
+
 Segment sections are the basic building blocks of segment sets. A section is a group of LEDs, with one or more sections being strung together to form a segment. 
 
 Sections come in two flavors: continuous and mixed. Theses sections can be used interchangeably (you can represent the same group of LEDs using either section type). Each type is intended tackle a specific configuration situation:
@@ -115,8 +117,22 @@ In general, the choice is easier for larger numbers of LEDs, because the swings 
 
 ## Segments:
 
+> For full technical specs see: [Segment Class Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Class-Notes).
+
+A segment is a group of sections that is treated as a continuous line of LEDs, going from one section to the next. A segment can either have continuous or mixed sections, not both at once. 
+
+Segments are created using the `Segment` class. Segments are assembled from an array of sections, the array's length, and a direction. For example, let's create a segment for the outer ring of the LED disc pictured above (ie ringSec0 from the sections examples):
+
+```C
+const PROGMEM segmentSecCont ringSec0[] = { {0, 24} }; //The outer ring section array (one section starting at the 0th LED, with length 24)
+Segment ringSeg0 = { ringSec0, SIZE(ringSec0), true); //The outer ring segment, containing the outer ring section array
+```
+
+The first line above creates an array of sections, `ringSec0`, for our segment. Within the array, we have a single section, starting at the 0th LED, and running 24 LEDs in length (ending as LED 23). Note that unlike the previous section example, 
+
 ## Segment Sets:
 
+> For full technical specs see: [Segment Class Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes).
 
 
 
