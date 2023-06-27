@@ -144,6 +144,12 @@ Like, before, the first line creates the array of continuous sections, `ringSec0
 
 > For full technical specs see: [Segment Class Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes).
 
+Segment sets are the final step in organizing LEDs. Like how segments group sections together, segment sets group multiple segments together. If each segment represents a line of pixels, then segment sets represent a full 2D shape. Using the LED rings as an example again, if we set each ring to be a single segment, we can form them into a full 2D disk using a segment set.
+
+To create a segment set, we need two things: an array of segments, and an array of 
+
+
+
 ## Using Segment Sets:
 
 
