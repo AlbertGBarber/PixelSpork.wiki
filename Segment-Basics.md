@@ -151,7 +151,11 @@ To create a segment set, we need two things: an array of segments, and an array 
 For example, to create the disk using the rings from the previous example we would:
 
 ```C
-//First we setup a segment for each ring using one continuous section for each
+//Create an array for storing the colors of all the LEDs in the rings (61 LEDs total)
+//This is also required by FastLED
+CRGB leds[61];
+
+//Create a segment for each ring using one continuous section for each
 //This is just using the code you've already seen for segments and sections
 const PROGMEM segmentSecCont ringSec0[] = {{0, 24}}; //outer ring 1, 24 pixels
 Segment ringSegment0 = { ringSec0, SIZE(ringSec0),  true };
@@ -178,15 +182,35 @@ SegmentSet DiskSet = {leds, SIZE(leds), rings_arr, SIZE(rings_arr) };
 
 That may look like a lot of code, but most of it is just setting up the segment for each ring. The code we care about is in the last two lines. In the second to last line we create an array of segments (this is actually an array of [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers) to the segments, hence the "&" but you can ignore this for now). This is just like when we created an array of sections for each segment. The final line creates the segment set, named `DiskSet`, using a `CRGB` array, `leds`, for color storage, the ring segment array, and the lengths of both arrays (caculateded automatically using `SIZE()`). 
 
-But what is the `leds` color storage array? It's not even created in the code block above? Because addressable LEDs are dumb, and can only receive data from the previous neighbor, and pass it on to their next, whenever we want to change the color of any LED, we need to re-write the colors of all the LEDs. For example, lets say we have 10 LEDs, and want to change the color of the 8th. We need to pass the color from the 1st, to the 2nd, etc, all the way to the 8th. This takes the same amount of time as if we were changing all 8 LED's colors, so instead of trying to write to each LED individually, it is easier to write to all the LEDs at once as a "frame". However, we need somewhere to store and assemble the frame before we write it out. FastLED uses a CRGB array, usually named `leds` for this storage. 
+But what is the `leds` color storage array? Because addressable LEDs are dumb, and can only receive data from the previous neighbor, and pass it on to their next, whenever we want to change the color of any LED, we need to re-write the colors of all the LEDs. For example, lets say we have 10 LEDs, and want to change the color of the 8th. We need to pass the color from the 1st, to the 2nd, etc, all the way to the 8th. This takes the same amount of time as if we were changing all 8 LED's colors, so instead of trying to write to each LED individually, it is easier to write to all the LEDs at once as a "frame". However, we need somewhere to store and assemble the frame before we write it out. FastLED uses a [CRGB](https://github.com/FastLED/FastLED/wiki/Pixel-reference) array, usually named `leds` for this storage. 
 
-## Segment Lines:
+In the example code above, `CRGB leds[61]`, is the frame storage. You usually only have one of these arrays for your whole program, with it being sized to match the number of LEDs in your strip. Segment sets need access to the frame array because effects write to the frame via the segment set. 
 
 ## Using Segment Sets:
 
+The main way you use segment set is in effects. Segment sets are the canvas on which an effect paints, so every effect requires a segment set. In other words, effects know how to paint, while segment sets tell them where to paint. You can't make a picture with just paint or a canvas; you need both. A segment set is always supplied as an argument in an effect's constructor. You can read more about this [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics).
 
+Segment sets also act as an interface for their individual segments, and include functions for accessing LED locations and other variables. These functions are listed on the [segment set notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#class-functions) page. Most of these functions are intended to be used by effects, so you probably won't need to touch them ever, however there are a few exceptions:
 
+Generally, effects will draw themselves according to each segment's direction, so to reverse the direction of an effect, you need to reverse the direction of the segments. Segment sets include various direction setting functions can be used to change all the segment's directions en-mass. You can find the full list [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#segment-direction-setting-and-getting-functions), but you'll probably use the `flipSegDirects()` most often, which simply reverses all the segments directions at once. 
 
+Segment sets feature a diverse array of color mode settings, which focus on adding rainbows or custom gradients to your effects. This is a whole topic by itself, and is explained on the [color modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) page.
 
+To access a segment set setting or function you would do (using the `DiskSet` segment set for example):
+
+```C
+DiskSet.flipSegDirects(); //Call flipSegDirect() to reverse the directions of all the segments in the DiskSet segment set
+DiskSet.runOffset = true; //Set the DiskSet's color mode runOffset value to true
+```
+
+There are also various helper functions used for drawing on LEDs. To keep the code more clear, these have been partitioned off into their own namespace: `segDrawutils`. They are not part of segment set's directly, but all require a segment set to be used. You probably won't need to use these very often, as effects usually handle most of the heavy lifting. You can find the full list of these functions [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions).
+
+Finally, while you can change segment sets mid-effect by swapping in and out segments or sections, but this is not well supported by effects, and may lead to bugs. If you do this, be sure to call `setNumLines()` and `setNumLeds()` in the segment set, to re-calculate various segment variables.
+
+## Segment Lines:
+
+## Advanced Topics:
+
+While this page will make you proficient in segment sets, there are a few extra features or topics that are too specific or uncommon to discuss here. Instead they are discussed on the [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage) page. While this reading isn't strictly needed, it may be helpful if you have a tricky LED configuration or other issue. 
 
 
