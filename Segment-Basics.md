@@ -207,7 +207,24 @@ There are also various helper functions used for drawing on LEDs. To keep the co
 
 Finally, while you can change segment sets mid-effect by swapping in and out segments or sections, but this is not well supported by effects, and may lead to bugs. If you do this, be sure to call `setNumLines()` and `setNumLeds()` in the segment set, to re-calculate various segment variables.
 
-## Segment Lines:
+## How are Segment Sets 2D?:
+
+So, so far I've said that segment sets allow you to create 2D shapes with LEDs, but how does that work in practice? If you take a look at the list of effects in the right-hand wiki sidebar you may notice that each effect is tagged with either **Seg Line**, **Seg**, or nothing at all. These tags indicate how each effect interacts with segment sets, with first two indicating that the effect will be 2D. Effects with no tags indicate that the effect is 1D, treating the segment set as one continuous line. 
+
+Effects tagged with **Seg** means that the effect will treat each _entire segment_ as a single pixel or independent line (depending on the effect). For example, the [Segment Waves](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Waves-(Seg)) effect draws a repeating color pattern on the segment set, with each segment being a different color. Ie, if you had a pattern of red, green, blue, one whole segment would be red, the next blue, etc. Likewise, the [Rain (Seg)](https://github.com/AlbertGBarber/PixelSpork/wiki/Rain-(Seg)) creates a set of pixelated rain drops akin to the classic Matrix movie "code" effect, where each segment is treated as an independent line with its own rain. 
+
+Effects tagged with **Seg Line** work like those tagged with **Seg**, but the effect treats each _segment line_ as a single pixel or independent line. Most effects use this tag. But what is a segment line?
+
+Segment lines are "straight" lines drawn across a single pixel in all segments. They are "perpendicular" to the segment's direction. This probably makes no sense, but looking at the picture below should help.
+
+<p align="center">
+   <img align="left" width="25%" src = "https://github.com/AlbertGBarber/PixelSpork/assets/12955564/81cbb692-feaa-4a26-a45b-304a88f13022" alt="8x8 LED Matrix with Segment Lines Labeled">
+</p>
+
+
+Finally, some effects have multiple tags. This means the effect can be configured to use Seg Lines, or Segs. 
+
+> Note that if an effect has either a **Seg Line**, **Seg** it will **always** try to draw in 2D (except for a few effects with more configuration options). If you want to keep an effect 1D, you must pass in a 1D segment set, ie a set with a single segment.
 
 ## Advanced Topics:
 
