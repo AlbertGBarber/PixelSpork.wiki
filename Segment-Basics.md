@@ -218,7 +218,7 @@ Effects tagged with **Seg Line** work like those tagged with **Seg**, but the ef
 Segment lines are "straight" lines drawn across a single pixel in all segments. They are "perpendicular" to the segment's direction. This probably makes no sense, but looking at the picture below should help.
 
 <p align="center">
-   <img align="left" width="25%" src = "https://github.com/AlbertGBarber/PixelSpork/assets/12955564/81cbb692-feaa-4a26-a45b-304a88f13022" alt="8x8 LED Matrix with Segment Lines Labeled">
+   <img align="left" width="40%" src = "https://github.com/AlbertGBarber/PixelSpork/assets/12955564/81cbb692-feaa-4a26-a45b-304a88f13022" alt="8x8 LED Matrix with Segment Lines Labeled">
 </p>
 
 
