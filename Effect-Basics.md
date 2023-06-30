@@ -71,7 +71,7 @@ Effects will be labeled with either **Seg Line**, **Seg**, or nothing at all in 
 
 * **Seg** -- Like Seg Line, but treating each entire segment as a single pixel or independent line (for effects like [Rain (Seg)](https://github.com/AlbertGBarber/PixelSpork/wiki/Rain-(Seg)) or [Fire2012 (Seg)](https://github.com/AlbertGBarber/PixelSpork/wiki/Fire2012-(Seg))). In code, effects using segments will have "Seg" at the end, ie `RainSeg`.
 
-* **Multiple Labels** -- Means the effect can be configured to use Segs, Seg Lines, or be 1D, usually via a `segMode` setting, depending on the effect. In code, these effects will have multiple labels at the end, ie [RainbowCycleSLSeg](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle-(Seg-Line-or-Seg)).
+* **Multiple Labels** -- Means the effect can be configured to use Segs, Seg Lines, or (possibly) be 1D, usually via a `segMode` setting, depending on the effect. In code, these effects will have multiple labels at the end, ie [RainbowCycleSLSeg](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle-(Seg-Line-or-Seg)).
 
 See [Segment Sets](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics) of info on segment lines, etc.
 
