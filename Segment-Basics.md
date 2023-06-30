@@ -213,21 +213,34 @@ So, so far I've said that segment sets allow you to create 2D shapes with LEDs, 
 
 Effects tagged with **Seg** means that the effect will treat each _entire segment_ as a single pixel or independent line (depending on the effect). For example, the [Segment Waves](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Waves-(Seg)) effect draws a repeating color pattern on the segment set, with each segment being a different color. Ie, if you had a pattern of red, green, blue, one whole segment would be red, the next blue, etc. Likewise, the [Rain (Seg)](https://github.com/AlbertGBarber/PixelSpork/wiki/Rain-(Seg)) creates a set of pixelated rain drops akin to the classic Matrix movie "code" effect, where each segment is treated as an independent line with its own rain. 
 
-Effects tagged with **Seg Line** work like those tagged with **Seg**, but the effect treats each _segment line_ as a single pixel or independent line. Most effects use this tag. But what is a segment line?
+Effects tagged with **Seg Line** work like those tagged with **Seg**, but the effect treats each _segment line_ as a single pixel or independent line. Most effects use this tag.
 
-Segment lines are "straight" lines drawn across a single pixel in all segments. They are "perpendicular" to the segment's direction. This probably makes no sense, but looking at the picture below should help.
+> Note that some effects have multiple tags. This means the effect can be configured to use segment lines, segments, or possibly be locked to be 1D.
+
+> Note that if an effect has either a **Seg Line**, **Seg** it will **always** try to draw in 2D (except for a few effects with more configuration options). If you want to keep an effect 1D, you must pass in a 1D segment set, ie a set with a single segment. 
+
+But what is a segment line?
+
+Segment lines are lines that connect one pixel in every segment while trying to keep the line as straight as possible. They are "perpendicular" to the segment's direction. They are always determined dynamically, so if you modify the segment set, the segment lines will change too. This probably makes no sense, but looking at the picture below should help.
 
 <p align="center">
    <img align="left" width="50%" src = "https://github.com/AlbertGBarber/PixelSpork/assets/12955564/81cbb692-feaa-4a26-a45b-304a88f13022" alt="8x8 LED Matrix with Segment Lines Labeled">
 </p>
 
+In the image, we have an typical 8x8 matrix of addressable LEDs. In code, the matrix will be represented by a segment set consisting of 8 segments -- one for each of the matrix's rows. The segment lines are the colored lines in the image; they are the columns of the matrix, but why? For each pixel in the first (0th) segment, the code tries to draw a _straight_ line from that pixel, through one pixel in every segment, to a pixel in the final segment. Because the 8x8 matrix is square, the segment lines are the _straight_ columns of the matrix; each pixel in each segment corresponds to exactly one line.
 
-Finally, some effects have multiple tags. This means the effect can be configured to use Seg Lines, or Segs. 
+But what if our segment set isn't square? What if each segment is a different length? The code still tries to draw the straightest line, but some pixels will be members of multiple lines. Take a look at the gif below. It shows the LED rings, formed into a 2D disk (each ring is one segment), as discussed in previous examples. The [Segment Set Check](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Check) utility is being run on the disk, which highlights the first and last segment lines in red and blue, while pulsing each other segment line in green one at a time. 
 
-> Note that if an effect has either a **Seg Line**, **Seg** it will **always** try to draw in 2D (except for a few effects with more configuration options). If you want to keep an effect 1D, you must pass in a 1D segment set, ie a set with a single segment.
+As you can see, because the each ring is a different length, the segment lines overlap across multiple pixels. This is especially noticeable for the inner most "ring", which is just a single pixel. This pixel is a part of **every** segment line because it is the only pixel available in the segment (if the segment had two pixels, each would be in half the segment lines). In the gif, the pixel is always colored blue, because the final blue segment line is always drawn last, overwriting the green/red from the other lines. 
+
+Finally, it's important to note that the number of segment lines in a segment set is **always** the same as the length of the longest segment. This is because, to be "straight", each segment line can only pass through one pixel per segment, so each pixel is included in the minimum number of segment lines possible. For the longest segment, this is one line per pixel. 
+
+Hopefully that all makes sense, but perhaps it would be useful to see segment lines in action:
+
+The two gifs above show the same effect running on two different segment sets. The first is just a single, 1D line, so the effect is just 1D, running from the first to last pixel. The second gif shows the effect running on the disk segment set using segment lines. As if by magic, the effect is adapted to the disk shape, with the color bands shrinking proportionally to the center of the disk. I have done no extra configuration work here, I simply changed what segment set the effect is running on, the code handles the rest!
 
 ## Advanced Topics:
 
-While this page will make you proficient in segment sets, there are a few extra features or topics that are too specific or uncommon to discuss here. Instead they are discussed on the [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage) page. While this reading isn't strictly needed, it may be helpful if you have a tricky LED configuration or other issue. 
+At this point you should be proficient enough to start using segment sets, but there are a few extra features or topics that are too specific or uncommon to discuss here. Instead they are discussed on the [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage) page. While this reading isn't strictly needed, it may be helpful if you have a tricky LED configuration or other issue. 
 
 
