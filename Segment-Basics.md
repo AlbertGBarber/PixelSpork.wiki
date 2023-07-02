@@ -231,6 +231,10 @@ In the image, we have an typical 8x8 matrix of addressable LEDs. In code, the ma
 
 But what if our segment set isn't square? What if each segment is a different length? The code still tries to draw the straightest line, but some pixels will be members of multiple lines. Take a look at the gif below. It shows the LED rings, formed into a 2D disk (each ring is one segment), as discussed in previous examples. The [Segment Set Check](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Check) utility is being run on the disk, which highlights the first and last segment lines in red and blue, while pulsing each other segment line in green one at a time. 
 
+<p align="center">
+   <img align="left" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/pxl-20230629-174648622_ZHZypUIF.gif" alt="LED Disk Showing Segment Lines">
+</p>
+
 As you can see, because the each ring is a different length, the segment lines overlap across multiple pixels. This is especially noticeable for the inner most "ring", which is just a single pixel. This pixel is a part of **every** segment line because it is the only pixel available in the segment (if the segment had two pixels, each would be in half the segment lines). In the gif, the pixel is always colored blue, because the final blue segment line is always drawn last, overwriting the green/red from the other lines. 
 
 Finally, it's important to note that the number of segment lines in a segment set is **always** the same as the length of the longest segment. This is because, to be "straight", each segment line can only pass through one pixel per segment, so each pixel is included in the minimum number of segment lines possible. For the longest segment, this is one line per pixel. 
@@ -238,6 +242,7 @@ Finally, it's important to note that the number of segment lines in a segment se
 Hopefully that all makes sense, but perhaps it would be useful to see segment lines in action:
 
 The two gifs above show the same effect running on two different segment sets. The first is just a single, 1D line, so the effect is just 1D, running from the first to last pixel. The second gif shows the effect running on the disk segment set using segment lines. As if by magic, the effect is adapted to the disk shape, with the color bands shrinking proportionally to the center of the disk. I have done no extra configuration work here, I simply changed what segment set the effect is running on, the code handles the rest!
+
 
 ## Advanced Topics:
 
