@@ -244,8 +244,8 @@ Hopefully that all makes sense, but perhaps it would be useful to see segment li
 The two gifs below show the same effect running on the LED rings using two different segment sets (I've put a bit of paper over the rings to help diffuse the LEDs). The first is just a single, 1D line, so the effect is just 1D, running from the first to last pixel. The second gif shows the effect running on the disk segment set using segment lines. As if by magic, the effect is adapted to the disk shape, with the color bands shrinking proportionally to the center of the disk. I have done no extra configuration work here (although you could change the spacing, speed, etc), I simply changed what segment set the effect is running on, the code handles the rest!
 
 <p align="center">
-   <img align="center" width="35%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%201D%20Segment.gif" alt="LED Disk Showing Segment Lines">
-   <img align="center" width="35%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%20Disk%20Segments.gif" alt="LED Disk Showing Segment Lines">
+   <img align="center" width="35%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%201D%20Segment.gif" alt="Effect on 1D Segment Set">
+   <img align="center" width="35%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%20Disk%20Segments.gif" alt="Effect on Disk Segment Set">
 </p>
 
 ## Advanced Topics:
