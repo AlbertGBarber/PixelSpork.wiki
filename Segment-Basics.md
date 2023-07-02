@@ -7,7 +7,7 @@ Before writing this library, I looked into ways of virtually organizing my LEDs.
 Segments Sets are my solution to virtually arrange LEDs. Instead of trying to "squeeze" your shape into a matrix, you define your shape by grouping sets of LEDs together, translating it directly from the physical to the virtual. For example, lets say you have a set of nested led rings, which you want to organize into a radial 2D disc, as shown below:
 
 <p align="center">
-   <img align="left" width="25%" src = "https://github.com/AlbertGBarber/PixelSpork/assets/12955564/e4b9d22e-aa48-4bee-a279-d807a8953f59" alt="Set of Neopixel Rings">
+   <img align="left" width="25%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/neopixel-ring-01-800x800.jpg" alt="Set of Neopixel Rings">
 </p>
 
 To create the disc shape, you would define a segment for each ring, and include all the ring's LEDs in that segment. You would then group the segments together using a Segment Set (more on that later), creating the disc. To me, this is intuitive because you are describing the shape as you see it. Hopefully it makes sense to you as well! For more help, I have a full example for the disc (with code) [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example). 
@@ -224,7 +224,7 @@ But what is a segment line?
 Segment lines are lines that connect one pixel in every segment while trying to keep the line as straight as possible. They are "perpendicular" to the segment's direction. They are always determined dynamically, so if you modify the segment set, the segment lines will change too. This probably makes no sense, but looking at the picture below should help.
 
 <p align="center">
-   <img align="left" width="50%" src = "https://github.com/AlbertGBarber/PixelSpork/assets/12955564/81cbb692-feaa-4a26-a45b-304a88f13022" alt="8x8 LED Matrix with Segment Lines Labeled">
+   <img align="right" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20LED%20Matrix%20W%20Seg%20Lines.jpeg" alt="8x8 LED Matrix with Segment Lines Labeled">
 </p>
 
 In the image, we have an typical 8x8 matrix of addressable LEDs. In code, the matrix will be represented by a segment set consisting of 8 segments -- one for each of the matrix's rows. The segment lines are the colored lines in the image; they are the columns of the matrix, but why? For each pixel in the first (0th) segment, the code tries to draw a _straight_ line from that pixel, through one pixel in every segment, to a pixel in the final segment. Because the 8x8 matrix is square, the segment lines are the _straight_ columns of the matrix; each pixel in each segment corresponds to exactly one line.
@@ -232,7 +232,7 @@ In the image, we have an typical 8x8 matrix of addressable LEDs. In code, the ma
 But what if our segment set isn't square? What if each segment is a different length? The code still tries to draw the straightest line, but some pixels will be members of multiple lines. Take a look at the gif below. It shows the LED rings, formed into a 2D disk (each ring is one segment), as discussed in previous examples. The [Segment Set Check](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Check) utility is being run on the disk, which highlights the first and last segment lines in red and blue, while pulsing each other segment line in green one at a time. 
 
 <p align="center">
-   <img align="left" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/pxl-20230629-174648622_ZHZypUIF.gif" alt="LED Disk Showing Segment Lines">
+   <img align="left" width="30%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/pxl-20230629-174648622_ZHZypUIF.gif" alt="LED Disk Showing Segment Lines">
 </p>
 
 As you can see, because the each ring is a different length, the segment lines overlap across multiple pixels. This is especially noticeable for the inner most "ring", which is just a single pixel. This pixel is a part of **every** segment line because it is the only pixel available in the segment (if the segment had two pixels, each would be in half the segment lines). In the gif, the pixel is always colored blue, because the final blue segment line is always drawn last, overwriting the green/red from the other lines. 
