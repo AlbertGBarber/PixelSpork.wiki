@@ -18,8 +18,8 @@
 <summary><b><u>Segments</u></b></summary>
 
   * [Segment Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics)
-  * [Ring Segments Example](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example)
-  * [2D Segment Sets and Segment Lines](https://github.com/AlbertGBarber/PixelSpork/wiki/2D-Segments-Sets-and-Segment-Lines)
+    * [Ring Segments Example](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example)
+    * [Quick Segment Reference Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/2D-Segments-Sets-and-Segment-Lines)
   * [Advanced Segment Usage (single, bri, DLED, multiple effects)](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage)
   * Segment Classes:
     * [Segment Set Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes)
