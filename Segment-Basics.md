@@ -1,28 +1,34 @@
+> For the full, raw code specs segment sets, segments, and sections, see [Segment Set Class Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes), [Segment Class Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Class-Notes), and [Section Struct Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Section-Struct-Notes).
+
+> Jump to quick notes.
+
 ## What and Why Are Segments Sets:
 
-Segments Sets are basically the reason for this library's existence. Many years ago, when I first started working with addressable LEDs, I was having a great time, but I quickly ran into some frustrating limitations. You see, while addressable LEDs are undoubtedly smart, they are also purposefully dumb. Each LED knows nothing of its location within all the LEDs -- all it knows is how to light-up and receive/pass-on lighting info from its neighbor LEDs. Overall this is not a bad thing, it keeps the LEDs cheap and fast, while making it easy to connect and write to them. However, you are limited to using the LEDs as a single line in whatever orientation you wired them in. 
+Segments Sets are basically the reason for this library's existence. Many years ago, when I first started working with addressable LEDs, I quickly ran into some frustrating limitations. You see, while addressable LEDs are undoubtedly smart, they are also purposefully dumb. Each LED knows nothing of its location within all the LEDs -- all it knows is how to light-up and receive/pass-on lighting info from the neighboring LEDs. Overall this is not a bad thing, it keeps the LEDs cheap and fast, while making it easy to connect and write to them. However, you are limited to using the LEDs as a single line in whatever orientation you wired them in. 
 
 Before writing this library, I looked into ways of virtually organizing my LEDs. The most obvious solution was to use an array or 2D matrix to arrange the LEDs. This is fine, but defining the array is tedious because you have to list all the LEDs, and it takes up quite a bit of memory, with the problem only getting worse the more LEDs you have. Likewise, for 2D effects, I found matrices unintuitive. Sure, they work great if your LEDs are already arranged in an 8x8 or 16x16 matrix, but what if they're setup in rings, or as part of a complex shape like a [dodecahedron](https://www.instructables.com/Desktop-Sized-Infinity-Dodecahedron/). In these cases you have to "squeeze" the shape into a square matrix, usually by defining a bunch of virtual "dummy" LEDs to fill in gaps. For me, this wasn't a very satisfying solution. 
 
-Segments Sets are my solution to virtually arrange LEDs. Instead of trying to "squeeze" your shape into a matrix, you define your shape by grouping sets of LEDs together, translating it directly from the physical to the virtual. For example, lets say you have a set of nested led rings, which you want to organize into a radial 2D disc, as shown below:
+Segments Sets are my solution to virtually arranging LEDs. Instead of trying to "squeeze" your shape into a matrix, you define your shape by grouping sets of LEDs together, translating it directly from the physical to the virtual. For example, lets say you have a set of nested led rings, which you want to organize into a radial 2D disk, as shown below:
 
 <p align="center">
    <img align="left" width="35%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/neopixel-ring-01-800x800.jpg" alt="Set of Neopixel Rings">
 </p>
 
-To create the disc shape, you would define a segment for each ring, and include all the ring's LEDs in that segment. You would then group the segments together using a Segment Set (more on that later), creating the disc. To me, this is intuitive because you are describing the shape as you see it. Hopefully it makes sense to you as well! For more help, I have a full example for the disc (with code) [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example). 
+To create the disk shape, you would first group the LEDs by what ring they are in, separating each ring into an individual segment. You would then group the segments together using a segment set, creating the disk. To me, this is intuitive because you are describing the shape as you see it. I'll explain each of the steps to create segment sets later, but if you just want to jump into code, I have a full example for the disk (with code) [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example). 
 
-When the disc is used in effects, its 2D aspects are worked out on the fly -- the code determines how the rings "squeeze" into a 2D matrix. Not only does this mean that you don't have to do any of the squeezing, but you can also manipulate segments at run time -- swap them around, change their directions, brightness and more. Using Segments Sets also makes it easier to define more complex shapes, such as splitting the disc into two halves.
+When the disk is used in effects, its 2D aspects are worked out on the fly -- the code determines how the rings "squeeze" into a 2D matrix. Not only does this mean that _you_ don't have to do any of the "squeezing", but you can also manipulate segments at run time -- swap them around, change their directions, [color mode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) and more. Using Segments Sets also makes it easier to define more complex shapes, such as splitting the disk into two halves. 
 
 While Segments Sets are aimed at describing 2D shapes, they also work perfectly well for describing 1D shapes (ie a line of pixels). With the rings above, if I wanted to chain all the rings together into one line, I'd just use a single segment containing all the LEDs. 
 
-All of this does come at a cost however, while segments should take up less memory than a traditional matrix (except for small numbers of LEDs), they require more CPU performance because more work is being done at run time. In general, the more complex your segments are, the larger the performance hit will be. In practice, when testing on an ESP8266 with a simple segment et, you can easily get above 1000 LEDs on a single pin before you start to see slow-downs (with a good chunk of the slow-down probably coming just from writing to the LEDs, but I need to do some proper testing.....). Overall, I believe this is acceptable, especially because micro-controllers are getting faster every year. 
+However, all of this does come some tradeoffs -- while, in most cases, segments should take up less memory than a traditional matrix, they require more CPU performance because more work is being done at run time to get the LED locations. In general, the more _complex_ (how many segments and sections there are, not how long or large!) your segments are, the larger the performance hit will be. In practice, when testing on an ESP8266 with a simple segment set, you can easily get above 1000 LEDs on a single pin before you start to see slow-downs (with a good chunk of the slow-down probably coming just from writing to the LEDs, but I need to do some proper testing.....). Overall, I believe this is acceptable, especially because micro-controllers are getting better every year. 
 
-In the next sections, I'll describe each component of Segment Sets. 
+That being said, I do recommend running this library on a 32-bit or better micro-controller, such as an ESP or Teensy series MC. Your classic 8-bit Arduino can still run everything, but you'll run into performance and/or memory restrictions sooner. Unfortunately it's hard for me to give any hard caps for number of LEDs, effects, etc because everyone's requirements are unique. 
+
+That's enough theory for now, lets move on to the segment sets themselves.
 
 ## The Building Blocks of Segment Sets:
 
-Segment Sets Structure:
+Segment Set Structure:
 
 A **Segment Set** is composed of a group of **Segments**, which are in turn composed of a group of **Sections**. A section is a group of LEDs.
 
@@ -121,7 +127,7 @@ In general, the choice is easier for larger numbers of LEDs, because the swings 
 
 A segment is a group of sections that is treated as a continuous line of LEDs, going from one section to the next. A segment can either have continuous or mixed sections, not both at once. Segments have a direction (`direct`), which sets their orientation. A value of `true` means the segment is oriented starting with the first LED in the first section and running to the last LED in the last section. A value of `false` reverses the direction, so the segment starts at the last LED in the last section and runs to the first LED in the first section. You can change a segment's direction freely during run time so you can reverse the direction of effects. 
 
-Segments are created using the `Segment` class. Segments are assembled from an array of sections (up to 255 sections), the array's length (number of sections), and a direction. For example, let's create a segment for the outer ring of the LED disc pictured above (ie ringSec0 from the sections examples):
+Segments are created using the `Segment` class. Segments are assembled from an array of sections (up to 255 sections), the array's length (number of sections), and a direction. For example, let's create a segment for the outer ring of the LED disk pictured above (ie ringSec0 from the sections examples):
 
 ```C
 const PROGMEM segmentSecCont ringSec0_arr[] = { {0, 24} }; //The outer ring section array (one section starting at the 0th LED, with length 24)
@@ -261,5 +267,59 @@ The two gifs below show the same effect running on the LED rings using two diffe
 ## Advanced Topics:
 
 At this point you should be proficient enough to start using segment sets, but there are a few extra features or topics that are too specific or uncommon to discuss here. Instead they are discussed on the [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage) page. While this reading isn't strictly needed, it may be helpful if you have a tricky LED configuration or other issue. 
+
+## Rules, Limits, and Other Quick Notes:
+
+* For the full, raw code specs segment sets, segments, and sections, see [Segment Set Class Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes), [Segment Class Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Class-Notes), and [Section Struct Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Section-Struct-Notes).
+
+* Segment Sets can have 256 segments.
+
+* Segments can have 256 sections, but they must be all one type, continuous or mixed.
+
+* Sections have a maximum length of 32,768. 
+
+   * Mixed sections have a minimum length of 0.
+
+   * Continuous sections have a minimum length of -32,768. (see [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage))
+
+* You can use a shorthand when creating sections: const PROGMEM segmentSecCont ringSec1[] = { {24, 16}, {40, 10} }; creates an section array with two sections, which we can plug directly into a segment. However, you cannot do the same with segments in segment sets. You must create each segment as its own variable. 
+
+* There's no reason you can't have overlapping segments or sections, but the code doesn't expect this, so it may lead to weirdness or crashes, idk.
+
+* Sections are stored in program memory and cannot be changed during runtime.
+
+* Segments and Segment Sets can be changed at runtime.
+
+  * Most Segment Set settings can be changed freely and shouldn't break most effects.
+
+  * You shouldn't modify what sections are in a segment, but you can re-arrange them.
+
+  * You can change what segments are in a set, but doing so may require you to reset effects.
+
+* Segment directions determine effect directions. There are functions for changing them [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#segment-direction-setting-and-getting-functions).
+
+* You should use the [segDrawUtils](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions) functions for drawing pixels directly.
+
+* Each effect requires a segment set to draw on. You can change that segment set at runtime, but this may require resetting or adjusting the effect.
+
+* Segment sets with a single segment are a "1D' line, any segment set with multiple segments is "2D". 
+
+* The number of segment lines in a set is **always** equal to the length of the longest segment.
+
+* Any effect tagged with **Seg Line** or **Seg** will always try to draw the effect in 2D.
+
+* Minimizing the number of sections you have will improve performance, but may require more memory if consolidating from continuous to mixed sections.
+
+* Segment sets have [color modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes).
+
+* Each of these topics are covered in [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage).
+
+  * Segment sets have their own brightness, but this is not intended to be used for effects, more as a global setting. 
+
+  * You can configure a segment to be treated as a single LED. This is covered in [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage).
+ 
+  * Multiple effects can share one segment set, but this isn't fully supported -- effects will freely overwrite each other. 
+
+  * You can use "dummy" LEDs to "square out" a segment set so that all segments have an equal number of LEDs (and therefore segment lines).
 
 
