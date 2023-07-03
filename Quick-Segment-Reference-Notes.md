@@ -8,6 +8,8 @@ For the full, raw code specs of segment sets, segments, and sections, see [Segme
 
 * Segment sets are composed of an array of segments, who are, in turn composed of an array of sections. Sections contain the addresses of a group of LEDs
 
+* You can use the [Segment Set Check](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Check) utility effect to check your segment set layout.
+
 * Segment Sets can have 256 segments.
 
 * Segments can have 256 sections, but they must be all one type, continuous or mixed.
@@ -34,7 +36,9 @@ For the full, raw code specs of segment sets, segments, and sections, see [Segme
 
 * The order of segments in a segment set is the same order that effects will use when drawing. Ie the first segment comes before the second segment and will be drawn on first. The same is true for sections within a segment. 
 
-* Segment directions determine effect directions. There are functions for changing them [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#segment-direction-setting-and-getting-functions).
+* Segments have a direction (`direct`). A value of `true` means the segment is oriented starting with the _first_ LED in the _first_ section and running to the _last_ LED in the _last_ section.
+
+* Segment directions determine effect directions. There are functions for changing them [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#segment-direction-setting-and-getting-functions). 
 
 * You should use the [segDrawUtils](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions) functions for drawing pixels directly.
 
