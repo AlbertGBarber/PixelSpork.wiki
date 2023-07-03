@@ -6,6 +6,8 @@ For a full introduction to segment sets see [segment basics](https://github.com/
 
 For the full, raw code specs of segment sets, segments, and sections, see [Segment Set Class Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes), [Segment Class Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Class-Notes), and [Section Struct Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Section-Struct-Notes).
 
+* Segment sets are composed of an array of segments, who are, in turn composed of an array of sections. Sections contain the addresses of a group of LEDs
+
 * Segment Sets can have 256 segments.
 
 * Segments can have 256 sections, but they must be all one type, continuous or mixed.
