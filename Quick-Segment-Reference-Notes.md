@@ -32,6 +32,8 @@ For the full, raw code specs of segment sets, segments, and sections, see [Segme
 
   * You can change what segments are in a set, but doing so may require you to reset effects.
 
+* The order of segments in a segment set is the same order that effects will use when drawing. Ie the first segment comes before the second segment and will be drawn on first. The same is true for sections within a segment. 
+
 * Segment directions determine effect directions. There are functions for changing them [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#segment-direction-setting-and-getting-functions).
 
 * You should use the [segDrawUtils](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions) functions for drawing pixels directly.
