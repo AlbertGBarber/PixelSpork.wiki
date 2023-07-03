@@ -64,7 +64,7 @@ Most of the time, the type of section you want to use should be fairly obvious, 
 
 Below I will go over each section type in more detail.
 
-#### Continuous Sections:
+### Continuous Sections:
 
 Continuous sections are used to represent unbroken strings of LEDs. For example, if I wanted to store the entire LED strip, I would use a continuous section. 
 
@@ -86,7 +86,7 @@ Here we've created a section for the 16 LED ring, named `ringSec1`. It starts at
 
 Note that continuous sections have a max length of 32,767 LEDS. You can have reverse sections by setting the length negative, which is covered in [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage).
 
-#### Mixed Sections:
+### Mixed Sections:
 
 Mixed sections are used to group LEDs that are in multiple separate parts of the strip. They are represented by an array that holds the LED locations, and a length that indicates the number of LEDs. 
 
@@ -101,7 +101,7 @@ The first line creates an array of LED strip addresses named `ringSec0_arr`. The
 
 Like with continuous sections, mixed sections are stored in programming memory, so they cannot be modified once the program is running.  
 
-#### Section Type Trade Offs:
+### Section Type Trade Offs:
 
 Segments can only a single type of section, but not both, so it's important to pick the section type that works the best. 
 
