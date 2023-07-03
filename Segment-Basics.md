@@ -1,7 +1,5 @@
 > For the full, raw code specs segment sets, segments, and sections, see [Segment Set Class Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes), [Segment Class Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Class-Notes), and [Section Struct Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Section-Struct-Notes).
 
-> Jump to quick notes.
-
 ## What and Why Are Segments Sets:
 
 Segments Sets are basically the reason for this library's existence. Many years ago, when I first started working with addressable LEDs, I quickly ran into some frustrating limitations. You see, while addressable LEDs are undoubtedly smart, they are also purposefully dumb. Each LED knows nothing of its location within all the LEDs -- all it knows is how to light-up and receive/pass-on lighting info from the neighboring LEDs. Overall this is not a bad thing, it keeps the LEDs cheap and fast, while making it easy to connect and write to them. However, you are limited to using the LEDs as a single line in whatever orientation you wired them in. 
@@ -16,7 +14,7 @@ Segments Sets are my solution to virtually arranging LEDs. Instead of trying to 
 
 To create the disk shape, you would first group the LEDs by what ring they are in, separating each ring into an individual segment. You would then group the segments together using a segment set, creating the disk. To me, this is intuitive because you are describing the shape as you see it. I'll explain each of the steps to create segment sets later, but if you just want to jump into code, I have a full example for the disk (with code) [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example). 
 
-When the disk is used in effects, its 2D aspects are worked out on the fly -- the code determines how the rings "squeeze" into a 2D matrix. Not only does this mean that _you_ don't have to do any of the "squeezing", but you can also manipulate segments at run time -- swap them around, change their directions, [color mode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) and more. Using Segments Sets also makes it easier to define more complex shapes, such as splitting the disk into two halves. 
+When the disk is used in effects, its 2D aspects are worked out on the fly -- the code determines how the rings "squeeze" into a 2D matrix. Not only does this mean that _you_ don't have to do any of the "squeezing", but you can also manipulate segments sets at run time -- change their segments, their directions, [color mode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) and more. Using Segments Sets also makes it easier to define more complex shapes, such as splitting the disk into two halves. 
 
 While Segments Sets are aimed at describing 2D shapes, they also work perfectly well for describing 1D shapes (ie a line of pixels). With the rings above, if I wanted to chain all the rings together into one line, I'd just use a single segment containing all the LEDs. 
 
@@ -43,23 +41,23 @@ graph TD;
     Segment2-->Sec4(Section 4 - 4th group of LEDs);
 ```
 
-In the diagram above, the segment set has two segments, who each have two sections. Note that this is just an example; segments sets and segments can have more that two sub-components.
+In the diagram above, the segment set has two segments, who each have two sections. Note that this is just an example; segments sets and segments can have between 1 and 256 sub-components.
 
 Next I'll go over each level in detail. If you're feeling a little lost, that's okay, hopefully the next page sections will begin to tie everything together. 
 
 For the full, raw code specs for each component, see [Segment Set Class Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes), [Segment Class Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Class-Notes), and [Section Struct Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Section-Struct-Notes).
 
-To jump into a fully worked example setup (using the LED rings pictured above), see [Ring Segments Example]([here](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example)).
+To jump into a fully worked example setup (using the LED rings pictured above), see the [Ring Segments Example](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example).
 
 ## Sections:
 
 > For full technical specs see: [Section Struct Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Section-Struct-Notes).
 
-Segment sections are the basic building blocks of segment sets. A section is a group of LEDs, with one or more sections being strung together to form a segment. 
+Segment sections are the basic building blocks of segment sets. A section is a group of LEDs addresses, with one or more sections being strung together to form a segment. 
 
 Sections come in two flavors: continuous and mixed. Theses sections can be used interchangeably (you can represent the same group of LEDs using either section type). Each type is intended tackle a specific configuration situation:
 
-* Continuous sections work best when you have an unbroken length of multiple LEDs.
+* Continuous sections work best when you have an unbroken length of multiple LEDs that are wired in series.
 * Mixed sections work best when you are grouping multiple LEDs together from different parts of the LED strip.
 
 Most of the time, the type of section you want to use should be fairly obvious, and should lead to better performance and lower memory usage. 
@@ -77,9 +75,9 @@ For a code example, lets refer back to the LED rings image above. Lets say we wa
 ```C
 const PROGMEM segmentSecCont ringSec0 = {0, 24}; //outer ring, 24 pixels
 ```
-The line above creates a continuous section (`segmentSecCont`) named `ringSec0`. The section starts at the first LED in the strip, and has a length of 24 LEDs. Note that sections are stored in program memory (instead of run time memory), as indicated by the `const PROGMEM`. This saves run time memory (which is typically much smaller than programming memory), but does prevent you from modifying sections while at run time. 
+The line above creates a continuous section (`segmentSecCont`) named `ringSec0`. The section starts at the first LED in the strip, and has a length of 24 LEDs. Note that sections are stored in program memory, as indicated by the `const PROGMEM`. This saves run time memory (which is typically much smaller than programming memory), but does prevent you from modifying sections during run time. 
 
-For fun, let's also setup the next ring (16 LEDs) as a section. Lets also say that the 16 LED ring is connected to the outer ring, so that they form a single line of pixels. In other words, the 24th LED (counting from 0) is the first LED in the 16 pixel ring. 
+For fun, let's also setup the next ring (16 LEDs) as a section. For this example, the 16 LED ring is connected at end of the outer ring, so that they form a single line of pixels. In other words, the 24th LED (counting from 0) is the first LED in the 16 pixel ring. 
 
 ```C
 const PROGMEM segmentSecCont ringSec1 = {24, 16}; //inner ring 1, 16 pixels
@@ -90,7 +88,7 @@ Note that continuous sections have a max length of 32,767 LEDS. You can have rev
 
 #### Mixed Sections:
 
-Mixed sections are used to group LEDs that are in multiple separate parts of the strip. They are represented by an array that holds the LED locations, a length that indicates the number of LEDs. 
+Mixed sections are used to group LEDs that are in multiple separate parts of the strip. They are represented by an array that holds the LED locations, and a length that indicates the number of LEDs. 
 
 For example, referring back to the LED rings, lets say I wanted to form a segment for the outer ring, but I wanted to skip the LEDs on the 0th, 6th, 12th, and 18th LEDs. I could use a mixed section like:
 
@@ -99,11 +97,13 @@ const PROGMEM uint16_t ringSec0_arr = {1, 2, 3, 4, 7, 8, 9, 10, 11, 13, 14, 15, 
 const PROGMEM segmentSecMix ringMixSec0 = { ringSec0_arr, SIZE(ringSec0_arr) }; //SIZE() gets the length of the array (19)
 ```
 
-The first line creates an array of LED strip locations named `ringSec0_arr`. The array includes all the LEDs in the outer ring, except of those that we are skipping (0, 6, 12, 18). The second line creates the section, named `ringMixSec0`, taking the `ringSec0_arr` and its length as arguments. Note that we use the SIZE() macro to automatically get the length of the array (the number of LEDs in the section). This lets us add/remove LEDs later without having to update the length argument.
+The first line creates an array of LED strip addresses named `ringSec0_arr`. The array includes all the LEDs in the outer ring, except of those that we are skipping (0, 6, 12, 18). The second line creates the section, named `ringMixSec0`, taking the `ringSec0_arr` and its length as arguments. Note that we use the SIZE() macro to automatically get the length of the array (the number of LEDs in the section). If we later change the code by adding or removing LEDs, we won't have to update the length argument.
 
 Like with continuous sections, mixed sections are stored in programming memory, so they cannot be modified once the program is running.  
 
 #### Section Type Trade Offs:
+
+Segments can only a single type of section, but not both, so it's important to pick the section type that works the best. 
 
 You may be looking at the mixed section example and thinking "hang on, you've just listed out the whole outer ring, save for the four skipped LEDs. Wouldn't it be better to use four continuous sections like so?"
 
@@ -125,26 +125,26 @@ In general, the choice is easier for larger numbers of LEDs, because the swings 
 
 > For full technical specs see: [Segment Class Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Class-Notes).
 
-A segment is a group of sections that is treated as a continuous line of LEDs, going from one section to the next. A segment can either have continuous or mixed sections, not both at once. Segments have a direction (`direct`), which sets their orientation. A value of `true` means the segment is oriented starting with the first LED in the first section and running to the last LED in the last section. A value of `false` reverses the direction, so the segment starts at the last LED in the last section and runs to the first LED in the first section. You can change a segment's direction freely during run time so you can reverse the direction of effects. 
+A segment is a group of sections that is treated as a continuous line of LEDs, going from one section to the next. A segment can either have continuous or mixed sections, not both at once. Segments have a direction (`direct`), which sets their orientation. A value of `true` means the segment is oriented starting with the _first_ LED in the _first_ section and running to the _last_ LED in the _last_ section. A value of `false` reverses the direction, so the segment starts at the last LED in the last section and runs to the first LED in the first section. Effects will draw LEDs according to the segment's direction. You can change a segment's direction freely during run time so you can reverse the direction of effects. 
 
-Segments are created using the `Segment` class. Segments are assembled from an array of sections (up to 255 sections), the array's length (number of sections), and a direction. For example, let's create a segment for the outer ring of the LED disk pictured above (ie ringSec0 from the sections examples):
+Segments are created using the `Segment` class. Segments are assembled from an array of sections (up to 256), the array's length (number of sections), and a direction. For example, let's create a segment for the outer ring of the LED disk pictured above (ie ringSec0 from the sections examples):
 
 ```C
 const PROGMEM segmentSecCont ringSec0_arr[] = { {0, 24} }; //The outer ring section array (one section starting at the 0th LED, with length 24)
 Segment ringSeg0 = { ringSec0_arr, SIZE(ringSec0_arr), true); //The outer ring segment, containing the outer ring section array
 ```
 
-The first line above creates an array of sections, `ringSec0_arr`, for our segment. Within the array, we have a single section, starting at the 0th LED, and running 24 LEDs in length (ending at LED 23). Note that unlike the previous section examples, we've not created a specific variable for the individual section ( {0, 24} ), instead it's packaged into the array. This is a shortcut that saves us having to define a variable for each section in the array: ie creating the array like: `ringSec0_arr[] = {ringSec0};`.
+The first line above creates an array of sections, `ringSec0_arr`, for our segment. Within the array, we have a single section, starting at the 0th LED, and running 24 LEDs in length (ending at LED 23). Note that unlike the previous section examples, we've not created a specific variable for the individual section ( {0, 24} ), instead it's packaged into the array. This is a shortcut that saves us having to define a variable for each section in the array: ie creating the array like: `ringSec0_arr[] = {ringSec0};` where `ringSec0` is `{0, 24}` section.
 
 The second line above creates the segment, `ringSeg0`, using the section array, the length of the array (1) (automatically calculated using the `SIZE()` macro), and the direction of the segment. 
 
-For completeness, lets create a segment with multiple sections using the example above where we created sections skipping LEDs 0, 6, 12, 18 in the outer ring. 
+For completeness, lets create a segment with multiple sections by revisiting the example above where we created ring sections skipping LEDs 0, 6, 12, 18.
 
 ```C
 const PROGMEM segmentSecCont ringSec0_arr[] = { {1, 5}, {7, 5}, {13, 5}, {19, 5} }; //The outer ring, split into sections, skipping LEDs 0, 6, 12, and 18
 Segment ringSeg0 = { ringSec0_arr, SIZE(ringSec0_arr), true); //The outer ring segment, containing the outer ring section array
 ```
-Like, before, the first line creates the array of continuous sections, `ringSec0_arr`, while the second line creates the actual segment, `ringSeg0`. Each section is length 5, with their starting LEDs being set to skip over 0, 6, 12, and 18. Note that I've used the section shortcut by inserted the sections directly into the array, rather creating variables for each of them. 
+Like, before, the first line creates the array of continuous sections, `ringSec0_arr`, while the second line creates the actual segment, `ringSeg0`. Each section is length 5, with their starting LEDs being set to skip over LEDs 0, 6, 12, and 18. Note that I've used the section shortcut by inserted the sections directly into the array, rather creating variables for each of them. 
 
 ## Segment Sets:
 
@@ -179,14 +179,14 @@ const PROGMEM segmentSecCont ringSec4[] = {{60, 1}}; //outer ring 5, 1 pixel (th
 Segment ringSegment4 = { ringSec4, SIZE(ringSec4), true };
 
 //With all the segments created, we can group them into a segment set to form the disk
-//First we create an array with all the ring segments, ordered from greatest to fewest LEDs (note that it's an array of pointers to the segments)
+//First we create an array with all the ring segments, ordered from greatest to least LEDs (note that it's an array of pointers to the segments)
 Segment *rings_arr[] = { &ringSegment0 , &ringSegment1, &ringSegment2, &ringSegment3, &ringSegment4 };
 
 //Now we create our disk segment set using an array for color storage, and the segment array from above
 SegmentSet DiskSet = {leds, SIZE(leds), rings_arr, SIZE(rings_arr) };
 ```
 
-That may look like a lot of code, but most of it is just setting up the segment for each ring. The code we care about is in the last two lines. In the second to last line we create an array of segments (this is actually an array of [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers) to the segments, hence the "&" but you can ignore this for now). This is just like when we created an array of sections for each segment. The final line creates the segment set, named `DiskSet`, using a `CRGB` array, `leds`, for color storage, the ring segment array, and the lengths of both arrays (caculateded automatically using `SIZE()`). 
+That may look like a lot of code, but most of it is just setting up the segment for each ring. The code we care about is in the last two lines. In the second to last line we create an array of segments (it is actually an array of [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers) to the segments, hence the "&"s but you can ignore this for now). This is just like when we created an array of sections for each segment. The final line creates the segment set, named `DiskSet`, using a `CRGB` array, `leds`, for color storage, the ring segment array, and the lengths of both arrays (calculated automatically using `SIZE()`). 
 
 But what is the `leds` color storage array? Because addressable LEDs are dumb, and can only receive data from the previous neighbor, and pass it on to their next, whenever we want to change the color of any LED, we need to re-write the colors of all the LEDs. For example, lets say we have 10 LEDs, and want to change the color of the 8th. We need to pass the color from the 1st, to the 2nd, etc, all the way to the 8th. This takes the same amount of time as if we were changing all 8 LED's colors, so instead of trying to write to each LED individually, it is easier to write to all the LEDs at once as a "frame". However, we need somewhere to store and assemble the frame before we write it out. FastLED uses a [CRGB](https://github.com/FastLED/FastLED/wiki/Pixel-reference) array, usually named `leds` for this storage. 
 
@@ -194,13 +194,13 @@ In the example code above, `CRGB leds[61]`, is the frame storage. You usually on
 
 ## Using Segment Sets:
 
-The main way you use segment set is in effects. Segment sets are the canvas on which an effect paints, so every effect requires a segment set. In other words, effects know how to paint, while segment sets tell them where to paint. You can't make a picture with just paint or a canvas; you need both. A segment set is always supplied as an argument in an effect's constructor. You can read more about this [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics).
+The main way you use segment set is in effects. Segment sets are the canvas on which an effect paints, so every effect requires a segment set. In other words, effects know _how_ to paint, while segment sets tell them _where_ to paint. You can't make a picture with just paint or a canvas; you need both. A segment set is always supplied as an argument in an effect's constructor. You can read more about that [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics).
 
-Segment sets also act as an interface for their individual segments, and include functions for accessing LED locations and other variables. These functions are listed on the [segment set notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#class-functions) page. Most of these functions are intended to be used by effects, so you probably won't need to touch them ever, however there are a few exceptions:
+Segment sets also act as an interface for their individual segments, and include functions for accessing LED addresses and other variables. These functions are listed on the [segment set notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#class-functions) page. Most of these functions are intended to be used by effects, so you probably won't need to touch them ever, however there are a few exceptions:
 
-Generally, effects will draw themselves according to each segment's direction, so to reverse the direction of an effect, you need to reverse the direction of the segments. Segment sets include various direction setting functions can be used to change all the segment's directions en-mass. You can find the full list [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#segment-direction-setting-and-getting-functions), but you'll probably use the `flipSegDirects()` most often, which simply reverses all the segments directions at once. 
+1. Generally, effects will draw themselves according to each segment's direction, so to reverse the direction of an effect, you need to reverse the direction of the segments. Segment sets include various direction setting functions to change all the segments' directions en-mass. You can find the full list [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#segment-direction-setting-and-getting-functions), but you'll probably use the `flipSegDirects()` most often, which simply reverses all the segments directions at once. 
 
-Segment sets feature a diverse array of color mode settings, which focus on adding rainbows or custom gradients to your effects. This is a whole topic by itself, and is explained on the [color modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) page.
+2. Segment sets feature a diverse array of color mode settings, which focus on adding rainbows or custom gradients to your effects. This is a whole topic by itself, and is explained on the [color modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) page.
 
 To access a segment set setting or function you would do (using the `DiskSet` segment set for example):
 
@@ -209,9 +209,9 @@ DiskSet.flipSegDirects(); //Call flipSegDirect() to reverse the directions of al
 DiskSet.runOffset = true; //Set the DiskSet's color mode runOffset value to true
 ```
 
-There are also various helper functions used for drawing on LEDs. To keep the code more clear, these have been partitioned off into their own namespace: `segDrawutils`. They are not part of segment set's directly, but all require a segment set to be used. You probably won't need to use these very often, as effects usually handle most of the heavy lifting. You can find the full list of these functions [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions).
+There are also various helper functions used for drawing on LEDs. To keep the segment set code more clear, these have been partitioned off into their own namespace: `segDrawutils`. They are not part of segment set's directly, but all require a segment set to be used. You probably won't need to use these very often, as effects usually handle most of the heavy lifting. You can find the full list of these functions [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions).
 
-Finally, while you can change segment sets mid-effect by swapping in and out segments or sections, but this is not well supported by effects, and may lead to bugs. If you do this, be sure to call `setNumLines()` and `setNumLeds()` in the segment set, to re-calculate various segment variables.
+Finally, you can change segment sets during run time by swapping in/out different segments. Most effects should be okay with this, but it's not something I think most people will do very often, so it's never been a priority when writing effects. In other words, there may be bugs. If you do change a segment set's sections, be sure to call `setNumLines()` and `setNumLeds()` segment set functions, to re-calculate various segment variables. **Note that while swapping around segments is okay, you should avoid changing segments themselves beyond setting their directions!**
 
 ## How are Segment Sets 2D?:
 
@@ -225,9 +225,9 @@ Effects tagged with **Seg Line** work like those tagged with **Seg**, but the ef
 
 > Note that if an effect has either a **Seg Line**, **Seg** it will **always** try to draw in 2D (except for a few effects with more configuration options). If you want to keep an effect 1D, you must pass in a 1D segment set, ie a set with a single segment. 
 
-But what is a segment line?
+### What is a segment line?
 
-Segment lines are lines that connect one pixel in every segment while trying to keep the line as straight as possible. They are "perpendicular" to the segment's direction. They are always determined dynamically, so if you modify the segment set, the segment lines will change too. This probably makes no sense, but looking at the picture below should help.
+Segment lines are lines that connect single pixel from every segment while trying to keep the line as straight as possible. They are "perpendicular" to the segment's direction. They are always determined dynamically, so if you modify the segment set, the segment lines will change too. So far, this probably makes little sense, but looking at the picture below should help.
 
 <p align="center">
    <img align="right" width="45%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20LED%20Matrix%20W%20Seg%20Lines.jpeg" alt="8x8 LED Matrix with Segment Lines Labeled">
@@ -241,13 +241,13 @@ But what if our segment set isn't square? What if each segment is a different le
    <img align="left" width="35%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/pxl-20230629-174648622_ZHZypUIF.gif" alt="LED Disk Showing Segment Lines">
 </p>
 
-As you can see, because the each ring is a different length, the segment lines overlap across multiple pixels. This is especially noticeable for the inner most "ring", which is just a single pixel. This pixel is a part of **every** segment line because it is the only pixel available in the segment (if the segment had two pixels, each would be in half the segment lines). In the gif, the pixel is always colored blue, because the final blue segment line is always drawn last, overwriting the green/red from the other lines. 
+As you can see, because the each ring is a different length, the segment lines overlap across multiple pixels. This is especially noticeable for the inner most "ring", which is just a single pixel. This pixel is a part of **every** segment line because it is the only pixel available in the segment (if the segment had two pixels, each would be in half the segment lines). In the gif, the pixel is always colored blue, because the blue segment line is always drawn last, overwriting the green/red from the other lines. 
 
 Finally, it's important to note that the number of segment lines in a segment set is **always** the same as the length of the longest segment. This is because, to be "straight", each segment line can only pass through one pixel per segment, so each pixel is included in the minimum number of segment lines possible. For the longest segment, this is one line per pixel. 
 
-Hopefully that all makes sense, but perhaps it would be useful to see segment lines in action:
+Hopefully that all makes some sense, but maybe it would be helpful to see segment lines in action:
 
-The two gifs below show the same effect running on the LED rings using two different segment sets (I've put a bit of paper over the rings to help diffuse the LEDs). The first is just a single, 1D line, so the effect is just 1D, running from the first to last pixel. The second gif shows the effect running on the disk segment set using segment lines. As if by magic, the effect is adapted to the disk shape, with the color bands shrinking proportionally to the center of the disk. I have done no extra configuration work here (although you could change the spacing, speed, etc), I simply changed what segment set the effect is running on, the code handles the rest!
+The two gifs below show the same effect running on the LED rings using two different segment sets (I've put a bit of paper over the rings to help diffuse the LEDs). The first is just a single, 1D line, so the effect is just 1D, running from the first to last pixel. The second gif shows the effect running on the disk segment set using segment lines. As if by magic, the effect is adapted to the disk shape, with the color bands shrinking proportionally to the center of the disk. I have done no extra configuration work here (although you could change the effect's spacing, speed, etc), I simply changed what segment set the effect is running on and the code handles the rest!
 
 <table>
 <tr>
@@ -267,5 +267,8 @@ The two gifs below show the same effect running on the LED rings using two diffe
 ## Advanced Topics:
 
 At this point you should be proficient enough to start using segment sets, but there are a few extra features or topics that are too specific or uncommon to discuss here. Instead they are discussed on the [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage) page. While this reading isn't strictly needed, it may be helpful if you have a tricky LED configuration or other issue. 
+
+You can also view a fully worked example segment set setup using the LED rings [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example).
+
 
 
