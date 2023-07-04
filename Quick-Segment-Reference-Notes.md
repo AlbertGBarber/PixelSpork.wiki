@@ -62,4 +62,4 @@ For the full, raw code specs of segment sets, segments, and sections, see [Segme
  
   * Multiple effects can share one segment set, but this isn't fully supported -- effects will freely overwrite each other. 
 
-  * You can use "dummy" LEDs to "square out" a segment set so that all segments have an equal number of LEDs (and therefore segment lines).
+  * You can use "dummy" LEDs to "fill out" a segment set so that all segments have an equal number of LEDs (and therefore segment lines).
