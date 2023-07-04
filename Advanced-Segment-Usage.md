@@ -2,6 +2,41 @@ This page covers aspects of segment sets that are not essential for understandin
 
 ## Dummy LEDs:
 
-Sometimes you may have a segment set with segments of multiple lengths, but you'd like them to behave as if they were all the same length. For example, consider the LED shutter shades pictured below. Assume that I've created a segment set that groups the LED rows together as individual segments. The top two rows and the bottom three rows have two different lengths. If I wanted to scroll a pattern horizontally across the shades using the segment set lines, it would be distorted because of the different row lengths. 
+Sometimes you may have a segment set with segments of multiple lengths, but you'd like them to behave as if they were all the same length. For example, consider the LED shutter shades pictured below. Assume that I've created a segment set that groups the LED rows together as individual segments. The top two rows and the bottom three rows have two different lengths. 
 
-To fix this, I need to make the rows all the same length. One method would be to omit the center LEDs from the top two row segments, but then the scroll pattern would jump across the eye bridge. Instead, I can add "dummy" LEDs to the bottom three rows. "Dummy" LEDs are LEDs that the code thinks exist, but don't actually exist in real life. 
+If I wanted to scroll a pattern horizontally across the shades using the segment set lines, it would be distorted because of the different row lengths. To fix this, I need to make the rows all the same length. One method would be to omit the center LEDs from the top two row segments, but then the scroll pattern would jump across the eye bridge. Instead, I can add "dummy" LEDs to the bottom three rows. "Dummy" LEDs are LEDs that the code thinks exist, but don't actually exist in real life. To used dummy LEDs, we need to add them to the FastLED "leds" array, and then add them to our segments.
+
+Looking at the shades, the top two rows are 17 LEDs long while the bottom 3 are only 14 LEDs, so the bottom rows will need 3 dummy LEDs. For this example, I'll share the dummy LEDs between the bottom rows. The shades have 76 LEDs in total, but I'll increase this to 79 for the extra dummy LEDs. Since the shades are wired in rows, I'll use continuous sections for each row. The bottom three rows will have 3 sections -- one section for each eye, and a center section for the dummy LEDs. The resulting code looks like:
+
+```C
+//Create the color storage array used for the LEDs, 
+//note that the shades have 76 LEDs, but I've made space for 79
+//The 3 extra spots are for the dummy LEDs
+CRGB leds[79];
+
+//Create segments for each row, adding 3 dummy LEDs to the last 3 rows to make them equal the first two
+const PROGMEM segmentSection rowSec0[] = { {0, 17} }; //row 0, 17 pixels
+Segment rowSegment0 = { SIZE(rowSec0), rowSec0, true }; 
+
+const PROGMEM segmentSection rowSec1[] = { {17, 17} }; //row 1, 17 pixels
+Segment rowSegment1 = { SIZE(rowSec1), rowSec1, false }; //facing reverse direction from top row
+
+const PROGMEM segmentSection rowSec2[] = { {34, 7}, {76, 3}, {41, 7} }; //row 2, 17 pixels, with 3 dummy pixels in the center
+Segment rowSegment2 = { SIZE(rowSec2), rowSec2, true }; 
+
+const PROGMEM segmentSection rowSec3[] = { {48, 7}, {76, 3}, {55, 7} }; //row 3, 17 pixels, with 3 dummy pixels in the center
+Segment rowSegment3 = { SIZE(rowSec3), rowSec3, false }; //facing reverse direction from top row
+
+const PROGMEM segmentSection rowSec4[] = { {62, 7}, {76, 3}, {69, 7}}; //row 4, 17 pixels, with 3 dummy pixels in the center
+Segment rowSegment4 = { SIZE(rowSec4), rowSec4, true }; 
+
+//Create the segment set using the row segments
+Segment *rows_arr[] = { &rowSegment0 , &rowSegment1, &rowSegment2, &rowSegment3, &rowSegment4 };
+SegmentSet rowSegments = { SIZE(rows_arr), rows_arr };
+````
+
+In the code above, I first create the CRGB color storage array, `leds`, with space for the shade's 76 LEDs plus the 3 dummy LEDs. For dummy LEDs to work, the code has to think they really exist, so we must make space for them. Otherwise, the code will try to write/read from the LEDs and crash because there's no space for them. 
+
+Next I create each of the shade's segment rows. Looking more closely at the row 2 segment section array: `{ {34, 7}, {76, 3}, {41, 7} }`, we see it is made up of 3 sections. The first and last sections ( {34, 7} and {41, 7} ) are the two halves of the real row, split in two add the center dummy section. The middle section ( {76, 3} ) is the dummy LEDs. This section is in the center of the segment so that it aligns with the "missing" LEDs on the shades. Note that the section starts at LED 76, which is greater than the number of LEDs on the shades (the shades have 75 LEDs counting from 0). **Dummy LEDs must always come after the all the real LEDs**. When the code writes out to the segment set, it will send out data to the dummy LEDs, but because they don't exist, the data will be discarded. 
+
+Looking at the other row segments, we can see that the dummy LED section is repeated in segment rows 3 and 4. 
