@@ -39,4 +39,12 @@ In the code above, I first create the CRGB color storage array, `leds`, with spa
 
 Next I create each of the shade's segment rows. Looking more closely at the row 2 segment section array: `{ {34, 7}, {76, 3}, {41, 7} }`, we see it is made up of 3 sections. The first and last sections ( {34, 7} and {41, 7} ) are the two halves of the real row, split in two add the center dummy section. The middle section ( {76, 3} ) is the dummy LEDs. This section is in the center of the segment so that it aligns with the "missing" LEDs on the shades. Note that the section starts at LED 76, which is greater than the number of LEDs on the shades (the shades have 75 LEDs counting from 0). **Dummy LEDs must always come after the all the real LEDs**. When the code writes out to the segment set, it will send out data to the dummy LEDs, but because they don't exist, the data will be discarded. 
 
-Looking at the other row segments, we can see that the dummy LED section is repeated in segment rows 3 and 4. 
+Looking at the other row segments, we can see that the dummy LED section is repeated in segment rows 3 and 4. This will be fine in most cases, but may cause issues with some effects. Although the LEDs are virtual, the code still thinks they're real, so, it can write/read colors to them as normal. However, because the LEDs are shared between the 3 segments, whenever an effect changes their colors, it will be changing them for all the segments. Obviously, because the LEDs don't physically exist, sharing them doesn't matter for drawing, but some effects (usually those with "fast" in their names) need to read colors from LEDs, so sharing them may cause the effects to malfunction. The easiest solution is to use unique dummy LEDs for each segment. This would require using 9 dummy LEDs (3 LEDs for each segment), which takes up more memory, but is almost certainly worth it, given the small number of LEDs on the shades. I leave this correction up to the reader. 
+
+Hopefully that example made sense, it basically covers all you need to know about dummy LEDs.
+
+## Buffer LED:
+
+Occasionally, particularly when working with 3.3V micro-controllers, it is useful to have a "buffer" LED at the start of your strip to help stabilize you data signals. This LED is not included in effects, and is only meant for passing data. In general you should probably use a proper shift-register or use the [diode drop](https://hackaday.com/2017/01/20/cheating-at-5v-ws2812-control-to-use-a-3-3v-data-line/) trick, but it's easy to add a "buffer" LED using segments. Simply start all your segments at LED 1, and then write 0 color to the buffer LED sometime during you setup. Since the LED is not in any segments, it won't ever be lit.
+
+ 
