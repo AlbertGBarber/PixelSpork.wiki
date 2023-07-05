@@ -4,6 +4,11 @@ This page covers aspects of segment sets that are not essential for understandin
 
 Sometimes you may have a segment set with segments of multiple lengths, but you'd like them to behave as if they were all the same length. For example, consider the LED shutter shades pictured below. Assume that I've created a segment set that groups the LED rows together as individual segments. The top two rows and the bottom three rows have two different lengths. 
 
+<p align="center">
+   <img align="center" width="45%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Pixel%20Shades.jpg" alt="Set of Neopixel Shades">
+   <img align="center" width="45%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Pixel%20Shades%20W%20Segments.jpg" alt="Shades W segments labeled">
+</p>
+
 If I wanted to scroll a pattern horizontally across the shades using the segment set lines, it would be distorted because of the different row lengths. To fix this, I need to make the rows all the same length. One method would be to omit the center LEDs from the top two row segments, but then the scroll pattern would jump across the eye bridge. Instead, I can add "dummy" LEDs to the bottom three rows. "Dummy" LEDs are LEDs that the code thinks exist, but don't actually exist in real life. To used dummy LEDs, we need to add them to the FastLED "leds" array, and then add them to our segments.
 
 Looking at the shades, the top two rows are 17 LEDs long while the bottom 3 are only 14 LEDs, so the bottom rows will need 3 dummy LEDs. For this example, I'll share the dummy LEDs between the bottom rows. The shades have 76 LEDs in total, but I'll increase this to 79 for the extra dummy LEDs. Since the shades are wired in rows, I'll use continuous sections for each row. The bottom three rows will have 3 sections -- one section for each eye, and a center section for the dummy LEDs. The resulting code looks like:
@@ -46,5 +51,13 @@ Hopefully that example made sense, it basically covers all you need to know abou
 ## Buffer LED:
 
 Occasionally, particularly when working with 3.3V micro-controllers, it is useful to have a "buffer" LED at the start of your strip to help stabilize you data signals. This LED is not included in effects, and is only meant for passing data. In general you should probably use a proper shift-register or use the [diode drop](https://hackaday.com/2017/01/20/cheating-at-5v-ws2812-control-to-use-a-3-3v-data-line/) trick, but it's easy to add a "buffer" LED using segments. Simply start all your segments at LED 1, and then write 0 color to the buffer LED sometime during you setup. Since the LED is not in any segments, it won't ever be lit.
+
+## Brightness
+
+Each segment set has a brightness setting, `brightness`, which controls the set's brightness _relative_ to the FastLED global brightness (set using `FastLED.setBrightness()` ). Both FastLED's brightness and a segment set's brightness have a range of 0 to 255, with 255 being maximum brightness. Because the segment brightness is relative, if you set a set's brightness to 127, it will be half as bright as the overall strip. In other words, if your FastLED brightness is set to 80, and you set your set's brightness to 127, the resulting brightness for the set will be 40 -- half as bright as the overall strip. 
+
+You can set a segment's brightness using its setBrightness(uint8_t newBrightness) function.
+
+Brightness is intended to be used as more of a global setting, rather than an animation effect. 
 
  
