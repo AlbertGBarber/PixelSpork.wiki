@@ -2,6 +2,8 @@ This page covers aspects of segment sets that are not essential for understandin
 
 ## Dummy LEDs:
 
+> Note that Pixel Spork uses an internal D_LED constant. **THIS IS FOR INTERNAL USE ONLY AND IS NOT RELATED TO DUMMY LEDS!**
+
 Sometimes you may have a segment set with segments of multiple lengths, but you'd like them to behave as if they were all the same length. For example, consider the LED shutter shades pictured below. Assume that I've created a segment set that groups the LED rows together as individual segments. The top two rows and the bottom three rows have two different lengths. 
 
 <p align="center">
@@ -56,8 +58,10 @@ Occasionally, particularly when working with 3.3V micro-controllers, it is usefu
 
 Each segment set has a brightness setting, `brightness`, which controls the set's brightness _relative_ to the FastLED global brightness (set using `FastLED.setBrightness()` ). Both FastLED's brightness and a segment set's brightness have a range of 0 to 255, with 255 being maximum brightness. Because the segment brightness is relative, if you set a set's brightness to 127, it will be half as bright as the overall strip. In other words, if your FastLED brightness is set to 80, and you set your set's brightness to 127, the resulting brightness for the set will be 40 -- half as bright as the overall strip. 
 
-You can set a segment's brightness using its setBrightness(uint8_t newBrightness) function.
+You can set a segment's brightness directly as `yourSegmentSet.brightness = x;`.
 
-Brightness is intended to be used as more of a global setting, rather than an animation effect. 
+Brightness is intended to be used as more of a global adjustment setting, rather than an animation effect. Note that the [effect set fader](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set-Fader) utility _does_ manipulate a segment set's brightness. It is used to fade effects in/out as you change effects (like how a song fades out at the end). It should reset a segment set back to its original brightness when the fade is finished. 
+
+You must be somewhat careful if you lower a segment set's brightness. Changing the brightness works by scaling the segment set's LED colors whenever the segment set is show()'n.
 
  
