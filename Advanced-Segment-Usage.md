@@ -62,25 +62,12 @@ You can set a segment's brightness directly as `yourSegmentSet.brightness = x;`.
 
 Brightness is intended to be used as more of a global adjustment setting, rather than an animation effect. Note that the [effect set fader](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set-Fader) utility _does_ manipulate a segment set's brightness. It is used to fade effects in/out as you change effects (like how a song fades out at the end). It should reset a segment set back to its original brightness when the fade is finished. 
 
-You must be somewhat careful when working with brightness if you are running multiple effects on one segment set or if you are running effects on multiple sets at the same time. Changing the brightness works by scaling the segment set's LED colors whenever the segment set is displayed (fastLED.show() is called). By default, effects call `show()` when the update, so if you have multiple effects on the same segment set the LEDs will be dimmed `multiple` times. However you can block an effect from calling `show()` by setting its `drawNow` variable to false. See [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more about `drawNow`. You should only have one effect per segment set with `drawNow` set true (usually this will be the fastest effect).
+Note that brightness is applied whenever a color is written to a pixel (not when the pixel is actually shown). A special function `segDrawUtils::handleBri()` is called on the pixel to dim it's color. This _destructively_ changes the pixel's color in the FastLED `leds` color storage array. If an effect needs to read colors from the array, it will read the dimmed colors. I try to avoid doing this because there is _no way_ to recover the original color. However reading colors is needed for some effects, mainly those with "fast" in their names and also the Pride and Pacifica effects. These effects will look wrong when using the fader utility mentioned above (but only while fading). 
 
-Likewise, a segment sets LEDs will _not_ be dimmed if none of its effects call `show()`. So if you have multiple segment sets with effects running on each at the same time, make sure one (and only one) effect in each segment set has `drawNow` set to true, so that the brightness for each segment set is updated only once per effect update. 
+While I would like to have all effects work well with fading, the only alternative seems to be to try to set the brightness when you call FastLED.show() to adjust all the LEDs at the last step. However, this creates numerous problems because most effects don't set all the LEDs every update cycle, so any that were not touched would be dimmed multiple times. You could have a flag array to only dim those that are touched, but that would require a lot of extra memory, all just for fading a few effects.
 
-If you absolutely cannot get the brightness to work correctly, or run into other issues, you can manage it all manually. You can dim all a segment set's LEDs to the set's brightness by calling `segDrawUtils::handleBri( yourSegmentSet )`. Likewise, you can prevent all effects from displaying by setting all their `drawNow`'s to false (they will still update just fine). Then, whenever you want to draw, you would call `handleBri()` for each of your segment sets, and then call `FastLED.show()` to draw all the LEDs. In code, this would look like:
+## Multiple Effects On One Segment Set:
 
-```C
-//
-// <<update all your effects>> (making sure that each effect has drawNow = false)
-//
-
-//I want to draw now!
-//First I dim all the segment sets ONCE
-segDrawUtils::handleBri( yourSegmentSet1 );
-segDrawUtils::handleBri( yourSegmentSet2 );
-segDrawUtils::handleBri( yourSegmentSet3 );
-
-//Now I call show() to draw all the LEDs ONCE
-FastLED.show();
-```
-
+Simply put, 
+ 
  
