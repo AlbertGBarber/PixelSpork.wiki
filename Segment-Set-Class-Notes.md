@@ -106,9 +106,11 @@ _`segNum` is a segment's position in the segment set segment array, while `secNu
 
 * palettePS **[gradPalette]()** (defaults to a green and purple palette) -- The palette used for custom color mode gradients. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
 
-## Reference Vars:
+#### Brightness:
 
-* uint8_t **[brightness]()** (default 255) -- Brightness of the segment set. Set using `setbrightness()`. Is set relative to the brightness the FastLED global brightness value (set by `FastLED.setBrightness()` ). At 255, the segment set's brightness is the same as the global brightness, at 127 it's half as bright, at 0, it's off. DO NOT use this in effects, it is meant as a set-up once type of control. Note that [effect faders](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set-Fader) will change this value during fades (but should reset to the original value once finished).
+* uint8_t **[brightness]()** (default 255) -- Brightness of the segment set. Is set relative to the brightness the FastLED global brightness value (set by `FastLED.setBrightness()` ). At 255, the segment set's brightness is the same as the global brightness, at 127 it's half as bright, at 0, it's off. DO NOT use this in effects, it is meant as a set-up once type of control. Note that [effect faders](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set-Fader) will change this value during fades (but should reset to the original value once finished). For more notes see [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#brightness).
+
+## Reference Vars:
 
 * uint16_t **[numLines]()** -- The length of the longest segment in the set. Set using `setNumLines()`.
 
