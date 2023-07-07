@@ -54,7 +54,7 @@ Hopefully that example made sense, it basically covers all you need to know abou
 
 Occasionally, particularly when working with 3.3V micro-controllers, it is useful to have a "buffer" LED at the start of your strip to help stabilize you data signals. This LED is not included in effects, and is only meant for passing data. In general you should probably use a proper shift-register or use the [diode drop](https://hackaday.com/2017/01/20/cheating-at-5v-ws2812-control-to-use-a-3-3v-data-line/) trick, but it's easy to add a "buffer" LED using segments. Simply start all your segments at LED 1, and then write 0 color to the buffer LED sometime during you setup. Since the LED is not in any segments, it won't ever be lit.
 
-## Brightness
+## Brightness:
 
 Each segment set has a brightness setting, `brightness`, which controls the set's brightness _relative_ to the FastLED global brightness (set using `FastLED.setBrightness()` ). Both FastLED's brightness and a segment set's brightness have a range of 0 to 255, with 255 being maximum brightness. Because the segment brightness is relative, if you set a set's brightness to 127, it will be half as bright as the overall strip. In other words, if your FastLED brightness is set to 80, and you set your set's brightness to 127, the resulting brightness for the set will be 40 -- half as bright as the overall strip. 
 
