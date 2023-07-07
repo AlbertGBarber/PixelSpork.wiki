@@ -68,6 +68,52 @@ While I would like to have all effects work well with brightness, the only alter
 
 ## Multiple Effects On One Segment Set:
 
-Simply put, 
- 
+> Not to be confused with multiple effects on multiple segment sets, which is totally fine.
+
+While it is possible to run multiple effects on one segment set at the same time, they may not work well together. Effects are not written with other effects in mind and so there is no sort of overwrite protection, or syncing system. In other words, effects expect to be the only thing changing a segment set's pixel colors. If you do try to run multiple effects, you should try to run them all at the same update rate, which should help minimize overwriting. 
+
+Note that the [Add Glitter](https://github.com/AlbertGBarber/PixelSpork/wiki/Add-Glitter) utility _is_ an effect that is designed to run alongside other effects. It randomly twinkles the segment set's pixels. 
+
+## Single Sections:
+
+Occasionally you may encounter shapes where you'd like to treat a line of pixels as a single pixel. This is supported by the section `single` setting. You can configure a section to be "single" by passing an additional `bool` argument like so:
+
+```C
+const PROGMEM segmentSecCont mySingleSec = {0, 24, true};
+```
+
+This works the same for both mixed and continuous sections. The final `true` argument sets the section to be "single". 
+
+> Note that you cannot modify sections after they've been created, so you cannot flip a section from single to not single.
+
+As far as segment sets and effects are concerned, a "single" section _is_ a single LED -- it being the starting LED for continuous sections, or the first LED in the section array for mixed sections. When the "single" LED is colored, the color is copied to all the other "hidden" LEDs in the section. In other words, if I have a line of 10 LEDs that I place into a "single" section, all 10 of those LEDs will always be the same color and will be treated as a single LED by all effects and segment set functions. 
+
+## Segments Are Secretly a Matrix (and can you transpose them?):
+
+When you build a segment set, you are secretly creating a matrix with dimensions (number of segments) x (number of segment lines). This matrix is not stored in code directly, rather it is constantly worked out on the fly whenever you ask what pixel is at x segment and y line number (see the [segment drawing functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions)). Be aware that since segment sets don't need to have equal segments, a single pixel can be a member of multiple segment lines. This information is probably only useful if you'd like to program an effect, but it does lead to an important question.
+
+Can I transpose a segment set (swap its matrix rows and columns) during runtime?
+
+Unfortunately, while it should be technically possible to do this, I believe doing so will add quite a bit of complexity/computations, and so I have not attempted to do it at this current time. 
+
+So currently, if you want to transpose your segment set, you need to create a separate segment set to do so. This may seem tedious, but most effects use a single color when drawing segment lines, so you can use a trick with "single" sections to quickly transpose a segment set. 
+
+Consider the [rings segment example](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example). Lets say that we have an effect that is drawn on the ring's segment lines, but we want to transpose it to draw on whole rings instead. While we could go through and create a new segment set to (made up of the ring's segment lines as segments), we could instead use "single" sections to mark each ring. Each "single" section is treated as a single LED, with the color being copied to all other LEDs in the section. By storing each ring as a "single" section in a single segment, we have effectively transposed our rings segment set. This results in the code below:
+
+```C
+//All the rings in one segment, with each ring being treated as one pixel
+const PROGMEM segmentSecCont ringSingleSec[] = { {0, 24, true}, {24, 16, true}, {40, 12, true}, {52, 8, true}, {60, 1} };
+Segment ringSingleSeg = { ringSingleSec, SIZE(ringSingleSec), false };
+
+Segment *ringsSingleSeg_arr[] = { &ringSingleSeg };
+SegmentSet ringSingleSet = {leds, NUM_LEDs, ringsSingleSeg_arr, SIZE(ringsSingleSeg_arr) };
+```
+
+Effects see the `ringSingleSet` as a single segment with 5 pixels, one for each ring. Since the set is 1D, the segment lines are just the pixels themselves. Meanwhile because the sections are "single", each whole segment will be filled in whenever an effect sets a segment line color. Most effects use the same color for whole segment lines, so the result will be the same as if we fully transposed the segment set, while using much less code and memory. 
+
+> Note that this method will not work with most [color modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes), or with any effect that varies colors along segment lines.
+
+## Color Modes:
+
+See [color modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes).
  
