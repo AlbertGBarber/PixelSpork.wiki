@@ -12,7 +12,7 @@ This page is intended to supplement the [segment basics](https://github.com/Albe
 ## The LED Rings:
 
 <p align="center">
-   <img align="center" width="55.4%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/neopixel-ring.jpg" alt="Set of Neopixel Rings With Numbered LEDs">
+   <img align="center" width="70" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/neopixel-ring.jpg" alt="Set of Neopixel Rings With Numbered LEDs">
    <img align="center" width=30%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/neopixel-ring-01-800x800.jpg" alt="Set of Neopixel Rings">
 </p>
 
