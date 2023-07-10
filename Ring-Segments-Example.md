@@ -15,11 +15,26 @@ This page is intended to supplement the [segment basics](https://github.com/Albe
 
 Assume that the rings are wired together from the outer ring to the inner most ring, going clockwise around each ring. In other words, the strip starts at the top pixel of the outer ring, and moves clockwise around each ring, spiraling inward until it gets to the final center pixel. There are 61 LEDs in total. The number of LEDs in each ring are 24, 16, 12, 8, and 1.
 
+Also assume that somewhere else in the code we have defined the FastLED LED color storage array named `leds`.
+
+```C
+CRGB leds[61];
+```
+The segment example code only includes the code needed to setup each segment set. For a running setup, see the [basic setup](https://github.com/AlbertGBarber/PixelSpork/wiki/Basic-Setup) guide.
+
 ## Example 1: The Rings as a single segment. 
 
 In this example we will represent the rings as they are wired in one long segment. 
 
-## Example 1: 2D Disk:
+## Example 2: 2D Disk:
 
 In this example, we form the rings into a 2D disk by 
+
+## Example 3: Each Ring as a "Single" Section: (1 streamer length, 2 spacing)
+
+## Example 4: Rings Split Into Halves, Each Half is One Segment
+
+## Example 5: Rings Split Into Halves, Each Half is One Segment in a Single Connected Line.
+
+
 
