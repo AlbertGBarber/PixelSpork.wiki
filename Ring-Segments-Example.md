@@ -59,11 +59,13 @@ This is probably the only segment set setup that is almost identical across mult
 
 ## Example 2: 2D Disk:
 
-In this example, we form the rings into a 2D disk by 
+In this example, we form the rings into a 2D disk by organizing each ring into a separate segment.
 
 <p align="center">
    <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Rings%20as%202D%20Disk.jpg" alt="Rings as a 2D disk">
 </p>
+
+
 
 <p align="center">
    <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%20Disk%20Segments.gif" alt="Streamer effect on 2D disk">
