@@ -28,11 +28,11 @@ The segment example code only includes the code needed to setup each segment set
 In this example we will represent the rings as one long segment, in the order they are wired in. This creates a 1D line. 
 
 <p align="center">
-   <img align="center" width="55.4%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Rings%20as%20Single%20Segment.png" alt="Rings connected as one segment">
+   <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Rings%20as%20Single%20Segment.png" alt="Rings connected as one segment">
 </p>
 
 <p align="center">
-   <img align="center" width="55.4%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%201D%20Segment.gif" alt="Streamer Effect on 1D segment">
+   <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%201D%20Segment.gif" alt="Streamer Effect on 1D segment">
 </p>
 
 
@@ -41,41 +41,41 @@ In this example we will represent the rings as one long segment, in the order th
 In this example, we form the rings into a 2D disk by 
 
 <p align="center">
-   <img align="center" width="55.4%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Rings%20as%202D%20Disk.jpg" alt="Rings as a 2D disk">
+   <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Rings%20as%202D%20Disk.jpg" alt="Rings as a 2D disk">
 </p>
 
 <p align="center">
-   <img align="center" width="55.4%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%20Disk%20Segments.gif" alt="Streamer effect on 2D disk">
+   <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%20Disk%20Segments.gif" alt="Streamer effect on 2D disk">
 </p>
 
 ## Example 3: Each Ring as a "Single" Section: (1 streamer length, 2 spacing)
 
 <p align="center">
-   <img align="center" width="55.4%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Rings%20Segments%20as%20Single%20LEDs.jpg" alt="Rings as a set of 'single' sections">
+   <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Rings%20Segments%20as%20Single%20LEDs.jpg" alt="Rings as a set of 'single' sections">
 </p>
 
 <p align="center">
-   <img align="center" width="55.4%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Streamer%20on%20'single'%20ring%20sections.gif" alt="Streamer effect on a set of 'single' sections">
+   <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Streamer%20on%20'single'%20ring%20sections.gif" alt="Streamer effect on a set of 'single' sections">
 </p>
 
 ## Example 4: Rings Split Into Halves, Each Half is One Segment:
 
 <p align="center">
-   <img align="center" width="55.4%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Ring%20Halves.png" alt="Rings split into halves">
+   <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Ring%20Halves.png" alt="Rings split into halves">
 </p>
 
 <p align="center">
-   <img align="center" width="55.4%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Streamer%20on%20Half%20Rings.gif" alt="Streamer effect on half rings">
+   <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Streamer%20on%20Half%20Rings.gif" alt="Streamer effect on half rings">
 </p>
 
 ## Example 5: Rings Split Into Halves, Each Half is One Segment in a Single Connected Line:
 
 <p align="center">
-   <img align="center" width="55.4%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Ring%20Centered%20Halves.png" alt="Rings split into halves, each half is a single connected line">
+   <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Ring%20Centered%20Halves.png" alt="Rings split into halves, each half is a single connected line">
 </p>
 
 <p align="center">
-   <img align="center" width="55.4%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Streamer%20on%20Half%20Centered%20Rings.gif" alt="Streamer effect on rings split into halves, each half is a single connected line">
+   <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Streamer%20on%20Half%20Centered%20Rings.gif" alt="Streamer effect on rings split into halves, each half is a single connected line">
 </p>
 
 
