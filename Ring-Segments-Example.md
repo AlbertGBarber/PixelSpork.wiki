@@ -1,9 +1,11 @@
-This page lists a number of example segment sets for a commonly available set of Ws2812b rings (pictured below). Each example will include a diagram of the segment set layout, the code for the set, and an example of the [streamer](https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-(Seg-Line)) effect running on the segment set. The streamer effect will be the same for each segment set (unless otherwise noted):
+This page lists a number of example segment sets for a commonly available set of Ws2812b rings (pictured below). Each example will include a diagram of the segment set layout, the code for the set, and an example of the [streamer](https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-(Seg-Line)) effect running on the segment set (it may take a while for the gifs to load). The streamer effect will be the same for each segment set (unless otherwise noted):
 
 ```C
 StreamerSL streamer( <<A segment set>>, cybPnkPal, 4, 4, 0, 10, 50);
 ```
 So, the streamer is using colors from the `cybPnkPal` palette, with a streamer length of 4 and a spacing of 4. The background is blank. Colors use 10 steps to transition, with 50ms between each step.
+
+When watching the gifs, I recommend following a color wave as it moves though the segment set.
 
 This page is intended to supplement the [segment basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics) guide by providing multiple examples of entire segment sets.
 
@@ -31,10 +33,29 @@ In this example we will represent the rings as one long segment, in the order th
    <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Rings%20as%20Single%20Segment.png" alt="Rings connected as one segment">
 </p>
 
+#### The code:
+
+```C
+//A section array with a single section, with all the LEDs in order from 0 to 60.
+const PROGMEM segmentSecCont mainSec[] = { {0, 61} }; 
+
+//Create 1 segment for the lone section
+Segment mainSegment = { mainSec, SIZE(mainSec), true }; 
+
+//Create the segment set from the lone segment
+Segment *main_arr[] = { &mainSegment };
+SegmentSet mainSegments(leds, NUM_LEDs, main_arr, SIZE(main_arr) );
+```
+
+The code above groups the rings into one segment containing a single continuous section with all the LEDs in order. The resulting segment set is just a 1D line and is equivalent to the strip itself. 
+
+This is probably the only segment set setup that is almost identical across multiple shapes and LED configurations, with the only difference being the number of LEDs.  
+
+#### The Streamer Effect Running on the Segment Set:
+
 <p align="center">
    <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%201D%20Segment.gif" alt="Streamer Effect on 1D segment">
 </p>
-
 
 ## Example 2: 2D Disk:
 
