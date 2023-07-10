@@ -65,17 +65,72 @@ In this example, we form the rings into a 2D disk by organizing each ring into a
    <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Rings%20as%202D%20Disk.jpg" alt="Rings as a 2D disk">
 </p>
 
+#### The Code:
 
+```C
+//Create a segment for each ring using one continuous section for each
+const PROGMEM segmentSecCont ringSec0[] = { {0, 24} }; //ring 0, 24 pixels
+Segment ringSegment0 = { ringSec0, SIZE(ringSec0),  true };
+
+const PROGMEM segmentSecCont ringSec1[] = { {24, 16} }; //ring 1, 16 pixels
+Segment ringSegment1 = { ringSec1, SIZE(ringSec1), true };
+
+const PROGMEM segmentSecCont ringSec2[] = { {40, 12} }; //ring 2, 12 pixels
+Segment ringSegment2 = { ringSec2, SIZE(ringSec2), true };
+
+const PROGMEM segmentSecCont ringSec3[] = { {52, 8} }; //ring 3, 8 pixels
+Segment ringSegment3 = { ringSec3, SIZE(ringSec3),true };
+
+const PROGMEM segmentSecCont ringSec4[] = { {60, 1} }; //ring 4, 1 pixel (this is the disk's center pixel)
+Segment ringSegment4 = { ringSec4, SIZE(ringSec4), true };
+
+//With all the segments created, we can group them into a segment set to form the disk
+//First we create an array with all the ring segments, ordered from greatest to least LEDs
+Segment *rings_arr[] = { &ringSegment0 , &ringSegment1, &ringSegment2, &ringSegment3, &ringSegment4 };
+
+//Now we create our disk segment set
+SegmentSet DiskSet = {leds, SIZE(leds), rings_arr, SIZE(rings_arr) };
+```
+
+Each ring is just segment, with one continuous section. The segment set is all the rings grouped together. Because the segment set has mulitple segments, it is 2D. Most effects will use its 2D properties when drawing. The example streamer effect draws along [segment lines](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics#what-is-a-segment-line).
+
+#### The Streamer Effect Running on the Segment Set:
 
 <p align="center">
    <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%20Disk%20Segments.gif" alt="Streamer effect on 2D disk">
 </p>
 
-## Example 3: Each Ring as a "Single" Section: (1 streamer length, 2 spacing)
+## Example 3: Each Ring as a "Single" Section:
+
+For this setup we are making use of ["single"](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#single-sections) sections. A "single" section is treated as single LED by effects, but actually contains multiple LEDs. All the LEDs in a "single" section always have the same color. 
+
+In the setup below, we make each ring a "single" section, with the yellow line on the diagram below marking the first LED in each section. We will use one segment to group all the sections, resulting in a 1D segment set. This results in a quick way of "transposing" a the 2D disk segment set from above. 
 
 <p align="center">
    <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Rings%20Segments%20as%20Single%20LEDs.jpg" alt="Rings as a set of 'single' sections">
 </p>
+
+#### The Code:
+
+```C
+//Place all the rings in one segment, each as a separate section, 
+//Each ring is treated as one pixel (indicated by the additional "true" in the section definitions)
+//You'll notice that the sections are the same as the rings from the 2D disk example
+const PROGMEM segmentSecCont ringSingleSec[] = { {0, 24, true}, {24, 16, true}, {40, 12, true}, {52, 8, true}, {60, 1} };
+
+//Create the single segment
+Segment ringSingleSeg = { ringSingleSec, SIZE(ringSingleSec), false };
+
+//Create the segment set
+Segment *ringsSingleSeg_arr[] = { &ringSingleSeg };
+SegmentSet ringSingleSet = {leds, NUM_LEDs, ringsSingleSeg_arr, SIZE(ringsSingleSeg_arr) };
+```
+
+When effects draw on the segment set, it is treated as a 1D line because it only has a single segment, this is the yellow line in the layout diagram above. The Streamer effect works as normal, shifting bands of color along the single line, however because the sections are "single", the color bands are copied along the whole rings. This is a quick way of "transposing" the 2D disk segment set. 
+
+#### The Streamer Effect Running on the Segment Set:
+
+Note that for this example, I have changed the streamer length to 1, and the spacing to 3.
 
 <p align="center">
    <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Streamer%20on%20'single'%20ring%20sections.gif" alt="Streamer effect on a set of 'single' sections">
@@ -83,9 +138,30 @@ In this example, we form the rings into a 2D disk by organizing each ring into a
 
 ## Example 4: Rings Split Into Halves, Each Half is One Segment:
 
+In this example, we'll split disk into two halves by splitting each ring into two. We'll then combine the ring halves into two segments. This will cause effects to treat the segments as two parallel lines (although they'll be squashed into the half ring shapes). Note that we're defining the ring sections by simply cutting each 2D disk segment in half. This results in the section connections jumping around and the split line being offset. On the diagram below, the section connections are numbered in pairs, so that "0" connects to "0", "3" to "3", etc.
+
 <p align="center">
    <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Ring%20Halves.png" alt="Rings split into halves">
 </p>
+
+#### The Code:
+
+```C
+//Rings split in halves, and join them into a two segments,
+//so we have series of ring half sections, each belonging to one of two segments
+const PROGMEM segmentSecCont halfSec0[] = { {0, 12}, {24, 8}, {40, 6}, {52, 4}, {60, 1} }; //The right half segment
+Segment halfSeg0 = { halfSec0, SIZE(halfSec0), true }; 
+
+const PROGMEM segmentSecCont halfSec1[] = { {12, 12}, {32, 8}, {46, 6}, {56, 4}, {60, 1} }; //The left half segment
+Segment halfSeg1 = { halfSec1, SIZE(halfSec1), true };
+
+//Create the segment set from the 2 segments
+Segment *half_arr[] = { &halfSeg0 , &halfSeg1 };
+SegmentSet halfSegs = { leds, NUM_LEDs, half_arr, SIZE(half_arr) };
+```
+The segment set setup is fairly straight forward, we're just splitting the rings in half. We've kept it simple by using long continuous sections, but this does result in the ring split being off-center, and the section connection points jumping around. Effects see this segment set as two parallel lines of equal length,so each segment line is 2 LEDs long. However, because the segments are mirrored in a back-to-front, disconnected kind of way (it's hard do describe in words), the segment line pixels are actually on opposite side so of the rings. In practice, this still looks good with a lot of effects (in fact, you get a lot of neat happenings _because_ of the disconnected-ness). 
+
+#### The Streamer Effect Running on the Segment Set:
 
 <p align="center">
    <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Streamer%20on%20Half%20Rings.gif" alt="Streamer effect on half rings">
@@ -93,9 +169,14 @@ In this example, we form the rings into a 2D disk by organizing each ring into a
 
 ## Example 5: Rings Split Into Halves, Each Half is One Segment in a Single Connected Line:
 
+Looking back at the previous example, how would we perfectly split the rings in half so that they mirror each other? To do this, we need to 
+
 <p align="center">
    <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Ring%20Centered%20Halves.png" alt="Rings split into halves, each half is a single connected line">
 </p>
+
+
+#### The Streamer Effect Running on the Segment Set:
 
 <p align="center">
    <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Streamer%20on%20Half%20Centered%20Rings.gif" alt="Streamer effect on rings split into halves, each half is a single connected line">
