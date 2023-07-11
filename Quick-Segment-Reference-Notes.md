@@ -18,7 +18,7 @@ For the full, raw code specs of segment sets, segments, and sections, see [Segme
 
    * Mixed sections have a minimum length of 0.
 
-   * Continuous sections have a minimum length of -32,768. (see [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage))
+   * Continuous sections have a minimum length of -32,768. Negative lengths can be used to create reversed sections. (see [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage))
 
 * You can use a shorthand when creating sections: const PROGMEM segmentSecCont ringSec1[] = { {24, 16}, {40, 10} }; creates an section array with two sections, which we can plug directly into a segment. However, you cannot do the same with segments in segment sets. You must create each segment as its own variable. 
 
