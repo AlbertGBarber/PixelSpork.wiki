@@ -1,5 +1,24 @@
 This page covers aspects of segment sets that are not essential for understanding or using segment sets, but may be useful when tackling certain LED configurations. 
 
+## Reversed Sections:
+
+**This only applies to continuous sections!** Sometimes, you have a segment that requires going in reverse along a section of the strip, see [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example#example-5-rings-split-into-halves-each-half-is-one-segment-in-a-single-connected-line), for example. To save memory, sections don't have a direction setting, instead you can set their lengths to be negative. A negative length makes the section count in reverse from the starting LED. So if I had a section like:
+
+```C
+//A section that starts at LED 0, with length 12, ending at LED 11
+const PROGMEM segmentSecCont mySec = {0, 12}; 
+```
+I could reverse it like:
+
+```C
+//Reverse of the above section
+//We start the section at 11, with a length 0f -12, so it ends at 0
+const PROGMEM segmentSecCont mySec_reversed = {11, -12}; 
+```
+I reverse the first section (that starts at LED 0, with length 12, ending at LED 11) by setting the starting LED to the end LED and making the length negative. Ie, the starting LED is 11, and the length is -12. Now, when I ask for the first LED in the section, I will get 11, then 10, 9, etc. 
+
+Remember, sections are read only! You can't modify a section while the program is running!
+
 ## Dummy LEDs:
 
 > Note that Pixel Spork uses an internal D_LED constant. **THIS IS FOR INTERNAL USE ONLY AND IS NOT RELATED TO DUMMY LEDS!**
