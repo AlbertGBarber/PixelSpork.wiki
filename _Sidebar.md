@@ -20,7 +20,7 @@
   * [Segment Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics)
     * [Ring Segments Example](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example)
     * [Quick Segment Reference Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Quick-Segment-Reference-Notes)
-  * [Advanced Segment Usage (single, bri, DLED, multiple effects)](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage)
+  * [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage)
   * Segment Classes:
     * [Segment Set Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes)
     * [Segment Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Class-Notes)
