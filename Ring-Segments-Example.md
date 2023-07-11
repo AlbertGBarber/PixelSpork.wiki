@@ -174,11 +174,13 @@ The segment set setup is fairly straight forward, we're just splitting the rings
 
 Looking back at the previous example, how would we perfectly split the rings in half so that they mirror each other? We also want the segment sections to form a continuous line, instead of jumping around. Tracing the segments is easy enough (see the layout diagram below), but actually putting it into code is more tricky.
 
-Firstly, to trace a continuos line, some sections need to be reversed. We can handle this  
-
 <p align="center">
    <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Ring%20Centered%20Halves.png" alt="Rings split into halves, each half is a single connected line">
 </p>
+
+For this situation, it may be easier to use a mixed section for each half, and just list all the LEDs. However, for learning purposes I'll do the layout using continuous sections.
+
+Firstly, to trace a continuous line, some sections need to be reversed. We can handle this by setting their lengths to be negative, as explained [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage). Next, to mirror the segments, we need the center vertical line of LEDs to be shared between both segments. There's no problem with sharing pixels, but it makes the left side sections more complicated. The left half sections want to start or end on the top center LEDs, but the ends of the sections don't connect to these LEDs. To include them, we'll need to insert them as single length sections. 
 
 The code:
 ```C
@@ -201,6 +203,7 @@ SegmentSet halfCenSegs = { leds, NUM_LEDs, halfCen_arr, SIZE(halfCen_arr) };
 
 ```
 
+The code above creates the two mirrored segments. Like example 4, the effects treat the segment set as two equal parallel lines. However, unlike example 4, the segments are truly mirrored, so we get neat mirrored effects that snake into the center of the rings. 
 
 #### The Streamer Effect Running on the Segment Set:
 
