@@ -172,11 +172,34 @@ The segment set setup is fairly straight forward, we're just splitting the rings
 
 ## Example 5: Rings Split Into Halves, Each Half is One Segment in a Single Connected Line:
 
-Looking back at the previous example, how would we perfectly split the rings in half so that they mirror each other? To do this, we need to 
+Looking back at the previous example, how would we perfectly split the rings in half so that they mirror each other? We also want the segment sections to form a continuous line, instead of jumping around. Tracing the segments is easy enough (see the layout diagram below), but actually putting it into code is more tricky.
+
+Firstly, to trace a continuos line, some sections need to be reversed. We can handle this  
 
 <p align="center">
    <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Ring%20Centered%20Halves.png" alt="Rings split into halves, each half is a single connected line">
 </p>
+
+The code:
+```C
+//To mirror the two ring halves, we need to have both segments share the center line of LEDs
+//We also need to connect the ring halves so they form an unbroken line, instead of jumping around
+//To do this we need to use negative section lengths because we need to connect at the end of some sections
+
+//The right segment is fairly straight forward, with every other section being reversed in order to connect properly
+const PROGMEM segmentSecCont halfCenSec0[] = { {0, 13}, {32, -9}, {40, 7}, {56, -5}, {60, 1} };
+Segment halfCenSeg0 = { halfCenSec0, SIZE(halfCenSec0), true };
+
+//The left hand section is like the right hand, but we have a bunch of extra 1 LED segments
+//This is because we need to include the top center line LEDs, which are the starting LEDs of each ring.
+const PROGMEM segmentSecCont halfCenSec1[] = { {0, 1}, {23, -12}, {32, 8}, {24, 1}, {40, 1}, {51, -6}, {56, 4}, {52, 1}, {60, 1} };
+Segment halfCenSeg1 = { halfCenSec1, SIZE(halfCenSec1), true };
+
+//Create the segment set
+Segment *halfCen_arr[] = { &halfCenSeg0 , &halfCenSeg1 };
+SegmentSet halfCenSegs = { leds, NUM_LEDs, halfCen_arr, SIZE(halfCen_arr) };
+
+```
 
 
 #### The Streamer Effect Running on the Segment Set:
