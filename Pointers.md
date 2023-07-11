@@ -115,7 +115,7 @@ There are a number of other common bugs, but you're less likely to encounter the
 
 ## Common Pointer Usage in PixelSpork:
 
-There are four common ways you may encounter or use pointers in this library:
+### There are four common ways you may encounter or use pointers in this library:
 
 ### 1. For pointing an effect variable, such as a background color, the update rate, etc to a variable outside the effect. 
 
@@ -126,18 +126,22 @@ Using the effect update rate as an example:
 The update rate (*rate) for every effect is a pointer. By default it's bound to `rateOrig`, which equals the rate provided in the constructor.
 In code form:
 
-        rateOrig = Rate; //Rate is provided as a constructor argument        
-        rate = &rateOrig; //Bind the effect's rate pointer to rateOrig
+```C
+rateOrig = Rate; //Rate is provided as a constructor argument        
+rate = &rateOrig; //Bind the effect's rate pointer to rateOrig
+```
 
 So, to change the rate, you can change `rateOrig`, or you can tie the rate pointer to an external variable.
 For Example:
+
+```C
+//Changing the rate directly by setting the rateOrig var
+yourEffect.rateOrig = 80;
         
-        //Changing the rate directly by setting the rateOrig var
-        yourEffect.rateOrig = 80;
-        
-        //Binding the rate pointer to newRate, an external var
-        uint16_t newRate = 80;
-        yourEffect.rate = &newRate; 
+//Binding the rate pointer to newRate, an external var
+uint16_t newRate = 80;
+yourEffect.rate = &newRate; 
+```
 
 Note that, if once the rate is bound to `newRate`, any changes to `newRate` will also change the effect's rate. This is great for easily controlling the rates of multiple effects, without having to update each rate individually. Further note, that because `rate` no longer points to `rateOrig`, changing `rateOrig` will not effect the update rate. 
 
@@ -148,26 +152,32 @@ Other effect pointers usually follow a similar setup, such as the background col
 The easiest way to pass objects to effects is via a pointer. The effect will have a corresponding pointer variable to store the address.
 For example, one of the constructors for the `LavaPS` effect takes a palette address as an argument:
 
-        LavaPS(SegmentSet &SegSet, palettePS &Palette, uint16_t BlendSteps, uint16_t BlendScale, uint16_t Rate);
-        //                                  ^------The palette address argument  
-
+```C
+LavaPS(SegmentSet &SegSet, palettePS &Palette, uint16_t BlendSteps, uint16_t BlendScale, uint16_t Rate);
+//                                  ^------The palette address argument  
+```
 (Any arguments using an & or * will be passed via address/pointer)
 
 Meanwhile, the effect has a palette pointer variable, which is then bound to the passed in palette:
 
-        PalettePS *palette; //The effect's palette pointer is declared in the class definition
-        palette = &Palette; //During construction, the palette pointer is bound to the passed in palette address
-
+```C
+PalettePS *palette; //The effect's palette pointer is declared in the class definition
+palette = &Palette; //During construction, the palette pointer is bound to the passed in palette address
+```
 Usually these pointers are public, so you can change the effect's palette by binding it to a new palette.
 For example:
 
-        yourLavaEffect.palette = &cybPnkPal; 
+```C
+yourLavaEffect.palette = &cybPnkPal; 
+```
 
-Will change your lava effect palette to point to the cybPnkPal, which will then be used for the effect's colors. As with other pointers, if you change the colors in the cybPnkPal, these will also be reflected in the effect. 
+Will change your lava effect palette to point to the `cybPnkPal`, which will then be used for the effect's colors. As with other pointers, if you change the colors in the `cybPnkPal`, these will also be reflected in the effect. 
 
 You can also change an effect's palette using any [palette function](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions). For example, to shuffle the lava effect's palette you would:
 
-        paletteUtilsPS::shuffle(*yourLavaEffect.palette); //shuffle(&palette), where *yourLavaEffect.palette is the address of the lava effect's palette
+```
+paletteUtilsPS::shuffle(*yourLavaEffect.palette); //shuffle(&palette), where *yourLavaEffect.palette is the address of the lava effect's palette
+```
 
 A similar case will be true for most objects passed via pointer (ie using a & or *). For instance a pattern will be tied to a pattern pointer, and could be modified using [pattern functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Functions).
 
@@ -191,7 +201,9 @@ An `EffectSet` contains an array of pointers to effects. When the set is updated
 
 To create the array of pointers, we start by declaring the array:
 
-      EffectBasePS *effArray[2] = {nullptr, nullptr}; //an effect array of length 2, space for 2 effects
+```C
+EffectBasePS *effArray[2] = {nullptr, nullptr}; //an effect array of length 2, space for 2 effects
+```
 
 Note that the array has the type `EffectBasePS`, this the base object that all effects inherit from. Also note that we initialize both the array's pointers to `nullptr`. Even though we will fill them in, it's good practice to initialize them to null to prevent bugs. 
 
@@ -203,11 +215,14 @@ This pre-allocates the memory for the effect during compile, and is best used fo
 
 For example, declaring a palette blender: 
 
-      PaletteBlenderPS paletteBlender(palette1, palette2, true, 30, 100);
-
+```C
+PaletteBlenderPS paletteBlender(palette1, palette2, true, 30, 100);
+```
 To add it to the `effArray`, we need to add it by address as part of the Arduino Setup() function:
-    
-      effArray[0] = &paletteBlender;
+
+```
+effArray[0] = &paletteBlender;
+```
 
 #### B. Declare the effect during runtime using `new`.
 
@@ -215,13 +230,16 @@ This creates the effect dynamically by allocating memory for the effect during r
 
 For example, to declare a RainbowCyclePS we create a pointer for it before the Arduino Setup() function: 
 
-      RainbowCyclePS *rainbowCycle;
+```
+RainbowCyclePS *rainbowCycle;
+```
 
 Then in the Arduino loop(), we create a `rainbowCycle` using `new`, bind the pointer to it, and add it to the `effArray`: 
-      
-      rainbowCycle = new RainbowCyclePS(mainSegments, 30, true, 80); 
-      effArray[1] = rainbowCycle;
 
+```C
+rainbowCycle = new RainbowCyclePS(mainSegments, 30, true, 80); 
+effArray[1] = rainbowCycle;
+```
 Note that using this alone will just keep creating RainbowCycles until the Arduino runs out of memory. For a full setup guide, see [Advanced Effect Control](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Effect-Control).
 
 
