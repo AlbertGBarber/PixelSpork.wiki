@@ -69,7 +69,7 @@ Start a loop cycle --> update() myPaletteBlend --> use the switch to go to the c
 
 The above code can be adapted in every-which way; add more effects by adding more switch cases, make changes to each effect, its segment set or whatever in each effect's setup if() statement, change the next effect trigger to be a button instead of being time-based, etc. 
 
-## Temporary Effects:
+## Temporary Effects and Using Effect Sets:
 
 Pointers are used when creating effects for use with an [EffectSet](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set)
 
