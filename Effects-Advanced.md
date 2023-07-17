@@ -56,8 +56,18 @@ void loop(){ //The Arduino loop function
      }
 }
 ```
+Assume that all the variables have been created elsewhere in the code. 
 
+The code above cycles between the two effects, while also updating the `myPaletteBlender` utility. To cycle the effects, we use a switch statement (basically a more fomal if(), else() chain) tied to `effectNum`. `effectNum` tracks what effect we're on. Each switch statement has a internal `if( effectSetup ){}` statement, that is used to swap between setting up the effect, and updating it. As part of this setup, we set the run time for the effect, `effectRunTime`. 
 
+Once we've run over the switch statement, either setting up or updating an effect, we check the elapsed time since the effect started. If we're past the `effectRunTime`, we need to swap to the next effect. To do this, we increment the `effectNum`, using mod to wrap back to 0 once we've done each effect.
+We record the start time of the next effect (technically we should do this in each effect's setup if() block, but there shouldn't be much time difference from looping back round, and this saves us repeating the code a bunch), and also set the `effectSetup` flag `false`, so we go to the new effect's setup if() block in the next loop.
+
+Overall, the cycle looks like:
+
+Start a loop cycle --> update() myPaletteBlend --> use the switch to go to the current effect --> if we haven't setup the effect, do so by setting a run time (and anything else we might want to change about the effect), if we have setup the effect, update it --> get out of the switch and check elapsed time --> if `effectRunTime` time has passed, swap to the next effect by incrementing the `effectNum` counter, and flag the next effect to be setup --> loop back to the start.
+
+The above code can be adapted in every-which way; add more effects by adding more switch cases, make changes to each effect, its segment set or whatever in each effect's setup if() statement, change the next effect trigger to be a button instead of being time-based, etc. 
 
 ## Temporary Effects:
 
