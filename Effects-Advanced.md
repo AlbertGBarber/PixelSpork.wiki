@@ -5,11 +5,10 @@
 The intended use of Pixel Spork is to create a number of effects and utilities, and then cycle through them as you please. In practice, that looks something like:
 
 ```C
-//Create two effects, myStreamer, myLava, and myPaletteBlend
+//Create two effects and a utility, myStreamer, myLava, and myPaletteBlend
 StreamerSL myStreamer(mySegmentSet, myPalette, 3, 3, 0, 10, 40);
 LavaPS myLava(mainSegments, 20, 60, 30);
 PaletteBlenderPS myPaletteBlend(myPalette, myPalettepalette2, true, 30, 100);
-
 ````
 
 The above code creates two effects and one effect utility. For this example, the actual details of the effects don't matter. 
@@ -58,7 +57,7 @@ void loop(){ //The Arduino loop function
 ```
 Assume that all the variables have been created elsewhere in the code. 
 
-The code above cycles between the two effects, while also updating the `myPaletteBlender` utility. To cycle the effects, we use a switch statement (basically a more fomal if(), else() chain) tied to `effectNum`. `effectNum` tracks what effect we're on. Each switch statement has a internal `if( effectSetup ){}` statement, that is used to swap between setting up the effect, and updating it. As part of this setup, we set the run time for the effect, `effectRunTime`. 
+The code above cycles between the two effects, while also updating the `myPaletteBlender` utility. To cycle the effects, we use a switch statement (basically a more formal if(), else() chain) tied to `effectNum`. `effectNum` tracks what effect we're on. Each switch statement has a internal `if( effectSetup ){}` statement, that is used to swap between setting up the effect, and updating it. As part of this setup, we set the run time for the effect, `effectRunTime`. 
 
 Once we've run over the switch statement, either setting up or updating an effect, we check the elapsed time since the effect started. If we're past the `effectRunTime`, we need to swap to the next effect. To do this, we increment the `effectNum`, using mod to wrap back to 0 once we've done each effect.
 We record the start time of the next effect (technically we should do this in each effect's setup if() block, but there shouldn't be much time difference from looping back round, and this saves us repeating the code a bunch), and also set the `effectSetup` flag `false`, so we go to the new effect's setup if() block in the next loop.
@@ -69,9 +68,63 @@ Start a loop cycle --> update() myPaletteBlend --> use the switch to go to the c
 
 The above code can be adapted in every-which way; add more effects by adding more switch cases, make changes to each effect, its segment set or whatever in each effect's setup if() statement, change the next effect trigger to be a button instead of being time-based, etc. 
 
-I have also written the [effect set](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set) utility class to help manage multiple effects. It is mainly focused on handling temporary effects, as I'll discuss below, but I works fine with normal effects as well!
+I have also written the [effect set](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set) utility class to help manage multiple effects. It's not complete replacement for the above code, but it does help somewhat. 
 
-## Temporary Effects and Using Effect Sets:
+## Using Effect Sets:
+
+[Effect sets](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set) are a utility class made to help control and cycle effects. They allow you to update all your effects and utilities together, while automatically tracking the time elapsed. Lets re-do the previous example using an effect set.
+
+Before we create our effects and utilities, we need to create the effect set:
+
+```C
+//Effect sets use an array of effect pointers to control effects
+//The length of the array should be the maximum number of effects and utilities you plan to have running at the same time
+//In our case, that is 2 -- we have two effects and one utility, we plan on running the utility constantly, but only one effect at a time
+//Note that we set all the pointers in the array to nullptr, which helps prevent crashes
+EffectBasePS *effArray[2] = {nullptr, nullptr}; 
+
+//Create the effect set using the effect array above, its length (2), and a run time (10000 ms)
+EffectSetPS effectSet(effArray, SIZE(effArray), 10000);
+````
+The code above creates our Effect Set, named `effectSet`. To create the set, we first make an array of effect [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers). If you don't fully know what a pointer is, that's okay! For now, just think of the array as a list of effects. The length of the array is the maximum number of effects and utilities we plan to have running at the same time. In this case, that length is 2 -- we have two effects and one utility, we plan on running the utility constantly, but only one effect at a time. 
+
+> Note that when we create the array, we set all of its members to `nullptr`. **You should always do this**. Effect Set is programmed to skip over any null effect pointers, but if you leave the array blank, the set will think there's an effect there and try to update it, crashing your program!
+
+With the array created, we can create the Effect Set. It takes the array, its length, and an effect run time, in our case 10000ms. 
+
+> Note that we use the SIZE() macro to automatically get the array's length. This makes our code easier to adjust in the future. For example, if we were using "2", for the array length argument, we would have to change it if we ever changed the effect array. To make things worse, this would not be caught by the compiler, so if you forgot to change it, you could easily try to read off the end of the array.
+
+With the effect set created, we can create our effects like in the previous example:
+
+```C
+//Create two effects and a utility, myStreamer, myLava, and myPaletteBlend
+StreamerSL myStreamer(mySegmentSet, myPalette, 3, 3, 0, 10, 40);
+LavaPS myLava(mainSegments, 20, 60, 30);
+PaletteBlenderPS myPaletteBlend(myPalette, myPalettepalette2, true, 30, 100);
+````
+
+Whenever we update the effect set, it will automatically update all the effects in the set. We want to cycle between the Lava and Streamer effects, so we'll need to swap them in and out of the effect set during runtime, but we always want to be updating the PaletteBlender utility, so we can add that to the effect set now (in the Arduino Setup() function):
+
+```C
+effectSet.setEffect(&myPaletteBlend, 0);
+```
+
+To add `myPaletteBlend` to the Effect Set, we use the `setEffect` function, which takes a pointer to an effect (hence the "&"), and where in the effect array the new effect should go. In this case, we place `myPaletteBlend` in the first index (0) of our effect array. 
+
+Now let's move on to the main Arduino `loop()`, it looks somewhat similar to the loop from the original example:
+
+
+
+## Multiple Effects at the same time:
+
+## Temporary Effects:
+
+Warning! This is an advanced technique that can cause crashes if you are not careful!
+
+
+In the previous example, we created all of the effects at the same time, with each effect continuing to exist even when we weren't actively using it. While 
+
+
 
 Pointers are used when creating effects for use with an [EffectSet](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set)
 
