@@ -11,7 +11,7 @@
   * [Creating 2D Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Creating-2D-Effects)
   * [Palettes and Util Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palettes-and-Util-Classes)
   * [Cycling Multiple Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Cycling-Multiple-Effects)
-  * [Cycling With Effect Sets](https://github.com/AlbertGBarber/PixelSpork/wiki/Cycling-With-Effect-Sets)
+  * [Cycling Using EffectSets](https://github.com/AlbertGBarber/PixelSpork/wiki/Cycling-Using-EffectSets)
   * [Common Variables and More](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions)
   * [Class Documentation Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes)
   * [Beyond](https://github.com/AlbertGBarber/PixelSpork/wiki/Beyond)
