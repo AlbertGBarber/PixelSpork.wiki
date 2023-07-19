@@ -7,11 +7,12 @@
 <summary><b><u>Starter Guide</u></b></summary>
 
   * [Specs and Wiring LEDs](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-and-Wiring-LEDs)
-  * [Basic Setup](https://github.com/AlbertGBarber/PixelSpork/wiki/Basic-Setup)
-  * [Creating 2D Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Creating-2D-Effects)
-  * [Palettes and Util Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palettes-and-Util-Classes)
-  * [Cycling Multiple Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Cycling-Multiple-Effects)
-  * [Cycling Using EffectSets](https://github.com/AlbertGBarber/PixelSpork/wiki/Cycling-Using-EffectSets)
+  * Code Examples:
+     1. [Basic Setup](https://github.com/AlbertGBarber/PixelSpork/wiki/Basic-Setup)
+     2. [Creating 2D Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Creating-2D-Effects)
+     3. [Palettes and Util Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palettes-and-Util-Classes)
+     4. [Cycling Multiple Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Cycling-Multiple-Effects)
+     5. [Cycling Using EffectSets](https://github.com/AlbertGBarber/PixelSpork/wiki/Cycling-Using-EffectSets)
   * [Common Variables and More](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions)
   * [Class Documentation Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes)
   * [Beyond](https://github.com/AlbertGBarber/PixelSpork/wiki/Beyond)
