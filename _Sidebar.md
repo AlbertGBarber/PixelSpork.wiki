@@ -140,7 +140,7 @@
 <summary><b><u>Contributing</u></b></summary>
 
   * [Creating Your Own Effects
-  * [More
+  * [Getting Help
 
 
 
