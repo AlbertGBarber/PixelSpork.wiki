@@ -52,6 +52,7 @@ void loop(){ //The Arduino loop function
         effectSetup = false; //flag the effect to run its setup if() in the next case iteration
         effectNum = (effectNum + 1) % 2; //cycle to the next effect, using mod (%) to wrap back to 0 
         effectStartTime = currentTime; //Record the start time of the next effect
+        segDrawUtils::turnSegSetOff(mainSegments); //Clear the segment set to create a blank state for the next effect
      }
 }
 ```
@@ -113,7 +114,51 @@ To add `myPaletteBlend` to the Effect Set, we use the `setEffect` function, whic
 
 Now let's move on to the main Arduino `loop()`, it looks somewhat similar to the loop from the original example:
 
+```C
+void loop(){ //The Arduino loop function
 
+    //Use a switch statement to switch between what effect is being run
+    switch ( effectNum ) {
+        case 0: default: { //effect 0, myStreamer
+              //If we are just starting the effect, we need to add it to the effect set, and set a run time
+              if( !effectSetup ) { 
+                  effectSet.setEffect(&myStreamer, 1); //add the effect to the effect set
+                  effectSet.runTime = 10000; //set the effect to run for 10 sec
+              } else {
+                //We could add more code here that would run while the streamer is running
+              }
+          }
+          break;
+        case 1: { //effect 1, myLava
+              //If we are just starting the effect, we need to add it to the effect set, and set a run time
+              if( !effectSetup ) {
+                  effectSet.setEffect(&myLava, 1); //add the effect to the effect set
+                  effectSet.runTime = 10000; //set the effect to run for 10 sec
+              } else {
+                //We could add more code here that would run while the lava is running
+              }
+          }
+          break;
+     }
+     
+     //In the switch statement above, we always setup an effect if needed (see the "default" case is shared with case 0).
+     //So we can move the effectSetup flag handling code out of each switch case statement.
+     //The code below is run once an effect is setup, so that we flag it not to setup again.
+     if( !effectSetup ){
+         effectSetup = true;
+     }
+     
+     effectSet.update();
+
+     
+     if ( effectSet.done ) {
+        effectNum = (effectNum + 1) % 2;
+        effectSetup = false;
+        effectSet.reset();
+        segDrawUtils::turnSegSetOff(mainSegments);
+    }
+}
+```
 
 ## Multiple Effects at the same time:
 
