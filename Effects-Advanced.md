@@ -148,14 +148,18 @@ void loop(){ //The Arduino loop function
          effectSetup = true;
      }
      
+     //update all the effects and utilities in the effect set
      effectSet.update();
-
      
+     //The effect set will set its "done" flag to true once the "runtTime" has passed, ie the effect has run for its set runtime
+     //At this point we want to switch to the next effect, so we increment the effectNum (wrapping back to 0 if needed),
+     //set the effectSetup flag, so we know to setup the next effect in the switch statement above,
+     //and reset the effect set, which tells the set to start tracking the time for the next effect. 
      if ( effectSet.done ) {
         effectNum = (effectNum + 1) % 2;
         effectSetup = false;
         effectSet.reset();
-        segDrawUtils::turnSegSetOff(mainSegments);
+        segDrawUtils::turnSegSetOff(mainSegments); //Clear the segment set to create a blank state for the next effect
     }
 }
 ```
