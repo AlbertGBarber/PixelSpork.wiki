@@ -125,7 +125,7 @@ void loop(){ //The Arduino loop function
                   effectSet.setEffect(&myStreamer, 1); //add the effect to the effect set
                   effectSet.runTime = 10000; //set the effect to run for 10 sec
               } else {
-                //We could add more code here that would run while the streamer is running
+                  //We could add more code here that would run while the streamer is running
               }
           }
           break;
@@ -135,7 +135,7 @@ void loop(){ //The Arduino loop function
                   effectSet.setEffect(&myLava, 1); //add the effect to the effect set
                   effectSet.runTime = 10000; //set the effect to run for 10 sec
               } else {
-                //We could add more code here that would run while the lava is running
+                  //We could add more code here that would run while the lava is running
               }
           }
           break;
@@ -164,7 +164,42 @@ void loop(){ //The Arduino loop function
 }
 ```
 
-## Multiple Effects at the same time:
+The overall code structure is the same as the first example; each loop cycle we either setup or update our utility and effect, swapping to the next effect after a set time. However, Instead of updating and timing the effects ourselves, we use the effect set. Lets go over the changes line by line:
+
+First, in the switch case, we have:
+
+```C
+if( !effectSetup ) { 
+   effectSet.setEffect(&myStreamer, 1); //add the effect to the effect set
+   effectSet.runTime = 10000; //set the effect to run for 10 sec
+} else {
+   //We could add more code here that would run while the streamer is running
+}
+```
+The first part of the `if()` adds the streamer/lava effect to the effect set using the `setEffect()`. Note that the effect is added to the "1" index of the effect array. If we added it to the 0th index, we would be overwriting the `paletteBlender` that is already there. we also set the run time (10 sec) for the effect using `effectSet.runTime`. Technically we don't need to do this, because the runTime was already set to 10 sec when the effect set was created, but setting it when we setup an effect keeps things clear and makes it easier to adjust later. 
+
+The if's `else{}` clause allows you to do things while the effect is running. You could change the streamer's palette, speed, etc, or something outside the effect, like the segment set's direction. Note, that the `else{}` isn't needed in the example, but I left it there for educational purposes. 
+
+Next, with the effect set up, we can start updating it. To do this we call `effectSet.update()` every loop cycle, updates all the effects and utilities in the set's effect array. We don't need to update each effect manually, the set does it all for us. The set will also skip over any empty array entries, as long as they are set to `nullptr`.
+
+Finally, we need to handle cycling to the next effect:
+
+```C
+if ( effectSet.done ) {
+     effectNum = (effectNum + 1) % 2;
+     effectSetup = false;
+     effectSet.reset();
+     segDrawUtils::turnSegSetOff(mainSegments); //Clear the segment set to create a blank state for the next effect
+}
+```
+
+Effect Sets monitor the time elapsed since they were last reset. If the time reaches the set `runTime`, then the effect set is finished, and its `done` flag is set to true. This tells us that it's time to cycle to the next effect. The cycling code is similar to the first example, where we increment the `effectNum` to the next effect, and set the `effectSetup` to set up the next effect. We also `reset()`, which tells it a new set of effects are starting. 
+
+That's all for this example. You can read the full specs of Effect Sets [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set), including info on how to set them to run indefinitely.
+
+Effect Sets may seem like they don't do enough to be worth using, but this is by design. There are soo many different ways you can setup groups of effects or segment sets, and ways you may want to trigger changing effects, that trying to build that into one utility would be too complex. Likewise, when you are managing more complex setups, such as having a lot of utilities, having an effect that lasts across multiple cycles, or using multiple segment sets and effects, having a way to group and mass update effects is really handy. 
+
+## Multiple Effects at the Same Time:
 
 ## Temporary Effects:
 
