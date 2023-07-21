@@ -201,6 +201,8 @@ Effect Sets may seem like they don't do enough to be worth using, but this is by
 
 ## Multiple Effects at the Same Time:
 
+
+
 ## Temporary Effects:
 
 Warning! This is an advanced technique that can cause crashes if you are not careful!
