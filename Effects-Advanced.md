@@ -207,6 +207,9 @@ You do need to be careful disabling `showNow` with multiple simultaneous effects
 
 To fix this, you need to set an update rate that hits both effects' update times. Unfortunately, the only way I can see to do this is by setting the effects' rates to be multiples of each other, ie set the fast effect to 40ms, or the slow to 120ms. The alternative is you just have to accept a lower overall frame rate as each effect updates independently. 
 
+## Fragmentation:
+
+
 ## Temporary Effects:
 
 Warning! This is an advanced technique that can cause crashes if you are not careful!
