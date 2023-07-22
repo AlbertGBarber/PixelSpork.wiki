@@ -201,7 +201,11 @@ Effect Sets may seem like they don't do enough to be worth using, but this is by
 
 ## Multiple Effects at the Same Time:
 
+All effects have a `showNow` variable. If false, then the effect will be updated as normal, but it will skip displaying the physical pixels (the color data is still written to FastLED's led color buffer array, but it does not call FastLED `show()`). Writing out pixel data takes time, particularly when you have a large number of pixels. If you are only running one effect at a time, then `showNow` isn't useful, but if you are using multiple simultaneous effects, disabling `showNow` on all but one of them can minimize how often you write out pixel data. Note that this assumes your effects are running on different segment sets, if you want multiple effects on the same segment set, see [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#multiple-effects-on-one-segment-set).
 
+You do need to be careful disabling `showNow` with multiple simultaneous effects that have different update rates. It is not as simple as just setting the fastest effect to show only, because this can lead to your slower effects actually updating too slowly. Consider two effects with update rates of 60 and 80ms. If you set only the 60ms effect to show, the 80ms effect will actually wait 120ms before the first frame is filled in! 
+
+To fix this, you need to set an update rate that hits both effects' update times. Unfortunately, the only way I can see to do this is by setting the effects' rates to be multiples of each other, ie set the fast effect to 40ms, or the slow to 120ms. The alternative is you just have to accept a lower overall frame rate as each effect updates independently. 
 
 ## Temporary Effects:
 
