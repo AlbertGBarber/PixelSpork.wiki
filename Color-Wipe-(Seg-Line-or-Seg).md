@@ -89,7 +89,7 @@ The only restriction are the `wipeLength` and `segMode`, which must be set using
     The wipe will move in the positive direction, updating at 140ms */
     
     uint8_t pattern_arr = {0, 1, 2};
-    patternPS pattern = {pattern_arr, SIZE(pattern_arr)};
+    patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
 
     ColorWipeSLSeg colorWipeSL(mainSegments, cybPnkPal, pattern, 8, 0, true, false, false, false, 140);
     /* Will do a color wipe along mainSegment's lines using colors from cybPnkPal, according to pattern1
