@@ -89,7 +89,7 @@ Example declaration:
     //The second SIZE() is used to record the maximum size of the palette array for memory management.
     //It should always be the same as the actual size of the array. 
 ```
-> Note that the above definition includes a second `SIZE(paletteArr)`. This sets the maximum length of the palette set (`maxLength`), and is used for memory management. You should always use the same value as you use for the palette length. The palette array's memory is handled internally. **You should never touch `maxLength` unless you are certain you know what you are doing**. You can read more about memory management [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-memory-fragmentation). 
+> Note that the above definition includes a second `SIZE(paletteArr)` argument. This sets the maximum length of the palette set (`maxLength`), and is used for memory management. You should always use the same value as you use for the palette length. The palette array's memory is handled internally. **You should never touch `maxLength` unless you are certain you know what you are doing**. You can read more about memory management [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-memory-fragmentation). 
 
 The struct has two functions, `getPalette(uint8_t index)` and `setPalette(palettePS &palette, uint8_t index)`.
 
