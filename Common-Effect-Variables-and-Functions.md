@@ -57,7 +57,6 @@ struct myStruct {
   uint8_t myArrayLength; //The array's length
 } ;
 ```
-
 The struct can be passed to functions and classes, giving them access to the array and its length in one package. Note that I use a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers) to target the array, which keeps memory low by keeping the struct small (only storing the array's address) and ensures that there's only one copy of the array for the whole program, rather than a new copy for each struct. 
 
 You'll see this kind of structure repeated numerous times for [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics), [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics), etc.
@@ -79,5 +78,4 @@ Usually access to the struct's members will be provided by helper functions, but
   myStruct.structArr[0] = 5; //set the value of the 0th array member to 0
   uint8_t len = myStruct.length; //Store the struct's length in len
 ```
-
 Note that some structs will also include an additional `maxLength` variable. This is used to help manage memory. You shouldn't ever need to interact with it.
