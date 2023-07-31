@@ -39,7 +39,7 @@ While each effect and utility is different, there are some frequently repeated s
 
 ### Common Functions:
 
-* void **[setPaletteAsPattern()]()** -- Only featured in effects that use patterns. Sets the effect [pattern](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics) to match the current effect [palette](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). For example, for a palette length 5, the pattern would be {0, 1, 2, 3, 4}, which is each color in the palette in order. 
+* void **[setPaletteAsPattern()]()** -- Only featured in effects that use patterns. Sets the effect [pattern](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics) to match the current effect [palette](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). For example, for a palette length 5, the pattern would be {0, 1, 2, 3, 4}, which is each color in the palette in order. The pattern is usually stored in the effect's `patternTemp` pattern variable. Note that `patternTemp` will be allocated dynamically, re-sizing only if the current pattern isn't big enough to match the palette. This is only relevant if you plan to change palettes during runtime, and helps prevent memory fragmentation. You can read more about that [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-memory-fragmentation).
 
 * void **[reset()]()** -- Usually calling this function restarts the effect from the beginning.
 
@@ -79,3 +79,5 @@ Usually access to the struct's members will be provided by helper functions, but
   myStruct.structArr[0] = 5; //set the value of the 0th array member to 0
   uint8_t len = myStruct.length; //Store the struct's length in len
 ```
+
+Note that some structs will also include an additional `maxLength` variable. This is used to help manage memory. You shouldn't ever need to interact with it.
