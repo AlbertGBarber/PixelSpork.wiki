@@ -42,7 +42,7 @@ Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki
 ## Example Calls: 
 ``` C
     uint8_t pattern_arr = {0, 1, 4};
-    patternPS pattern = {pattern_arr, SIZE(pattern_arr)};
+    patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
 
     BreathEyeSL breathEye(mainSegments, pattern, cybPnkPal, 0, 10, true, true, 10, 50);
     /* Does a breathing cycle using the colors from cybPnkPal, following the pattern above
