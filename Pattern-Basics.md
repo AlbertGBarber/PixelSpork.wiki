@@ -8,7 +8,9 @@ For example, lets assume we have a simple palette consisting of red, green, and 
 
 ```C
    uint8_t pattern_arr[] = {0, 2, 1}; //Create an array of palette color indexes, which sets the order of the palette colors
-   patternPS rgbPattern = { pattern_arr, SIZE(pattern_arr) }; //Create the pattern using the index array and the array's length.
+   patternPS rgbPattern = { pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)}; //Create the pattern using the index array and the array's length.
+   //The second SIZE() is used to record the maximum size of the palette array for memory management.
+   //It should always be the same as the actual size of the array. 
 ```
 
 The first line above defines an array of uint8_t palette indexes. Each of the indexes corresponds to a color in the palette's color array (see [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics/) for more info). In this example, using the palette colors, we have set the pattern to be red, blue, green by swapping the second and last index of the palette. 
@@ -16,6 +18,8 @@ The first line above defines an array of uint8_t palette indexes. Each of the in
 The second line in the example, creates our pattern, named `rgbPattern`, using the index array and the array's length, 3. The pattern's length is stored in its `length` (uint8_t) variable, ie `rgbPattern.length` is 3. 
 
 > Note that we use the built-in macro, `SIZE()`, to determine the array's length. This makes our code easier to adjust in the future. For example, if we were using "3", for the pattern length input, we would have to change it if we ever added or removed colors from our pattern. To make things worse, this would not be caught by the compiler, so if you forgot to change it, you could easily try to read off the end of the pattern. 
+
+> Note that the above definition includes a second `SIZE(pattern_arr)` argument. This sets the maximum length of the pattern array (`maxLength`), and is used for memory management. You should always use the same value as you use for the pattern length. The pattern array's memory is handled internally. **You should never touch `maxLength` unless you are certain you know what you are doing**. You can read more about memory management [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-memory-fragmentation). 
 
 You can use the palette colors in any combination you wish, the only limitation is that you must use color indexes from the palette. For instance, we could make a pattern of two blues and two greens like: {1, 1, 2, 2}, but we should not make a pattern like {0, 1, 5}, because the palette doesn't have 5th index (ie, a sixth color). Technically, the code will still function, but the "5" will be treated as a "2", as explained in the advanced section below.
 
