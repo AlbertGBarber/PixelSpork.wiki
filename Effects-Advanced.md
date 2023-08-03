@@ -10,6 +10,22 @@ To fix this, you need to set an update rate that hits both effects' update times
 
 ## Managing Memory Fragmentation:
 
+### Dynamic Memory:
+
+Whenever you create a new variable, effect, palette, etc, some of your micro-controller's memory needs to be allocated to store it. For most things, the memory is allocated at compile time. The Arduino IDE will tell you how much programming (Flash) and dynamic memory (SRAM) you're using after compilation. However, sometimes you don't know the size of a variable at compile time, or you need to be able to change its size during runtime. Consider an effect where we turn a set of LEDs on and off one at a time (see the [Fairy Lights](https://github.com/AlbertGBarber/PixelSpork/wiki/Fairy-Lights-(Seg-Line-or-Seg)) effect). To track the LED locations, we us an array. When we create the effect, we tell it how many LEDs we want to light up, so the compiler knows how large the location array will be and how much memory to reserve for it. But what if we want to change the number of twinkling LEDs? 
+
+To have a variable number of twinkling LEDs, we also need a variable length location array. This means that we have to be able to re-size the array on the fly, and, consequently, change how much dynamic memory it's taking up. You micro-controller only has a limited amount of dynamic memory, and there are no safeguards about running out of it. If we ask for too many LEDs, our program may just crash, or it may over-write existing memory leading to unexpected behavior. The compiler will not warn us about this -- it only checks the size of things during compile time, it does not try to predict how much memory we might need in total. 
+
+**So how can we manage our dynamic memory?**
+
+1. Don't change any dynamically sized effect/utility variables. This basically side steps the issue by keeping everything static, so the memory usage reported by the compiler should be close to the runtime usage. **But how do I know if a variable is dynamically sized (or controls something that is)?**
+
+   * If an effect uses a dynamically sized array or object, it should be noted on the effect's wiki page, usually after the effect's description (See [Fairy Lights](https://github.com/AlbertGBarber/PixelSpork/wiki/Fairy-Lights-(Seg-Line-or-Seg)) for an example of this). Likewise, if an effect has 
+
+1. Compile with dynamically sized variables set to their maximum size. **You should know how large **
+
+
+### Fragmentation:
 
 ## Temporary Effects:
 
