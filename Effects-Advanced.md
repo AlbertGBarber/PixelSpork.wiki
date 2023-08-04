@@ -8,7 +8,7 @@ To fix this, you need to set an update rate that hits both effects' update times
 
 ## Manipulating Array Lengths:
 
-## Managing Memory Fragmentation:
+## Managing Dynamic Memory and Fragmentation:
 
 ### Dynamic Memory:
 
@@ -20,9 +20,11 @@ To have a variable number of twinkling LEDs, we also need a variable length loca
 
 1. Don't change any dynamically sized effect/utility variables. This basically side steps the issue by keeping everything static, so the memory usage reported by the compiler should be close to the runtime usage. **But how do I know if a variable is dynamically sized (or controls something that is)?**
 
-   * If an effect uses a dynamically sized array or object, it should be noted on the effect's wiki page, usually after the effect's description (See [Fairy Lights](https://github.com/AlbertGBarber/PixelSpork/wiki/Fairy-Lights-(Seg-Line-or-Seg)) for an example of this). Likewise, if an effect has 
+   * If an effect uses a dynamically sized array or object, it should be noted on the effect's wiki page, usually after the effect's description (See [Fairy Lights](https://github.com/AlbertGBarber/PixelSpork/wiki/Fairy-Lights-(Seg-Line-or-Seg)) for an example of this). Also, any patterns created by the effect (usually using a [setPaletteAsPattern()](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) function) will by dynamic. In general, if an effect requires you to use a function to change a setting, that setting probably relates to something that's dynamically created. If you're ever in doubt, you can always search the effect's code for `malloc`, which is used to dynamically allocate memory.
 
-1. Compile with dynamically sized variables set to their maximum size. **You should know how large **
+2. Compile with dynamically sized variables set to their maximum. Effects will generally create their dynamic objects when they're initialized, with the objects memory being reported by the compiler, so by starting an effect's dynamic objects at their maximum size, you can confirm that you have enough space for them. For example, if I know that I won't have more than 20 twinkling LEDs, I can initialize my twinkle effect with the number of twinkles set to 20. This will reserve the memory for the 20 twinkles at compile time. I can later lower the number of twinkles without worrying about memory usage. This also has the added benefit of reducing memory fragmentation (see below). Note that **you should always cap any dynamic size related variables to a maximum value**. 
+
+3. 
 
 
 ### Fragmentation:
