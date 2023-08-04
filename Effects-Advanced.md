@@ -30,7 +30,7 @@ You can read more about micro-controller memory [here](https://cdn-learn.adafrui
 
    * Upgrading to a micro-controller with more SRAM. Sometimes the most boring answer is the easiest. I highly recommend swapping to a 32bit micro-controller over a typical 8bit Arduino. At the time of writing (2023), the [Wemos D1 Mini](https://www.wemos.cc/en/latest/d1/d1_mini.html) remains my pick for most projects, being small, very cheap, but with loads of memory (4MB SRAM vs 8KB for an Arduino Nano). Its pins are even 5V tolerant (for inputs, except A0), so moving from a 5V Arduino is relativity painless (if you need the more analog pins, you'll need a IO multiplexer). You could also consider an ESP-32 or Teensy board, just be sure that it's [compatible](https://github.com/FastLED/FastLED/wiki/Overview#platforms) with FastLED.
 
-   * 
+   * Limiting memory usage by only using what you need when you need it. This only applies if you have multiple effects. If you only have a single effect, you're stuck with the upgrade option above. In most of my projects, I have a number of effects that I'm cycling through, maybe re-using effects with different options. I don't have enough memory to compile all my effects at their maximum size at the same time, but I 
 
 
 ### Fragmentation:
