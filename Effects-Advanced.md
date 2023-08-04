@@ -14,9 +14,11 @@ To fix this, you need to set an update rate that hits both effects' update times
 
 Whenever you create a new variable, effect, palette, etc, some of your micro-controller's memory needs to be allocated to store it. For most things, the memory is allocated at compile time. The Arduino IDE will tell you how much programming (Flash) and dynamic memory (SRAM) you're using after compilation. However, sometimes you don't know the size of a variable at compile time, or you need to be able to change its size during runtime. Consider an effect where we turn a set of LEDs on and off one at a time (see the [Fairy Lights](https://github.com/AlbertGBarber/PixelSpork/wiki/Fairy-Lights-(Seg-Line-or-Seg)) effect). To track the LED locations, we us an array. When we create the effect, we tell it how many LEDs we want to light up, so the compiler knows how large the location array will be and how much memory to reserve for it. But what if we want to change the number of twinkling LEDs? 
 
-To have a variable number of twinkling LEDs, we also need a variable length location array. This means that we have to be able to re-size the array on the fly, and, consequently, change how much dynamic memory it's taking up. You micro-controller only has a limited amount of dynamic memory, and there are no safeguards about running out of it. If we ask for too many LEDs, our program may just crash, or it may over-write existing memory leading to unexpected behavior. The compiler will not warn us about this -- it only checks the size of things during compile time, it does not try to predict how much memory we might need in total. 
+To have a variable number of twinkling LEDs, we also need a variable length location array. This means that we have to be able to re-size the array on the fly, and, consequently, change how much dynamic memory it's taking up. You micro-controller only has a limited amount of dynamic memory, and there are no safeguards about running out of it. If we ask for too many LEDs, our program may just crash, or it may over-write existing memory leading to unexpected behavior. The compiler will not warn us about this -- it only checks the size of things during compile time, it does not try to predict how much memory we might need in total. **If your code seems to be randomly crashing, or doing weird stuff, a memory issue is usually the culprit, be it related to space, or miss-handling of [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers).**
 
-**So how can we manage our dynamic memory?**
+You can read more about micro-controller memory [here](https://cdn-learn.adafruit.com/downloads/pdf/memories-of-an-arduino.pdf).
+
+### How Can We Manage Dynamic Memory?
 
 1. Don't change any dynamically sized effect/utility variables. This basically side steps the issue by keeping everything static, so the memory usage reported by the compiler should be close to the runtime usage. **But how do I know if a variable is dynamically sized (or controls something that is)?**
 
@@ -24,7 +26,11 @@ To have a variable number of twinkling LEDs, we also need a variable length loca
 
 2. Compile with dynamically sized variables set to their maximum. Effects will generally create their dynamic objects when they're initialized, with the objects memory being reported by the compiler, so by starting an effect's dynamic objects at their maximum size, you can confirm that you have enough space for them. For example, if I know that I won't have more than 20 twinkling LEDs, I can initialize my twinkle effect with the number of twinkles set to 20. This will reserve the memory for the 20 twinkles at compile time. I can later lower the number of twinkles without worrying about memory usage. This also has the added benefit of reducing memory fragmentation (see below). Note that **you should always cap any dynamic size related variables to a maximum value**. 
 
-3. 
+3. If you try (2.) above, but the compiler reports you don't have enough space (or you are close to the max) you'll need to get creative by:
+
+   * Upgrading to a micro-controller with more SRAM. Sometimes the most boring answer is the easiest. I highly recommend swapping to a 32bit micro-controller over a typical 8bit Arduino. At the time of writing (2023), the [Wemos D1 Mini](https://www.wemos.cc/en/latest/d1/d1_mini.html) remains my pick for most projects, being small, very cheap, but with loads of memory (4MB SRAM vs 8KB for an Arduino Nano). Its pins are even 5V tolerant (for inputs, except A0), so moving from a 5V Arduino is relativity painless (if you need the more analog pins, you'll need a IO multiplexer). You could also consider an ESP-32 or Teensy board, just be sure that it's [compatible](https://github.com/FastLED/FastLED/wiki/Overview#platforms) with FastLED.
+
+   * 
 
 
 ### Fragmentation:
