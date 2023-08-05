@@ -30,12 +30,18 @@ You can read more about micro-controller memory [here](https://cdn-learn.adafrui
 
    * Upgrading to a micro-controller with more SRAM. Sometimes the most boring answer is the easiest. I highly recommend swapping to a 32bit micro-controller over a typical 8bit Arduino. At the time of writing (2023), the [Wemos D1 Mini](https://www.wemos.cc/en/latest/d1/d1_mini.html) remains my pick for most projects, being small, very cheap, but with loads of memory (4MB SRAM vs 8KB for an Arduino Nano). Its pins are even 5V tolerant (for inputs, except A0), so moving from a 5V Arduino is relativity painless (if you need the more analog pins, you'll need a IO multiplexer). You could also consider an ESP-32 or Teensy board, just be sure that it's [compatible](https://github.com/FastLED/FastLED/wiki/Overview#platforms) with FastLED.
 
-   * Limiting memory usage by only using what you need when you need it. This only applies if you have multiple effects. If you only have a single effect, you're stuck with the upgrade option above. In most of my projects, I have a number of effects that I'm cycling through, maybe re-using effects with different options. I don't have enough memory to compile all my effects at their maximum size at the same time, but I 
+   * Limiting memory usage by only using what you need when you need it. This only applies if you have multiple effects. If you only have a single effect, you're stuck with the options above. In most of my projects, I have a number of effects that I'm cycling through. I don't have enough memory to compile all my effects at their maximum size at the same time, but since I'm not using all the effects at once, I can reuse the same pieces of memory for each effect one at a time. The easiest way to do this is by using temporary effects, which I explain below.
+
+   * Directly managing effects' memory. If you can't or don't want to use a temporary effect, you can directly manage the dynamic portion of an effect by shrinking it when you don't need it. To allow shrinking of a effect's dynamic memory, you need to set `alwaysResizeObjPS` to false (see Fragmentation below for more info). This is a global Pixel Spork setting that can be set on the fly, so you can toggle it off, shrink whatever you need to, and then toggle it back on. **Note that doing this makes memory fragmentation (see below) more likely, and you'll want to know exactly what/who is allocating dynamic memory and when.** If you are running Pixel Spork as your only library, you should be relatively safe, because only 
 
 
 ### Fragmentation:
 
+This helps prevent memory fragmentation (see below) by limiting memory re-allocation. 
+
 ## Temporary Effects:
+
+Note that using temporary effects makes memory fragmentation (see below) more likely
 
 Warning! This is an advanced technique that can cause crashes if you are not careful!
 
