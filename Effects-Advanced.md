@@ -32,7 +32,10 @@ You can read more about micro-controller memory [here](https://cdn-learn.adafrui
 
    * Limiting memory usage by only using what you need when you need it. This only applies if you have multiple effects. If you only have a single effect, you're stuck with the options above. In most of my projects, I have a number of effects that I'm cycling through. I don't have enough memory to compile all my effects at their maximum size at the same time, but since I'm not using all the effects at once, I can reuse the same pieces of memory for each effect one at a time. The easiest way to do this is by using temporary effects, which I explain below.
 
-   * Directly managing effects' memory. If you can't or don't want to use a temporary effect, you can directly manage the dynamic portion of an effect by shrinking it when you don't need it. To allow shrinking of a effect's dynamic memory, you need to set `alwaysResizeObjPS` to false (see Fragmentation below for more info). This is a global Pixel Spork setting that can be set on the fly, so you can toggle it off, shrink whatever you need to, and then toggle it back on. **Note that doing this makes memory fragmentation (see below) more likely, and you'll want to know exactly what/who is allocating dynamic memory and when.** If you are running Pixel Spork as your only library, you should be relatively safe, because only 
+   * Directly managing effects' memory. If you can't or don't want to use a temporary effect, you can directly manage the dynamic portion of an effect by releasing it when you don't need it. **THIS IS A DANGEROUS TECHNIQUE THAT REQUIRES LOOKING AT THE EFFECT'S CODE** You should only do this if you fully understand the effect and know exactly what you are doing! To release the dynamic memory, you must free() effect's dynamic memory pointers. You can easily find what you need to free() by checking the effect's destructor in the effect's code. WARNING, double check before freeing palette and pattern pointers that the effect has a function to re-create them. Most effects create dynamic palettes in their constructors, so you shouldn't free them (they should be small anyway). DO NOT try updating the effect after freeing the objects, this will almost certainly cause a crash.
+    
+        When you want to use the effect again, you'll need to re-create the dynamic memory objects. Each effect should have a function that will build the objects, usually something like setNum<X>() where <x> is the number of twinkles, a length, etc. Before you call the function be sure to set `alwaysResizeObjPS` to true to force the object to be created (see Fragmentation below for more info). Set if back to false once you're done. 
+
 
 
 ### Fragmentation:
@@ -44,6 +47,8 @@ This helps prevent memory fragmentation (see below) by limiting memory re-alloca
 Note that using temporary effects makes memory fragmentation (see below) more likely
 
 Warning! This is an advanced technique that can cause crashes if you are not careful!
+
+#### Pitfalls:
 
 
 In the previous example, we created all of the effects at the same time, with each effect continuing to exist even when we weren't actively using it. While 
