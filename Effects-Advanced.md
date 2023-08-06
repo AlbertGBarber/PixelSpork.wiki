@@ -34,19 +34,25 @@ You can read more about micro-controller memory [here](https://cdn-learn.adafrui
 
    * Directly managing effects' memory. If you can't or don't want to use a temporary effect, you can directly manage the dynamic portion of an effect by releasing it when you don't need it. **THIS IS A DANGEROUS TECHNIQUE THAT REQUIRES LOOKING AT THE EFFECT'S CODE** You should only do this if you fully understand the effect and know exactly what you are doing! To release the dynamic memory, you must free() effect's dynamic memory pointers. You can easily find what you need to free() by checking the effect's destructor in the effect's code. WARNING, double check before freeing palette and pattern pointers that the effect has a function to re-create them. Most effects create dynamic palettes in their constructors, so you shouldn't free them (they should be small anyway). DO NOT try updating the effect after freeing the objects, this will almost certainly cause a crash.
     
-        When you want to use the effect again, you'll need to re-create the dynamic memory objects. Each effect should have a function that will build the objects, usually something like setNum<X>() where <x> is the number of twinkles, a length, etc. Before you call the function be sure to set `alwaysResizeObjPS` to true to force the object to be created (see Fragmentation below for more info). Set if back to false once you're done. 
-
-
+        When you want to use the effect again, you'll need to re-create the dynamic memory objects. Each effect should have a function that will build the objects, usually something like `setNum<X>()` where <x> is the number of twinkles, a length, etc. Before you call the function be sure to set `alwaysResizeObjPS` to true to force the object to be created (see Fragmentation below for more info). Set it back to false once you're done. 
 
 ### Fragmentation:
 
-This helps prevent memory fragmentation (see below) by limiting memory re-allocation. 
+Most micro-controllers' memory behaves like a big array. When an effect creates an object dynamically it asks the micro-controller to reserve a section of the memory array for the object. The micro-controller then searches for a section of the array that is large enough, and reports the start of the section to the effect. As time goes on, more of the memory array will be filled in, with new objects being slotted into whatever space is available. This is fine until we start de-allocating memory, which frees blocks of the memory array. If a new object is allocated to a freed section, it may not fill the section completely, leaving a gap or hole. The gap may be too small to practically fit anything, and over time, as we allocate and free more objects, the memory can become full of these holes. It becomes fragmented. Suddenly, the micro-controller is asked to create a new object, possibly an object it had been able to create during a previous loop() cycle, but now, because of the holes, there isn't a large enough section of free space. At this point the program crashes. 
+
+You can read more about memory fragmentation [here](https://cpp4arduino.com/2018/11/06/what-is-heap-fragmentation.html).
+
+Unfortunately, a lot of effects require some amount of dynamic allocation. To help avoid fragmentation, by default in Pixel Spork, an effect's objects are only re-allocated if they need more memory; they are never de-allocated (unless you're using temporary effects, see below). For example, lets say I start an effect with 20 twinkles (the effect creates an array to track their locations). I later increase the number of twinkles to 30, this will cause the array to be re-sized and re-allocated up to 30. Later still, I decrease the twinkles to 10. Internally, the effect tracks the decrease in twinkles, but because the twinkle array is already large enough **it is not re-sized**. **It is not shrunk to 10 -- it remains at size 30.** This helps avoid memory fragmentation by re-allocating memory only when absolutely necessary. All effects setup their dynamic objects when they are created, so **you should always try to initialize your effects with any dynamic variables at their maximum** (as determined by you, not their numerical limit!). 
+
+The limited re-sizing is controlled by `alwaysResizeObjPS`, a global Pixel Spork variable. It is default to `false`, but when set `true`, any dynamically created objects will always be re-sized and re-allocated. **Note that this applies to _any and all_ dynamic objects across the whole library.** You can change `alwaysResizeObjPS` on the fly, so you can toggle it, setup an object, and then toggle it back. 
+
+Note that overall, you to use more memory than your program actually needs at any given time. I chose this way because catching memory fragmentation is extremely tedious, causing random crashes, possibly hours after the program started. At least with memory, the compiler reports the initial memory usage, so you can get a feel for how much space your using. 
+
+If you are having memory space issues, see point 3. of the dynamic memory section above.
 
 ## Temporary Effects:
 
 Note that using temporary effects makes memory fragmentation (see below) more likely
-
-Warning! This is an advanced technique that can cause crashes if you are not careful!
 
 #### Pitfalls:
 
