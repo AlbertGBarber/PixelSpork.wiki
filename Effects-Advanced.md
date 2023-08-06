@@ -48,7 +48,7 @@ The limited re-sizing is controlled by `alwaysResizeObjPS`, a global Pixel Spork
 
 Note that overall, you to use more memory than your program actually needs at any given time. I chose this way because catching memory fragmentation is extremely tedious, causing random crashes, possibly hours after the program started. At least with memory, the compiler reports the initial memory usage, so you can get a feel for how much space your using. 
 
-If you are having memory space issues, see point 3. of the dynamic memory section above.
+If you are having memory space issues, see point 3. of the dynamic memory section [above](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#how-can-we-manage-dynamic-memory).
 
 ## Temporary Effects:
 
