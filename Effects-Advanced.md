@@ -58,13 +58,17 @@ If this method saves memory, why don't I always do it?
 
 Because:
 
-* Temporary effects are far more likely to cause bugs, especially if you don't know what you're doing. While a temporary effect is de-allocated, trying to update or change it in any way will crash your program, so you need to be careful to only adjust an effect when it is running (this can be trickier than it sounds).
+* **Temporary effects are far more likely to cause bugs**, especially if you don't know what you're doing. While a temporary effect is de-allocated, trying to update or change it in any way will crash your program, so you need to be careful to only adjust an effect when it is running (this can be trickier than it sounds).
 
-* You have to track your memory usage more closely. The compiler will not report any RAM used by temporary effects. So your program may compile just fine, but then find it doesn't have enough memory to create one of your temporary effects. To be more sure that you have enough memory, you should compile you code with each temporary effect replaced with a pre-allocated version, doing this for one effect at a time and noting the memory usage. Even if you do this, you still may run into problems because some other piece of code may use dynamic memory that you were not aware of.
+* **You have to track your memory usage more closely.** The compiler will not report any RAM used by temporary effects. So your program may compile just fine, but then find it doesn't have enough memory to create one of your temporary effects. To be more sure that you have enough memory, you should compile you code with each temporary effect replaced with a pre-allocated version, doing this for one effect at a time and noting the memory usage. Even if you do this, you still may run into problems because some other piece of code may use dynamic memory that you were not aware of.
 
-* They can easily cause memory fragmentation. When you create temporary effect, you allocate memory for any of it's
+* **They can cause memory fragmentation.** When you create temporary effect, you allocate memory for its variables. When you remove the effect, you de-allocate the memory. This can leave holes in your memory (see the fragmentation section above). There's no real way around this other than to program carefully. **Temporary effects should only exist for as long as they need to. If you have multiple effects at once, they should be allocated and the de-allocated at the same time. MAKE SURE that nothing is being dynamically allocated while your effect(s) is active. ** This is not such a worry if you are using Pixel Spork as your only library as long as you follow the fragmentation guidelines above, but I cannot speak for other libraries (although most shouldn't randomly re-allocate memory).
 
-* It only saves you RAM. Using temporary effects only saves you the memory allocated for an effect's static and dynamic variables (stored in RAM), it will not save you any programming memory because the compiler still has to store the instructions for the effect. If you are running out of programming space, temporary effects will not help you. 
+* **It only saves you RAM.** Using temporary effects only saves you the memory allocated for an effect's static and dynamic variables (stored in RAM), it will not save you any programming memory because the compiler still has to store the instructions for the effect even when it's not active. If you are running out of programming space, temporary effects will not help you. 
+
+* **Creating and de-allocating effects takes time.** The micro-controller has to do work to create and de-allocate an effect. If you need to rapidly swap between effects, temporary effects may slow your program down. 
+
+**Overall, you should avoid using temporary effects unless you absolutely need them.**
 
 #### Pitfalls:
 
