@@ -58,13 +58,13 @@ If this method saves memory, why don't I always do it?
 
 Because:
 
- * Temporary effects are far more likely to cause bugs, especially if you don't know what you're doing. While a temporary effect is de-allocated, trying to update or change it in any way will crash your program, so you need to be careful to only adjust an effect when it is running (this can be trickier than it sounds).
+* Temporary effects are far more likely to cause bugs, especially if you don't know what you're doing. While a temporary effect is de-allocated, trying to update or change it in any way will crash your program, so you need to be careful to only adjust an effect when it is running (this can be trickier than it sounds).
 
 * You have to track your memory usage more closely. The compiler will not report any RAM used by temporary effects. So your program may compile just fine, but then find it doesn't have enough memory to create one of your temporary effects. To be more sure that you have enough memory, you should compile you code with each temporary effect replaced with a pre-allocated version, doing this for one effect at a time and noting the memory usage. Even if you do this, you still may run into problems because some other piece of code may use dynamic memory that you were not aware of.
 
- * They can easily cause memory fragmentation. When you create temporary effect, you allocate memory for any of it's
+* They can easily cause memory fragmentation. When you create temporary effect, you allocate memory for any of it's
 
- * It only saves you RAM. Using temporary effects only saves you the memory allocated for an effect's static and dynamic variables (stored in RAM), it will not save you any programming memory because the compiler still has to store the instructions for the effect. If you are running out of programming space, temporary effects will not help you. 
+* It only saves you RAM. Using temporary effects only saves you the memory allocated for an effect's static and dynamic variables (stored in RAM), it will not save you any programming memory because the compiler still has to store the instructions for the effect. If you are running out of programming space, temporary effects will not help you. 
 
 #### Pitfalls:
 
