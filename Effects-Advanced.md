@@ -113,40 +113,39 @@ However, typically, you'll have a set of utilities and/or effects, defined stati
 
 With the effect set created, we need to create a pointer for our streamer effect. This will be explained later:
 ```C
-    //<Before Arduino setup()>
-    //Create a pointer for our future streamer effect
-    StreamerSL *strem;
+//<Before Arduino setup()>
+//Create a pointer for our future streamer effect
+StreamerSL *strem;
 ```
 
 Finally, we get to our main loop() function:
 ```C
 void loop(){
- switch (count) {
-    case 0: {
 
-        if (!def) {
-          strem = new StreamerSL(mainSegments, PB.blendPalette, 4, 4, 0, 10, 50);
-          effectSet.runTime = 10000;
-          effectSet.setEffect(strem, 1);
-        } else {
-          //do stuff while the effect is active
-          
-        }
+   switch (count) {
+      case 0: default: {
 
-      }
-      break;
-  }
+          if (!effectSetup) {
+            strem = new StreamerSL(mainSegments, PB.blendPalette, 4, 4, 0, 10, 50);
+            effectSet.runTime = 10000;
+            effectSet.setEffect(strem, 1);
+          } else {
+            //do stuff while the effect is active
+          }
+       }
+       break;
+   }
 
-  if (!def) {
-    def = true;
-    effectSet.reset();
-  }
+   if (!effectSetup) {
+      def = true;
+   }
 
-  if (effectSet.done) {
-    count = 0;  //( count + 1) % numEffects;
-    def = false;
-    effectSet.destructEffsAftLim();
-  }
+   if (effectSet.done) {
+      count = 0;  //( count + 1) % numEffects;
+      effectSetup = false;
+      effectSet.destructEffsAftLim();
+      effectSet.reset();
+   }
 
 }
 ```
