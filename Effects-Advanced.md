@@ -78,17 +78,17 @@ In the example, I'll create a static [palette blender](https://github.com/Albert
 
 The palette blender will be created like normal before the Arduino setup() function:
 ```C
-    //<Before Arduino setup()>
-    //Create two random palettes for the palette blender
-    CRGB palette1_arr[] = { colorUtilsPS::randColor(), colorUtilsPS::randColor() };
-    palettePS palette1 = {palette1_arr, SIZE(palette1_arr)};
+//<Before Arduino setup()>
+//Create two random palettes for the palette blender
+CRGB palette1_arr[] = { colorUtilsPS::randColor(), colorUtilsPS::randColor() };
+palettePS palette1 = {palette1_arr, SIZE(palette1_arr)};
 
-    CRGB palette2_arr[] = { colorUtilsPS::randColor(), colorUtilsPS::randColor() };
-    palettePS palette2 = {palette2_arr, SIZE(palette2_arr)};
+CRGB palette2_arr[] = { colorUtilsPS::randColor(), colorUtilsPS::randColor() };
+palettePS palette2 = {palette2_arr, SIZE(palette2_arr)};
 
-    //Create a palette blender utility, named "PB"
-    //Note that this is not a temporary effect/utility
-    PaletteBlenderPS PB(palette1, palette2, true, 30, 100);
+//Create a palette blender utility, named "PB"
+//Note that this is not a temporary effect/utility
+PaletteBlenderPS PB(palette1, palette2, true, 30, 100);
 ```
 
 We'll then create the effect set to store our palette blender and streamer:
@@ -103,28 +103,50 @@ EffectBasePS *effArray[2] = {&PB, nullptr};
 EffectSetPS effectSet(effectArr, SIZE(effectArr), 1, 10000);
 
 ```
-In the code above, we create our effect set, named "effectSet" using a two entry effect array (one entry for the palette blender and streamer). Note that, since we already have out palette blender, we can add it to the effect array (via its address) as &PB. 
+In the code above, we first create a two entry effect array (one entry for the palette blender and streamer). Note that, since we already have out palette blender, we can add it to the effect array (via its address) as `&PB`. We'll leave the second array index as `nullptr`, since we'll be using it for our streamer effect. 
 
-To use the streamer effect, we need a pointer to it. This will be explained later:
+We then use the array to create our effect set, named "effectSet". The effect set's constructor is slightly different from those in other examples, because we include an extra "destructLimit" value, 1. This helps us de-allocate our streamer effect. The effect set utility includes a function, `destructEffsAftLim()`, which calls the destructor of all effects/utilities in the set's effect array **at and after** the `destructLimit`, de-allocating them all at once. This is incredibly helpful for handling multiple temporary effects, because you can easily de-allocated them without having to manage them individually. 
+
+However, typically, you'll have a set of utilities and/or effects, defined statically, as we've done with the palette blender, that you never want to de-allocate. By placing those utilities at the beginning of the effect set array, you can use the `destructLimit` to prevent them from being destructed. In our example, the palette blender is placed in the 0th index of our effect array, while the temporary streamer effect is placed in the 1 index. So, we set the `destructLimit` to 1 so that we only ever de-allocate the temporary effect. 
+
+**Note that you must manage the destruct limit manually**. Tying to de-allocate a static effect/utility will cause a crash. 
+
+With the effect set created, we need to create a pointer for our streamer effect. This will be explained later:
 ```C
     //<Before Arduino setup()>
     //Create a pointer for our future streamer effect
     StreamerSL *strem;
 ```
 
-    <In Arduino loop()>
-        <some logic to prevent the Streamer from being re-created every loop>
-        strem = new StreamerSL(mainSegments, PB.blendPalette, 1, 2, 0, 30, 20);
-    
-    To group these together I'll create an effect array before the Arduino setup function with space for my util and effect.
-        EffectBasePS *effArray[2] = {nullptr, nullptr};
-        Note that the array is an array of pointers to effects/utils.
+Finally, we get to our main loop() function:
+```C
+void loop(){
+ switch (count) {
+    case 0: {
 
-    Because the PaletteBlender has a direct variable, we can add it to the array in the Arduino Setup function:
-        effArray[0] = &PB;
+        if (!def) {
+          strem = new StreamerSL(mainSegments, PB.blendPalette, 4, 4, 0, 10, 50);
+          effectSet.runTime = 10000;
+          effectSet.setEffect(strem, 1);
+        } else {
+          //do stuff while the effect is active
+          
+        }
 
-    We can add the StreamerSL to the array right after it's created in the Arduino loop():
-        effArray[1] = strem;
-    
-    Note that we use & for the PaletteBlender, because all the effArray elements must be pointers (using & puts a pointer to PB in the array).
-    strem is already a pointer, so we can just set it directly.
+      }
+      break;
+  }
+
+  if (!def) {
+    def = true;
+    effectSet.reset();
+  }
+
+  if (effectSet.done) {
+    count = 0;  //( count + 1) % numEffects;
+    def = false;
+    effectSet.destructEffsAftLim();
+  }
+
+}
+```
