@@ -70,58 +70,61 @@ Because:
 
 **Overall, you should avoid using temporary effects unless you absolutely need them.**
 
-#### Pitfalls:
+### Creating Temporary Effects:
 
+I'll demonstrate temporary effects using an example below. In the example, I'll use an [Effect set](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set) (see [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Cycling-Using-EffectSets) for an effect set example), which is a utility class that helps manage groups of effects and/or other utilities. The class also includes some features that make it easier to work with temporary effects.
 
+In the example, I'll create a static [palette blender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender) utility and a temporary [streamer (SL)](https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-(Seg-Line)) effect that we will re-create with each loop cycle. To keep the example focused, I'll omit most of the common setup code that defines our segment set, assigns the LEDs to a pin, etc.
 
-
-In the previous example, we created all of the effects at the same time, with each effect continuing to exist even when we weren't actively using it. While 
-
-
-
-Pointers are used when creating effects for use with an [EffectSet](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set)
-
-An `EffectSet` contains an array of pointers to effects. When the set is updated, the update() functions of all of the effects in the array are called, making it easy to update groups of effects at once. 
-
-To create the array of pointers, we start by declaring the array:
-
+The palette blender will be created like normal before the Arduino setup() function:
 ```C
-EffectBasePS *effArray[2] = {nullptr, nullptr}; //an effect array of length 2, space for 2 effects
+    //<Before Arduino setup()>
+    //Create two random palettes for the palette blender
+    CRGB palette1_arr[] = { colorUtilsPS::randColor(), colorUtilsPS::randColor() };
+    palettePS palette1 = {palette1_arr, SIZE(palette1_arr)};
+
+    CRGB palette2_arr[] = { colorUtilsPS::randColor(), colorUtilsPS::randColor() };
+    palettePS palette2 = {palette2_arr, SIZE(palette2_arr)};
+
+    //Create a palette blender utility, named "PB"
+    //Note that this is not a temporary effect/utility
+    PaletteBlenderPS PB(palette1, palette2, true, 30, 100);
 ```
 
-Note that the array has the type `EffectBasePS`, this the base object that all effects inherit from. Also note that we initialize both the array's pointers to `nullptr`. Even though we will fill them in, it's good practice to initialize them to null to prevent bugs. 
-
-Next we declare a two effects. This can be done in a couple of ways: 
-
-#### A. Declare the effect before the Arduino Setup() function. 
-
-This pre-allocates the memory for the effect during compile, and is best used for utility effects, such as palette blending, update rate controls, etc, because you may want to keep them active for multiple effects.
-
-For example, declaring a palette blender: 
-
+We'll then create the effect set to store our palette blender and streamer:
 ```C
-PaletteBlenderPS paletteBlender(palette1, palette2, true, 30, 100);
-```
-To add it to the `effArray`, we need to add it by address as part of the Arduino Setup() function:
+//<Before Arduino setup()>
+//Create an effect array for the effect set, it is length 2 to store our palette blender and streamer effect
+//Since we already have out palette blender, we can add it to the array.
+//However, our streamer doesn't exist yet, so we'll set its array entry as nullptr
+EffectBasePS *effArray[2] = {&PB, nullptr};
+
+//Create an effect set, named "effectSet" using the effect array, with a destruct limit of 1, and a default runtime of 10000
+EffectSetPS effectSet(effectArr, SIZE(effectArr), 1, 10000);
 
 ```
-effArray[0] = &paletteBlender;
-```
+In the code above, we create our effect set, named "effectSet" using a two entry effect array (one entry for the palette blender and streamer). Note that, since we already have out palette blender, we can add it to the effect array (via its address) as &PB. 
 
-#### B. Declare the effect during runtime using `new`.
-
-This creates the effect dynamically by allocating memory for the effect during runtime. Once an effect is finished, you can free it (using functions from the EffectSet), freeing the memory, giving you more room for more effects. 
-
-For example, to declare a RainbowCyclePS we create a pointer for it before the Arduino Setup() function: 
-
-```
-RainbowCyclePS *rainbowCycle;
-```
-
-Then in the Arduino loop(), we create a `rainbowCycle` using `new`, bind the pointer to it, and add it to the `effArray`: 
-
+To use the streamer effect, we need a pointer to it. This will be explained later:
 ```C
-rainbowCycle = new RainbowCyclePS(mainSegments, 30, true, 80); 
-effArray[1] = rainbowCycle;
+    //<Before Arduino setup()>
+    //Create a pointer for our future streamer effect
+    StreamerSL *strem;
 ```
-Note that using this alone will just keep creating RainbowCycles until the Arduino runs out of memory. For a full setup guide, see [Advanced Effect Control](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Effect-Control).
+
+    <In Arduino loop()>
+        <some logic to prevent the Streamer from being re-created every loop>
+        strem = new StreamerSL(mainSegments, PB.blendPalette, 1, 2, 0, 30, 20);
+    
+    To group these together I'll create an effect array before the Arduino setup function with space for my util and effect.
+        EffectBasePS *effArray[2] = {nullptr, nullptr};
+        Note that the array is an array of pointers to effects/utils.
+
+    Because the PaletteBlender has a direct variable, we can add it to the array in the Arduino Setup function:
+        effArray[0] = &PB;
+
+    We can add the StreamerSL to the array right after it's created in the Arduino loop():
+        effArray[1] = strem;
+    
+    Note that we use & for the PaletteBlender, because all the effArray elements must be pointers (using & puts a pointer to PB in the array).
+    strem is already a pointer, so we can just set it directly.
