@@ -184,10 +184,9 @@ Overall, the code is almost identical to the [effect set cycling example](https:
      effectSet.setEffect(strem, 1);
   } ... etc
   ```
+    Here we are creating the temporary streamer effect using `new`. **Remember that this allocates the effect using dynamic memory, which must be de-allocated once the effect is done, or you'll produce a memory leak.** Note that anything created with in the switch statement's `if()` is local to the statement. This means that any variables we create inside the `if()` only exist in the `if()`, including our streamer effect. To find the streamer from the rest of the code, we tie it to the `strem` pointer. **The pointer is our only access point to the temporary effect; it must not be re-assigned before the effect is de-allocated.** 
 
-  Here we are creating the temporary streamer effect using `new`. **Remember that this allocates the effect using dynamic memory, which must be de-allocated once the effect is done, or you'll produce a memory leak.** Note that anything created with in the switch statement's `if()` is local to the statement. This means that any variables we create inside the `if()` only exist in the `if()`, including our streamer effect. To find the streamer from the rest of the code, we tie it to the `strem` pointer. **The pointer is our only access point to the temporary effect; it must not be re-assigned before the effect is de-allocated.** 
-
-  After creating the effect, we add it to the effect array at index 1. (The palette blender is at index 0).
+    After creating the effect, we add it to the effect array at index 1. (The palette blender is at index 0).
 
 2. De-allocating the temporary effect:
   ```C
@@ -199,6 +198,6 @@ Overall, the code is almost identical to the [effect set cycling example](https:
       effectSet.reset();
    }
   ```
-  In the code above, we are cycling to the next effect once the current effect has reached its runtime (`effectSet.done` is true). This is the same as in the effect cycling example linked above, but we include the line `effectSet.destructEffsAftLim();`. This line is critical, in that it de-allocates all the sets temporary effects past the `destructLimit` (as discussed above). If we don't call `destructEffsAftLim()` then the memory for the previous effects will never be de-allocated, creating a memory leak. 
+    In the code above, we are cycling to the next effect once the current effect has reached its runtime (`effectSet.done` is true). This is the same as in the effect cycling example linked above, but we include the line `effectSet.destructEffsAftLim();`. This line is critical, in that it de-allocates all the sets temporary effects past the `destructLimit` (as discussed above). If we don't call `destructEffsAftLim()` then the memory for the previous effects will never be de-allocated, creating a memory leak. 
 
 
