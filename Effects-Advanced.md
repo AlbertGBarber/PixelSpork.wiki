@@ -62,6 +62,8 @@ Because:
 
 * **You have to track your memory usage more closely.** The compiler will not report any RAM used by temporary effects. So your program may compile just fine, but then find it doesn't have enough memory to create one of your temporary effects. To be more sure that you have enough memory, you should compile you code with each temporary effect replaced with a pre-allocated version, doing this for one effect at a time and noting the memory usage. Even if you do this, you still may run into problems because some other piece of code may use dynamic memory that you were not aware of.
 
+* **They can create memory leaks.** In C/C++, once memory is allocated, it is never de-allocated unless asked. So if you create a temporary effect, but forget to de-allocate it, the memory becomes locked. If you repeat this, eventually the micro-controller will run out of memory. This can be quite easy to do, because usually you access a temporary effect by tying a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers) to it. If you change the pointer's address before de-allocating the effect, then the effect becomes "lost", and you cannot de-allocate it. 
+
 * **They can cause memory fragmentation.** When you create temporary effect, you allocate memory for its variables. When you remove the effect, you de-allocate the memory. This can leave holes in your memory (see the fragmentation section above). There's no real way around this other than to program carefully. **Temporary effects should only exist for as long as they need to. If you have multiple effects at once, they should be allocated and the de-allocated at the same time. MAKE SURE that nothing is being dynamically allocated while your effect(s) is active. ** This is not such a worry if you are using Pixel Spork as your only library as long as you follow the fragmentation guidelines above, but I cannot speak for other libraries (although most shouldn't randomly re-allocate memory).
 
 * **It only saves you RAM.** Using temporary effects only saves you the memory allocated for an effect's static and dynamic variables (stored in RAM), it will not save you any programming memory because the compiler still has to store the instructions for the effect even when it's not active. If you are running out of programming space, temporary effects will not help you. 
@@ -116,16 +118,23 @@ With the effect set created, we need to create a pointer for our streamer effect
 //<Before Arduino setup()>
 //Create a pointer for our future streamer effect
 StreamerSL *strem;
+
+//Some extra variables we'll need
+bool effectSetup = false;
+uint8_t effectNu = 0;
 ```
 
 Finally, we get to our main loop() function:
+(Note that I've added a switch statement, which isn't needed with one effect, but will help if you wanted to cycle through multiple effects)
 ```C
 void loop(){
-
-   switch (count) {
+   
+   //This switch statement isn't needed for our single streamer effect,
+   //but typically you'd need one to cycle through multiple effects. 
+   switch (effectNum) {
       case 0: default: {
-
-          if (!effectSetup) {
+          //If we are just starting the effect, we need to create it, add it to the effect set, and set a run time
+          if ( !effectSetup ) {
             strem = new StreamerSL(mainSegments, PB.blendPalette, 4, 4, 0, 10, 50);
             effectSet.runTime = 10000;
             effectSet.setEffect(strem, 1);
@@ -135,13 +144,26 @@ void loop(){
        }
        break;
    }
-
+   
+   //In the switch statement above, we always setup an effect if needed (see the "default" case is shared with case 0).
+   //So we can move the effectSetup flag handling code out of each switch case statement.
+   //The code below is run once an effect is setup, so that we flag it not to setup again.
+   //This is very important when using temporary effects, because creating a new effect before de-allocating the old will create a memory leak
    if (!effectSetup) {
       def = true;
    }
-
+   
+   //update all the effects and utilities in the effect set
+   effectSet.update();
+   
+   //The effect set will set its "done" flag to true once the "runtTime" has passed, ie the effect has run for its set runtime
+   //At this point we want to de-allocate the temporary effect, and swap to the next one
+   //set the effectSetup flag, so we know to setup the next effect in the switch statement above,
+   //call destructEffsAftLim() to de-allocate any temporary effects,
+   //and reset the effect set, which tells the set to start tracking the time for the next effect,
    if (effectSet.done) {
-      count = 0;  //( count + 1) % numEffects;
+      //since we only have one effect, the effectNum will stay 0
+      effectNum = 0;  //(effectNum + 1) % numEffects; use this for multiple effects
       effectSetup = false;
       effectSet.destructEffsAftLim();
       effectSet.reset();
@@ -149,3 +171,34 @@ void loop(){
 
 }
 ```
+
+Overall, the code is almost identical to the [effect set cycling example](https://github.com/AlbertGBarber/PixelSpork/wiki/Cycling-Using-EffectSets). Each loop we create an effect if we need to, update the effects/utilities in the effect set, then check if we need de-allocate our temporary effect and start a new one. 
+
+**There are two notable sections:**
+
+1. Creating the temporary effect:
+  ```C
+  if ( !effectSetup ) {
+     strem = new StreamerSL(mainSegments, PB.blendPalette, 4, 4, 0, 10, 50);
+     effectSet.runTime = 10000;
+     effectSet.setEffect(strem, 1);
+  } ... etc
+  ```
+
+  Here we are creating the temporary streamer effect using `new`. **Remember that this allocates the effect using dynamic memory, which must be de-allocated once the effect is done, or you'll produce a memory leak.** Note that anything created with in the switch statement's `if()` is local to the statement. This means that any variables we create inside the `if()` only exist in the `if()`, including our streamer effect. To find the streamer from the rest of the code, we tie it to the `strem` pointer. **The pointer is our only access point to the temporary effect; it must not be re-assigned before the effect is de-allocated.** 
+
+  After creating the effect, we add it to the effect array at index 1. (The palette blender is at index 0).
+
+2. De-allocating the temporary effect:
+  ```C
+  if (effectSet.done) {
+      //since we only have one effect, the effectNum will stay 0
+      effectNum = 0;  //(effectNum + 1) % numEffects; use this for multiple effects
+      effectSetup = false;
+      effectSet.destructEffsAftLim();
+      effectSet.reset();
+   }
+  ```
+  In the code above, we are cycling to the next effect once the current effect has reached its runtime (`effectSet.done` is true). This is the same as in the effect cycling example linked above, but we include the line `effectSet.destructEffsAftLim();`. This line is critical, in that it de-allocates all the sets temporary effects past the `destructLimit` (as discussed above). If we don't call `destructEffsAftLim()` then the memory for the previous effects will never be de-allocated, creating a memory leak. 
+
+
