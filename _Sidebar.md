@@ -51,6 +51,7 @@
   * [Effect Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics)
   * [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)
   * [Effects Advanced (multiple effects)](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced)
+  * [Temporary Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Temporary-Effects)
   * [Common Variables and More](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions)
   * [Pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers)
   * [Effect Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics)
