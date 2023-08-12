@@ -9,7 +9,7 @@
   * [Specs and Wiring LEDs](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-and-Wiring-LEDs)
   * Code Examples:
      1. [Basic Setup](https://github.com/AlbertGBarber/PixelSpork/wiki/Basic-Setup)
-     2. [Creating 2D Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Creating-2D-Effects)
+     2. [2D Segment Sets for 2D Effect](https://github.com/AlbertGBarber/PixelSpork/wiki/Creating-2D-Effects)
      3. [Palettes and Util Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palettes-and-Util-Classes)
      4. [Cycling Multiple Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Cycling-Multiple-Effects)
      5. [Cycling Using EffectSets](https://github.com/AlbertGBarber/PixelSpork/wiki/Cycling-Using-EffectSets)
