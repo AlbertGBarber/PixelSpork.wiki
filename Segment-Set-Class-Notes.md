@@ -8,7 +8,7 @@ For a full description and tutorial of segment sets, see [segment basics](https:
 
 ## Constructor Definition:
 ``` C
-    SegmentSet(CRGB *Leds, uint16_t LedArrSize, Segment **SegArr, uint16_t NumSegs);
+SegmentSet(CRGB *Leds, uint16_t LedArrSize, Segment **SegArr, uint16_t NumSegs);
 ```
 ## Constructor Inputs:
 
