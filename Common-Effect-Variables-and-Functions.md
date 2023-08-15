@@ -51,6 +51,8 @@ While each effect and utility is different, there are some frequently repeated s
 
 ### Common Functions:
 
+* **[SIZE()]()** -- This a macro (not a real function) used to determine an array's length automatically at compile time. It is commonly used when creating structs, such as palettes, patterns, etc. See the  This makes our code easier to adjust in the future. For example, if we were using "3", for the pattern length input, we would have to change it if we ever added or removed colors from our pattern. To make things worse, this would not be caught by the compiler, so if you forgot to change it, you could easily try to read off the end of the pattern.
+
 * void **[setPaletteAsPattern()]()** -- Only featured in effects that use patterns. Sets the effect [pattern](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics) to match the current effect [palette](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). For example, for a palette length 5, the pattern would be {0, 1, 2, 3, 4}, which is each color in the palette in order. The pattern is usually stored in the effect's `patternTemp` pattern variable. Note that `patternTemp` will be allocated dynamically, re-sizing only if the current pattern isn't big enough to match the palette. This is only relevant if you plan to change palettes during runtime, and helps prevent memory fragmentation. You can read more about that [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation).
 
 * void **[reset()]()** -- Usually calling this function restarts the effect from the beginning.
