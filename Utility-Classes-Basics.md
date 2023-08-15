@@ -69,7 +69,7 @@ There are some additional tricks when working with multiple utilities and effect
 
 Utilities generally come in two flavors; either they produce some variable or object, which you can use in effects, or they perform some action, such as adding glitter to you effects, updating a set of effects, etc. 
 
-For utilities that perform an action, using them is usually as simple as updating them.
+For utilities that perform an action, using them is usually as simple as updating (`update()`) them.
 
 For utilities that produce a specific variable or object, you'll need to use their object in your effects. For example, `PaletteBlenderPS`, produces a new palette, `blendPalette`, that is the blended result of the two input palettes.
 
