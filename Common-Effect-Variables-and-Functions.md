@@ -26,16 +26,16 @@ While each effect and utility is different, there are some frequently repeated s
 
 * CRGB **[bgColor]()** and **[bgColorOrig]()** -- The background color for an effect. Note that the `bgColor` is usually a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). By default it's pointed to `bgColorOrig` during construction:
 > ```
->  bgColorOrig = BgColor; //BgColor is provided as a constructor argument        
->  bgColor = &bgColorOrig; //Bind the bgColor pointer to bgColorOrig
+> bgColorOrig = BgColor; //BgColor is provided as a constructor argument        
+> bgColor = &bgColorOrig; //Bind the bgColor pointer to bgColorOrig
 > ```
 > To change the bgColor, you can either change the bgColorOrig: 
 > ```
->  yourEffect.bgColorOrig = newColor;
+> yourEffect.bgColorOrig = newColor;
 > ```
 > Or change where it points to:
 > ```
->  yourEffect.bgColor = &newColor;
+> yourEffect.bgColor = &newColor;
 > ```
 > See [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers) for more details.
 
