@@ -104,13 +104,13 @@ palettePS *palettePtr = yourPaletteSet.getPalette(0);
 The line above sets `palettePtr`'s address to the first (0th index) palette in the set. You could then use the palette in an effect (assuming the effect uses a palette) via:
 
 ```C
-    yourEffect.palette = palettePtr;
+yourEffect.palette = palettePtr;
 ```
 `setPalette(palettePS &palette, uint8_t index)` replaces the palette in the array at index with the new palette.
 
 Example: 
 ```C
-    yourPaletteSet.setPalette(yourPalette, 0);
+yourPaletteSet.setPalette(yourPalette, 0);
 ```
 The line above sets the first (0th) palette in the set to be `yourPalette`.
 
