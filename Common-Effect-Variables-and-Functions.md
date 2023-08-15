@@ -54,8 +54,8 @@ While each effect and utility is different, there are some frequently repeated s
 * **[SIZE( <an array> )]()** -- This a macro (not a real function) used to determine an array's length automatically at compile time. It is commonly used when creating structs, such as palettes, patterns, etc. Using `SIZE()` makes our code easier to adjust in the future. For example, lets say we were creating a palette:
 
 
-      CRGB rgbPal_arr[] = { CRGB::Red, CRGB::Green, CRGB::Blue }; //create an array of CRGB colors
-      palettePS rgbPalette = { rgbPal_arr, SIZE(rgbPal_arr) }; //Create the palette using the CRGB array and the array's length
+     CRGB rgbPal_arr[] = { CRGB::Red, CRGB::Green, CRGB::Blue }; //create an array of CRGB colors
+     palettePS rgbPalette = { rgbPal_arr, SIZE(rgbPal_arr) }; //Create the palette using the CRGB array and the array's length
 
 
   The palettePS struct takes an array of colors and the array's length as inputs. To prevent bugs, the length input should always equal the number of colors in the color array. However, lets say, that instead of using SIZE(), we used "3", for the length input. This is correct for the example above, but in the future, if we ever edit our code and change the number of palette colors, we must remember to update the length as well. A mismatch would not be caught by the compiler, it's entirely on you to change it. On the other hand, SIZE() places and changes the length automatically, removing any human error. 
@@ -83,13 +83,13 @@ The struct can be passed to functions and classes, giving them access to the arr
 You'll see this kind of structure repeated numerous times for [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics), [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics), etc.
 
 To create an instance of the struct you would:
-
-    uint8_t myArray[] = { 1, 2, 3 }; //Create an array of uint8_t's
-    myStruct newStruct = { myArray, SIZE(myArray) } //Create the struct using the array and its length
-
+```C
+uint8_t myArray[] = { 1, 2, 3 }; //Create an array of uint8_t's
+myStruct newStruct = { myArray, SIZE(myArray) } //Create the struct using the array and its length
+```
 Where the first line creates an array of uint8_t's, and the second creates the struct, `newStruct`, by tying the struct's `structArr` to `myArray`'s address and setting the `length` equal to the array's length.
 
-> Note that we use the built-in macro, `SIZE()`, to determine the array's length. This makes our code easier to adjust in the future. For example, if we were using "3", for the pattern length input, we would have to change it if we ever added or removed colors from our pattern. To make things worse, this would not be caught by the compiler, so if you forgot to change it, you could easily try to read off the end of the pattern.
+> Note that we are using the [SIZE()](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) macro to automatically set the array length.
 
 **Warning: if you need to create a struct before you've created the array, use `nullptr` for the array's address and 0 for its length, ie `{ nullptr, 0 }`. This will help prevent and catch bugs.**
 
