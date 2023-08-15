@@ -97,7 +97,9 @@ const PROGMEM uint16_t ringSec0_arr = {1, 2, 3, 4, 7, 8, 9, 10, 11, 13, 14, 15, 
 const PROGMEM segmentSecMix ringMixSec0 = { ringSec0_arr, SIZE(ringSec0_arr) }; //SIZE() gets the length of the array (19)
 ```
 
-The first line creates an array of LED strip addresses named `ringSec0_arr`. The array includes all the LEDs in the outer ring, except of those that we are skipping (0, 6, 12, 18). The second line creates the section, named `ringMixSec0`, taking the `ringSec0_arr` and its length as arguments. Note that we use the SIZE() macro to automatically get the length of the array (the number of LEDs in the section). If we later change the code by adding or removing LEDs, we won't have to update the length argument.
+The first line creates an array of LED strip addresses named `ringSec0_arr`. The array includes all the LEDs in the outer ring, except of those that we are skipping (0, 6, 12, 18). The second line creates the section, named `ringMixSec0`, taking the `ringSec0_arr` and its length as arguments. 
+
+> Note that we are using the [SIZE()](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) macro to automatically set the array length.
 
 Like with continuous sections, mixed sections are stored in programming memory, so they cannot be modified once the program is running.  
 
