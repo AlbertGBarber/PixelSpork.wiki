@@ -19,82 +19,82 @@ Pointers are declared via two methods: using the Address-of Operator (&) or the 
 ### A pointer using the Address-of Operator (&) will have the value of the address itself.
 
 For Example:
-
-        foo = &bar; 
-
+```C
+foo = &bar; 
+```
 Will set the value of `foo` to the address of `bar`. Using the house example, it's like copying the couch note. 
 
 ### A pointer using the De-reference operator (*) stores the value at the address.
 
 For Example:
-
-        foo = *bar;
-
+```C
+foo = *bar;
+```
 Will set `foo` equal to the value pointed to by `bar`. Using the house example, it's like copying the color of the couch.
 
 ### Combining these allows you to store variables remotely using pointers:
 
 For Example:
-
-       myVar = 10; //Create a variable of value 10
-       *ptr = &myVar; //Create a pointer, pointing to myVar
-
+```C
+myVar = 10; //Create a variable of value 10
+*ptr = &myVar; //Create a pointer, pointing to myVar
+```
 If we output `*ptr` we get 10, but critically, because `ptr` is tied to the address of `myVar`, if `myVar` is changed, the value of *ptr also changes.
 Returning to the house example, if the couch color is changed, and I ask you to use the note, then you'll report the changed couch color. 
 
 Not only that, but you can use the pointer to change the value of myVar:
-
-      *ptr = 20;
-
+```C
+*ptr = 20;
+```
 Will change the value of `myVar` to 20. This is because we're changing the value at the pointer's address, which is shared with `myVar`. In the house example, I can ask you to change the color of the couch on the note (assuming you can do that!), and the color will be changed for everyone.
 
 ### This is even more useful in the case of arrays and other objects:
 
 For example, say we have an array:
-
-      myArray[3] = {1, 2, 3};
-
+```C
+myArray[3] = {1, 2, 3};
+```
 If we want to pass this array to function like `myFunt(myArray)`, we'd need to copy the whole array object into the function as a new variable. Not only is this slow, and a waste of memory to store the copy, but it also prevents you from changing the original array, because your copy is local to the function. 
 
 Instead, if we create a pointer to the array, and pass it to the function:
-
-      *ptr = myArray; //Note that we don't use &myArray here, this is a specific interaction in C for arrays.
-      myFunct(ptr); 
-
+```C
+*ptr = myArray; //Note that we don't use &myArray here, this is a specific interaction in C for arrays.
+myFunct(ptr); 
+```
 We can access and change the array from the function. In Arduino, this would look like:
 
 To read a value:
-
-      myVar = ptr[0]; 
-
+```C
+myVar = ptr[0]; 
+```
 Where [0] indicates the value of the array at the 0th index.
 
 To write a value:
-
-      ptr[0] = 5; 
-
+```C
+ptr[0] = 5; 
+```
 Would set the 0th array index to 5.
 
 ### For pointers to objects other than arrays, you use (->) to access the object members.
 
 For example, say we have a pointer to a SegmentSet:
-
-      *ptr = &mySegmentSet;
-
+```C
+*ptr = &mySegmentSet;
+```
 We'd access the segmentSet's variables via (->):
-     
-       ptr->numSegs; //numSegs is a variable in the mySegmentSet object
-
+```C    
+ptr->numSegs; //numSegs is a variable in the mySegmentSet object
+```
 ### Pointers are always typed to match what they're pointing at. This tells the program how to read what's at the pointer's address. 
 
 For example:
-
-       int *ptr;
-
+```C
+int *ptr;
+```
 Declares a pointer to an int, while:
-
-       SegmentSet *segSetPtr;
-
+```C
+SegmentSet *segSetPtr;
+```
 Declares a pointer to a `segmentSet`.
 
 Returning to the house and note example again, I would tell you that the note was for a couch, not for some other piece of furniture. So, when you went to the location on the note, you'd know to look for a couch.
@@ -187,9 +187,9 @@ In some cases, we need to store an array of objects, like an array of `Segments`
 
 These complex arrays will all usually be declared in a similar way. Using a `paletteSet` as an example:
 ```C
-    //(assuming you've already declared palettes 1 and 2, etc)
-    palettePS *paletteArr[] = { &palette1, &palette2 }; //The array of pointers to palettes
-    paletteSetPS paletteSet = {paletteArr, SIZE(paletteArr), SIZE(paletteArr)}; //The paletteSet struct
+//(assuming you've already declared palettes 1 and 2, etc)
+palettePS *paletteArr[] = { &palette1, &palette2 }; //The array of pointers to palettes
+paletteSetPS paletteSet = {paletteArr, SIZE(paletteArr), SIZE(paletteArr)}; //The paletteSet struct
 ```
 The first line creates the array of pointers, filling it with addresses of palettes 1 and 2. The second line creates the `paletteSet` struct, which contains a pointer to the `paletteArr` and the length of the array (ignore the second `SIZE(paletteArr)`, you can read more about that on the palette's page linked above).
 
