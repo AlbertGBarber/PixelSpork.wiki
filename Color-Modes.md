@@ -109,7 +109,7 @@ Each segment set has a `gradOffset` variable (default value of 0). This sets a c
 
 By itself, `gradOffset` is only marginally useful. However, by varying it with time, you can create a flashy moving rainbow/gradient. Helpfully, this is already built into PixelSpork.
 
-Setting `runOffset` in your segment set to `true` will set your gradient to move at the segment set's `offsetRate` (see notes in [overview]https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#overview). By default, the gradient will move positively along your segment set, this can be changed by setting `offsetDirect = false` in the segment set (`true` is positive, `false` is negative). 
+Setting `runOffset` in your segment set to `true` will set your gradient to move at the segment set's `offsetRate` (see notes in [overview](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#overview) ). By default, the gradient will move positively along your segment set, this can be changed by setting `offsetDirect = false` in the segment set (`true` is positive, `false` is negative). 
 
 The gradients are updated whenever an effect is updated (if it's using a color mode other than 0). This is great because you get cool shifting rainbows for very little extra code, but you can only shift gradients at the same rate as your effect updates. Most of the time that's fine, but occasionally you might want to speed up your gradients. 
 
