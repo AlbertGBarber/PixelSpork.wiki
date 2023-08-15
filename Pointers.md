@@ -115,7 +115,7 @@ There are a number of other common bugs, but you're less likely to encounter the
 
 ## Common Pointer Usage in PixelSpork:
 
-### There are four common ways you may encounter or use pointers in this library:
+### There are three common ways you may encounter or use pointers in this library:
 
 ### 1. For pointing an effect variable, such as a background color, the update rate, etc to a variable outside the effect. 
 
@@ -179,9 +179,9 @@ You can also change an effect's palette using any [palette function](https://git
 paletteUtilsPS::shuffle(*yourLavaEffect.palette); //shuffle(&palette), where *yourLavaEffect.palette is the address of the lava effect's palette
 ```
 
-A similar case will be true for most objects passed via pointer (ie using a & or *). For instance a pattern will be tied to a pattern pointer, and could be modified using [pattern functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Functions).
+A similar case will be true for most objects passed via pointer (ie using a & or *). For instance a pattern will be tied to a pattern pointer, and could be modified using [pattern functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Functions). Likewise, an effect's segment set is tied to the effect's `SegSet` pointer variable. To switch to a different segment set, you'd change what set `SegSet` points to. 
 
-### 3. Pointers are used when creating more complex objects, such as [SegmentsSet](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics), [paletteSets](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics), [particleSets](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Struct-Info), etc.
+### 3. Pointers are used when creating more complex objects, such as [SegmentSets](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics), [paletteSets](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics), [particleSets](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Struct-Info), [EffectSets](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set), etc.
 
 In some cases, we need to store an array of objects, like an array of `Segments`. The easiest way to do this is with an array of pointers. Each pointer in the array points to an object. 
 
@@ -189,58 +189,11 @@ These complex arrays will all usually be declared in a similar way. Using a `pal
 ```C
     //(assuming you've already declared palettes 1 and 2, etc)
     palettePS *paletteArr[] = { &palette1, &palette2 }; //The array of pointers to palettes
-    paletteSetPS paletteSet = {paletteArr, SIZE(paletteArr)}; //The paletteSet struct
+    paletteSetPS paletteSet = {paletteArr, SIZE(paletteArr), SIZE(paletteArr)}; //The paletteSet struct
 ```
-The first line creates the array of pointers, filling it with addresses of palettes 1 and 2. The second line creates the `paletteSet` struct, which contains a pointer to the `paletteArr` and the length of the array. 
+The first line creates the array of pointers, filling it with addresses of palettes 1 and 2. The second line creates the `paletteSet` struct, which contains a pointer to the `paletteArr` and the length of the array (ignore the second `SIZE(paletteArr)`, you can read more about that on the palette's page linked above).
 
 With these more complex objects, I always provide a sample declaration as part of the object's documentation (the above palette example is take from the [palette](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics) docs), so hopefully you'll be able to get it working even if you don't 100% understand how it works. Note that you should usually create these objects at a global scope (before the Arduino Setup() function), to ensure that all effects have access to them. 
-
-### 4. Pointers are used when creating effects for use with an [EffectSet](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set)
-
-An `EffectSet` contains an array of pointers to effects. When the set is updated, the update() functions of all of the effects in the array are called, making it easy to update groups of effects at once. 
-
-To create the array of pointers, we start by declaring the array:
-
-```C
-EffectBasePS *effArray[2] = {nullptr, nullptr}; //an effect array of length 2, space for 2 effects
-```
-
-Note that the array has the type `EffectBasePS`, this the base object that all effects inherit from. Also note that we initialize both the array's pointers to `nullptr`. Even though we will fill them in, it's good practice to initialize them to null to prevent bugs. 
-
-Next we declare a two effects. This can be done in a couple of ways: 
-
-#### A. Declare the effect before the Arduino Setup() function. 
-
-This pre-allocates the memory for the effect during compile, and is best used for utility effects, such as palette blending, update rate controls, etc, because you may want to keep them active for multiple effects.
-
-For example, declaring a palette blender: 
-
-```C
-PaletteBlenderPS paletteBlender(palette1, palette2, true, 30, 100);
-```
-To add it to the `effArray`, we need to add it by address as part of the Arduino Setup() function:
-
-```
-effArray[0] = &paletteBlender;
-```
-
-#### B. Declare the effect during runtime using `new`.
-
-This creates the effect dynamically by allocating memory for the effect during runtime. Once an effect is finished, you can free it (using functions from the EffectSet), freeing the memory, giving you more room for more effects. 
-
-For example, to declare a RainbowCyclePS we create a pointer for it before the Arduino Setup() function: 
-
-```
-RainbowCyclePS *rainbowCycle;
-```
-
-Then in the Arduino loop(), we create a `rainbowCycle` using `new`, bind the pointer to it, and add it to the `effArray`: 
-
-```C
-rainbowCycle = new RainbowCyclePS(mainSegments, 30, true, 80); 
-effArray[1] = rainbowCycle;
-```
-Note that using this alone will just keep creating RainbowCycles until the Arduino runs out of memory. For a full setup guide, see [Advanced Effect Control](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Effect-Control).
 
 
 
