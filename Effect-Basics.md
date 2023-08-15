@@ -24,10 +24,15 @@ Note that there is an alternative way to create effects involving pointers, whic
 
 Before going further, it's important to understand that every effect is drawn on a specific [Segment Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics). The segment set is always supplied as an argument in the effect constructor (usually as the first argument), and provides the led configuration that tells the effect where to draw. Think of the segment set as a blank canvas, and the effect, the paint. You need both paint and a canvas to make a painting, and both contribute to how the end painting looks. 
 
-The effect's segment set will be bound to the effect's `SegSet` pointer. Should you need to, you can access the effect's segment set like:
+The effect's segment set will be bound to the effect's `SegSet` pointer. Should you need to, you can access or change the effect's segment set like:
 
 ```C
-     yourEffectName.SegSet.someSegmentSetProperty;
+//Set a hypothetical variable "aVar" equal to a property of you effect's Segment Set 
+aVar =  yourEffectName.SegSet->someSegmentSetProperty;
+
+//Change the Segment Set your effect is using
+//(note that you may need to reset() an effect if you change its segment set, check the effect's wiki page!)
+yourEffectName.SegSet = &newSegmentSet;
 ```
 
 ## Updating and Drawing Effects:
