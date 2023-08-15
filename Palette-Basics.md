@@ -12,7 +12,7 @@ The first line above defines an array of CRGB colors, storing red, green, blue. 
 
 The palette's length is stored in its `length` (uint8_t) variable, ie `rgbPalette.length` is 3.
 
-> Note that we use the built-in macro, `SIZE()`, to determine the array's length. This makes our code easier to adjust in the future. For example, if we were using "3", for the palette length input, we would have to change it if we ever added or removed colors from our palette. To make things worse, this would not be caught by the compiler, so if you forgot to change it, you could easily try to read off the end of the palette. 
+> Note that we are using the [SIZE()](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) macro to automatically set the array length.
 
 As you can see, defining palettes is pretty easy, just stuff some colors in an array and you're ready to go. Palettes can store up to 255 colors, but I recommend staying between 2-5 colors, which seems to work well with most effects. 
 
