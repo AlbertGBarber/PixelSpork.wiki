@@ -20,7 +20,7 @@ The code above creates our Effect Set, named `effectSet`. To create the set, we 
 
 With the array created, we can create the Effect Set. It takes the array, its length, and an effect run time, in our case 10000ms. 
 
-> Note that we use the SIZE() macro to automatically get the array's length. This makes our code easier to adjust in the future. For example, if we were using "2", for the array length argument, we would have to change it if we ever changed the effect array. To make things worse, this would not be caught by the compiler, so if you forgot to change it, you could easily try to read off the end of the array.
+> Note that we are using the [SIZE()](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) macro to automatically set the array length.
 
 With the effect set created, we can create our effects like in the previous example:
 
