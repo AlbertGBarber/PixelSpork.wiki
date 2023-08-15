@@ -15,7 +15,6 @@ While each effect and utility is different, there are some frequently repeated s
 > ```C
 > //Set a property of an effect's segment set to some hypothetical variable, "x"
 > yourEffectName.SegSet->someSegmentSetProperty = x;
-
 > //Change the Segment Set your effect is using
 > //(note that you may need to reset() an effect if you change its segment set, check the effect's wiki page!)
 > yourEffectName.SegSet = &newSegmentSet;
