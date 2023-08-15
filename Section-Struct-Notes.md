@@ -22,7 +22,7 @@ The start pixel is where the section starts, and the length is how long the sect
 
 For example:
 ```C
-   const PROGMEM segmentSecCont mySec = {0, 20};
+const PROGMEM segmentSecCont mySec = {0, 20};
 ```
 Creates a continuous section named `mySec` starting at LED 0, and running for 20 LEDS, ending at LED 19. The bool for the "single" section setting optional, and will default to false if omitted.
 
@@ -40,8 +40,8 @@ The array of LED locations contains the physical positions of the LEDs arranged 
 
 For example:
 ```C
-   const PROGMEM uint16_t mySecMix_arr[] = {0, 2, 1};
-   const PROGMEM segmentSecMix mySec = { mySecMix_arr, SIZE(mySecMix_arr) }; //SIZE() gets the length of the array (3)
+const PROGMEM uint16_t mySecMix_arr[] = {0, 2, 1};
+const PROGMEM segmentSecMix mySec = { mySecMix_arr, SIZE(mySecMix_arr) }; //SIZE() gets the length of the array (3)
 ```
 Creates a mixed section, `mySec`, of `length` 3, containing LEDs 0, 2, and 1 in that order. The first line creates the array of LED locations, while the second creates the mixed section using the array and its length. Note that we use the SIZE() macro to automatically get the length of the array.
 
