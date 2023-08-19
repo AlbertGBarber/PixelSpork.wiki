@@ -8,16 +8,16 @@ While each effect and utility is different, there are some frequently repeated s
 
 * uint16_t **[rate]()** -- This sets the effect's update interval in ms. Every effect has a rate. Note that the rate is a pointer, so that you can tie it to an external variable. This is explained in more detail in [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
 
-* SegmentSet **[*SegSet]()** -- Every effect (and a few utilities) have a `SegSet` pointer variable, which is tied to the effect's Segment Set. In general, you won't need to interact with this variable unless you want to replace the effect's Segment Set, or need to access the Segment Set via the effect, which should be uncommon. Below are some example interactions.
+* SegmentSet **[*segSet]()** -- Every effect (and a few utilities) have a `segSet` pointer variable, which is tied to the effect's Segment Set. In general, you won't need to interact with this variable unless you want to replace the effect's Segment Set, or need to access the Segment Set via the effect, which should be uncommon. Below are some example interactions.
 
-  Note that `SegSet` is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers), any changes made to the Segment Set will be shared with any other effects also using the Segment Set. 
+  Note that `segSet` is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers), any changes made to the Segment Set will be shared with any other effects also using the Segment Set. 
 
 > ```C
 > //Set a property of an effect's segment set to some hypothetical variable, "x"
-> yourEffectName.SegSet->someSegmentSetProperty = x;
+> yourEffectName.segSet->someSegmentSetProperty = x;
 > //Change the Segment Set your effect is using
 > //(note that you may need to reset() an effect if you change its segment set, check the effect's wiki page!)
-> yourEffectName.SegSet = &newSegmentSet;
+> yourEffectName.segSet = &newSegmentSet;
 > ```
 
 * palettePS **[palette]()** -- This is the set of colors that an effect will use when drawing. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics) for more info. Note that the `palette` effect variable is almost always a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#2-object-pointers-within-effect-such-as-palettes-patterns-etc).
