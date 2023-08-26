@@ -60,15 +60,11 @@ The Loop Options:
 
 * bool **[altWipeDirLoop]()** -- If true, then the wipe direction will be flipped every `loopFreq` loop (note that this modifies the original `startingDirect` value).
 
-* bool **[bgAltLoop]()** -- Only used if `altWipeDirLoop` is true. 
-
-  If true, the the wipe direction will only swap on colored wipes, not on background ones.
-
-  Ie colored wipe->background wipe->(wipe direction flips)->colored wipe->background wipe->(flip)->etc.
-
-  If false, then the wipe direction will flip every loop.
-
-  Ie colored wipe->(wipe direction flips)->background wipe->(wipe direction flips)->colored wipe->etc.
+* bool **[bgAltLoop]()** -- Only used if `altWipeDirLoop` is true.
+  * If true, the the wipe direction will only swap on colored wipes, not on background ones. 
+  * Ie colored wipe->background wipe->(wipe direction flips)->colored wipe->background wipe->(flip)->etc. 
+  * If false, then the wipe direction will flip every loop. 
+  * Ie colored wipe->(wipe direction flips)->background wipe->(wipe direction flips)->colored wipe->etc. 
 
 * bool **[altSegDirLoop]()** -- If true, then the segment set direction will be flipped every `loopFreq` loop. This is different than flipping the wipe direction, since it makes the first wipe start at the opposite end of the segment set, rather than having the wipe just move in the opposite direction. 
  
