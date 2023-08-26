@@ -133,7 +133,7 @@ Segments are created using the `Segment` class. Segments are assembled from an a
 
 ```C
 const PROGMEM segmentSecCont ringSec0_arr[] = { {0, 24} }; //The outer ring section array (one section starting at the 0th LED, with length 24)
-Segment ringSeg0 = { ringSec0_arr, SIZE(ringSec0_arr), true); //The outer ring segment, containing the outer ring section array
+SegmentPS ringSeg0 = { ringSec0_arr, SIZE(ringSec0_arr), true); //The outer ring segment, containing the outer ring section array
 ```
 
 The first line above creates an array of sections, `ringSec0_arr`, for our segment. Within the array, we have a single section, starting at the 0th LED, and running 24 LEDs in length (ending at LED 23). Note that unlike the previous section examples, we've not created a specific variable for the individual section ( {0, 24} ), instead it's packaged into the array. This is a shortcut that saves us having to define a variable for each section in the array: ie creating the array like: `ringSec0_arr[] = {ringSec0};` where `ringSec0` is `{0, 24}` section.
@@ -144,7 +144,7 @@ For completeness, lets create a segment with multiple sections by revisiting the
 
 ```C
 const PROGMEM segmentSecCont ringSec0_arr[] = { {1, 5}, {7, 5}, {13, 5}, {19, 5} }; //The outer ring, split into sections, skipping LEDs 0, 6, 12, and 18
-Segment ringSeg0 = { ringSec0_arr, SIZE(ringSec0_arr), true); //The outer ring segment, containing the outer ring section array
+SegmentPS ringSeg0 = { ringSec0_arr, SIZE(ringSec0_arr), true); //The outer ring segment, containing the outer ring section array
 ```
 Like, before, the first line creates the array of continuous sections, `ringSec0_arr`, while the second line creates the actual segment, `ringSeg0`. Each section is length 5, with their starting LEDs being set to skip over LEDs 0, 6, 12, and 18. Note that I've used the section shortcut by inserted the sections directly into the array, rather creating variables for each of them. 
 
@@ -166,26 +166,26 @@ CRGB leds[61];
 //Create a segment for each ring using one continuous section for each
 //This is just using the code you've already seen for segments and sections
 const PROGMEM segmentSecCont ringSec0[] = {{0, 24}}; //outer ring 1, 24 pixels
-Segment ringSegment0 = { ringSec0, SIZE(ringSec0),  true };
+SegmentPS ringSegment0 = { ringSec0, SIZE(ringSec0),  true };
 
 const PROGMEM segmentSecCont ringSec1[] = {{24, 16}}; //outer ring 2, 16 pixels
-Segment ringSegment1 = { ringSec1, SIZE(ringSec1), true };
+SegmentPS ringSegment1 = { ringSec1, SIZE(ringSec1), true };
 
 const PROGMEM segmentSecCont ringSec2[] = {{40, 12}}; //outer ring 3, 12 pixels
-Segment ringSegment2 = { ringSec2, SIZE(ringSec2), true };
+SegmentPS ringSegment2 = { ringSec2, SIZE(ringSec2), true };
 
 const PROGMEM segmentSecCont ringSec3[] = {{52, 8}}; //outer ring 4, 8 pixels
-Segment ringSegment3 = { ringSec3, SIZE(ringSec3),true };
+SegmentPS ringSegment3 = { ringSec3, SIZE(ringSec3),true };
 
 const PROGMEM segmentSecCont ringSec4[] = {{60, 1}}; //outer ring 5, 1 pixel (this is the disk's center pixel)
-Segment ringSegment4 = { ringSec4, SIZE(ringSec4), true };
+SegmentPS ringSegment4 = { ringSec4, SIZE(ringSec4), true };
 
 //With all the segments created, we can group them into a segment set to form the disk
 //First we create an array with all the ring segments, ordered from greatest to least LEDs (note that it's an array of pointers to the segments)
-Segment *rings_arr[] = { &ringSegment0 , &ringSegment1, &ringSegment2, &ringSegment3, &ringSegment4 };
+SegmentPS *rings_arr[] = { &ringSegment0 , &ringSegment1, &ringSegment2, &ringSegment3, &ringSegment4 };
 
 //Now we create our disk segment set using an array for color storage, and the segment array from above
-SegmentSet DiskSet = {leds, SIZE(leds), rings_arr, SIZE(rings_arr) };
+SegmentSetPS DiskSet = {leds, SIZE(leds), rings_arr, SIZE(rings_arr) };
 ```
 
 That may look like a lot of code, but most of it is just setting up the segment for each ring. The code we care about is in the last two lines. In the second to last line we create an array of segments (it is actually an array of [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers) to the segments, hence the "&"s but you can ignore this for now). This is just like when we created an array of sections for each segment. The final line creates the segment set, named `DiskSet`, using a `CRGB` array, `leds`, for color storage, the ring segment array, and the lengths of both arrays (calculated automatically using `SIZE()`). 
