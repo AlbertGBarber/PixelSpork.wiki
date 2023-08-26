@@ -44,14 +44,14 @@ Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki
     uint8_t pattern_arr = {0, 1, 2};
     patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
 
-    BreathEyeSL breathEye(mainSegments, pattern, cybPnkPal, 0, 10, true, true, 10, 50);
-    /* Does a breathing cycle using the colors from cybPnkPal, following the pattern above
+    BreathEyeSL breathEye(mainSegments, pattern, cybPnkPal_PS, 0, 10, true, true, 10, 50);
+    /* Does a breathing cycle using the colors from cybPnkPal_PS, following the pattern above
     The background is blank
     The eyeHalfSize is 10, the eye wraps, and the eye position will be set randomly for each cycle.
     The breathFreq is 10, the effect updates at 50ms */
 
-    BreathEyeSL breathEye(mainSegments, cybPnkPal, 0, 8, true, false, 5, 50);
-    /* Does a breathing cycle using the colors from cybPnkPal in order
+    BreathEyeSL breathEye(mainSegments, cybPnkPal_PS, 0, 8, true, false, 5, 50);
+    /* Does a breathing cycle using the colors from cybPnkPal_PS in order
     The background is blank
     The eyeHalfSize is 8, the eye wraps,
     The eye position will be fixed (defaulting to the center point of the longest segment),
