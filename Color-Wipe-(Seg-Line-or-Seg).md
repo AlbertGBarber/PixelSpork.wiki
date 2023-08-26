@@ -61,11 +61,10 @@ The Loop Options:
 * bool **[altWipeDirLoop]()** -- If true, then the wipe direction will be flipped every `loopFreq` loop (note that this modifies the original `startingDirect` value).
 
 * bool **[bgAltLoop]()** -- Only used if `altWipeDirLoop` is true. 
-
-           If true, the the wipe direction will only swap on colored wipes, not on background ones.
-           Ie colored wipe->background wipe->(wipe direction flips)->colored wipe->background wipe->(flip)->etc.
-           If false, then the wipe direction will flip every loop.
-           Ie colored wipe->(wipe direction flips)->background wipe->(wipe direction flips)->colored wipe->etc.
+  If true, the the wipe direction will only swap on colored wipes, not on background ones.
+  Ie colored wipe->background wipe->(wipe direction flips)->colored wipe->background wipe->(flip)->etc.
+  If false, then the wipe direction will flip every loop.
+  Ie colored wipe->(wipe direction flips)->background wipe->(wipe direction flips)->colored wipe->etc.
 
 * bool **[altSegDirLoop]()** -- If true, then the segment set direction will be flipped every `loopFreq` loop. This is different than flipping the wipe direction, since it makes the first wipe start at the opposite end of the segment set, rather than having the wipe just move in the opposite direction. 
  
@@ -79,43 +78,43 @@ The only restriction are the `wipeLength` and `segMode`, which must be set using
 
 ## Example Calls: 
 ``` C
-    ColorWipeSLSeg colorWipeSL(mainSegments, cybPnkPal, 0, 1, false, false, true, false, 140);
-    /* Will do a color wipe along mainSegment's lines using colors from cybPnkPal
-    (A pattern will be generated to match the palette)
-    Only one wipe will happen, it is the full length of the segment set
-    (passing 0 in as the wipe length automatically sets the wipe length to the number of lines in the segment set)
-    The style is 1, each line will alternate colors according to the pattern.
-    Both simlut and alternate are false (they don't matter for a single wipe)
-    The wipe will move in the positive direction, updating at 140ms */
+ColorWipeSLSeg colorWipeSL(mainSegments, cybPnkPal, 0, 1, false, false, true, false, 140);
+/* Will do a color wipe along mainSegment's lines using colors from cybPnkPal
+(A pattern will be generated to match the palette)
+Only one wipe will happen, it is the full length of the segment set
+(passing 0 in as the wipe length automatically sets the wipe length to the number of lines in the segment set)
+The style is 1, each line will alternate colors according to the pattern.
+Both simlut and alternate are false (they don't matter for a single wipe)
+The wipe will move in the positive direction, updating at 140ms */
     
-    uint8_t pattern_arr = {0, 1, 2};
-    patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
+uint8_t pattern_arr = {0, 1, 2};
+patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
 
-    ColorWipeSLSeg colorWipeSL(mainSegments, cybPnkPal, pattern, 8, 0, true, false, false, false, 140);
-    /* Will do a color wipe along mainSegment's lines using colors from cybPnkPal, according to pattern1
-    The wipe length is 8 (assumed to be shorter than the segment set num lines)
-    The style is 0, each wipe will alternate colors according to the pattern.
-    The wipes will occur simultaneously with each wipe being in the same direction
-    The wipes will move in the negative direction, updating at 140ms */
+ColorWipeSLSeg colorWipeSL(mainSegments, cybPnkPal, pattern, 8, 0, true, false, false, false, 140);
+/* Will do a color wipe along mainSegment's lines using colors from cybPnkPal, according to pattern1
+The wipe length is 8 (assumed to be shorter than the segment set num lines)
+The style is 0, each wipe will alternate colors according to the pattern.
+The wipes will occur simultaneously with each wipe being in the same direction
+The wipes will move in the negative direction, updating at 140ms */
 
-    ColorWipeSLSeg colorWipeSL(mainSegments, CRGB(CRGB::Red), 2, 0, true, true, false, true, 140);
-    /* Will do a color wipe along mainSegment's segments using CRGB::Red as the only color
-    The wipe length is 2 (assumed to be shorter than the segment set num segments)
-    The style is 0 (doesn't matter b/c we only have one color)
-    The wipes will occur in sequence with each wipe alternating direction
-    The first wipe will move in the negative direction, updating at 140ms */
+ColorWipeSLSeg colorWipeSL(mainSegments, CRGB(CRGB::Red), 2, 0, true, true, false, true, 140);
+/* Will do a color wipe along mainSegment's segments using CRGB::Red as the only color
+The wipe length is 2 (assumed to be shorter than the segment set num segments)
+The style is 0 (doesn't matter b/c we only have one color)
+The wipes will occur in sequence with each wipe alternating direction
+The first wipe will move in the negative direction, updating at 140ms */
 ```
 
 ## Constructor Definitions:
 ``` C
-    //Constructor using pattern and palette
-    ColorWipeSLSeg(SegmentSet &SegSet, palettePS &Palette, patternPS &Pattern, uint16_t WipeLength, uint8_t Style, bool Simult, bool Alternate, bool WipeDirect, bool SegMode, uint16_t Rate);  
+//Constructor using pattern and palette
+ColorWipeSLSeg(SegmentSetPS &SegSet, palettePS &Palette, patternPS &Pattern, uint16_t WipeLength, uint8_t Style, bool Simult, bool Alternate, bool WipeDirect, bool SegMode, uint16_t Rate);  
         
-    //Constructor using palette alone 
-    ColorWipeSLSeg(SegmentSet &SegSet, palettePS &Palette, uint16_t WipeLength, uint8_t Style, bool Simult, bool Alternate, bool WipeDirect, bool SegMode, uint16_t Rate); 
+//Constructor using palette alone 
+ColorWipeSLSeg(SegmentSetPS &SegSet, palettePS &Palette, uint16_t WipeLength, uint8_t Style, bool Simult, bool Alternate, bool WipeDirect, bool SegMode, uint16_t Rate); 
 
-    //Constructor for a single color wipe
-    ColorWipeSLSeg(SegmentSet &SegSet, CRGB WipeColor, uint16_t WipeLength, uint8_t Style, bool Simult, bool Alternate, bool WipeDirect, bool SegMode, uint16_t Rate); 
+//Constructor for a single color wipe
+ColorWipeSLSeg(SegmentSetPS &SegSet, CRGB WipeColor, uint16_t WipeLength, uint8_t Style, bool Simult, bool Alternate, bool WipeDirect, bool SegMode, uint16_t Rate); 
 ```
 ## Constructor Inputs:
 
