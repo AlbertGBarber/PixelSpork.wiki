@@ -5,13 +5,13 @@ Not a full effect, but could be used as one. Fills in the Segment Set using the 
 
 ### Example Calls: 
 ``` C
-    ColorModeFillPS colorModeFill(mainSegments, 7, 70);
-    //Will fill the segment using color mode 7 every 70ms
+ColorModeFillPS colorModeFill(mainSegments, 7, 70);
+//Will fill the segment using color mode 7 every 70ms
 ```
 
 ### Constructor Definitions:
 ``` C
-    ColorModeFillPS(SegmentSet &SegSet, uint8_t ColorMode, uint16_t Rate);  
+ColorModeFillPS(SegmentSetPS &SegSet, uint8_t ColorMode, uint16_t Rate);  
 ```
 ### Constructor Inputs:
 * uint8_t **[colorMode]()** -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) use for the effect.
