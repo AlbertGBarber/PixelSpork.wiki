@@ -78,8 +78,8 @@ The only restriction are the `wipeLength` and `segMode`, which must be set using
 
 ## Example Calls: 
 ``` C
-ColorWipeSLSeg colorWipeSL(mainSegments, cybPnkPal, 0, 1, false, false, true, false, 140);
-/* Will do a color wipe along mainSegment's lines using colors from cybPnkPal
+ColorWipeSLSeg colorWipeSL(mainSegments, cybPnkPal_PS, 0, 1, false, false, true, false, 140);
+/* Will do a color wipe along mainSegment's lines using colors from cybPnkPal_PS
 (A pattern will be generated to match the palette)
 Only one wipe will happen, it is the full length of the segment set
 (passing 0 in as the wipe length automatically sets the wipe length to the number of lines in the segment set)
@@ -90,8 +90,8 @@ The wipe will move in the positive direction, updating at 140ms */
 uint8_t pattern_arr = {0, 1, 2};
 patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
 
-ColorWipeSLSeg colorWipeSL(mainSegments, cybPnkPal, pattern, 8, 0, true, false, false, false, 140);
-/* Will do a color wipe along mainSegment's lines using colors from cybPnkPal, according to pattern1
+ColorWipeSLSeg colorWipeSL(mainSegments, cybPnkPal_PS, pattern, 8, 0, true, false, false, false, 140);
+/* Will do a color wipe along mainSegment's lines using colors from cybPnkPal_PS, according to pattern1
 The wipe length is 8 (assumed to be shorter than the segment set num lines)
 The style is 0, each wipe will alternate colors according to the pattern.
 The wipes will occur simultaneously with each wipe being in the same direction
