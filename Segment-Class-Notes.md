@@ -9,10 +9,10 @@ For a full description and tutorial of segment sets, see [segment basics](https:
 ## Constructor Definitions:
 ``` C
   //Constructor for creating a segment with a continuous section
-  Segment(const segmentSecCont *segSecContArr, uint8_t NumSec, bool Direct = true);
+  SegmentPS(const segmentSecCont *segSecContArr, uint8_t NumSec, bool Direct = true);
 
   //Constructor for creating a segment with a mixed section
-  Segment(const segmentSecMix *segSecMixArr, uint8_t NumSec, bool Direct = true);
+  SegmentPS(const segmentSecMix *segSecMixArr, uint8_t NumSec, bool Direct = true);
 ```
 ## Constructor Inputs:
 
