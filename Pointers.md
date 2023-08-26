@@ -93,9 +93,9 @@ int *ptr;
 ```
 Declares a pointer to an int, while:
 ```C
-SegmentSet *segSetPtr;
+SegmentSetPS *segSetPtr;
 ```
-Declares a pointer to a `segmentSet`.
+Declares a pointer to a `SegmentSetPS`.
 
 Returning to the house and note example again, I would tell you that the note was for a couch, not for some other piece of furniture. So, when you went to the location on the note, you'd know to look for a couch.
 
@@ -153,7 +153,7 @@ The easiest way to pass objects to effects is via a pointer. The effect will hav
 For example, one of the constructors for the `LavaPS` effect takes a palette address as an argument:
 
 ```C
-LavaPS(SegmentSet &SegSet, palettePS &Palette, uint16_t BlendSteps, uint16_t BlendScale, uint16_t Rate);
+LavaPS(SegmentSetPS &SegSet, palettePS &Palette, uint16_t BlendSteps, uint16_t BlendScale, uint16_t Rate);
 //                                  ^------The palette address argument  
 ```
 (Any arguments using an & or * will be passed via address/pointer)
@@ -168,10 +168,10 @@ Usually these pointers are public, so you can change the effect's palette by bin
 For example:
 
 ```C
-yourLavaEffect.palette = &cybPnkPal; 
+yourLavaEffect.palette = &cybPnkPal_PS; 
 ```
 
-Will change your lava effect palette to point to the `cybPnkPal`, which will then be used for the effect's colors. As with other pointers, if you change the colors in the `cybPnkPal`, these will also be reflected in the effect. 
+Will change your lava effect palette to point to the `cybPnkPal_PS`, which will then be used for the effect's colors. As with other pointers, if you change the colors in the `cybPnkPal_PS`, these will also be reflected in the effect. 
 
 You can also change an effect's palette using any [palette function](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions). For example, to shuffle the lava effect's palette you would:
 
