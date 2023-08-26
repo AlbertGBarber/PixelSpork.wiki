@@ -28,9 +28,9 @@ ie:
 ``` C
 //NUM_LEDs is the total number of LEDs in your strip
 const PROGMEM segmentSecCont mainSec[] = {{0, NUM_LEDs}}; //Create a single segment section containing all the LEDs in the strip in order
-Segment mainSegment = { mainSec, SIZE(mainSec), true }; //Create a segment for the single section
-Segment *main_arr[] = { &mainSegment }; //Create the segment array for the single segment
-SegmentSet mainSegments(leds, NUM_LEDs, main_arr, SIZE(main_arr) ); //Final segment set definition, leds is your FastLED led array.
+SegmentPS mainSegment = { mainSec, SIZE(mainSec), true }; //Create a segment for the single section
+SegmentPS *main_arr[] = { &mainSegment }; //Create the segment array for the single segment
+SegmentSetPS mainSegments(leds, NUM_LEDs, main_arr, SIZE(main_arr) ); //Final segment set definition, leds is your FastLED led array.
 ```
 
 ## Constructor Definitions: 
@@ -43,10 +43,10 @@ Using [Rainbow Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-C
 
 ``` C
 //Using a default rainbow length of 255:
-RainbowCyclePS(SegmentSet &SegSet, bool Direct, uint16_t Rate);
+RainbowCyclePS(SegmentSetPS &SegSet, bool Direct, uint16_t Rate);
         
 //Adding length as an input:
-RainbowCyclePS(SegmentSet &SegSet, uint16_t Length, bool Direct, uint16_t Rate);  
+RainbowCyclePS(SegmentSetPS &SegSet, uint16_t Length, bool Direct, uint16_t Rate);  
 ```
 Usually any omitted variables will have some default value, or be set automatically in some other way, which will be indicated in the following sections.
 
