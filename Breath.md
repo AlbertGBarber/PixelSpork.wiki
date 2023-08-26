@@ -58,16 +58,16 @@ Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki
 ## Constructor Definitions:
 ``` C
      //Constructor for using a pattern and palette
-     BreathPS( SegmentSet &SegSet, patternPS &Pattern, palettePS &Palette, CRGB BgColor, uint8_t BreathFreq, uint16_t Rate );
+     BreathPS( SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, CRGB BgColor, uint8_t BreathFreq, uint16_t Rate );
 
      //Constructor for using palette as pattern
-     BreathPS( SegmentSet &SegSet, palettePS &Palette, CRGB BgColor, uint8_t BreathFreq, uint16_t Rate );
+     BreathPS( SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, uint8_t BreathFreq, uint16_t Rate );
 
      //Constructor for a single color breath (pass in 0 as the color to trigger randMode 2, fully random)
-     BreathPS( SegmentSet &SegSet, CRGB color, CRGB BgColor, uint8_t MaxBreath, uint8_t BreathFreq, uint16_t Rate ); 
+     BreathPS( SegmentSetPS &SegSet, CRGB color, CRGB BgColor, uint8_t MaxBreath, uint8_t BreathFreq, uint16_t Rate ); 
 
      //Constructor for rainbow mode
-     BreathPS( SegmentSet &SegSet, CRGB BgColor, uint8_t RainbowRate, uint8_t BreathFreq, uint16_t Rate );
+     BreathPS( SegmentSetPS &SegSet, CRGB BgColor, uint8_t RainbowRate, uint8_t BreathFreq, uint16_t Rate );
 ```
 ## Constructor Inputs:
 
