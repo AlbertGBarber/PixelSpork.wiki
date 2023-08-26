@@ -15,7 +15,7 @@ You can have as many instances of an effect as you like (as long as you have eno
 In the example above, we were using this constructor from [Rainbow Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle):
 
 ```C
-RainbowCyclePS(SegmentSet &SegSet, uint16_t Length, bool Direct, uint16_t Rate);
+RainbowCyclePS(SegmentSetPS &SegSet, uint16_t Length, bool Direct, uint16_t Rate);
 ```
 
 You can match up the arguments with those in the example above, so our `rainbowCycle` will be drawn on `mainSegments`, the rainbows will be `length` 30, move in the "true" (positive) direction (`direct`), with an update `rate` of 80ms.
