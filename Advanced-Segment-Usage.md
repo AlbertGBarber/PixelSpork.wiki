@@ -42,23 +42,23 @@ CRGB leds[79];
 
 //Create segments for each row, adding 3 dummy LEDs to the last 3 rows to make them equal the first two
 const PROGMEM segmentSection rowSec0[] = { {0, 17} }; //row 0, 17 pixels
-Segment rowSegment0 = { SIZE(rowSec0), rowSec0, true }; 
+SegmentPS rowSegment0 = { SIZE(rowSec0), rowSec0, true }; 
 
 const PROGMEM segmentSection rowSec1[] = { {17, 17} }; //row 1, 17 pixels
-Segment rowSegment1 = { SIZE(rowSec1), rowSec1, false }; //facing reverse direction from top row
+SegmentPS rowSegment1 = { SIZE(rowSec1), rowSec1, false }; //facing reverse direction from top row
 
 const PROGMEM segmentSection rowSec2[] = { {34, 7}, {76, 3}, {41, 7} }; //row 2, 17 pixels, with 3 dummy pixels in the center
-Segment rowSegment2 = { SIZE(rowSec2), rowSec2, true }; 
+SegmentPS rowSegment2 = { SIZE(rowSec2), rowSec2, true }; 
 
 const PROGMEM segmentSection rowSec3[] = { {48, 7}, {76, 3}, {55, 7} }; //row 3, 17 pixels, with 3 dummy pixels in the center
-Segment rowSegment3 = { SIZE(rowSec3), rowSec3, false }; //facing reverse direction from top row
+SegmentPS rowSegment3 = { SIZE(rowSec3), rowSec3, false }; //facing reverse direction from top row
 
 const PROGMEM segmentSection rowSec4[] = { {62, 7}, {76, 3}, {69, 7}}; //row 4, 17 pixels, with 3 dummy pixels in the center
-Segment rowSegment4 = { SIZE(rowSec4), rowSec4, true }; 
+SegmentPS rowSegment4 = { SIZE(rowSec4), rowSec4, true }; 
 
 //Create the segment set using the row segments
-Segment *rows_arr[] = { &rowSegment0 , &rowSegment1, &rowSegment2, &rowSegment3, &rowSegment4 };
-SegmentSet rowSegments = { SIZE(rows_arr), rows_arr };
+SegmentPS *rows_arr[] = { &rowSegment0 , &rowSegment1, &rowSegment2, &rowSegment3, &rowSegment4 };
+SegmentSetPS rowSegments = { SIZE(rows_arr), rows_arr };
 ````
 
 In the code above, I first create the CRGB color storage array, `leds`, with space for the shade's 76 LEDs plus the 3 dummy LEDs. For dummy LEDs to work, the code has to think they really exist, so we must make space for them. Otherwise, the code will try to write/read from the LEDs and crash.
@@ -124,10 +124,10 @@ Consider the [rings segment example](https://github.com/AlbertGBarber/PixelSpork
 ```C
 //All the rings in one segment, with each ring being treated as one pixel
 const PROGMEM segmentSecCont ringSingleSec[] = { {0, 24, true}, {24, 16, true}, {40, 12, true}, {52, 8, true}, {60, 1} };
-Segment ringSingleSeg = { ringSingleSec, SIZE(ringSingleSec), false };
+SegmentPS ringSingleSeg = { ringSingleSec, SIZE(ringSingleSec), false };
 
-Segment *ringsSingleSeg_arr[] = { &ringSingleSeg };
-SegmentSet ringSingleSet = {leds, NUM_LEDs, ringsSingleSeg_arr, SIZE(ringsSingleSeg_arr) };
+SegmentPS *ringsSingleSeg_arr[] = { &ringSingleSeg };
+SegmentSetPS ringSingleSet = {leds, NUM_LEDs, ringsSingleSeg_arr, SIZE(ringsSingleSeg_arr) };
 ```
 
 Effects see the `ringSingleSet` as a single segment with 5 pixels, one for each ring. Since the set is 1D, the segment lines are just the pixels themselves. Meanwhile because the sections are "single", each whole segment will be filled in whenever an effect sets a segment line color. Most effects use the same color for whole segment lines, so the result will be the same as if we fully transposed the segment set, while using much less code and memory. 
