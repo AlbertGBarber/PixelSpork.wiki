@@ -43,11 +43,11 @@ In this example we will represent the rings as one long segment, in the order th
 const PROGMEM segmentSecCont mainSec[] = { {0, 61} }; 
 
 //Create 1 segment for the lone section
-Segment mainSegment = { mainSec, SIZE(mainSec), true }; 
+SegmentPS mainSegment = { mainSec, SIZE(mainSec), true }; 
 
 //Create the segment set from the lone segment
-Segment *main_arr[] = { &mainSegment };
-SegmentSet mainSegments(leds, NUM_LEDs, main_arr, SIZE(main_arr) );
+SegmentPS *main_arr[] = { &mainSegment };
+SegmentSetPS mainSegments(leds, NUM_LEDs, main_arr, SIZE(main_arr) );
 ```
 
 The code above groups the rings into one segment containing a single continuous section with all the LEDs in order. The resulting segment set is just a 1D line and is equivalent to the strip itself. 
@@ -73,26 +73,26 @@ In this example, we form the rings into a 2D disk by organizing each ring into a
 ```C
 //Create a segment for each ring using one continuous section for each
 const PROGMEM segmentSecCont ringSec0[] = { {0, 24} }; //ring 0, 24 pixels
-Segment ringSegment0 = { ringSec0, SIZE(ringSec0),  true };
+SegmentPS ringSegment0 = { ringSec0, SIZE(ringSec0),  true };
 
 const PROGMEM segmentSecCont ringSec1[] = { {24, 16} }; //ring 1, 16 pixels
-Segment ringSegment1 = { ringSec1, SIZE(ringSec1), true };
+SegmentPS ringSegment1 = { ringSec1, SIZE(ringSec1), true };
 
 const PROGMEM segmentSecCont ringSec2[] = { {40, 12} }; //ring 2, 12 pixels
-Segment ringSegment2 = { ringSec2, SIZE(ringSec2), true };
+SegmentPS ringSegment2 = { ringSec2, SIZE(ringSec2), true };
 
 const PROGMEM segmentSecCont ringSec3[] = { {52, 8} }; //ring 3, 8 pixels
-Segment ringSegment3 = { ringSec3, SIZE(ringSec3),true };
+SegmentPS ringSegment3 = { ringSec3, SIZE(ringSec3),true };
 
 const PROGMEM segmentSecCont ringSec4[] = { {60, 1} }; //ring 4, 1 pixel (this is the disk's center pixel)
-Segment ringSegment4 = { ringSec4, SIZE(ringSec4), true };
+SegmentPS ringSegment4 = { ringSec4, SIZE(ringSec4), true };
 
 //With all the segments created, we can group them into a segment set to form the disk
 //First we create an array with all the ring segments, ordered from greatest to least LEDs
-Segment *rings_arr[] = { &ringSegment0 , &ringSegment1, &ringSegment2, &ringSegment3, &ringSegment4 };
+SegmentPS *rings_arr[] = { &ringSegment0 , &ringSegment1, &ringSegment2, &ringSegment3, &ringSegment4 };
 
 //Now we create our disk segment set
-SegmentSet DiskSet = {leds, SIZE(leds), rings_arr, SIZE(rings_arr) };
+SegmentSetPS DiskSet = {leds, SIZE(leds), rings_arr, SIZE(rings_arr) };
 ```
 
 Each ring is just segment, with one continuous section. The segment set is all the rings grouped together. Because the segment set has mulitple segments, it is 2D. Most effects will use its 2D properties when drawing. The example streamer effect draws along [segment lines](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics#what-is-a-segment-line).
@@ -122,11 +122,11 @@ In the setup below, we make each ring a "single" section, with the yellow line o
 const PROGMEM segmentSecCont ringSingleSec[] = { {0, 24, true}, {24, 16, true}, {40, 12, true}, {52, 8, true}, {60, 1} };
 
 //Create the single segment
-Segment ringSingleSeg = { ringSingleSec, SIZE(ringSingleSec), false };
+SegmentPS ringSingleSeg = { ringSingleSec, SIZE(ringSingleSec), false };
 
 //Create the segment set
-Segment *ringsSingleSeg_arr[] = { &ringSingleSeg };
-SegmentSet ringSingleSet = {leds, NUM_LEDs, ringsSingleSeg_arr, SIZE(ringsSingleSeg_arr) };
+SegmentPS *ringsSingleSeg_arr[] = { &ringSingleSeg };
+SegmentSetPS ringSingleSet = {leds, NUM_LEDs, ringsSingleSeg_arr, SIZE(ringsSingleSeg_arr) };
 ```
 
 When effects draw on the segment set, it is treated as a 1D line because it only has a single segment, this is the yellow line in the layout diagram above. The Streamer effect works as normal, shifting bands of color along the single line, however because the sections are "single", the color bands are copied along the whole rings. This is a quick way of "transposing" the 2D disk segment set. 
@@ -153,14 +153,14 @@ In this example, we'll split disk into two halves by splitting each ring into tw
 //Rings split in halves, and join them into a two segments,
 //so we have series of ring half sections, each belonging to one of two segments
 const PROGMEM segmentSecCont halfSec0[] = { {0, 12}, {24, 8}, {40, 6}, {52, 4}, {60, 1} }; //The right half segment
-Segment halfSeg0 = { halfSec0, SIZE(halfSec0), true }; 
+SegmentPS halfSeg0 = { halfSec0, SIZE(halfSec0), true }; 
 
 const PROGMEM segmentSecCont halfSec1[] = { {12, 12}, {32, 8}, {46, 6}, {56, 4}, {60, 1} }; //The left half segment
-Segment halfSeg1 = { halfSec1, SIZE(halfSec1), true };
+SegmentPS halfSeg1 = { halfSec1, SIZE(halfSec1), true };
 
 //Create the segment set from the 2 segments
-Segment *half_arr[] = { &halfSeg0 , &halfSeg1 };
-SegmentSet halfSegs = { leds, NUM_LEDs, half_arr, SIZE(half_arr) };
+SegmentPS *half_arr[] = { &halfSeg0 , &halfSeg1 };
+SegmentSetPS halfSegs = { leds, NUM_LEDs, half_arr, SIZE(half_arr) };
 ```
 The segment set setup is fairly straight forward, we're just splitting the rings in half. We've kept it simple by using long continuous sections, but this does result in the ring split being off-center, and the section connection points jumping around. Effects see this segment set as two parallel lines of equal length,so each segment line is 2 LEDs long. However, because the segments are mirrored in a back-to-front, disconnected kind of way (it's hard do describe in words), the segment line pixels are actually on opposite side so of the rings. In practice, this still looks good with a lot of effects (in fact, you get a lot of neat happenings _because_ of the disconnected-ness). 
 
@@ -190,16 +190,16 @@ The code:
 
 //The right segment is fairly straight forward, with every other section being reversed in order to connect properly
 const PROGMEM segmentSecCont halfCenSec0[] = { {0, 13}, {32, -9}, {40, 7}, {56, -5}, {60, 1} };
-Segment halfCenSeg0 = { halfCenSec0, SIZE(halfCenSec0), true };
+SegmentPS halfCenSeg0 = { halfCenSec0, SIZE(halfCenSec0), true };
 
 //The left hand section is like the right hand, but we have a bunch of extra 1 LED segments
 //This is because we need to include the top center line LEDs, which are the starting LEDs of each ring.
 const PROGMEM segmentSecCont halfCenSec1[] = { {0, 1}, {23, -12}, {32, 8}, {24, 1}, {40, 1}, {51, -6}, {56, 4}, {52, 1}, {60, 1} };
-Segment halfCenSeg1 = { halfCenSec1, SIZE(halfCenSec1), true };
+SegmentPS halfCenSeg1 = { halfCenSec1, SIZE(halfCenSec1), true };
 
 //Create the segment set
-Segment *halfCen_arr[] = { &halfCenSeg0 , &halfCenSeg1 };
-SegmentSet halfCenSegs = { leds, NUM_LEDs, halfCen_arr, SIZE(halfCen_arr) };
+SegmentPS *halfCen_arr[] = { &halfCenSeg0 , &halfCenSeg1 };
+SegmentSetPS halfCenSegs = { leds, NUM_LEDs, halfCen_arr, SIZE(halfCen_arr) };
 
 ```
 
