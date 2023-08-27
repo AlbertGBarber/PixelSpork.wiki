@@ -21,7 +21,7 @@ Remember, sections are read only! You can't modify a section while the program i
 
 ## Dummy LEDs:
 
-> Note that Pixel Spork uses an internal D_LED constant. **THIS IS FOR INTERNAL USE ONLY AND IS NOT RELATED TO DUMMY LEDS!**
+> Note that Pixel Spork uses an internal D_LED_PS constant. **THIS IS FOR INTERNAL USE ONLY AND IS NOT RELATED TO DUMMY LEDS!**
 
 Sometimes you may have a segment set with segments of multiple lengths, but you'd like them to behave as if they were all the same length. For example, consider the LED shutter shades pictured below. Assume that I've created a segment set that groups the LED rows together as individual segments. The top two rows and the bottom three rows have two different lengths. 
 
