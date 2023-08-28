@@ -11,20 +11,14 @@ Before continuing, you should be familiar with [Segment Sets](https://github.com
 The rainbow/custom gradient can be set to extend across the effect's segment set in four directions:
 
 * Linearly across all the LEDs in the segment set, so that the rainbow gradient starts at the first LED and ends at the last. 
- 
-<example image>
 
 * Radially, so that each whole segment is a single color from the rainbow gradient.
 
-<example image>
-
 * Linearly, but using segment lines, so that each line is a single color. This is used in the video above. 
-
-<example image>
 
 * With time (4D?), so that the whole segment set is a single color, but that color cycles through the rainbow over time.
 
-<example gif?>
+<example images!>
 
 >Note that color modes work best for segment sets with multiple segments because you have more options for 2D gradients. For segment sets with a single segment, you can really only use a linear or time-based gradient (radial and gradients along segment lines will look the same as time based or linear gradients). 
 
