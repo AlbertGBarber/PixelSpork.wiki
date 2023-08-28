@@ -79,7 +79,7 @@ To set the color mode for an effect, you change its `colorMode` variable:
 
 Some effects also have a `bgColorMode` setting. This is exactly the same as the `colorMode`, but is applied to the effect's background pixels. 
 
-Each effect's wiki page will state if it supports colorModes. 
+Each effect's wiki page will state if it supports color modes. 
 
 ## Custom Gradients:
 
@@ -109,7 +109,7 @@ The gradients are updated whenever an effect is updated (if it's using a color m
 
 To increase gradient speed you can:
 
-* Change `offsetStep` (default 3, min 1, max 255) -- `offsetStep` controls how many steps `gradOffset` is increased by when it updates. Larger values make your gradient move faster. 
+* Change `offsetStep` (default 3, min 1, max 255) -- `offsetStep` controls how many steps `gradOffset` is increased by when it updates. Larger values make your gradient move faster. While a step value greater than 1 does make your gradient more "coarse", it _divides_ the number of steps needed to cycle through the gradient (so at 3, the number of steps is 256/3 = 85). This greatly increases how quickly a gradient cycles, which makes it easier to pair up with typical effect update rates. In practice, at low step values the extra "coarseness" isn't noticeable.
 
 * Use the [Segment Offset Cycler](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Offset-Cycler) utility class -- A [utility class](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics) whose sole purpose is to update the `gradOffset` of either a single or group of segment sets at a set rate. This is more heavy-handed than just changing the `offsetStep`, but gives you finer control, and allows you to control multiple segment sets together. 
 
