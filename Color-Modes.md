@@ -2,11 +2,11 @@
 
 > Jump to the [color mode list](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#the-color-modes).
 
-Color modes are a special setting included in many effects. They replace the effect's colors with either a rainbow or custom gradient. See the video below for an example of an effect using a color mode. 
-
-<video here>
+Color modes are a special setting included in many effects. They replace the effect's colors with either a rainbow or custom gradient. See the images and gifs below for an example of the different color modes. You can also try out the modes yourself in the Color Modes code example.
 
 Before continuing, you should be familiar with [Segment Sets](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics).
+
+While color modes change the colors of an effect, how the color mode gradient is displayed depends both on the effect's segment set and what color mode is chosen. Most color modes work best with a 2D segment set. 
 
 The rainbow/custom gradient can be set to extend across the effect's segment set in four directions:
 
@@ -18,7 +18,36 @@ The rainbow/custom gradient can be set to extend across the effect's segment set
 
 * With time (4D?), so that the whole segment set is a single color, but that color cycles through the rainbow over time.
 
-<example images!>
+The images and gif below show the four gradient types above, as applied to the 2D Disk segment set from the [rings segment example](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example). Please note that these show the whole gradient. When you use a color mode with an effect, the gradient is used for the effect's colors. In other words, whenever the effect colors an LED, it will use the color from the gradient in place of whatever color it would normally use. 
+
+Also note that the gradients in these images look _a lot_ better in real life, capturing glowing LEDs on camera is hard :(.
+
+<table>
+<tr>
+<td align="center">Linearly Across all LEDs</td>
+<td align="center">Radial Gradient</td>
+<td align="center">Linearly Across Segment Lines</td>
+<td align="center">Gradient Varying with Time</td>
+</tr>
+<tr>
+<td align="center">
+   <img align="center" width="24.5%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%201D%20Segment.gif" alt="Linearly Across all LEDs">
+</td>
+<td align="center">
+   <img align="center" width="24.5%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%20Disk%20Segments.gif" alt="Radial Gradient">
+</td>
+<td align="center">
+   <img align="center" width="24.5%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%20Disk%20Segments.gif" alt="Radial Gradient">
+</td>
+<td align="center">
+   <img align="center" width="24.5%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%20Disk%20Segments.gif" alt="Linearly Across Segment Lines">
+</td>
+</td>
+<td align="center">
+   <img align="center" width="24.5%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%20Disk%20Segments.gif" alt="Gradient Varying with Time">
+</td>
+</tr>
+</table>
 
 >Note that color modes work best for segment sets with multiple segments because you have more options for 2D gradients. For segment sets with a single segment, you can really only use a linear or time-based gradient (radial and gradients along segment lines will look the same as time based or linear gradients). 
 
