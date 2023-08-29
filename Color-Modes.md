@@ -2,7 +2,7 @@
 
 > Jump to the [color mode list](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#the-color-modes).
 
-Color modes are a special setting included in many effects. They replace the effect's colors with either a rainbow or custom gradient. See the images and gifs below for an example of the different color modes. You can also try out the modes yourself in the Color Modes code example.
+Color modes are a special setting included in many effects. They replace the effect's colors with either a rainbow or custom gradient. See the images and gifs below for an example of the different color modes. You can also try out the modes yourself in the [Color Modes code example](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes-Example).
 
 Before continuing, you should be familiar with [Segment Sets](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics).
 
