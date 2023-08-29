@@ -40,7 +40,7 @@ Also note that the gradients in these images look _a lot_ better in real life, c
    <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Color%20Mode%203.jpg" alt="Radial Gradient">
 </td>
 <td align="center">
-   <img align="center" width="150%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Color%20Mode%204%20%26%205.gif" alt="Gradient with Time">
+   <img align="center" width="220px" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Color%20Mode%204%20%26%205.gif" alt="Changing with Time">
 </td>
 </tr>
 </table>
