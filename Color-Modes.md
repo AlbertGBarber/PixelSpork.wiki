@@ -40,10 +40,6 @@ Also note that the gradients in these images look _a lot_ better in real life, c
    <img align="center" width="24.5%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%20Disk%20Segments.gif" alt="Radial Gradient">
 </td>
 <td align="center">
-   <img align="center" width="24.5%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%20Disk%20Segments.gif" alt="Linearly Across Segment Lines">
-</td>
-</td>
-<td align="center">
    <img align="center" width="24.5%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%20Disk%20Segments.gif" alt="Gradient Varying with Time">
 </td>
 </tr>
