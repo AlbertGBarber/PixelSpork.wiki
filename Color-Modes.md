@@ -70,10 +70,10 @@ You can also change the rainbow's [HSV](https://github.com/FastLED/FastLED/wiki/
 * `*offsetRate` and `offsetRateOrig` (default 30ms) -- `offsetRate` is the speed, in ms, at which the time-based gradient changes color. Note that offset rate is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect), by default it is bound to `offsetRateOrig`. Note that 256 steps will be used for the rainbow/gradient. 
 
 ### You change most gradient settings in the segment set, for example: 
-
-    yourSegmentSet.gradLineVal = 50; //Changes the gradLenVal (the gradient length for the linear gradient) to 50
-    yourSegmentSet.offsetRateOrig = 60; //Changes the offsetRate for the time-based gradient to 60ms
-
+```C
+yourSegmentSet.gradLineVal = 50; //Changes the gradLenVal (the gradient length for the linear gradient) to 50
+yourSegmentSet.offsetRateOrig = 60; //Changes the offsetRate for the time-based gradient to 60ms
+```
 For a full list of gradient settings, see [segment set notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#other-settings).
 
 ## The Color Modes:
@@ -96,12 +96,12 @@ Note that the modes come in pairs. Each pair does the same type of gradient, but
 
 * **5 or 10** -- Same as mode 4 & 9, but the direction of the gradient is reversed.
 
-***
+### Setting An Effect's Color Mode:
 
 To set the color mode for an effect, you change its `colorMode` variable:
-
-    yourEffect.colorMode = 1; //Change the colorMode to 1
-
+```C
+yourEffect.colorMode = 1; //Change the colorMode to 1
+```
 Some effects also have a `bgColorMode` setting. This is exactly the same as the `colorMode`, but is applied to the effect's background pixels. 
 
 Each effect's wiki page will state if it supports color modes. 
