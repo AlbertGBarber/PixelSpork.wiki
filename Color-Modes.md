@@ -132,6 +132,19 @@ Setting `runOffset` in your segment set to `true` will set your gradient to move
 
 The gradients are updated whenever an effect is updated (if it's using a color mode other than 0). This is great because you get cool shifting rainbows for very little extra code, but you can only shift gradients at the same rate as your effect updates. Most of the time that's fine, but occasionally you might want to speed up your gradients. 
 
+Check out the gif below to see the color modes 1-4 in motion as applied to the 2D Disk segment set from the [rings segment example](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example). Note that the gradients in these images look _a lot_ better in real life, capturing glowing LEDs on camera is hard :(.
+
+<table align ="center">
+<tr>
+<td align="center">2D Disk Cycling Through Color Modes 1-4 While in Motion</td>
+</tr>
+<tr>
+<td align="center">
+   <img align="center" width="24.5%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%201D%20Segment.gif" alt="Linearly Across all LEDs">
+</td>
+</tr>
+</table>
+
 To increase gradient speed you can:
 
 * Change `offsetStep` (default 3, min 1, max 255) -- `offsetStep` controls how many steps `gradOffset` is increased by when it updates. Larger values make your gradient move faster. While a step value greater than 1 does make your gradient more "coarse", it _divides_ the number of steps needed to cycle through the gradient (so at 3, the number of steps is 256/3 = 85). This greatly increases how quickly a gradient cycles, which makes it easier to pair up with typical effect update rates. In practice, at low step values the extra "coarseness" isn't noticeable.
