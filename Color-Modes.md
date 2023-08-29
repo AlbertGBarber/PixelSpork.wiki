@@ -30,13 +30,13 @@ Also note that the gradients in these images look _a lot_ better in real life, c
 </tr>
 <tr>
 <td align="center">
-   <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Color%20Mode%201.jpg" alt="Linearly Across all LEDs">
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Color%20Mode%201.jpg" alt="Linearly Across all LEDs">
 </td>
 <td align="center">
-   <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Color%20Mode%202.jpg" alt="Radial Gradient">
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Color%20Mode%202.jpg" alt="Radial Gradient">
 </td>
 <td align="center">
-   <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Color%20Mode%203.jpg" alt="Radial Gradient">
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Color%20Mode%203.jpg" alt="Radial Gradient">
 </table>
 
 <table align="center">
