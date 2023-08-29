@@ -31,16 +31,16 @@ Also note that the gradients in these images look _a lot_ better in real life, c
 </tr>
 <tr>
 <td align="center">
-   <img align="center" width="24.5%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%201D%20Segment.gif" alt="Linearly Across all LEDs">
+   <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Color%20Mode%201.jpg" alt="Linearly Across all LEDs">
 </td>
 <td align="center">
-   <img align="center" width="24.5%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%20Disk%20Segments.gif" alt="Radial Gradient">
+   <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Color%20Mode%202.jpg" alt="Radial Gradient">
 </td>
 <td align="center">
-   <img align="center" width="24.5%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%20Disk%20Segments.gif" alt="Radial Gradient">
+   <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Color%20Mode%203.jpg" alt="Radial Gradient">
 </td>
 <td align="center">
-   <img align="center" width="24.5%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%20Disk%20Segments.gif" alt="Gradient Varying with Time">
+   <img align="center" width="150%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Color%20Mode%204%20%26%205.gif" alt="Gradient with Time">
 </td>
 </tr>
 </table>
@@ -140,7 +140,7 @@ Check out the gif below to see the color modes 1-4 in motion as applied to the 2
 </tr>
 <tr>
 <td align="center">
-   <img align="center" width="24.5%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%201D%20Segment.gif" alt="Linearly Across all LEDs">
+   <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Color%20Modes%201%20-%204.gif" alt="Linearly Across all LEDs">
 </td>
 </tr>
 </table>
