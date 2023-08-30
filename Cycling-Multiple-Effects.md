@@ -66,8 +66,14 @@ Once we've run over the switch statement, either setting up or updating an effec
 We record the start time of the next effect (technically we should do this in each effect's setup if() block, but there shouldn't be much time difference from looping back round, and this saves us repeating the code a bunch), and also set the `effectSetup` flag `false`, so we go to the new effect's setup if() block in the next loop.
 
 Overall, the cycle looks like:
-
-Start a loop cycle --> update() myPaletteBlend --> use the switch to go to the current effect --> if we haven't setup the effect, do so by setting a run time (and anything else we might want to change about the effect), if we have setup the effect, update it --> get out of the switch and check elapsed time --> if `effectRunTime` time has passed, swap to the next effect by incrementing the `effectNum` counter, and flag the next effect to be setup --> loop back to the start.
+1. Start a loop cycle
+2. Update() `myPaletteBlend` to update the blend palette.
+3. Use the switch() to go to the current effect.
+   1. 3a. If we haven't setup the effect, do so by setting a run time (and anything else we might want to change about the effect).
+   1. 3b. If we have setup the effect, update it.
+4. Get out of the switch and check elapsed time.
+   1. 4a. If `effectRunTime` time has passed, swap to the next effect by incrementing the `effectNum` counter, and flag the next effect to be setup.
+5. Loop back to the start for the next loop() cycle.
 
 The above code can be adapted in every-which way; add more effects by adding more switch cases, make changes to each effect, its segment set or whatever in each effect's setup if() statement, change the next effect trigger to be a button instead of being time-based, etc. 
 
