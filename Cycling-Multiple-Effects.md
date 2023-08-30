@@ -5,10 +5,12 @@
 The intended use of Pixel Spork is to create a number of effects and utilities, and then cycle through them as you please. In practice, that looks something like:
 
 ```C
-//Create two effects and a utility, myStreamer, myLava, and myPaletteBlend
-StreamerSL myStreamer(mySegmentSet, myPalette, 3, 3, 0, 10, 40);
-LavaPS myLava(mainSegments, 20, 60, 30);
-PaletteBlenderPS myPaletteBlend(myPalette, myPalettepalette2, true, 30, 100);
+//Create two effects and a utility: myStreamer (a StreamerSL), myTwinkle (a TwinkleSL), and myPB (a PaletteBlenderPS).
+PaletteBlenderPS myPB(palette0, palette1, true, 30, 100);
+
+TwinkleSL myTwinkle(mainSegments, myPB.blendPalette, 0, 1, 6, 6, 70);
+
+StreamerSL myStreamer(mainSegments, myPB.blendPalette, 4, 3, 0, 8, 60);
 ````
 
 The above code creates two effects and one effect utility. For this example, the actual details of the effects don't matter. 
@@ -19,7 +21,7 @@ We want to run each of the effects after each other, with the utility always bei
 void loop(){ //The Arduino loop function
     
     //Since we want the palette blender utility to always be running, we update it with every loop cycle
-    myPaletteBlend.update(); 
+    myPB.update(); 
 
     //Use a switch statement to switch between what effect is being run
     switch ( effectNum ) {
@@ -33,13 +35,13 @@ void loop(){ //The Arduino loop function
               }
           }
           break;
-        case 1: { //effect 1, mylava
+        case 1: { //effect 1, myTwinkle
               //If we are just starting the effect, we need to do some setup, otherwise we update the effect
               if( !effectSetup ) {
                   effectRunTime = 10000; //Set the effect to run for 10 sec
                   effectSetup = true; 
               } else {
-                myLava.update();
+                myTwinkle.update();
               }
           }
           break;
