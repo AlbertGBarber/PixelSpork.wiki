@@ -25,19 +25,20 @@ With the array created, we can create the Effect Set. It takes the array, its le
 With the effect set created, we can create our effects like in the previous example:
 
 ```C
-//Create two effects and a utility, myStreamer, myLava, and myPaletteBlend
-StreamerSL myStreamer(mySegmentSet, myPalette, 3, 3, 0, 10, 40);
-LavaPS myLava(mainSegments, 20, 60, 30);
-PaletteBlenderPS myPaletteBlend(myPalette, myPalettepalette2, true, 30, 100);
+//Create two effects and a utility: myStreamer (a StreamerSL), myTwinkle (a TwinkleSL), and myPB (a PaletteBlenderPS).
+PaletteBlenderPS myPB(palette0, palette1, true, 30, 100);
+
+TwinkleSL myTwinkle(mainSegments, myPB.blendPalette, 0, 1, 6, 6, 70);
+
+StreamerSL myStreamer(mainSegments, myPB.blendPalette, 4, 3, 0, 8, 60);
 ````
 
 Whenever we update the effect set, it will automatically update all the effects in the set. We want to cycle between the Lava and Streamer effects, so we'll need to swap them in and out of the effect set during runtime, but we always want to be updating the PaletteBlender utility, so we can add that to the effect set now (in the Arduino Setup() function):
 
 ```C
-effectSet.setEffect(&myPaletteBlend, 0);
+effectSet.setEffect(&myPB, 0);
 ```
-
-To add `myPaletteBlend` to the Effect Set, we use the `setEffect` function, which takes a pointer to an effect (hence the "&"), and where in the effect array the new effect should go. In this case, we place `myPaletteBlend` in the first index (0) of our effect array. 
+To add `myPB` to the Effect Set, we use the `setEffect` function, which takes a pointer to an effect (hence the "&"), and where in the effect array the new effect should go. In this case, we place `myPB` in the first index (0) of our effect array. 
 
 Now let's move on to the main Arduino `loop()`, it looks somewhat similar to the loop from the original example:
 
@@ -45,24 +46,24 @@ Now let's move on to the main Arduino `loop()`, it looks somewhat similar to the
 void loop(){ //The Arduino loop function
 
     //Use a switch statement to switch between what effect is being run
-    switch ( effectNum ) {
+    switch(effectNum) {
         case 0: default: { //effect 0, myStreamer
               //If we are just starting the effect, we need to add it to the effect set, and set a run time
-              if( !effectSetup ) { 
+              if(!effectSetup) { 
                   effectSet.setEffect(&myStreamer, 1); //add the effect to the effect set
                   effectSet.runTime = 10000; //set the effect to run for 10 sec
               } else {
-                  //We could add more code here that would run while the streamer is running
+                  //We could add more code here that would run while the Streamer is running
               }
           }
           break;
-        case 1: { //effect 1, myLava
+        case 1: { //effect 1, myTwinkle
               //If we are just starting the effect, we need to add it to the effect set, and set a run time
-              if( !effectSetup ) {
-                  effectSet.setEffect(&myLava, 1); //add the effect to the effect set
+              if(!effectSetup) {
+                  effectSet.setEffect(&myTwinkle, 1); //add the effect to the effect set
                   effectSet.runTime = 10000; //set the effect to run for 10 sec
               } else {
-                  //We could add more code here that would run while the lava is running
+                  //We could add more code here that would run while the Twinkle is running
               }
           }
           break;
@@ -71,18 +72,18 @@ void loop(){ //The Arduino loop function
      //In the switch statement above, we always setup an effect if needed (see the "default" case is shared with case 0).
      //So we can move the effectSetup flag handling code out of each switch case statement.
      //The code below is run once an effect is setup, so that we flag it not to setup again.
-     if( !effectSetup ){
+     if(!effectSetup) {
          effectSetup = true;
      }
      
      //update all the effects and utilities in the effect set
      effectSet.update();
      
-     //The effect set will set its "done" flag to true once the "runtTime" has passed, ie the effect has run for its set runtime
+     //The effect set will set its "done" flag to true once the "runTime" has passed, ie the effect has run for its set runtime
      //At this point we want to switch to the next effect, so we increment the effectNum (wrapping back to 0 if needed),
      //set the effectSetup flag, so we know to setup the next effect in the switch statement above,
      //and reset the effect set, which tells the set to start tracking the time for the next effect. 
-     if ( effectSet.done ) {
+     if(effectSet.done) {
         effectNum = (effectNum + 1) % 2;
         effectSetup = false;
         effectSet.reset();
