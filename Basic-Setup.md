@@ -93,7 +93,7 @@ To create our Segment Set, we need to create an array of Segments, just as we cr
 
 With the Segment array created, we can create the Segment Set, named "mainSegments", using `SegmentSetPS mainSegments(leds, NUM_LEDS, main_arr, SIZE(main_arr));`. To create the Segment Set, we input the FastLED CRGB color array from above, the color array's length, our Segment array, and its length (caculated using SIZE()). This creates a neat package that lets effects know where to draw, and what LEDs to draw on. 
 
-With our Segment Set created, we can use it in effects. For more on Segments Sets, Segments, and Sections, see [Segment Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics), [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage), and the [2D Segment Sets for 2D Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/2D-Segment-Sets-for-2D-Effects) example, and all the wiki entries under the "Segments" section in the right-hand sidebar. 
+With our Segment Set created, we can use it in effects. For more on Segments Sets, Segments, and Sections, see [Segment Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics), [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage), the [2D Segment Sets for 2D Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/2D-Segment-Sets-for-2D-Effects) example, and all the wiki entries under the "Segments" section in the right-hand sidebar. 
 
 ## 3. An Effect to Draw:
 
