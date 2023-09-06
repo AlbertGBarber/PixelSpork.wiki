@@ -9,7 +9,7 @@ For the code we need:
 2. A Segment Set.
 3. An effect to draw. 
 
-## 1. A basic FastLED setup:
+## 1. A Basic FastLED Setup:
 
 Pixel Spork uses the FastLED library to handle writing color data to the LEDs and various other behind-the-scenes interfacing tasks. So, to use Pixel Spork, we have to configure our LEDs using FastLED. Note that while an understanding of FastLED is useful, it is not required to use Pixel Spork; the basic FastLED setup shown below should be sufficient for almost all Pixel Spork programs.
 
@@ -51,6 +51,42 @@ Finally, we set the strip's brightness using `FastLED.setBrightness(40)` (max 25
 That's all for the FastLED setup!
 
 ## 2. A Segment Set:
+
+Segment Sets allow you to virtually arrange your LEDs, grouping sets of LEDs that are in different parts of the strip. This allows you to wire your LEDs in whatever way is most continent, and then adjust them to how you actually want them to connect using Segment Sets. Segment Sets are a fundamental part of Pixel Spork; every effect requires a Segment Set to draw on. For this example, we'll create a very basic Segment Set that directly matches your physical strip. 
+
+The Segment Set Code:
+
+```C
+//The code below sets up a segment set that replicates your LED strip as it is connected IRL.
+const PROGMEM segmentSecCont mainSec[] = { {0, NUM_LEDS} }; //Create a segment section
+
+SegmentPS mainSegment = { mainSec, SIZE(mainSec), true }; //Create a segment using the section above
+
+//Create a segment set using the segment above
+SegmentPS *main_arr[] = { &mainSegment };
+SegmentSetPS mainSegments(leds, NUM_LEDS, main_arr, SIZE(main_arr));
+```
+Before we go over the code above, lets talk about how Segment Sets are structured.
+
+Segment Sets have three layers:
+1. Segment Sections -- An individual line of LEDs, as they are physically connected.
+2. Segments -- A group of Segment Sections, forming a continuous line of LEDs.
+3. The Segment Set itself -- A group of Segments. 
+
+### Segment Sections:
+
+For this example, Segment Sections are continuous lengths of LEDs (you can have sections made of individual LEDs, but that is a more advanced topic). For example, I could have a section that is the first 10 LEDs, and another that runs from LED 15 to 20, but not one that only contains LEDs 3, 15, and 20, because they are not a continuous line. Segment Sections require a starting LED and a length. 
+
+In the example code above, we want to represent the strip as a single line, as it is physically connected. For this, we only need one section, starting at 0, and running NUM_LEDs in length. We create the Section using the line `const PROGMEM segmentSecCont mainSec[] = { {0, NUM_LEDS} };`. Note that this is actually an array of Segment Sections (of type `segmentSecCont` and named "mainSec") with a single entry for our single Section. We use an array because we'll later form our Section into a Segment, which requires an array of Sections as an input. Likewise, it makes it easier to as more Sections to our Segment if needed. Finally, note the `const PROGMEM`. Segment Sections are stored in program memory, which helps free up RAM, but makes the Sections read-only, so you cannot modify Segment Sections while the program is running. 
+
+### Segments:
+
+Segments are groups of Sections that are treated as continuous lines of LEDs. For example, if we placed two Sections, one containing the first 10 LEDs, and another with LEDs 15 to 20, in a Segment, the combined 20 LEDs would be treated as a single line, connecting the 10th LED directly to the 15th. You can use multiple Segments to form 2D shapes, which is covered in the [2D Segment Sets for 2D Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/2D-Segment-Sets-for-2D-Effects) example. For our single strip example, we only have one Section, so we only need one Segment. 
+
+We create the Segment, named "mainSegment", with type SegmentPS, using the line, `SegmentPS mainSegment = { mainSec, SIZE(mainSec), true };`, which takes our Section array, the array's length, and a direction as arguments. Note that we use SIZE() to automatically fill in the array's length, which is discussed [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions). The Segment's direction sets the Segment to either start at the first or last LED in the Segment. In our case, we set the direction to "true" because we want our Segment to match our strip, so we want to start at the first LED and move positively along the strip. Note that Segments are stored in RAM as normal, so you can modify a Segment while the program is running.
+
+## Segment Sets: 
+
 
 
 
