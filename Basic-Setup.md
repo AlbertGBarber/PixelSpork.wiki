@@ -87,7 +87,15 @@ We create the Segment, named "mainSegment", with type SegmentPS, using the line,
 
 ## Segment Sets: 
 
+Segment Sets are the final step in organizing LEDs; grouping multiple segments together 1D or 2D shape. In our case, we only have a single Segment, so our Segment Set will be 1D (just a line). 2D Segment Sets are covered in the [2D Segment Sets for 2D Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/2D-Segment-Sets-for-2D-Effects) example.
 
+To create our Segment Set, we need to create an array of Segments, just as we created an array of Sections earlier. We create the array with `SegmentPS *main_arr[] = { &mainSegment };`. It only has one entry; our "mainSegment" Segment. Note the * and &, these indicate that we are using Segment pointers in the array rather than copying the Segments themselves. While understanding pointers is not strictly required (you should be able to mostly copy-paste lines from these examples), it is helpful in understanding and using Pixel Spork, particularly when working with complex Segment Set and effect setups. I have written a guide to pointers and how you may need to use them in Pixel Spork [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers).
+
+With the Segment array created, we can create the Segment Set, named "mainSegments", using `SegmentSetPS mainSegments(leds, NUM_LEDS, main_arr, SIZE(main_arr));`. To create the Segment Set, we input the FastLED CRGB color array from above, the color array's length, our Segment array, and its length (caculated using SIZE()). This creates a neat package that lets effects know where to draw, and what LEDs to draw on. 
+
+With our Segment Set created, we can use it in effects. For more on Segments Sets, Segments, and Sections, see [Segment Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics), [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage), and the [2D Segment Sets for 2D Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/2D-Segment-Sets-for-2D-Effects) example, and all the wiki entries under the "Segments" section in the right-hand sidebar. 
+
+## 3. An Effect to Draw:
 
 
 
