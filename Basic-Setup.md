@@ -97,5 +97,36 @@ With our Segment Set created, we can use it in effects. For more on Segments Set
 
 ## 3. An Effect to Draw:
 
+In Pixel Spork, all effects are class-based, so to use an effect, you create an instance of it using the effect's constructor. You can then modify and update the effect's instance freely while the program is running. Effects are all entirely self-contained; they track their own states, timing, drawing, etc. Once an effect is created, to draw it you simply need to update() it. Note that Pixel Spork uses object-oriented programming (OOP) frequently, so if you are unfamiliar with C++ classes and/or (OOP), it would be helpful to seek out some tutorials.
+
+In this example we'll use the basic, but ever-loved, `RainbowCyclePS` effect. This effect moves a fixed length rainbow along the strip (repeating if the rainbow is shorted than the strip). Note that this is the 1D version of the effect, for a 2D version, see the [2D Segment Sets for 2D Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/2D-Segment-Sets-for-2D-Effects) example.
+
+To create the effect, we do:
+
+```C
+//<<Placed before the Arduino setup() function>>
+RainbowCyclePS rainbowCycle(mainSegments, true, 80);
+//Creates an instance of the RainbowCyclePS effect, named "rainbowCycle"
+//The effect will be drawn on mainSegments, move in the forward direction, and update at an 80ms rate.
+```
+
+The code above creates an instance of the RainbowCyclePS effect, naming the instance "rainbowCycle". The inputs to create the effect include a Segment Set (`mainSegments` from above), a direction for the rainbow (`true`), and an update rate in milliseconds (80), which sets how fast the rainbow moves. 
+
+In general, most effects include a Segment Set and update rate as inputs, but beyond that, the options can vary widely. Many effects even have multiple possible constructors with different sets of input options. For example, RainbowCyclePS has an additional constructor that adds the rainbow's length as an input option. To read more about effects, see the [Effect Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics) wiki page, and all the topics under the "Effects" heading in the right-hand sidebar. In addition, each effect has its own wiki page, which can be found under the "Effect List" drop-down in the sidebar. Each page is a complete guide to the effect, and includes example constructors to help get you up and running quickly. [Here](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle) is the page for RainbowCyclePS.
+
+With our effect created, to use it, we just need to update it in the Arduino's loop() function:
+
+```C
+rainbowCycle.update(); //that's it!
+```
+
+This will draw and display the effect at its update rate.
+
+## Outro:
+
+This example gave you an intro to the basic parts of Pixel Spork: Segment Sets and Effects. Hopefully it was enough to get you up and running! Keep in mind that each of the parts have a lot more details, which you should explore on their respective wiki pages. 
+
+In our next example, we'll move on to [2D Segment Sets and 2D Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/2D-Segment-Sets-for-2D-Effects), which is where Pixel Spork really starts to shine (haha)!
+
 
 
