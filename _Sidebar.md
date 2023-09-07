@@ -30,23 +30,6 @@
     * [Section Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Section-Struct-Notes)
   * [Segment Drawing Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions)
 
-<summary><b><u>Palettes</u></b></summary>
-
-  * [Palette Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics)
-  * [Palette Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions)
-  * [Palette Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics)
-    * [Palette Blender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender)
-    * [Palette Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Cycle)
-    * [Palette Single Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Single-Cycle)
-    * [Palette Slider](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Slider)
-    * [Palette Noise](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Noise)
-  * [Built-in Palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Built-in-Palettes)
-
-<summary><b><u>Patterns</u></b></summary> 
-
-   * [Pattern Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics)
-   * [Pattern Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Functions)
-
 <summary><b><u>Effects</u></b></summary> 
 
   * [Effect Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics)
@@ -133,6 +116,23 @@
     * [Rate Ctrl](https://github.com/AlbertGBarber/PixelSpork/wiki/Rate-Ctrl)
     * [Random Rate Ctrl](https://github.com/AlbertGBarber/PixelSpork/wiki/Rand-Rate-Ctrl)
     * [Rate Randomizer](https://github.com/AlbertGBarber/PixelSpork/wiki/Rate-Randomizer)
+
+<summary><b><u>Palettes</u></b></summary>
+
+  * [Palette Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics)
+  * [Palette Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions)
+  * [Palette Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics)
+    * [Palette Blender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender)
+    * [Palette Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Cycle)
+    * [Palette Single Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Single-Cycle)
+    * [Palette Slider](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Slider)
+    * [Palette Noise](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Noise)
+  * [Built-in Palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Built-in-Palettes)
+
+<summary><b><u>Patterns</u></b></summary> 
+
+   * [Pattern Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics)
+   * [Pattern Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Functions)
 
 <summary><b><u>Utility Function Sets</u></b></summary>
 
