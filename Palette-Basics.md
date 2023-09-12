@@ -1,7 +1,7 @@
 ## Palettes  
 > Jump to [palette sets](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics#palette-sets)
 
-Palettes are a struct that stores an array of [FastLED](https://github.com/FastLED/FastLED/wiki/Pixel-reference) colors and the array's length. They are commonly used as the source of colors for effects. 
+A Pixel Spork Palette is a struct that stores an array of [FastLED](https://github.com/FastLED/FastLED/wiki/Pixel-reference) colors and the array's length. They are commonly used as the source of colors for effects. For example, if we had a Palette containing red, green, and blue, any effects using the Palette would use red, green, and blue for their colors. 
 
 For example, to define a palette using red, green, and blue for colors you would:
 ```C
