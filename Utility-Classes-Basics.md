@@ -1,6 +1,6 @@
 > Note that all the utilities discussed on this page are class based, if you are looking for standalone utility functions, [general utils](https://github.com/AlbertGBarber/PixelSpork/wiki/General-Utils), [color utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Utils), [math utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Math-Utils), [segment functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Vars-and-Functions), [pattern functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Functions), or [palette functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions) are where to look.
 
-## Types of Utilities
+## Types of Utility Classes
 
 Utility classes are helpers for your effects or overall program. While they are not effects themselves, they behave very similarly, having a lot of the same aspects of effects. They usually fall into one of the following categories:
 
