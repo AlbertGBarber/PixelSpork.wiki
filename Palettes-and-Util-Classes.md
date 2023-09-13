@@ -24,8 +24,23 @@ In the first line in the code above, we create an array (`palette0_arr`) of thre
 
 In the second line, we create the Palette itself, named `palette0`, using the color array above and the array's length (automatically set using [SIZE()](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions)). We can now pass palette0 to any effect that uses a Palette to color the effect. Note that usually effects will use all the colors in a Palette, so it's important to limit how long the Palette is. I find that for most effects, between 2 and 5 colors works best. Note that while you _can_ change a Palette's colors and length during runtime, it's usually easier to just define multiple palettes and swap between them.
 
-You can read more about Palettes here.
+You can read more about Palettes [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics).
 
-Pixel Spork has a set of predefined Palettes listed here.
+Pixel Spork has a set of predefined Palettes listed [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Built-in-Palettes).
+
+Finally, the second palette is defined in much the same way as the first:
+```C
+//Create a second palette, "palette1"
+CRGB palette1_arr[] = { colorUtilsPS::randColor(), colorUtilsPS::randColor(), colorUtilsPS::randColor() };
+palettePS palette1 = { palette1_arr, SIZE(palette1_arr) };
+```
+
+## Utility Classes and Palette Blender:
+
+Utility classes are helpers for your effects. The behave almost exactly like effects, but instead of drawing (usually), they produce or change something over time such as a Palette or other variable. Think of them as an enhancer for your effects. In this example, we'll use the [Palette Blender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender) utility class, but there are lots of other utility classes. You can read more about them [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics).
+
+
+
+
 
 
