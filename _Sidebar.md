@@ -105,18 +105,6 @@
 
 </details>
 
-<summary><b><u>Other Utility Classes</u></b></summary>
- 
-  * [Drawing and General Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics)
-    * [Add Glitter](https://github.com/AlbertGBarber/PixelSpork/wiki/Add-Glitter)
-    * [Segment Set Check](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Check)
-    * [Segment Offset Cycler](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Offset-Cycler)
-    * [Just Show](https://github.com/AlbertGBarber/PixelSpork/wiki/Just-Show)
-  * [Update Rate Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics)
-    * [Rate Ctrl](https://github.com/AlbertGBarber/PixelSpork/wiki/Rate-Ctrl)
-    * [Random Rate Ctrl](https://github.com/AlbertGBarber/PixelSpork/wiki/Rand-Rate-Ctrl)
-    * [Rate Randomizer](https://github.com/AlbertGBarber/PixelSpork/wiki/Rate-Randomizer)
-
 <summary><b><u>Palettes</u></b></summary>
 
   * [Palette Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics)
@@ -133,6 +121,18 @@
 
    * [Pattern Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics)
    * [Pattern Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Functions)
+
+<summary><b><u>Other Utility Classes</u></b></summary>
+ 
+  * [Drawing and General Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics)
+    * [Add Glitter](https://github.com/AlbertGBarber/PixelSpork/wiki/Add-Glitter)
+    * [Segment Set Check](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Check)
+    * [Segment Offset Cycler](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Offset-Cycler)
+    * [Just Show](https://github.com/AlbertGBarber/PixelSpork/wiki/Just-Show)
+  * [Update Rate Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics)
+    * [Rate Ctrl](https://github.com/AlbertGBarber/PixelSpork/wiki/Rate-Ctrl)
+    * [Random Rate Ctrl](https://github.com/AlbertGBarber/PixelSpork/wiki/Rand-Rate-Ctrl)
+    * [Rate Randomizer](https://github.com/AlbertGBarber/PixelSpork/wiki/Rate-Randomizer)
 
 <summary><b><u>Utility Function Sets</u></b></summary>
 
