@@ -61,6 +61,37 @@ The line above creates a TwinkleSL effect named "twinkle". Note that we use the 
 
 The other inputs to the effect make the background blank (0), set that one LED will turn on each cycle, that LEDs will fade in and out in 6 color steps, and that the effect will update at a rate of 70ms.
 
-## Set the Palette Blender to Randomize:
+## Set the Palette Blender to "Randomize":
 
+A mentioned above, we want our Palette Blender to randomize our Palettes when it loops, so that we have a constantly shifing set of colors. However, the "randomize" setting is not included in the Palette Blender's constructor options, so we need to set it during runtime. We only intend to set it once, so the easiest way is to set it during the Arduino setup() function:
+
+```C
+setup(){
+
+//<Some other, unrelated code>
+
+//Set the Palette Blender to randomize the palettes when it loops
+//This gives us an every changing set of colors
+PB.randomize = true;
+```
+## Our Loop() Code:
+
+With everything setup, we can create our runtime code. To run our Twinkle effect and Palette Blender, we simply need to update them -- they handle all of the timing internally. Note that we update the Palette Blender ("PB") just as we would an effect. Utility classes are coded to behave almost exactly like effects, so controlling them is basically the same as controlling an effect. 
+
+The overall result should be twinkling LED whose colors change as they fade in and out. At any time, the Twinkles will be one of three colors, corresponding to the three colors of the blended palette. 
+
+```C
+void loop() {
+
+    //Update both the Palette Blender and Twinkle
+    //The result should be twinkles that change colors over time (but always use 3 colors total)
+    PB.update();
+    twinkle.update();
+}
+```
+## Outro:
+
+In this example, we went over Pixel Spork [Palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics) and [utility classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics). We use the Palette Blender utility class to enhance a Twinkle effect, giving the effect a set of ever changing colors. 
+
+In the next example, we'll delve into another effect enhancer (but not a class): [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes-Example).
 
