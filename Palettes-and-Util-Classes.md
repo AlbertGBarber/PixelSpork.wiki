@@ -51,6 +51,15 @@ You may remember that in the intro I said we were going to set the Palette Blend
 
 ## The Twinkle Effect:
 
+With the Palette Blender created, we can create our [Twinkle](https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-(Seg-Line)) effect using the Palette Blender's blend palette:
+
+```C
+//Create a TwinkleSL effect named "twinkle"
+TwinkleSL twinkle(mainSegments, PB.blendPalette, 0, 1, 6, 6, 70);
+```
+The line above creates a TwinkleSL effect named "twinkle". Note that we use the Palette Blender's output blend palette, `PB.blendPalette`, as the effect's Palette. Note that internally, effects almost always use a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers) to bind to external objects such as Palettes. This means that changes to the blend palette's colors will carry over to the Twinkle effect. In other words, the twinkles will change colors with the blend palette. 
+
+The other inputs to the effect make the background blank (0), set that one LED will turn on each cycle, that LEDs will fade in and out in 6 color steps, and that the effect will update at a rate of 70ms.
 
 ## Set the Palette Blender to Randomize:
 
