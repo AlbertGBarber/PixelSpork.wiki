@@ -33,8 +33,8 @@
 <summary><b><u>Effects</u></b></summary> 
 
   * [Effect Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics)
-  * [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)
   * [Effects Advanced](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced)
+  * [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)
   * [Temporary Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Temporary-Effects)
   * [Common Variables and More](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions)
   * [Pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers)
