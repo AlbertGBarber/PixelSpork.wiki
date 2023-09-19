@@ -175,7 +175,9 @@ The second "block", tracks the total elapsed time. At first, it draws colorModeF
 
 ## Outro:
 
-The example explained Color Modes, which allow you to easily add rainbow or custom gradients to you effects. For more on Color Mode, see [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#the-color-modes).
+The example explained Color Modes, which allow you to easily add rainbow or custom gradients to your effects. For more on Color Mode, see [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#the-color-modes).
+
+At this point, we've covered the core mechanics and features of Pixel Spork. In our next example, [Cycling Multiple Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Cycling-Multiple-Effects)`, I'll show you how to cycle between and control a list of effects. 
 
 
 
