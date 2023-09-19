@@ -25,6 +25,8 @@ There are 4 main ways a Color Mode gradient can be displayed:
 
 * With time (4D?), so that the whole segment set is a single color, but that color cycles through the rainbow over time.
 
+When parsed out into rainbow and custom gradients, this creates 10 unique Color Modes.
+
 To read about all the details of Color Modes, including a list of the mode numbers, see [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes).
 
 ## The Example's Segment Set:
@@ -110,8 +112,70 @@ Changing the steps taken does make our gradient more coarse, but in practice it'
 
 ### Our Loop() Code and Variables:
 
+The goal for this example is to demo each rainbow Color Mode (1-4) on our quarterSegs Segment Set using our colorModeFill effect, and then switch to our theaterChase effect to show how Color Modes interact with effects. For this, we'll need some variables to track what Color Mode we're on, and how long to stay on each mode:
 
+```C
+//we'll use this to track the color mode
+uint8_t colorMode = 1;
 
+//Some time tracking variables for switching color modes and effects
+unsigned long currentTime;
+unsigned long modeSwitchTime = 5000; //how often we switch color modes (ms)
+unsigned long effectChangeTime = 4 * modeSwitchTime; //what time we switch from the colorMode fill to theaterChase effect (after color mode 4)
+````
+Note that `effectChangeTime` sets the time when we swap from the colorModeFill to theaterChase effect. We're only doing Color Modes 1-4, so `effectChangeTime` is `4 * modeSwitchTime`.
+
+Then we can create our loop() code:
+
+```C
+void loop() {
+    //Finally we get to the actual code:
+
+    //The code below switches color modes every "modeSwitchTime" ms, telling you which mode we're on and how it draws
+    EVERY_N_MILLISECONDS(modeSwitchTime) {
+        //Cycle through the color modes, but skip color mode 0 (since that just displays the effect as normal)
+        colorMode = (colorMode + 1) % 5;
+        if(colorMode == 0) { colorMode = 1; }
+
+        //Set the color modes for both effects
+        colorModeFill.colorMode = colorMode;
+        theaterChase.colorMode = colorMode;
+
+        //Output a message about what color mode we're using
+        switch(colorMode) {
+            case 1:
+                Serial.println("Now using color mode 1, the rainbow is spread across all LEDs in the segment set.");
+                break;
+            case 2:
+                Serial.println("Now using color mode 2, the rainbow is spread across all segments in the set.");
+                break;
+            case 3:
+                Serial.println("Now using color mode 3, the rainbow is spread across all segment lines in the set.");
+                break;
+            case 4:
+                Serial.println("Now using color mode 4, the segment set is a single color that cycles through the rainbow.");
+                break;
+        }
+    }
+
+    //Draw either the colorModeFill or theaterChase effects
+    //We start by doing the colorModeFill until we hit effectChangeTime (after we're done each color mode)
+    //And then we switch to just doing theaterChase forever.
+    currentTime = millis();
+    if(currentTime > effectChangeTime) {
+        theaterChase.update();
+    } else {
+        colorModeFill.update();
+    }
+}
+```
+The code above may look like a lot, but it's not really doing much. The first "block" marked by the `EVERY_N_MILLISECONDS(){}` controls what Color Mode we're on, switching after `modeSwitchTime`. When we switch, we set the Color Mode for our colorModeFill and theaterChase effects, and write out a serial message telling you about the current mode. 
+
+The second "block", tracks the total elapsed time. At first, it draws colorModeFill by updating it, but once we've cycled through each Color Mode once  (`effectChangeTime` has passed), it swaps to drawing theaterChase. 
+
+## Outro:
+
+The example explained Color Modes, which allow you to easily add rainbow or custom gradients to you effects. For more on Color Mode, see [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#the-color-modes).
 
 
 
