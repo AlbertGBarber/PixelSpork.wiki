@@ -86,25 +86,7 @@ So far we have talked about what Color Modes are, but not how to configure them.
 
 ### Gradient Lengths and Modes:
 
-The length of a gradient is how many Segments, Segment Lines, or LEDs the gradient takes up before it starts repeating. In the Segment Set, the Color Modes and corresponding length settings are as follows:
-
-#### Color Modes:
-
-**Note that the lower of each mode pair does a rainbow gradient, while the higher does a custom gradient** (we are not covering custom gradients in this example)
-
-* **0** (default) -- No rainbow gradient is used; the effect uses colors as normal.
-
-* **1 or 6** -- The rainbow/gradient is spread across all _LEDs_ in the segment set. Uses the set's `gradLenVal` for length (defaults to the Segment Set's `numLeds` value).
-
-* **2 or 7** -- The rainbow/gradient is spread across all _segments_ in the set (each segment will be a single color). Uses the set's `gradSegVal` for length (defaults to the Segment Set's `numSegs` value).
-
-* **3 or 8** -- The rainbow/gradient is spread across all _segment lines_ in the set (each segment line will be a single color). Uses the set's `gradLineVal` for length (defaults to the Segment Set's `numLines` value).
-
-* **4 or 9** -- A single color that cycles through the rainbow or gradient at the segment set's `offsetRate`. Note that, by default, 256 steps are used for the rainbow/gradient.
-
-* **5 or 10** -- Same as mode 4 & 9, but the direction of the gradient is reversed.
-
-So, for Color Mode 1, the length of the gradient is set by `gradLenVal`, for Mode 2, `gradSegVal`, etc. By default, the lengths are set so that one full gradient fits on the Segment Set for each mode. We won't change the lengths in this example, but I have left a set of commented length settings at the end of the setup() function should you want to experiment.
+The length of a gradient is how many Segments, Segment Lines, or LEDs the gradient takes up before it starts repeating. In the Segment Set, the Color Modes and corresponding length settings can be found [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#the-color-modes). By default the lengths are set so that one full gradient fills the Segments, Segment Lines, or LEDs. We won't change any lengths in this example, but I have left a set of commented length settings at the end of the Arduino setup() function should you want to experiment.
 
 ### Moving Gradients:
 
