@@ -1,6 +1,6 @@
 ## Overview: 
 
-In this example we'll go over how to create 2D Segment Sets and how they work with effects. Note that this example builds on the previous examples in the "Starter Guide" at the top of the right-hand wiki sidebar, so I won't be going over anything that's already been covered in a previous example. 
+In this example we'll go over how to create 2D Segment Sets and how they work with effects. Note that this example builds on the previous examples in the "Starter Guide" at the top of the right-hand wiki sidebar, so I won't be going over anything that's already been covered in a previous example. It is intended to be paired with the "2D_Segment_Sets_for_2D_Effects" example code.
 
 In the example, we'll create two different 2D Segment Sets by virtually splitting the strip into multiple sections. We'll use the 2D version of the "Rainbow Cycle" effect from the previous "Basic Setup" example, but we'll swap between the two segment sets periodically. This will change how the effect is drawn on the strip.
 
