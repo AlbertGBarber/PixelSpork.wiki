@@ -95,6 +95,7 @@
   * [Shifting Rainbow Sea](https://github.com/AlbertGBarber/PixelSpork/wiki/Shifting-Rainbow-Sea-(Seg-Line)) **_Seg Line_**
   * [Shimmer](https://github.com/AlbertGBarber/PixelSpork/wiki/Shimmer-(Seg-Line)) **_Seg Line_**
   * [Soft Twinkle](https://github.com/AlbertGBarber/PixelSpork/wiki/Soft-Twinkle-(Seg-Line)) **_Seg Line_**
+  * [Still Pattern](https://github.com/AlbertGBarber/PixelSpork/wiki/Still-Pattern-(Seg-Line-or-Seg)) **_Seg Line or Seg_**
   * [Streamer](https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-(Seg-Line)) **_Seg Line_**
   * [Streamer Fast](https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-Fast-(Seg-Line)) **_Seg Line_**
   * [Strobe](https://github.com/AlbertGBarber/PixelSpork/wiki/Strobe-(Seg-Line)) **_Seg Line or Seg_**
