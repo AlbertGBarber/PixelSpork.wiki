@@ -1,6 +1,6 @@
 ## Overview:
 
-In this example, we'll go over Pixel Spork Palettes and utility classes. Note that this example builds on the previous examples in the "Starter Guide" at the top of the right-hand wiki sidebar, so I won't be going over anything that's already been covered in a previous example. It is intended to be paired with the "Palettes_and_Utility_Classes" example code.
+In this example, we'll go over Pixel Spork Palettes and utility classes. This page is intended to be paired with the "Palettes_and_Utility_Classes" library example code. Note that this example builds on the previous examples in the "Starter Guide" at the top of the right-hand wiki sidebar, so I won't be going over anything that's already been covered in a previous example.
 
 In the example, we'll create two palettes, a Palette Blender utility, and a Twinkle effect. Palette Blenders blend from one palette to another over time, with additional options to loop the blend and randomize the Palettes. We'll combine the Palette Blender with our two palettes to create a blend palette with ever changing colors. To use the Palette, we'll create a Twinkle effect. The Twinkle effect fades random LEDs in and out using Palette colors. We'll combine our blended palette with the effect to create a set of fading and color shifting LEDs.
 
