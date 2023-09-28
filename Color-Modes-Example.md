@@ -1,4 +1,4 @@
-## Intro:
+## Overview:
 
 In this example we'll go over Color Modes, a special setting in many effects that allows you to substitute a rainbow or custom gradient in place of the effect's normal colors. Note that this example builds on the previous examples in the "Starter Guide" at the top of the right-hand wiki sidebar, so I won't be going over anything that's already been covered in a previous example.
 
