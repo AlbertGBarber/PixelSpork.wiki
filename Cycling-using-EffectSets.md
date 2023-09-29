@@ -159,3 +159,5 @@ In this example, we went over [Effect Sets](https://github.com/AlbertGBarber/Pix
 
 Effect Sets may seem like they don't do enough, but this is by design. There are many different ways you can setup groups of effects or segment sets, and also many ways you may want to trigger changing effects. Trying to build that into one utility would be too complex. Effect sets simplify the core of cycling effects: updating them and keeping time. When managing more complex setups, such as having a lot of utilities, having an effect that lasts across multiple cycles, or using multiple segment sets and effects, having a way to group and mass update effects is very helpful. Likewise, Effect Sets a critical for managing [Temporary Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Temporary-Effects).
 
+That's it for the starter examples! Altogether, I hope that they have given you a good starting point for using Pixel Spork. I've tried to cover all the core aspects, but to go into more detail, you can check out the wiki pages in the right-hand sidebar. Pixel Spork is quite compartmentalized, so you are free to work with topics at your own pace/needs. Happy coding!
+
