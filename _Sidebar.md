@@ -6,6 +6,7 @@
 
 <summary><b><u>Starter Guide</u></b></summary>
 
+  * [Getting Started](https://github.com/AlbertGBarber/PixelSpork/wiki/Getting-Started)
   * [Specs and Wiring LEDs](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-and-Wiring-LEDs)
   * Code Examples:
      1. [Basic Setup](https://github.com/AlbertGBarber/PixelSpork/wiki/Basic-Setup)
@@ -15,8 +16,7 @@
      5. [Cycling Multiple Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Cycling-Multiple-Effects)
      6. [Cycling Using EffectSets](https://github.com/AlbertGBarber/PixelSpork/wiki/Cycling-Using-EffectSets)
   * [Common Variables and More](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions)
-  * [Class Documentation Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes)
-  * [Beyond](https://github.com/AlbertGBarber/PixelSpork/wiki/Beyond)
+  * [Class Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes)
 
 <summary><b><u>Segments</u></b></summary>
 
