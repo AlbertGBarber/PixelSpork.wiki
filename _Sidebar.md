@@ -15,8 +15,8 @@
      4. [Color Modes Example](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes-Example)
      5. [Cycling Multiple Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Cycling-Multiple-Effects)
      6. [Cycling Using EffectSets](https://github.com/AlbertGBarber/PixelSpork/wiki/Cycling-Using-EffectSets)
-  * [Common Variables and More](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions)
   * [Class Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes)
+  * [Commonly Used Variables and More](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions)
 
 <summary><b><u>Segments</u></b></summary>
 
