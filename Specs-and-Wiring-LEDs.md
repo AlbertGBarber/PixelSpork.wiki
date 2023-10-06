@@ -2,7 +2,7 @@ On this page I'll go over wiring LEDs and some limits and specs for Pixel Spork.
 
 ## Wiring LEDs:
 
-### Setup:
+### What You'll Need:
 
 To setup a strip of addressable LEDs, you'll generally need three things:
 
