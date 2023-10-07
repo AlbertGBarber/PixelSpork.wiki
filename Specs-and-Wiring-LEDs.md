@@ -4,7 +4,7 @@ On this page I'll go over wiring LEDs and some limits and specs for Pixel Spork.
 
 ### What You'll Need:
 
-To setup a strip of addressable LEDs, you'll generally need three things:
+To setup a strip of addressable LEDs, you'll generally need four things:
 
 1. **Some addressable LEDs**. These can be any of the types supported by [FastLED](https://github.com/FastLED/FastLED/wiki/Overview#supported-chipsets). For all the examples in the wiki/library, I'll assume that you're using WS21811/12 series of LEDs. 
 
