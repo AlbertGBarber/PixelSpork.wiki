@@ -26,7 +26,7 @@ Connecting your LEDs to your micro-controller with Pixel Spork is no different t
 
 * [FastLED Wiring Guide](https://github.com/FastLED/FastLED/wiki/Wiring-leds)
 
-* [WLED Wiring Guide](https://kno.wled.ge/basics/getting-started/) (for ESP and other 3.3V MC's, just rear point 1.)
+* [WLED Wiring Guide](https://kno.wled.ge/basics/getting-started/) (for ESP and other 3.3V MC's, just read point 1.)
 
 * [Tempos Lighting Guide](https://www.temposlighting.com/guides/power-any-ws2812b-setup). Has some good pictures of different ways to connect and power strips.
 
