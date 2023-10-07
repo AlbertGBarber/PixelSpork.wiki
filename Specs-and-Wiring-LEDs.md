@@ -8,7 +8,7 @@ To setup a strip of addressable LEDs, you'll generally need four things:
 
 1. **Some addressable LEDs**. These can be any of the types supported by [FastLED](https://github.com/FastLED/FastLED/wiki/Overview#supported-chipsets). For all the examples in the wiki/library, I'll assume that you're using WS21811/12 series of LEDs. 
 
-2. **A micro-controller** that is supported by [FastLED](https://github.com/FastLED/FastLED/wiki/Overview#supported-platforms) (except ATiny's). Pixel Spork uses Fast LED to write data to your addressable LEDs, so it will only work with FastLED compatible micro-controllers. Keep in mind that Pixel Spork is a large, performance intensive library, so while it can run on your classic 8-bit Arduino Uno, I recommend using a more robust 32-bit controller such as an Teensy 3.0+, ESP8266, or ESP32. I personally use a [Wemos D1 Mini](https://www.wemos.cc/en/latest/d1/d1_mini.html), an ESP8266 based micro-controller, for most of my testing. 
+2. **A micro-controller** that is supported by [FastLED](https://github.com/FastLED/FastLED/wiki/Overview#supported-platforms) (except ATtiny's). Pixel Spork uses Fast LED to write data to your addressable LEDs, so it will only work with FastLED compatible micro-controllers. Keep in mind that Pixel Spork is a large, performance intensive library, so while it can run on your classic 8-bit Arduino Uno, I recommend using a more robust 32-bit controller such as an Teensy 3.0+, ESP8266, or ESP32. I personally use a [Wemos D1 Mini](https://www.wemos.cc/en/latest/d1/d1_mini.html), an ESP8266 based micro-controller, for most of my testing. 
  
    Note that for the ESP8266, ESP32, and any other 3.3V based micro-controller, you may need a logic level shifter to control the LEDs. I recommend using a [74ACHT125](https://www.digikey.com/en/products/detail/texas-instruments/SN74AHCT125N/375798), which I have a breakout board for [here](https://github.com/AlbertGBarber/General-PCBs/tree/master/74AHCT125%20Breakout) (or you can just use a breadboard...). You can also try [this](https://hackaday.com/2017/01/20/cheating-at-5v-ws2812-control-to-use-a-3-3v-data-line/) if your LED setup allows it. You can read more about level shifting LEDs [here](https://electricfiredesign.com/2021/03/12/logic-level-shifters-for-driving-led-strips/).
 
@@ -44,5 +44,19 @@ Below I'll list various specs and quick notes for Pixel Spork. Use these as a qu
 
 ### Compatibility:
 
+* Micro-controllers:
 
+  * Should support all the same micro-controllers as FastLED, [listed here](https://github.com/FastLED/FastLED/wiki/Overview#supported-platforms), this includes most common Arduinos, Teensy's, ESP8266 boards, and ESP32 boards (but with mixed support for some of the newer variants, check Google or the FastLED sub-reddit). The only exception is the ATtiny family of chips, which don't have enough memory to support FastLED and Pixel Spork. 
+
+  * I heavily recommend using a 32-bit micro-controller over a basic 8-bit Arduino. Not only do 32-bit boards generally have a lot more memory, but they are often multiple magnitudes faster. Pixel Spork can be a heavy duty library, especially when using a lot of LEDs and or effects. You'll quickly run into limits with a basic Arduino. I recommend a [Wemos D1 Mini](https://www.wemos.cc/en/latest/d1/d1_mini.html) as a started 32-bit board. 
+
+* Addressable LED Chipsets:
+
+  * Should support all the same chipsets as FastLED, [listed here](https://github.com/FastLED/FastLED/wiki/Overview#supported-chipsets).
+
+### Pixel Spork Classes and More:
+
+#### Segments Sets, Segments, and Sections:
+
+* 
 
