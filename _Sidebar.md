@@ -54,6 +54,7 @@
   * [Color Wipe](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Wipe-(Seg)) **_Seg_**
   * [Cross-Fade Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Cross-Fade-Cycle)
   * [Dissolve](https://github.com/AlbertGBarber/PixelSpork/wiki/Dissolve-(Seg-Line)) **_Seg Line_**
+  * [Draw Pattern](https://github.com/AlbertGBarber/PixelSpork/wiki/Draw-Pattern-(Seg-Line-or-Seg)) **_Seg Line or Seg_**
   * [Edge Burst](https://github.com/AlbertGBarber/PixelSpork/wiki/Edge-Burst-(Seg-Line)) **_Seg Line_**
   * [Fairy Lights](https://github.com/AlbertGBarber/PixelSpork/wiki/Fairy-Lights-(Seg-Line-or-Seg)) **_Seg Line or Seg_**
   * [Fire2012](https://github.com/AlbertGBarber/PixelSpork/wiki/Fire2012-(Seg)) **_Seg_**
@@ -95,7 +96,6 @@
   * [Shifting Rainbow Sea](https://github.com/AlbertGBarber/PixelSpork/wiki/Shifting-Rainbow-Sea-(Seg-Line)) **_Seg Line_**
   * [Shimmer](https://github.com/AlbertGBarber/PixelSpork/wiki/Shimmer-(Seg-Line)) **_Seg Line_**
   * [Soft Twinkle](https://github.com/AlbertGBarber/PixelSpork/wiki/Soft-Twinkle-(Seg-Line)) **_Seg Line_**
-  * [Still Pattern](https://github.com/AlbertGBarber/PixelSpork/wiki/Still-Pattern-(Seg-Line-or-Seg)) **_Seg Line or Seg_**
   * [Streamer](https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-(Seg-Line)) **_Seg Line_**
   * [Streamer Fast](https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-Fast-(Seg-Line)) **_Seg Line_**
   * [Strobe](https://github.com/AlbertGBarber/PixelSpork/wiki/Strobe-(Seg-Line)) **_Seg Line or Seg_**
