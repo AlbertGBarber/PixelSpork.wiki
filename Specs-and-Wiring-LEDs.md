@@ -32,7 +32,7 @@ Connecting your LEDs to your micro-controller with Pixel Spork is no different t
 
 ## Pixel Spork Specs and Notes:
 
-Below I'll list various specs and quick notes for Pixel Spork. Use these as a quick reference. 
+Below I'll list various specs, limits, and quick notes for Pixel Spork. Use these as a quick reference. 
 
 ### General Stuff:
 
@@ -41,6 +41,8 @@ Below I'll list various specs and quick notes for Pixel Spork. Use these as a qu
 * Pixel Spork is programmed using the Arduino IDE, you can install Pixel Spork using the IDE's library manager by searching for "Pixel Spork". 
 
 * Pixel Spork is based on the [FastLED](https://github.com/FastLED/FastLED/wiki) library. It uses the library to write to the LEDs. Pixel Spork does not over-write or block any FastLED functions, so you are free to use FastLED alongside Pixel Spork.
+
+* For a list of all global variables and class names, see keywords.txt. 
 
 ### Compatibility:
 
@@ -58,5 +60,47 @@ Below I'll list various specs and quick notes for Pixel Spork. Use these as a qu
 
 #### Segments Sets, Segments, and Sections:
 
-* 
+* Segment Sets allow you to virtually arrange your LEDs into 1D and 2D shapes. 
+
+* Segment sets are composed of an array of segments, who are, in turn composed of an array of sections. Sections contain the addresses of a group of LEDs.
+
+* Any Segment Set with more than one segment is "2D".
+
+* Segment Sets can have 256 segments. The maximum _total_ number of LEDs you can have in a set is 65,534. 
+
+* Segments can have 256 sections. The maximum total number of LEDs you can have in a single section is 65,534. 
+
+* Sections come in two types, continuous or mixed:
+
+  * Mixed sections have a minimum length of 0, and a maximum of 32,768 LEDs.
+
+  * Continuous sections have a minimum length of -32,768, and a maximum of 32,768 LEDs (negative length are used to represent reversed sets of LEDs).
+
+* For more segment set notes, see [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Quick-Segment-Reference-Notes).
+
+#### Effects:
+
+* All effects are class-based. 
+
+* All effects require a Segment Set on which to draw. Multiple effects on the same Segment Set are not supported, but simultaneous effects on different Segment Sets are. 
+
+* The maximum update rate for an effect is 65,535ms (ie once every ~65.5sec).
+
+* Effects tagged with **Seg** or **Seg Line** (Seg or SL in the effect's name in code) will automatically be drawn in 2D when given a 2D Segment Set. 
+
+* Each effect has its own dedicated wiki page, see the drop down "Effect List" in the right-hand wiki sidebar.
+
+* To view a short video of each effect, set here.
+
+#### Utility Classes:
+
+* Utility classes are used to enhance effects or perform other background tasks.
+
+* They behave almost exactly like effects, but (usually) do not draw.
+
+* Each utility has its own dedicated wiki page, see the right-hand sidebar.
+
+#### Palettes:
+
+#### Patterns:
 
