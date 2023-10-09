@@ -42,6 +42,8 @@ Below I'll list various specs, limits, and quick notes for Pixel Spork. Use thes
 
 * Pixel Spork is based on the [FastLED](https://github.com/FastLED/FastLED/wiki) library. It uses the library to write to the LEDs. Pixel Spork does not over-write or block any FastLED functions, so you are free to use FastLED alongside Pixel Spork.
 
+* Pixel Spork uses FastLED's [CRGB colors](https://github.com/FastLED/FastLED/wiki/Pixel-reference#crgb-reference).
+
 * For a list of all global variables and class names, see keywords.txt. 
 
 ### Compatibility:
@@ -78,6 +80,8 @@ Below I'll list various specs, limits, and quick notes for Pixel Spork. Use thes
 
   * Continuous sections have a minimum length of -32,768, and a maximum of 32,768 LEDs (negative length are used to represent reversed sets of LEDs).
 
+* The [segDrawUtils](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions) namespace contains various helper functions for drawing with Segment Sets.
+
 * For more segment set notes, see [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Quick-Segment-Reference-Notes).
 
 #### Effects:
@@ -94,7 +98,7 @@ Below I'll list various specs, limits, and quick notes for Pixel Spork. Use thes
 
 * Each effect has its own dedicated wiki page, see the drop down "Effect List" in the right-hand wiki sidebar.
 
-* To view a short video of each effect, set here.
+* To view a short video of each effect, see here.
 
 #### Utility Classes:
 
@@ -116,7 +120,9 @@ Below I'll list various specs, limits, and quick notes for Pixel Spork. Use thes
 
 * The maximum number of colors in a palette is 255.
 
-* The `paletteUtilsPS` namespace contains various helper functions for interacting with palettes. 
+* The [paletteUtilsPS](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions) namespace contains various helper functions for interacting with palettes. 
+
+* Pixel Spork has several built-in palettes, listed [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Built-in-Palettes).
 
 #### Patterns:
 
@@ -130,6 +136,6 @@ Below I'll list various specs, limits, and quick notes for Pixel Spork. Use thes
 
 * Avoid using 255 as a pattern value because it is used by some effects to mark a background color.
 
-* The `patternUtilsPS` namespace contains various helper functions for interacting with patterns. 
+* The [patternUtilsPS](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Functions) namespace contains various helper functions for interacting with patterns. 
 
-* The `generalUtilsPS` namespace has various helper functions for generating patterns. 
+* The [generalUtilsPS](https://github.com/AlbertGBarber/PixelSpork/wiki/General-Utils) namespace has various helper functions for generating patterns. 
