@@ -60,6 +60,8 @@ Below I'll list various specs, limits, and quick notes for Pixel Spork. Use thes
 
 #### Segments Sets, Segments, and Sections:
 
+* [Segment Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics) wiki page.
+
 * Segment Sets allow you to virtually arrange your LEDs into 1D and 2D shapes. 
 
 * Segment sets are composed of an array of segments, who are, in turn composed of an array of sections. Sections contain the addresses of a group of LEDs.
@@ -80,6 +82,8 @@ Below I'll list various specs, limits, and quick notes for Pixel Spork. Use thes
 
 #### Effects:
 
+* [Effect Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics) wiki page.
+
 * All effects are class-based. 
 
 * All effects require a Segment Set on which to draw. Multiple effects on the same Segment Set are not supported, but simultaneous effects on different Segment Sets are. 
@@ -94,6 +98,8 @@ Below I'll list various specs, limits, and quick notes for Pixel Spork. Use thes
 
 #### Utility Classes:
 
+* [Utility Class Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics) wiki page.
+
 * Utility classes are used to enhance effects or perform other background tasks.
 
 * They behave almost exactly like effects, but (usually) do not draw.
@@ -102,5 +108,28 @@ Below I'll list various specs, limits, and quick notes for Pixel Spork. Use thes
 
 #### Palettes:
 
+* [Palette Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics) wiki page.
+
+* Pixel Spork Palettes are _not_ the same as FastLED palettes. Pixel Spork Palettes consist only of CRGB colors, with no gradient transitions. Graidents can be created from palettes either within specific effects, or by using certain palette utility classes.
+
+* Palettes consist of any array of CRGB colors and a length.
+
+* The maximum number of colors in a palette is 255.
+
+* The `paletteUtilsPS` namespace contains various helper functions for interacting with palettes. 
+
 #### Patterns:
 
+* [Pattern Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics) wiki page.
+
+* Patterns are usually a sequence of palette indexes. Ie you could have a pattern with the third color in a palette followed by the first, and then by the second. Effects will generally use patterns to sequence colors.
+
+* Patterns consist of an array of indexes (max value 254), and a length.
+
+* The maximum length of a pattern is 65,535. 
+
+* Avoid using 255 as a pattern value because it is used by some effects to mark a background color.
+
+* The `patternUtilsPS` namespace contains various helper functions for interacting with patterns. 
+
+* The `generalUtilsPS` namespace has various helper functions for generating patterns. 
