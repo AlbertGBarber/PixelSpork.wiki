@@ -1,6 +1,4 @@
-On this page I'll go over wiring LEDs and some limits and specs for Pixel Spork.
-
-## Wiring LEDs:
+On this page I'll go over wiring a strip LEDs.
 
 ### What You'll Need:
 
