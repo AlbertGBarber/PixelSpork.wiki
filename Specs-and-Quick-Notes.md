@@ -1,5 +1,3 @@
-## Pixel Spork Specs and Notes:
-
 Below I'll list various specs, limits, and quick notes for Pixel Spork. Use these as a quick reference. 
 
 ### General Stuff:
