@@ -10,6 +10,8 @@ Below I'll list various specs, limits, and quick notes for Pixel Spork. Use thes
 
 * Pixel Spork uses FastLED's [CRGB colors](https://github.com/FastLED/FastLED/wiki/Pixel-reference#crgb-reference).
 
+* While Pixel Spork inherits all of the benefits of FastLED, it also inherits its limitations, see [here](https://github.com/FastLED/FastLED/wiki/Platform-limitations), [here](https://github.com/FastLED/FastLED/wiki/Interrupt-problems), and [here](https://github.com/FastLED/FastLED/wiki/ESP8266-notes) for FastLEDs notes on known issues.
+
 * For a list of all global variables and class names, see keywords.txt. 
 
 ### Compatibility:
