@@ -1,13 +1,16 @@
 <!--<details open></details>-->
 <summary>
 
-<b>[Home](https://github.com/AlbertGBarber/PixelSpork/wiki/)</b>
+**[Home](https://github.com/AlbertGBarber/PixelSpork/wiki/)**
+
 </summary>
+
+* [Specs and Quick Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-and-Quick-Notes)
 
 <summary><b><u>Starter Guide</u></b></summary>
 
   * [Getting Started](https://github.com/AlbertGBarber/PixelSpork/wiki/Getting-Started)
-  * [Specs and Wiring LEDs](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-and-Wiring-LEDs)
+  * [Wiring LEDs](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-and-Wiring-LEDs)
   * Code Examples:
      1. [Basic Setup](https://github.com/AlbertGBarber/PixelSpork/wiki/Basic-Setup)
      2. [2D Segment Sets for 2D Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/2D-Segment-Sets-for-2D-Effects)
@@ -15,8 +18,8 @@
      4. [Color Modes Example](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes-Example)
      5. [Cycling Multiple Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Cycling-Multiple-Effects)
      6. [Cycling Using EffectSets](https://github.com/AlbertGBarber/PixelSpork/wiki/Cycling-Using-EffectSets)
-  * [Class Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes)
   * [Commonly Used Variables and More](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions)
+  * [Class Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes)
 
 <summary><b><u>Segments</u></b></summary>
 
@@ -35,9 +38,9 @@
   * [Effect Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics)
   * [Effects Advanced](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced)
   * [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)
-  * [Temporary Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Temporary-Effects)
-  * [Common Variables and More](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions)
+  * [Commonly Used Variables and More](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions)
   * [Pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers)
+  * [Temporary Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Temporary-Effects)
   * [Effect Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics)
     * [Effect Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set)
     * [Effect Set Fader](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set-Fader)
