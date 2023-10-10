@@ -16,11 +16,19 @@ Segment Sets allow you to virtually re-arrange your LEDs into 1 or 2D shapes in 
 
 Segment Sets are _the_ core of Pixel Spork; they are very much the reason for this library's existence. Every effect requires a Segment Set to draw on, so any Pixel Spork code will have at least one Segment Set. Needless to say, **understanding the basics of Segment Sets is critical to using Pixel Spork. Combined with effects, they are probably the only two parts of this library that you really should understand.**
 
-To read about Segment Sets, see the wiki pages under "Segments" in the right-hand sidebar. For code examples that examine Segment Sets, see [Basic Setup](https://github.com/AlbertGBarber/PixelSpork/wiki/Basic-Setup) and [2D Segment Sets for 2D Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/2D-Segment-Sets-for-2D-Effects).
+To read about Segment Sets, see the wiki pages under "Segments" in the right-hand sidebar, starting with [Segment Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics). For code examples that examine Segment Sets, see [Basic Setup](https://github.com/AlbertGBarber/PixelSpork/wiki/Basic-Setup) and [2D Segment Sets for 2D Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/2D-Segment-Sets-for-2D-Effects).
 
 #### Effects:
 
+Effects are probably why you're here in the first place. As their name implies, effects are what color your LEDs. Each effect has its own look/goal, but I try to add as much customization as possible to each effect, sometimes this means that by tweaking a few settings, you can drastically change an effect's output. All effects are class-based, and keep track of their state internally. When you update an effect it advances its state and draws it. Note that you are free to have as many instances of an effect as you like. 
 
+The general goal of Pixel Spork is for you to curate a collection of effects that look good with your particular LED situation, and then cycle through them, either over time or via some other trigger. To that end, they are usually self-contained, and don't interact with the rest of the library (beyond calls to utility functions), which makes it easy to add/remove effects from your code. 
+
+To read about effects, see the wiki pages under "Effects" in the right-hand sidebar, starting with [Effect Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics). For code examples of effects, see [Basic Setup](https://github.com/AlbertGBarber/PixelSpork/wiki/Basic-Setup), [Cycling Mutiple Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Cycling-Multiple-Effects), and pretty much all of the other examples. 
+
+Every effect has its own wiki page, you can find a list by toggling the "Effect List" in the right-hand wiki sidebar. Each page explains the effect in detail including all its inputs, functions, etc. I also include multiple example effect setups, which you can (almost!) plug right into your own code to try out the effect. Likewise, you can view video samples of all the effects here <<link>>.
+
+I do encourage you to experiment and play around with effects! If you find something you like, please send me a video at <link>, <link>, etc. After all, I didn't write this library because I hate looking at twinkling LEDs haha!
 
 #### Utility Classes
 
