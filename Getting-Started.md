@@ -16,6 +16,9 @@ Segment Sets are _the_ core of Pixel Spork; they are very much the reason for th
 
 To read about Segment Sets, see the wiki pages under "Segments" in the right-hand sidebar. For code examples that examine Segment Sets, see [Basic Setup](https://github.com/AlbertGBarber/PixelSpork/wiki/Basic-Setup) and [2D Segment Sets for 2D Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/2D-Segment-Sets-for-2D-Effects).
 
+#### Effects:
+
+
 
 
 
