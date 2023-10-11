@@ -6,6 +6,8 @@ If you're new to Pixel Spork, I recommend going through the whole Starting Guide
 
 ### Prerequisites and Expectations:
 
+mention performance.
+
 ### Pixel Spork's Core Features:
 
 Pixel Spork is a _big_ library, featuring over 40 deeply customizable effects, numerous utilities, a segment system for virtually arranging your LEDs, and much more. It is overwhelming for me at times, so I expect the same will be true for you. Thankfully most of Pixel Spork's features are compartmentalized, so you only need to interact with them if you want to use them. This lets you can build up your code and knowledge at your own pace. I try to provide numerous examples and code snippets, so hopefully, even if you don't completely understand something, you'll be able to copy-and-paste your way to victory!
@@ -52,6 +54,9 @@ To read more about Patterns, see the wiki pages under "Patterns" in the right-ha
 
 #### Color Modes:
 
+Color Modes are a very special Pixel Spork feature -- they allow you to replace the colors of most effects (pretty much any effect where it make sense) with a 1 or 2D rainbow or custom gradient. This means that you can instantly flip an effect to "rainbow mode" by only changing a single effect setting! You can even configure the rainbow to shift over time! All the math is taken care of in the background by the library, making the whole system simple to operate. 
+
+To read more about Color Modes, see [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes). For a code example, see [Color Modes Example](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes-Example).
 
 ### Outro:
 
