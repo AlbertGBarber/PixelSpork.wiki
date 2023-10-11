@@ -30,7 +30,13 @@ Every effect has its own wiki page, you can find a list by toggling the "Effect 
 
 I do encourage you to experiment and play around with effects! If you find something you like, please send me a video at <link>, <link>, etc. After all, I didn't write this library because I hate looking at twinkling LEDs haha!
 
-#### Utility Classes
+#### Utility Classes:
+
+Utility classes are like modifiers or helpers for your effects. For example, the [Palette Blender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender) utility creates a palette that transitions smoothly from one set of colors to another. You can use the blended palette in your effects to have their colors change over time. 
+
+Utility classes are state-based just like effects, and update in the same way. 
+
+There a bunch of different utility classes in Pixel Spork; like effects, they each have their own wiki page. They a split by their use, so you can find utility classes under the "Effects", "Palettes", and "Other Utility Classes" sections in the right-hand wiki navigation sidebar. For a general overview of utility classes, see [Utility Classes Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics).
 
 #### Palettes and Patterns:
 
