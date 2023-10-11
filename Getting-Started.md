@@ -38,7 +38,17 @@ Utility classes are state-based just like effects, and update in the same way.
 
 There a bunch of different utility classes in Pixel Spork; like effects, they each have their own wiki page. They a split by their use, so you can find utility classes under the "Effects", "Palettes", and "Other Utility Classes" sections in the right-hand wiki navigation sidebar. For a general overview of utility classes, see [Utility Classes Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics).
 
+For a code example of a utility class, see [Palettes and Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palettes-and-Util-Classes).
+
 #### Palettes and Patterns:
+
+In Pixel Spork, a Palette is a group of colors. Usually, you use a Palette in an effect to set the colors of the effect. Note that Pixel Spork Palettes are not the same as FastLED Palettes and the two are not compatible, although it is fairly easy to translate a FastLED Palette to Pixel Spork. Palettes are intended to be quick and easy to create, so while Pixel Spork does feature a set of built-in Palettes, you'll probably make them yourself most of the time.
+
+To read more about Palettes, see the wiki pages under "Palettes" in the right-hand sidebar, starting with [Palette Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). For a code example of Palettes, see [Palettes and Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palettes-and-Util-Classes).
+
+Patterns used to order palette colors in certain effects. For example, lets say I have an effect the draws lengths of colors. Lets also say that I already have a palette, but the colors are in the wrong order, or it has colors that I don't want to use in my effect. Instead of creating a whole new palette just for the effect, I could use a pattern to set the color order (or omit colors) instead. Usually, unless you want a very specific pattern, patterns are automatically created in effect, so you probably won't interact with them very often.
+
+To read more about Patterns, see the wiki pages under "Patterns" in the right-hand sidebar, [Pattern Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics).
 
 #### Color Modes:
 
