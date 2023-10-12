@@ -1,6 +1,6 @@
 On this page I'll go over the hardware you need to start running the Start Guide's code examples.
 
-### What You'll Need:
+## What You'll Need:
 
 To setup a strip of addressable LEDs, you'll generally need four things:
 
@@ -14,7 +14,7 @@ To setup a strip of addressable LEDs, you'll generally need four things:
 
 4. **A computer with the Arduino IDE installed**. Like FastLED, Pixel Spork is programmed using the [Arduino IDE](https://www.arduino.cc/en/software). You can install Pixel Spork as via the IDE's library manager, like you would any other library. You'll also need to install FastLED. Note that due to its complexity, I don't recommend Pixel Spork as your first foray into embedded programming -- it will probably be a bit overwhelming! If you are totally new, you should probably look up some basic tutorials/guides to get a feel for working with embedded systems. Before you try a Pixel Spork program, ensure you can upload to you micro-controller by using the basic Arduino "blink" example.
 
-### Wiring and Connecting LEDs:
+## Wiring and Connecting LEDs:
 
 Connecting your LEDs to your micro-controller with Pixel Spork is no different than when using any other addressable pixel library. There are already a bunch of great guides for wiring you pixels, so I'll direct you to them instead:
 
