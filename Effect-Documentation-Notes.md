@@ -1,11 +1,13 @@
-This is a guide to understanding the documentation for effects (see the Effect List in the wiki right-sidebar)
+## Intro:
 
-Below, I'll go over each of the effect documentation sections, and their purpose.
+This is a guide to understanding the wiki's documentation for effects, utilities, and other classes. Whenever you go to an effect/utility/etc's wiki page you'll be presented with the sections below. Each section explains a different part of the class, combining to give you all the information you need to use it.
 
-## Effect Description:
-This is a general description of the effect, and will usually include any additional notes or gotchas you should be aware of. 
+## Class Description:
+
+This is a general description of the effect/utility/etc, and will usually include any additional notes or gotchas you should be aware of. 
 
 ## Inputs Guide:
+
 This section is used in more complex effects to explain how a set of effect variables influences how the effect looks. I generally include this section if I feel that understanding the variables is critical to adjusting how the effect looks.
 
 ## Example Calls:
@@ -58,6 +60,7 @@ Most constructor args are also variables within the effect, which you are usuall
 For example, using the `rainbowCycle` instance from the **Example Calls** above, you could add `rainbowCycle.direct = false;` to your Arduino setup() or loop() to reverse the rainbow's movement direction.
 
 ## Class Functions:
+
 This section lists the functions you can call after the effect has been created, along with a short description of what the function does. Usually they change a single or set of effect variables to change the effect. 
 
 For example, the [Rainbow Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle/) has a function: `setLength(uint16_t newLength)`, which changes the rainbow's length.
@@ -65,9 +68,11 @@ For example, the [Rainbow Cycle](https://github.com/AlbertGBarber/PixelSpork/wik
 Using the `rainbowCycle` instance from the **Example Calls** above, you could add `rainbowCycle.setLength(30);` to your Arduino setup() or loop() to reverse the rainbow's length to 30 from 255.
 
 ## Other Settings:
+
 This section lists any other effect variables that are not included in the constructors. They will have a default value listed, along with a short description of what their purpose. Usually these are lower priority variables, that you may only need to change in specific circumstances. These variables can usually be changed freely while the effect is running unless otherwise noted. 
 
 ## Reference Vars (read-only):
+
 This section lists public **read-only** variables that may be useful for monitoring the effect.
 
 **<u>DO NOT</u> change these variables directly. Doing so may cause your program to crash.** 
@@ -75,10 +80,11 @@ This section lists public **read-only** variables that may be useful for monitor
 If a variable is adjustable, it will have an accompanying function to change it. 
 
 ## Flags (read-only):
+
 This section lists public variables that are set by the effect after certain actions have been done. These are more common for Effect Utils. For example, an `EffectFaderPS` will set its `done` to true once it has finished a fade.
 
 These **should not** be set manually unless you know what you're doing. 
 
 ## Final Note:
 
-While I always try to fully explain an effect, some effects can be very complicated. If you are finding an effect hard to understand, I encourage you to look at the effect's code in the library files. The code should be fully commented, and may help you understand how the effect works. Each effect is stored in its own labeled folder within the "Effects" folder of the library files.
+While I always try to fully explain an effect/utility/etc class, some classes can be very complicated. If you are finding an class hard to understand, I encourage you to look at the class's code in the library files. The code should be fully commented, and may help you understand how the it works. Each class is stored in its own labeled folder within the library files (effects are in the "Effects" folder, Segment Sets in the "Segment_Stuff" folder, etc).
