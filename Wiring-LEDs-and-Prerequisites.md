@@ -1,4 +1,4 @@
-On this page I'll go over wiring a strip LEDs.
+On this page I'll go over the hardware you need to start running the Start Guide's code examples.
 
 ### What You'll Need:
 
