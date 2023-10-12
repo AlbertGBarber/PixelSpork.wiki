@@ -1,6 +1,6 @@
 Below I'll list various specs, limits, and quick notes for Pixel Spork. Use these as a quick reference. 
 
-### General Stuff:
+## General Stuff:
 
 * Pixel Spork is an Arduino library for controlling addressable LEDS such as the popular WS2812 series.
 
@@ -14,7 +14,7 @@ Below I'll list various specs, limits, and quick notes for Pixel Spork. Use thes
 
 * For a list of all global variables and class names, see keywords.txt. 
 
-### Compatibility:
+## Compatibility:
 
 * Micro-controllers:
 
@@ -26,9 +26,9 @@ Below I'll list various specs, limits, and quick notes for Pixel Spork. Use thes
 
   * Should support all the same chipsets as FastLED, [listed here](https://github.com/FastLED/FastLED/wiki/Overview#supported-chipsets).
 
-### Pixel Spork Classes and More:
+## Pixel Spork Classes and More:
 
-#### Segments Sets, Segments, and Sections:
+### Segments Sets, Segments, and Sections:
 
 * [Segment Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics) wiki page.
 
@@ -52,7 +52,7 @@ Below I'll list various specs, limits, and quick notes for Pixel Spork. Use thes
 
 * For more segment set notes, see [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Quick-Segment-Reference-Notes).
 
-#### Effects:
+### Effects:
 
 * [Effect Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics) wiki page.
 
@@ -68,7 +68,7 @@ Below I'll list various specs, limits, and quick notes for Pixel Spork. Use thes
 
 * To view a short video of each effect, see here.
 
-#### Utility Classes:
+### Utility Classes:
 
 * [Utility Class Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics) wiki page.
 
@@ -78,7 +78,7 @@ Below I'll list various specs, limits, and quick notes for Pixel Spork. Use thes
 
 * Each utility has its own dedicated wiki page, see the right-hand sidebar.
 
-#### Palettes:
+### Palettes:
 
 * [Palette Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics) wiki page.
 
@@ -92,7 +92,7 @@ Below I'll list various specs, limits, and quick notes for Pixel Spork. Use thes
 
 * Pixel Spork has several built-in palettes, listed [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Built-in-Palettes).
 
-#### Patterns:
+### Patterns:
 
 * [Pattern Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics) wiki page.
 
