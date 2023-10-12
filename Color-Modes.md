@@ -41,7 +41,7 @@ Also note that the gradients in these images look _a lot_ better in real life, c
 
 <table align="center">
 <tr>
-<td align="center">Gradient Varying with Time</td>
+<td align="center">Gradient Varying with Time (gif)</td>
 </tr>
 <tr>
 </td>
