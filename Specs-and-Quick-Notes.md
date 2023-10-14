@@ -14,6 +14,8 @@ Below I'll list various specs, limits, and quick notes for Pixel Spork. Use thes
 
 * For a list of all global variables and class names, see keywords.txt. 
 
+## Performance:
+
 ## Compatibility:
 
 * Micro-controllers:
