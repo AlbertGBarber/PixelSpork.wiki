@@ -10,7 +10,7 @@ To fix this, you need to set an update rate that hits both effects' update times
 
 This is more of a general note, rather than specific to effects, but it seemed to fit best here.
 
-FastLED supports using multiple strips on multiple pins. There's a number of reasons why you might do this, such as mixing different strip types, or ease of assembly, but the number one reason is performance. Writing out to an LED takes time, and Fast LED has to write out to all your LEDs whenever you update, so longer strips means more time writing (~30ms for 1000 LEDs!). 
+FastLED supports using multiple strips across multiple pins. There's a number of reasons why you might do this, such as mixing different strip types, or ease of assembly, but the number one reason is performance. Writing to an LED takes time, and Fast LED has to write to all your LEDs whenever you update, so longer strips means more time writing (~30ms for 1000 LEDs!). Ideally, by spreading your LED strips across mutiple pins, you can update them all in parallel. FastLED supports this feature, but it seems to be micro-controller dependent. You can read more about it [here](https://github.com/FastLED/FastLED/wiki/Multiple-Controller-Examples#one-array-many-strips), but you may need to do some Googling for your Micro-controller -- the FastLED wiki is not always up-to-date. 
 
 > Note that while FastLED supports using multiple-dimensional color arrays, Pixel Spork does not. If you want to have parallel outputs using multiple pins, follow the setup [here](https://github.com/FastLED/FastLED/wiki/Parallel-Output) and [here](https://github.com/FastLED/FastLED/wiki/Multiple-Controller-Examples#one-array-many-strips) (the one array, many strips method).
 
