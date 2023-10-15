@@ -16,6 +16,16 @@ Below I'll list various specs, limits, and quick notes for Pixel Spork. Use thes
 
 ## Performance:
 
+* In terms of performance, you mainly care that your code updates faster than your current effect. In other words, your code can draw a "frame" before its meant to be drawing the next one. I usually just do things by eye, so I don't have any frame rate tracking code in the library. 
+
+* For me, a 60-80ms update rate tends to look good with most effects. When using an ESP8266, you can comfortably go to ~1000 or so WS2812 LEDs before you may start to run into slow downs (depending on how complex your effects and Segment Sets are). This is also with all the LEDs running off a single pin, taking up ~30ms just to update the LEDs. Pixel Spork should support parallel 
+
+* Pixel Spork's resource consumption largely scales with how complex your program is and how many LEDs you're using. For example, a program with only a few LEDs, a 1D Segment Set, and a simple effect is always going to need less to run than a program with lots of LEDs, a Segment Set with lots of segments or sections, etc. 
+
+  * Segment Sets will become slower as you add more Segments and Sections because the program has to do more work to find the physical address of each LED. Basically, the more complex a Segment Set is, the slower it will run.
+
+  * Effects can vary a lot in complexity, and it can be hard to tell just by looking how 
+
 ## Compatibility:
 
 * Micro-controllers:
