@@ -1,5 +1,7 @@
 This page covers aspects of segment sets that are not essential for understanding or using segment sets, but may be useful when tackling certain LED configurations. 
 
+Jump to: [Dummy LEDs](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#dummy-leds), [Buffer LED](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#buffer-led), [Brightness](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#brightness), [Multiple Effects on One Segment Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#multiple-effects-on-one-segment-set), [Single Segment Sections](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#single-segment-sections), [Segment Sets are Secretly an Matrix](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#segments-sets-are-secretly-a-matrix-and-can-you-transpose-them)
+
 ## Reversed Sections:
 
 **This only applies to continuous sections!** Sometimes, you have a section that needs to be reversed to fit into a segment set, see [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example#example-5-rings-split-into-halves-each-half-is-one-segment-in-a-single-connected-line), for example. To save memory, sections don't have a direction setting, instead you can set their lengths to be negative. A negative length makes the section count in reverse from the starting LED. So if I had a section like:
@@ -95,7 +97,7 @@ While it is possible to run multiple effects on one segment set at the same time
 
 Note that the [Add Glitter](https://github.com/AlbertGBarber/PixelSpork/wiki/Add-Glitter) utility _is_ an effect that is designed to run alongside other effects. It randomly twinkles the segment set's pixels. 
 
-## Single Sections:
+## Single Segment Sections:
 
 Occasionally you may encounter shapes where you'd like to treat a line of pixels as a single pixel. This is supported by the section `single` setting. You can configure a section to be "single" by passing an additional `bool` argument like so:
 
@@ -109,7 +111,7 @@ This works the same for both mixed and continuous sections. The final `true` arg
 
 As far as segment sets and effects are concerned, a "single" section _is_ a single LED -- it being the starting LED for continuous sections, or the first LED in the section array for mixed sections. When the "single" LED is colored, the color is copied to all the other "hidden" LEDs in the section. In other words, if I have a line of 10 LEDs that I place into a "single" section, all 10 of those LEDs will always be the same color and will be treated as a single LED by all effects and segment set functions. 
 
-## Segments Are Secretly a Matrix (and can you transpose them?):
+## Segments Sets Are Secretly a Matrix (and can you transpose them?):
 
 When you build a segment set, you are secretly creating a matrix with dimensions (number of segments) x (number of segment lines). This matrix is not stored in code directly, rather it is constantly worked out on the fly whenever you ask what pixel is at x segment and y line number (see the [segment drawing functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions)). Be aware that since segment sets don't need to have equal segments, a single pixel can be a member of multiple segment lines. This information is probably only useful if you'd like to program an effect, but it does lead to an important question.
 
