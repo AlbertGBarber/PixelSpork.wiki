@@ -16,15 +16,23 @@ Below I'll list various specs, limits, and quick notes for Pixel Spork. Use thes
 
 ## Performance:
 
-* In terms of performance, you mainly care that your code updates faster than your current effect. In other words, your code can draw a "frame" before its meant to be drawing the next one. I usually just do things by eye, so I don't have any frame rate tracking code in the library. 
+* In terms of performance, you mainly want your code to update faster than your effects need. In other words, your code can draw a "frame" before its meant to be drawing the next one.
 
-* For me, a 60-80ms update rate tends to look good with most effects. When using an ESP8266, you can comfortably go to ~1000 or so WS2812 LEDs before you may start to run into slow downs (depending on how complex your effects and Segment Sets are). This is also with all the LEDs running off a single pin, taking up ~30ms just to update the LEDs. Pixel Spork should support parallel 
+* I confess that I've not done a lot of performance testing. That doesn't mean that the library runs slow, just I've not focused on tracking frame rates, preferring to judge the outputs by eye.  
+
+* For me, a 60-80ms update rate tends to look good with most effects. When using an ESP8266, you can comfortably go to ~1000 or so WS2812 LEDs before you may start to run into slow downs (depending on how complex your effects, code, and Segment Sets are). This is includes running all your LEDS from a single pin, taking up ~30ms just to update the LEDs. Note that Pixel Spork should support [parallel outputs](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#parallel-output) to reduce this overhead.
 
 * Pixel Spork's resource consumption largely scales with how complex your program is and how many LEDs you're using. For example, a program with only a few LEDs, a 1D Segment Set, and a simple effect is always going to need less to run than a program with lots of LEDs, a Segment Set with lots of segments or sections, etc. 
 
-  * Segment Sets will become slower as you add more Segments and Sections because the program has to do more work to find the physical address of each LED. Basically, the more complex a Segment Set is, the slower it will run.
+  * Segment Sets will become more resource heavy as you add more Segments and Sections because the program has to do more work to find the physical address of each LED. Basically, the more complex a Segment Set is, the bigger the performance demand.
 
-  * Effects can vary a lot in complexity, and it can be hard to tell just by looking how 
+  * Effects can vary a lot in complexity, and it can be hard to tell how much is going on behind the scenes just by observing the effect. A general rule of thumb is that the more LEDs an effect changes during an update, the more work the effect is doing. Note that some effect settings, such as "fillBG", which forces the effect to always re-fill all the LEDs, can also cause a performance hit. 
+
+  * "Fast" effects are generally more lightweight than their "non-fast" counterparts, but also come with more restrictions. 
+
+  * Effects and Segment Sets can also require large amounts of memory (both RAM and Flash). You'll get a report of your Flash/Ram usage during compile, but some effects require additional dynamic RAM memory. An effect's wiki page will note if uses dynamic memory and what for. You can read about memory management [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation).
+
+* As I explain in the next section, I highly recommend using Pixel Spork with a 32-bit micro-controller such as an ESP8266 or 32. For a basic 8-bit Arduino you may struggle to go over 100 LEDs, and you'll probably only be able to fit a few effects into your code. 
 
 ## Compatibility:
 
