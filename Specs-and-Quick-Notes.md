@@ -16,6 +16,18 @@ Jump to: [Performance](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-an
 
 * For a list of all global variables and class names, see keywords.txt. 
 
+## Compatibility:
+
+* Micro-controllers:
+
+  * Should support all the same micro-controllers as FastLED, [listed here](https://github.com/FastLED/FastLED/wiki/Overview#supported-platforms), this includes most common Arduinos, Teensy's, ESP8266 boards, and ESP32 boards (but with mixed support for some of the newer variants, check Google or the FastLED sub-reddit). The only exception is the ATtiny family of chips, which don't have enough memory to support FastLED and Pixel Spork. 
+
+  * I heavily recommend using a 32-bit micro-controller over a basic 8-bit Arduino. Not only do 32-bit boards generally have a lot more memory, but they are often multiple magnitudes faster. Pixel Spork can be a heavy duty library, especially when using a lot of LEDs and or effects. You'll quickly run into limits with a basic Arduino. I recommend a [Wemos D1 Mini](https://www.wemos.cc/en/latest/d1/d1_mini.html) as a started 32-bit board. 
+
+* Addressable LED Chipsets:
+
+  * Should support all the same chipsets as FastLED, [listed here](https://github.com/FastLED/FastLED/wiki/Overview#supported-chipsets).
+
 ## Performance:
 
 * In terms of performance, you mainly want your code to update faster than your effects need. In other words, your code can draw a "frame" before its meant to be drawing the next one.
@@ -34,19 +46,7 @@ Jump to: [Performance](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-an
 
   * Effects and Segment Sets can also require large amounts of memory (both RAM and Flash). You'll get a report of your Flash/Ram usage during compile, but some effects require additional dynamic RAM memory. An effect's wiki page will note if uses dynamic memory and what for. You can read about memory management [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation).
 
-* As I explain in the next section, I highly recommend using Pixel Spork with a 32-bit micro-controller such as an ESP8266 or 32. For a basic 8-bit Arduino you may struggle to go over 100 LEDs, and you'll probably only be able to fit a few effects into your code. 
-
-## Compatibility:
-
-* Micro-controllers:
-
-  * Should support all the same micro-controllers as FastLED, [listed here](https://github.com/FastLED/FastLED/wiki/Overview#supported-platforms), this includes most common Arduinos, Teensy's, ESP8266 boards, and ESP32 boards (but with mixed support for some of the newer variants, check Google or the FastLED sub-reddit). The only exception is the ATtiny family of chips, which don't have enough memory to support FastLED and Pixel Spork. 
-
-  * I heavily recommend using a 32-bit micro-controller over a basic 8-bit Arduino. Not only do 32-bit boards generally have a lot more memory, but they are often multiple magnitudes faster. Pixel Spork can be a heavy duty library, especially when using a lot of LEDs and or effects. You'll quickly run into limits with a basic Arduino. I recommend a [Wemos D1 Mini](https://www.wemos.cc/en/latest/d1/d1_mini.html) as a started 32-bit board. 
-
-* Addressable LED Chipsets:
-
-  * Should support all the same chipsets as FastLED, [listed here](https://github.com/FastLED/FastLED/wiki/Overview#supported-chipsets).
+* As I explained in the previous section, I highly recommend using Pixel Spork with a 32-bit micro-controller such as an ESP8266 or 32. For a basic 8-bit Arduino you may struggle to go over 100 LEDs, and you'll probably only be able to fit a few effects into your code. 
 
 ## Pixel Spork Classes and More:
 
