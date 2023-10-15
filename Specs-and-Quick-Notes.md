@@ -1,6 +1,6 @@
 Below I'll list various specs, limits, and quick notes for Pixel Spork. Use these as a quick reference. 
 
-Jump to: [Performance](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-and-Quick-Notes#performance), [Compatability](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-and-Quick-Notes#performance), [Pixel Spork Class Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-and-Quick-Notes#pixel-spork-classes-and-more).
+Jump to: [Performance](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-and-Quick-Notes#performance), [Compatability](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-and-Quick-Notes#compatibility), [Pixel Spork Class Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-and-Quick-Notes#pixel-spork-classes-and-more).
 
 ## General Stuff:
 
