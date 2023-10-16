@@ -6,6 +6,7 @@
 </summary>
 
 * [Specs and Quick Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-and-Quick-Notes)
+* [Getting Help](https://github.com/AlbertGBarber/PixelSpork/wiki/Getting-Help)
 
 <summary><b><u>Starter Guide</u></b></summary>
 
@@ -148,7 +149,6 @@
 <summary><b><u>Contributing</u></b></summary>
 
   * [Creating Your Own Effects
-  * [Getting Help
 
 
 
