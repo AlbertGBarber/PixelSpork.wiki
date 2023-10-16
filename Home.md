@@ -1,4 +1,4 @@
-### Welcome to Pixel Spork!
+## Welcome to Pixel Spork!
 
 Pixel Spork is an Arduino library for controlling addressable LEDs (WS2812, etc), with a focus on 2D shapes. 
 
@@ -20,7 +20,7 @@ Features:
 
 * Fully documented, both in this wiki and in the code itself. I hate wading through incomplete wikis and unexplained code. I pledge that I will do my very best to keep this wiki complete and up-to-date. If you ever find a topic/feature that isn't explained or is incomplete, please let me know (by opening an issue, etc)!
 
-### Using the Wiki:
+## Using the Wiki:
 
 Use the right-hand navigation bar to move through the wiki. If this is your first time here, I recommend that you start with the "Starter Guide" topics. They will guide you through the basics of Pixel Spork, including multiple code examples. 
 
