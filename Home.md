@@ -1,3 +1,7 @@
-<h1> Under Construction! </h1>
+### Welcome to Pixel Spork!
 
-Welcome to the PixelSpork wiki!
+Pixel Spork is an Arduino library for controlling addressable LEDs. 
+
+It features:
+
+* 
