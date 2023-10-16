@@ -9,7 +9,7 @@
 
 <summary><b><u>Starter Guide</u></b></summary>
 
-  * [Getting Started](https://github.com/AlbertGBarber/PixelSpork/wiki/Getting-Started)
+  * [Overview](https://github.com/AlbertGBarber/PixelSpork/wiki/Overview)
   * [Wiring LEDs and Prerequisites](https://github.com/AlbertGBarber/PixelSpork/wiki/Wiring-LEDs-and-Prerequisites)
   * Code Examples:
      1. [Basic Setup](https://github.com/AlbertGBarber/PixelSpork/wiki/Basic-Setup)
