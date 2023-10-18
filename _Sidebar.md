@@ -12,7 +12,6 @@
 
   * [Overview](https://github.com/AlbertGBarber/PixelSpork/wiki/Overview)
   * [Wiring LEDs and Prerequisites](https://github.com/AlbertGBarber/PixelSpork/wiki/Wiring-LEDs-and-Prerequisites)
-  * [Library Installation](https://github.com/AlbertGBarber/PixelSpork/wiki/Installation)
   * Code Examples:
      1. [Basic Setup](https://github.com/AlbertGBarber/PixelSpork/wiki/Basic-Setup)
      2. [2D Segment Sets for 2D Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/2D-Segment-Sets-for-2D-Effects)
