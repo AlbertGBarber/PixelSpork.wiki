@@ -1,3 +1,7 @@
+<p align="center">
+   <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Logo/Logo%20For%20Light.png" alt="Pixel Spork Logo">
+</p>
+
 ## Welcome to Pixel Spork!
 
 Pixel Spork is an Arduino library for controlling addressable LEDs (WS2812, etc), with a focus on 2D shapes. 
