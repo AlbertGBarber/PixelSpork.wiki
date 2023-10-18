@@ -20,9 +20,25 @@ Features:
 
 * Fully documented, both in this wiki and in the code itself. I hate wading through incomplete wikis and unexplained code. I pledge that I will do my very best to keep this wiki complete and up-to-date. If you ever find a topic/feature that isn't explained or is incomplete, please let me know (by opening an issue, etc)!
 
+## Installation:
+
+Pixel Spork is programmed using the [Arduino IDE](https://www.arduino.cc/en/software). You can install the library by searching for "Pixel Spork" in the IDE's library manager, or via [the .zip file from the latest release](https://github.com/AlbertGBarber/PixelSpork/releases). For more info, see the [Arduino library installation docs](https://docs.arduino.cc/software/ide-v1/tutorials/installing-libraries). You'll also need to install the [FastLED](https://github.com/FastLED/FastLED) library in a similar fashion.
+
 ## Using the Wiki:
 
 Use the right-hand navigation bar to move through the wiki. If this is your first time here, I recommend that you start with the "Starter Guide" topics. They will guide you through the basics of Pixel Spork, including multiple code examples. 
+
+## Why Pixel Spork?
+
+Pixel Spork started its life many years ago as just a collection of effects, grouped together so that I could re-use them more easily. Over time I added more effects and features, like the Segment system, and eventually it got big enough that I thought it was worth sharing properly. It has been a lot of effort to get to this point, and I really hope you find Pixel Spork useful! 
+
+I always love seeing LED creations, so if you do happen to use Pixel Spork and want to share, you can reach me at the [FastLED subreddit](https://www.reddit.com/r/FastLED/) (I try to check it daily), via the Pixel Spork Discord Server (coming soon!), or at my socials (<<<add link>>>). At the end of the day, I just really like twinkly lights :). 
+
+What about the name? 
+
+Pixel Spork originally started life as my now obsolete [Pixel Strip](https://github.com/AlbertGBarber/PixelStrip) library, but was re-written from the ground up. I wanted to re-name the library to something more memorable, but a bunch of the early code was already using "PS" as a naming convention. I didn't want to go back and edit a bunch of code, so I had to re-use "PS". I kept "Pixel" for obvious reasons, and eventually settled on "Spork" for the "S". Why? Well, sporks are a sort of multi-tool, which I thought fit the library well enough, and I guess I just like the word, I think it's kind-of funny :). 
+
+
 
 
 
