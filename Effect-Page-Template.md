@@ -27,6 +27,7 @@ Warning, this effect uses dynamic memory allocation related to <<X>>. If you pla
 ### Class Functions:
 
 * void **[setPaletteAsPattern()]()** -- Sets the effect pattern to match the current effect palette. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. 
+* uint16_t **[someFunction( uint16_t someArg )]()** -- blah
 * void **[update()]()** -- Updates the effect. 
 
 ## Other Settings:
