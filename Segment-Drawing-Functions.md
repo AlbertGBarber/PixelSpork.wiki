@@ -1,1 +1,51 @@
-p
+## Intro:
+
+Pixel Spork uses Segment Sets to virtually arrange LEDs, which creates a layer of abstraction between what LED you're writing to, and what the physical address of the LED actually is. For example, I may want to write to the 5th LED in a Segment Set, but due the arrangement of the Segment Set, the 5th LED is actually the 10th physical LED. To translate between the virtual Segment Set LEDs and the physical ones, I've written a suite of helper functions listed below. These functions are stored under the `segDrawUtils` namespace. 
+
+An example of using the namespace (to call the `turnSegSetOff()` function):
+
+```C
+segDrawUtils::turnSegSetOff( mySegmentSet );
+```
+
+The namespace includes a variety of functions including those to: find the physical address of a Segment Set LED, fill lengths of a Segment Set with color, set the color of a specific LED (taking into account a [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)), draw Segment Set lines, and more. 
+
+In general, you probably won't need to use these functions unless you're writing your own effects.
+
+**All numbers count from 0 unless otherwise noted.**
+
+**Note that, as a naming convention, a `segPixelNum` argument refers to an LEDs _local_ position in its Segment Set, while `pixelNum` refers to the LED's _physical_ address.** For example, the 5th LED in a Segment Set `segPixelNum` is 5, but its actual position on the strip is 10, so its `pixelNum` is 10.
+
+Some other common argument names:
+
+* &SegSet -- The address of the Segment Set you're using. 
+
+* segNum -- The number of a Segment in your Segment Set, ie the "1st" Segment. 
+
+* secNum -- The number of a section in a Segment in your Segment Set.
+
+* lineNum -- A line number in a Segment Set, ie the "5th" line in a set.
+
+* colorMode -- The [Color Mode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)) you're using (leave as 0 if not using a Color Mode).
+
+* color -- A CRGB color.
+
+* locData[2] -- An array containing { segment number, pixel number in segment (local) }. Usually passed to a function that then fills in the array.
+
+## Functions for Filling Some or all of a Segment Set:
+
+* void **[turnSegSetOff( SegmentSeg &SegSet )]()** -- Sets a Segment Set's color to black (turns off the LEDs).
+
+* void **[fillSegSetColor( SegmentSetPS &SegSet, const CRGB &color, uint8_t colorMode )]()** -- Sets a whole Segment Set to a single color.
+
+* uint16_t **[ fillSegSetLengthColor(SegmentSetPS &SegSet, uint16_t startSegPixel, uint16_t endPixel, const CRGB &color, uint8_t colorMode )]()** -- Sets part of a Segment Set to a single color. `startSegPixel` and `endPixel` mark the _local_ starting and ending pixel numbers.
+
+* uint16_t **[fillSegColor( SegmentSetPS &SegSet, uint16_t segNum, const CRGB &color, uint8_t colorMode )]()** -- Sets a single Segment in a Set to a single color.
+
+* uint16_t **[fillSegSecColor( SegmentSetPS &SegSet, uint16_t segNum, uint16_t secNum, uint16_t pixelCount, const CRGB &color, uint8_t colorMode )]()** -- Sets a single Section in a Segment to a single color. 
+
+* uint16_t **[fillSegLengthColor( SegmentSetPS &SegSet, uint16_t segNum, uint16_t startSegPixel, uint16_t endPixel, const CRGB &color, uint8_t colorMode ]()** -- Sets part of a Segment in a Set to be a single color. `startSegPixel` and `endPixel` mark the _local_ starting and ending pixel numbers to that Segment.
+
+
+
+
