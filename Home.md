@@ -1,7 +1,7 @@
 ## Under Construction! 
 
 <p align="center">
-   <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Logo/Logo%20For%20Dark.png" alt="Pixel Spork Logo">
+   <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Logo/Logo%20Rainbow.png" alt="Pixel Spork Logo">
 </p>
 
 ## Welcome to Pixel Spork!
