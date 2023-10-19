@@ -7,10 +7,11 @@ An example of using the namespace (to call the `turnSegSetOff()` function):
 ```C
 segDrawUtils::turnSegSetOff( mySegmentSet );
 ```
-
 The namespace includes a variety of functions including those to: find the physical address of a Segment Set LED, fill lengths of a Segment Set with color, set the color of a specific LED (taking into account a [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)), draw Segment Set lines, and more. 
 
 In general, you probably won't need to use these functions unless you're writing your own effects.
+
+You can find these functions in "segDrawUtils.h".
 
 **All numbers count from 0 unless otherwise noted.**
 
@@ -44,7 +45,30 @@ Some other common argument names:
 
 * uint16_t **[fillSegSecColor( SegmentSetPS &SegSet, uint16_t segNum, uint16_t secNum, uint16_t pixelCount, const CRGB &color, uint8_t colorMode )]()** -- Sets a single Section in a Segment to a single color. 
 
-* uint16_t **[fillSegLengthColor( SegmentSetPS &SegSet, uint16_t segNum, uint16_t startSegPixel, uint16_t endPixel, const CRGB &color, uint8_t colorMode ]()** -- Sets part of a Segment in a Set to be a single color. `startSegPixel` and `endPixel` mark the _local_ starting and ending pixel numbers to that Segment.
+* uint16_t **[fillSegLengthColor( SegmentSetPS &SegSet, uint16_t segNum, uint16_t startSegPixel, uint16_t endPixel, const CRGB &color, uint8_t colorMode ) ]()** -- Sets part of a Segment in a Set to be a single color. `startSegPixel` and `endPixel` mark the _local_ starting and ending pixel numbers to that Segment.
+
+## Functions for Drawing Segment Lines:
+
+## Functions for Finding the _Physical_ Address of an LED (for differing levels of knowledge about its local location):
+
+(more knowledge means faster execution)
+
+* uint16_t **[getSegmentPixel( SegmentSetPS &SegSet, uint16_t segPixelNum )]()** -- Returns the address of an LED using only its local position in the Segment Set.
+
+* uint16_t **[getSegmentPixel( SegmentSetPS &SegSet, uint16_t segNum, uint16_t segPixelNum )]()** -- Returns the address of an LED using its local position in a Segment. 
+
+* uint16_t **[getPixelNumFromLineNum( SegmentSetPS &SegSet, uint16_t numLines, uint16_t segNum, uint16_t lineNum )]()** -- Returns the address of an LED based on its line number and what segment it's in. 
+
+## Functions for Finding What Segment or Line Number you Pixel is on:
+
+## Functions for Setting the Color of a Pixel (for differing levels of knowledge about its local location):
+
+## Functions for Determining the Color of Pixel Based on the Color Mode:
+
+## Functions Used When "Showing" Pixels:
+
+## Functions for Dimming the Segment Set, or Parts of it:
+
 
 
 
