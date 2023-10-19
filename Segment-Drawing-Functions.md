@@ -2,6 +2,8 @@
 
 Pixel Spork uses Segment Sets to virtually arrange LEDs, which creates a layer of abstraction between what LED you're writing to, and what the physical address of the LED actually is. For example, I may want to write to the 5th LED in a Segment Set, but due the arrangement of the Segment Set, the 5th LED is actually the 10th physical LED. To translate between the virtual Segment Set LEDs and the physical ones, I've written a suite of helper functions listed below. These functions are stored under the `segDrawUtils` namespace. 
 
+**You can find these functions in "segDrawUtils.h".**
+
 An example of using the namespace (to call the `turnSegSetOff()` function):
 
 ```C
@@ -10,8 +12,6 @@ segDrawUtils::turnSegSetOff( mySegmentSet );
 The namespace includes a variety of functions including those to: find the physical address of a Segment Set LED, fill lengths of a Segment Set with color, set the color of a specific LED (taking into account a [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)), draw Segment Set lines, and more. 
 
 In general, you probably won't need to use these functions unless you're writing your own effects.
-
-You can find these functions in "segDrawUtils.h".
 
 **All numbers count from 0 unless otherwise noted.**
 
