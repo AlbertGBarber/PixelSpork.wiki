@@ -35,20 +35,20 @@ Some other common argument names:
 
 ## Functions for Filling Some or all of a Segment Set:
 
-> ```C
-> void turnSegSetOff( SegmentSeg &SegSet ); 
-> ```
-> Sets a Segment Set's color to black (turns off the LEDs).
+* Sets a Segment Set's color to black (turns off the LEDs).
+  ```C
+  void turnSegSetOff( SegmentSeg &SegSet ); 
+  ```
 
-> ```C
-> void fillSegSetColor( SegmentSetPS &SegSet, const CRGB &color, uint8_t colorMode );
-> ```
-> Sets a whole Segment Set to a single color.
+* Sets a whole Segment Set to a single color.
+  ```C
+  void fillSegSetColor( SegmentSetPS &SegSet, const CRGB &color, uint8_t colorMode );
+  ```
 
-> ```C
-> uint16_t fillSegSetLengthColor( SegmentSetPS &SegSet, uint16_t startSegPixel, uint16_t endPixel, const CRGB &color, uint8_t colorMode ); 
-> ```
-> Sets part of a Segment Set to a single color. `startSegPixel` and `endPixel` mark the _local_ starting and ending pixel numbers.  
+* Sets part of a Segment Set to a single color. `startSegPixel` and `endPixel` mark the _local_ starting and ending pixel numbers.  
+  ```C
+  uint16_t fillSegSetLengthColor( SegmentSetPS &SegSet, uint16_t startSegPixel, uint16_t endPixel, const CRGB &color, uint8_t colorMode ); 
+  ``` 
 
 > ```C
 > uint16_t fillSegColor( SegmentSetPS &SegSet, uint16_t segNum, const CRGB &color, uint8_t colorMode );
