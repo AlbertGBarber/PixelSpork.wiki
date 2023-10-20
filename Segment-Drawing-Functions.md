@@ -19,45 +19,72 @@ In general, you probably won't need to use these functions unless you're writing
 
 Some other common argument names:
 
-* &SegSet -- The address of the Segment Set you're using. 
+* `&SegSet` -- The address of the Segment Set you're using. 
 
-* segNum -- The number of a Segment in your Segment Set, ie the "1st" Segment. 
+* `segNum` -- The number of a Segment in your Segment Set, ie the "1st" Segment. 
 
-* secNum -- The number of a section in a Segment in your Segment Set.
+* `secNum` -- The number of a section in a Segment in your Segment Set.
 
-* lineNum -- A line number in a Segment Set, ie the "5th" line in a set.
+* `lineNum` -- A line number in a Segment Set, ie the "5th" line in a set.
 
-* colorMode -- The [Color Mode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)) you're using (leave as 0 if not using a Color Mode).
+* `colorMode` -- The [Color Mode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)) you're using (leave as 0 if not using a Color Mode).
 
-* color -- A CRGB color.
+* `color` -- A CRGB color.
 
-* locData[2] -- An array containing { segment number, pixel number in segment (local) }. Usually passed to a function that then fills in the array.
+* `locData[2]` -- An array containing { segment number, pixel number in segment (local) }. Usually passed to a function that then fills in the array.
 
 ## Functions for Filling Some or all of a Segment Set:
 
-* void **[turnSegSetOff( SegmentSeg &SegSet )]()** -- Sets a Segment Set's color to black (turns off the LEDs).
+> ```C
+> void turnSegSetOff( SegmentSeg &SegSet ); 
+> ```
+> Sets a Segment Set's color to black (turns off the LEDs).
 
-* void **[fillSegSetColor( SegmentSetPS &SegSet, const CRGB &color, uint8_t colorMode )]()** -- Sets a whole Segment Set to a single color.
+> ```C
+> void fillSegSetColor( SegmentSetPS &SegSet, const CRGB &color, uint8_t colorMode );
+> ```
+> Sets a whole Segment Set to a single color.
 
-* uint16_t **[ fillSegSetLengthColor(SegmentSetPS &SegSet, uint16_t startSegPixel, uint16_t endPixel, const CRGB &color, uint8_t colorMode )]()** -- Sets part of a Segment Set to a single color. `startSegPixel` and `endPixel` mark the _local_ starting and ending pixel numbers.
+> ```C
+> uint16_t fillSegSetLengthColor( SegmentSetPS &SegSet, uint16_t startSegPixel, uint16_t endPixel, const CRGB &color, uint8_t colorMode ); 
+> ```
+> Sets part of a Segment Set to a single color. `startSegPixel` and `endPixel` mark the _local_ starting and ending pixel numbers.  
 
-* uint16_t **[fillSegColor( SegmentSetPS &SegSet, uint16_t segNum, const CRGB &color, uint8_t colorMode )]()** -- Sets a single Segment in a Set to a single color.
+> ```C
+> uint16_t fillSegColor( SegmentSetPS &SegSet, uint16_t segNum, const CRGB &color, uint8_t colorMode );
+> ```
+> Sets a single Segment in a Set to a single color.
 
-* uint16_t **[fillSegSecColor( SegmentSetPS &SegSet, uint16_t segNum, uint16_t secNum, uint16_t pixelCount, const CRGB &color, uint8_t colorMode )]()** -- Sets a single Section in a Segment to a single color. 
+> ```C
+> uint16_t fillSegSecColor( SegmentSetPS &SegSet, uint16_t segNum, uint16_t secNum, uint16_t pixelCount, const CRGB &color, uint8_t colorMode );
+> ```
+> Sets a single Section in a Segment to a single color. 
 
-* uint16_t **[fillSegLengthColor( SegmentSetPS &SegSet, uint16_t segNum, uint16_t startSegPixel, uint16_t endPixel, const CRGB &color, uint8_t colorMode ) ]()** -- Sets part of a Segment in a Set to be a single color. `startSegPixel` and `endPixel` mark the _local_ starting and ending pixel numbers to that Segment.
+> ```C
+> uint16_t fillSegLengthColor( SegmentSetPS &SegSet, uint16_t segNum, uint16_t startSegPixel, uint16_t endPixel, const CRGB &color, uint8_t colorMode );
+> ```
+> Sets part of a Segment in a Set to be a single color. `startSegPixel` and `endPixel` mark the _local_ starting and ending pixel numbers to that Segment.
 
 ## Functions for Drawing Segment Lines:
 
-## Functions for Finding the _Physical_ Address of an LED (for differing levels of knowledge about its local location):
+## Functions for Finding the _Physical_ Address of an LED (differing levels of knowledge about its local location):
 
 (more knowledge means faster execution)
 
-* uint16_t **[getSegmentPixel( SegmentSetPS &SegSet, uint16_t segPixelNum )]()** -- Returns the address of an LED using only its local position in the Segment Set.
+> ````
+> uint16_t getSegmentPixel( SegmentSetPS &SegSet, uint16_t segPixelNum );
+> ````
+> Returns the address of an LED using only its local position in the Segment Set.
 
-* uint16_t **[getSegmentPixel( SegmentSetPS &SegSet, uint16_t segNum, uint16_t segPixelNum )]()** -- Returns the address of an LED using its local position in a Segment. 
+> ````
+> uint16_t getSegmentPixel( SegmentSetPS &SegSet, uint16_t segNum, uint16_t segPixelNum );
+> ````
+> Returns the address of an LED using its local position in a Segment. 
 
-* uint16_t **[getPixelNumFromLineNum( SegmentSetPS &SegSet, uint16_t numLines, uint16_t segNum, uint16_t lineNum )]()** -- Returns the address of an LED based on its line number and what segment it's in. 
+> ````
+> uint16_t getPixelNumFromLineNum( SegmentSetPS &SegSet, uint16_t numLines, uint16_t segNum, uint16_t lineNum );
+> ````
+> Returns the address of an LED based on its line number and what segment it's in. 
 
 ## Functions for Finding What Segment or Line Number you Pixel is on:
 
