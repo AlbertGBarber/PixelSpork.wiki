@@ -1,6 +1,6 @@
 This page lists a number of example segment sets for a commonly available set of Ws2812b rings (pictured below). Each example will include a diagram of the segment set layout, the code for the set, and an example of the [streamer](https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-(Seg-Line)) effect running on the segment set (it may take a while for the gifs to load). The streamer effect will be the same for each segment set (unless otherwise noted):
 
-```C
+```C++
 StreamerSL streamer( <<A segment set>>, cybPnkPal, 4, 4, 0, 10, 50);
 ```
 So, the streamer is using colors from the `cybPnkPal` palette, with a streamer length of 4 and a spacing of 4. The background is blank. Colors use 10 steps to transition, with 50ms between each step.
@@ -23,7 +23,7 @@ Assume that the rings are wired together from the outer ring to the inner most r
 
 Also assume that somewhere else in the code we have defined the FastLED LED color storage array named `leds`.
 
-```C
+```C++
 CRGB leds[61];
 ```
 The segment example code only includes the code needed to setup each segment set. For a running setup, see the [basic setup](https://github.com/AlbertGBarber/PixelSpork/wiki/Basic-Setup) guide.
@@ -38,7 +38,7 @@ In this example we will represent the rings as one long segment, in the order th
 
 #### The code:
 
-```C
+```Rust
 //A section array with a single section, with all the LEDs in order from 0 to 60.
 const PROGMEM segmentSecCont mainSec[] = { {0, 61} }; 
 
@@ -47,7 +47,7 @@ SegmentPS mainSegment = { mainSec, SIZE(mainSec), true };
 
 //Create the segment set from the lone segment
 SegmentPS *main_arr[] = { &mainSegment };
-SegmentSetPS mainSegments(leds, NUM_LEDs, main_arr, SIZE(main_arr) );
+SegmentSetPS mainSegments( leds, NUM_LEDs, main_arr, SIZE(main_arr) );
 ```
 
 The code above groups the rings into one segment containing a single continuous section with all the LEDs in order. The resulting segment set is just a 1D line and is equivalent to the strip itself. 
@@ -70,7 +70,7 @@ In this example, we form the rings into a 2D disk by organizing each ring into a
 
 #### The Code:
 
-```C
+```Rust
 //Create a segment for each ring using one continuous section for each
 const PROGMEM segmentSecCont ringSec0[] = { {0, 24} }; //ring 0, 24 pixels
 SegmentPS ringSegment0 = { ringSec0, SIZE(ringSec0),  true };
@@ -92,7 +92,7 @@ SegmentPS ringSegment4 = { ringSec4, SIZE(ringSec4), true };
 SegmentPS *rings_arr[] = { &ringSegment0 , &ringSegment1, &ringSegment2, &ringSegment3, &ringSegment4 };
 
 //Now we create our disk segment set
-SegmentSetPS DiskSet = {leds, SIZE(leds), rings_arr, SIZE(rings_arr) };
+SegmentSetPS diskSet( leds, SIZE(leds), rings_arr, SIZE(rings_arr) );
 ```
 
 Each ring is just segment, with one continuous section. The segment set is all the rings grouped together. Because the segment set has mulitple segments, it is 2D. Most effects will use its 2D properties when drawing. The example streamer effect draws along [segment lines](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics#what-is-a-segment-line).
@@ -115,7 +115,7 @@ In the setup below, we make each ring a "single" section, with the yellow line o
 
 #### The Code:
 
-```C
+```Rust
 //Place all the rings in one segment, each as a separate section, 
 //Each ring is treated as one pixel (indicated by the additional "true" in the section definitions)
 //You'll notice that the sections are the same as the rings from the 2D disk example
@@ -126,7 +126,7 @@ SegmentPS ringSingleSeg = { ringSingleSec, SIZE(ringSingleSec), false };
 
 //Create the segment set
 SegmentPS *ringsSingleSeg_arr[] = { &ringSingleSeg };
-SegmentSetPS ringSingleSet = {leds, NUM_LEDs, ringsSingleSeg_arr, SIZE(ringsSingleSeg_arr) };
+SegmentSetPS ringSingleSet( leds, NUM_LEDs, ringsSingleSeg_arr, SIZE(ringsSingleSeg_arr) );
 ```
 
 When effects draw on the segment set, it is treated as a 1D line because it only has a single segment, this is the yellow line in the layout diagram above. The Streamer effect works as normal, shifting bands of color along the single line, however because the sections are "single", the color bands are copied along the whole rings. This is a quick way of "transposing" the 2D disk segment set. 
@@ -149,7 +149,7 @@ In this example, we'll split disk into two halves by splitting each ring into tw
 
 #### The Code:
 
-```C
+```Rust
 //Rings split in halves, and join them into a two segments,
 //so we have series of ring half sections, each belonging to one of two segments
 const PROGMEM segmentSecCont halfSec0[] = { {0, 12}, {24, 8}, {40, 6}, {52, 4}, {60, 1} }; //The right half segment
@@ -160,7 +160,7 @@ SegmentPS halfSeg1 = { halfSec1, SIZE(halfSec1), true };
 
 //Create the segment set from the 2 segments
 SegmentPS *half_arr[] = { &halfSeg0 , &halfSeg1 };
-SegmentSetPS halfSegs = { leds, NUM_LEDs, half_arr, SIZE(half_arr) };
+SegmentSetPS halfSegs( leds, NUM_LEDs, half_arr, SIZE(half_arr) );
 ```
 The segment set setup is fairly straight forward, we're just splitting the rings in half. We've kept it simple by using long continuous sections, but this does result in the ring split being off-center, and the section connection points jumping around. Effects see this segment set as two parallel lines of equal length,so each segment line is 2 LEDs long. However, because the segments are mirrored in a back-to-front, disconnected kind of way (it's hard do describe in words), the segment line pixels are actually on opposite side so of the rings. In practice, this still looks good with a lot of effects (in fact, you get a lot of neat happenings _because_ of the disconnected-ness). 
 
@@ -183,7 +183,7 @@ For this situation, it may be easier to use a mixed section for each half, and j
 Firstly, to trace a continuous line, some sections need to be reversed. We can handle this by setting their lengths to be negative, as explained [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage). Next, to mirror the segments, we need the center vertical line of LEDs to be shared between both segments. There's no problem with sharing pixels, but it makes the left side sections more complicated. The left half sections want to start or end on the top center LEDs, but the ends of the sections don't connect to these LEDs. To include them, we'll need to insert them as single length sections. 
 
 The code:
-```C
+```Rust
 //To mirror the two ring halves, we need to have both segments share the center line of LEDs
 //We also need to connect the ring halves so they form an unbroken line, instead of jumping around
 //To do this we need to use negative section lengths because we need to connect at the end of some sections
@@ -199,7 +199,7 @@ SegmentPS halfCenSeg1 = { halfCenSec1, SIZE(halfCenSec1), true };
 
 //Create the segment set
 SegmentPS *halfCen_arr[] = { &halfCenSeg0 , &halfCenSeg1 };
-SegmentSetPS halfCenSegs = { leds, NUM_LEDs, halfCen_arr, SIZE(halfCen_arr) };
+SegmentSetPS halfCenSegs( leds, NUM_LEDs, halfCen_arr, SIZE(halfCen_arr) );
 
 ```
 
