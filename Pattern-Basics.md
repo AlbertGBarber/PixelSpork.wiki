@@ -6,11 +6,11 @@ In code, patterns are a struct that stores an array of palette indexes. Patterns
 
 For example, lets assume we have a simple palette consisting of red, green, and blue in that order (ie {red, green, blue} in array form). We could create a pattern for this palette like:
 
-```C
-   uint8_t pattern_arr[] = {0, 2, 1}; //Create an array of palette color indexes, which sets the order of the palette colors
-   patternPS rgbPattern = { pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)}; //Create the pattern using the index array and the array's length.
-   //The second SIZE() is used to record the maximum size of the palette array for memory management.
-   //It should always be the same as the actual size of the array. 
+```C++
+uint8_t pattern_arr[] = {0, 2, 1}; //Create an array of palette color indexes, which sets the order of the palette colors
+patternPS rgbPattern = { pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)}; //Create the pattern using the index array and the array's length.
+//The second SIZE() is used to record the maximum size of the palette array for memory management.
+//It should always be the same as the actual size of the array. 
 ```
 
 The first line above defines an array of uint8_t palette indexes. Each of the indexes corresponds to a color in the palette's color array (see [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics/) for more info). In this example, using the palette colors, we have set the pattern to be red, blue, green by swapping the second and last index of the palette. 
@@ -28,7 +28,7 @@ You can use the palette colors in any combination you wish, the only limitation 
 In general you don't change patterns directly, rather you use helper the functions in `patternUtilsPS` to manage them. A list of helper functions is available [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Functions). As an example, we will shuffle the indexes of the `rgbPattern` above:
 
 ```C
-   patternUtilsPS::shuffle(rgbPattern); 
+patternUtilsPS::shuffle(rgbPattern); 
 ```
 
 In code above, use the `shuffle()` function on `rgbPattern`. `shuffle(patternPS &pattern)`, takes a pattern as an argument and randomly re-arranges it. Note that `shuffle()` is a member of the `patternUtilsPS` namespace, which is the namespace container for all pattern functions. 
@@ -40,9 +40,9 @@ If an effect uses a pattern, the pattern will probably be required in its constr
 Often times there will a separate effect constructor only requiring a palette. In this case, a pattern is still being used internally, but it is being set to match the palette. For example, for a palette length 5, the pattern would be set to {0, 1, 2, 3, 4}, which is each color in the palette in order.
 
 To change an effect's pattern you would: 
-
-    yourEffect.pattern = &yourNewPattern; 
-
+```Rust
+yourEffect.pattern = &yourNewPattern; 
+```
 This changes the effect's pattern address to be `yourNewPattern`. For some effects, you may need to use one of the effect's functions to change the pattern. This should be specified in the effect's documentation. 
 
 Note that because effects point to a pattern, changing the original pattern will also change it for the effect. For example if we changed the last color in the `rgbPattern` to red, this would also change it for any effects using `rgbPattern`. This is also true for the original color index array: if you change the last index in the `pattern_arr` above, it will also be changed for the pattern itself.
@@ -55,4 +55,4 @@ Note that because effects point to a pattern, changing the original pattern will
 
 * The index array is tied to the palette using a pointer, `patternArr`, whose address is set to the index array's when the pattern is created. This means that any changes to the original index array will be reflected in the pattern (the pattern's index array and the original index array being one and the same).
 
-* Because a patterns's `length` is defined manually, a trick you can do is set the length to a smaller value than the actual length of the pattern array. The pattern will act as a smaller pattern, but you can increase its `length` at any time and "reveal" more colors. However, most effects don't expect the pattern length to change, so it may cause bugs. Likewise, make sure you do not touch the pattern's `maxLength` value, which stores the true length of the pattern array.
+* Because a pattern's `length` is defined manually, a trick you can do is set the length to a smaller value than the actual length of the pattern array. The pattern will act as a smaller pattern, but you can increase its `length` at any time and "reveal" more colors. However, most effects don't expect the pattern length to change, so it may cause bugs. Likewise, make sure you do not touch the pattern's `maxLength` value, which stores the true length of the pattern array.
