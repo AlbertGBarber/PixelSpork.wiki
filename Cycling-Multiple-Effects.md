@@ -10,7 +10,7 @@ We'll use a basic Segment Set, that just replicates the strip as a 1D line as it
 
 To begin, we need to create our effects and utility class:
 
-```Rust
+```PHP
 //Create two effects and a utility: myStreamer (a StreamerSL), myTwinkle (a TwinkleSL), and myPB (a PaletteBlenderPS).
 
 //For the Palette Blender, we'll need to create two palettes first.
@@ -43,7 +43,7 @@ unsigned long currentTime, effectStartTime = 0; //For tracking how long an effec
 With the variables created, we can move on to our loop() cycle:
 (I'll explain the cycle after the code)
 
-```Rust
+```C++
 void loop(){ //The Arduino loop function
     
     //Since we want the palette blender utility to always be running, we update it with every loop cycle
