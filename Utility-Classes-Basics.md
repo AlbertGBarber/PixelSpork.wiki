@@ -25,7 +25,7 @@ Lets run through a quick example:
 > Note that this example mirrors the effect example in [effect basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics), so if you've read that, you can skip this.
 
 Lets create a [Palette Blender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender) utility to constantly blend between random palettes over time:
-```C   
+```Rust
       //Create two palettes with random colors, one with 3 colors and one with 2
       CRGB palette1_arr[] = { colorUtilsPS::randColor(), colorUtilsPS::randColor(), colorUtilsPS::randColor()};
       palettePS palette1 = {palette1_arr, SIZE(palette1_arr)};
@@ -44,7 +44,7 @@ After creating two random palettes, we create a `PaletteBlenderPS` instance name
 You can have as many instances of an utility as you like (as long as you have enough memory). They would all be unique from one another, having their own settings, and being updated independently. For example, you could have two `PaletteBlenderPS` utilities, called `PB1` and `PB2`. Both instances would operate independently, having no attachment to one another.
 
 In the example above, we were using this constructor from `PaletteBlenderPS`:
-```C
+```C++
 PaletteBlenderPS(palettePS &StartPalette, palettePS &EndPalette, bool looped, uint8_t TotalSteps, uint16_t Rate);
 ```
 You can match up the arguments with those in the example above, so our `paletteCycle1` will blend from palette1 to palette2 using 50 blend steps with a 100ms wait between each step. It is set to loop, so once it the blend has finished, the utility will reset, blending back from palette2 to palette1 (and then will reset again, etc).
@@ -58,7 +58,7 @@ Each utility is explained in detail on its own wiki page, including what the uti
 All utilities have an `update()` function. 
 
 Using the above example, to update our `paletteCycle1`, we would call:
-```C
+```Rust
 paletteCycle1.update();
 ```
 Note that the utility updates at its update rate (100ms in our example). This means that whenever we call `update()` the utility checks if 100ms have passed since the previous update. If so, then the utility updates, if not, then the update is skipped.
@@ -74,7 +74,7 @@ For utilities that perform an action, using them is usually as simple as updatin
 For utilities that produce a specific variable or object, you'll need to use their object in your effects. For example, `PaletteBlenderPS`, produces a new palette, `blendPalette`, that is the blended result of the two input palettes.
 
 To use this new palette in an effect (assuming the effect uses a palette) we would:
-```C
+```Rust
 <yourEffect>.palette = &paletteCycle1.blendPalette;
 ```
 Note that I'm assuming the effect's palette is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#2-object-pointers-within-effect-such-as-palettes-patterns-etc), as is usually the case.
