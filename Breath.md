@@ -27,7 +27,7 @@ Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki
   * 4: Colors will be from the rainbow (the hue is offset by `rainbowRate` each time a color is chosen)
 
 ## Example Calls: 
-```Rust
+```PHP
 uint8_t pattern_arr = {0, 1, 2};
 patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
 
