@@ -27,47 +27,47 @@ Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki
   * 4: Colors will be from the rainbow (the hue is offset by `rainbowRate` each time a color is chosen)
 
 ## Example Calls: 
-``` C
-    uint8_t pattern_arr = {0, 1, 2};
-    patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
+```Rust
+uint8_t pattern_arr = {0, 1, 2};
+patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
 
-    BreathPS breath(mainSegments, pattern, cybPnkPal_PS, 0, 10, 50);
-    //Does a breathing cycle using the colors from the cybPnkPal_PS, following the pattern above
-    //The background is blank
-    //The breathFreq is 10, the effect updates at 50ms
+BreathPS breath(mainSegments, pattern, cybPnkPal_PS, 0, 10, 50);
+//Does a breathing cycle using the colors from the cybPnkPal_PS, following the pattern above
+//The background is blank
+//The breathFreq is 10, the effect updates at 50ms
 
-    BreathPS breath(mainSegments, cybPnkPal_PS, 0, 5, 50);
-    //Does a breathing cycle using the colors from cybPnkPal_PS in order
-    //The background is blank
-    //The breathFreq is 5, the effect updates at 50ms
+BreathPS breath(mainSegments, cybPnkPal_PS, 0, 5, 50);
+//Does a breathing cycle using the colors from cybPnkPal_PS in order
+//The background is blank
+//The breathFreq is 5, the effect updates at 50ms
 
-    BreathPS breath(mainSegments, CRGB::Red, CRGB::Blue, 200, 5, 50);
-    //Does a breathing cycle in red only
-    //The background is blue
-    //The maximum fade amount is capped at 200
-    //The breathFreq is 5, the effect updates at 50ms
+BreathPS breath(mainSegments, CRGB::Red, CRGB::Blue, 200, 5, 50);
+//Does a breathing cycle in red only
+//The background is blue
+//The maximum fade amount is capped at 200
+//The breathFreq is 5, the effect updates at 50ms
 
-    BreathPS breath(mainSegments, 0, 25, 10, 50);
-    //Does a breathing cycle using a rainbow
-    //The background is blank
-    //The rainbow hue advances 25 steps with each breath
-    //(the rainbowRate is how the rainbow's color changes with each breath, out of 255)
-    //The breathFreq is 10, the effect updates at 50ms
+BreathPS breath(mainSegments, 0, 25, 10, 50);
+//Does a breathing cycle using a rainbow
+//The background is blank
+//The rainbow hue advances 25 steps with each breath
+//(the rainbowRate is how the rainbow's color changes with each breath, out of 255)
+//The breathFreq is 10, the effect updates at 50ms
 ```
 
 ## Constructor Definitions:
-``` C
-     //Constructor for using a pattern and palette
-     BreathPS( SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, CRGB BgColor, uint8_t BreathFreq, uint16_t Rate );
+```C++
+//Constructor for using a pattern and palette
+BreathPS( SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, CRGB BgColor, uint8_t BreathFreq, uint16_t Rate );
 
-     //Constructor for using palette as pattern
-     BreathPS( SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, uint8_t BreathFreq, uint16_t Rate );
+//Constructor for using palette as pattern
+BreathPS( SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, uint8_t BreathFreq, uint16_t Rate );
 
-     //Constructor for a single color breath (pass in 0 as the color to trigger randMode 2, fully random)
-     BreathPS( SegmentSetPS &SegSet, CRGB color, CRGB BgColor, uint8_t MaxBreath, uint8_t BreathFreq, uint16_t Rate ); 
+//Constructor for a single color breath (pass in 0 as the color to trigger randMode 2, fully random)
+BreathPS( SegmentSetPS &SegSet, CRGB color, CRGB BgColor, uint8_t MaxBreath, uint8_t BreathFreq, uint16_t Rate ); 
 
-     //Constructor for rainbow mode
-     BreathPS( SegmentSetPS &SegSet, CRGB BgColor, uint8_t RainbowRate, uint8_t BreathFreq, uint16_t Rate );
+//Constructor for rainbow mode
+BreathPS( SegmentSetPS &SegSet, CRGB BgColor, uint8_t RainbowRate, uint8_t BreathFreq, uint16_t Rate );
 ```
 ## Constructor Inputs:
 
@@ -91,13 +91,22 @@ Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki
 * uint16_t **[rate]()** -- Update rate (ms). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
 
 ## Class Functions:
-* void **[setPaletteAsPattern()]()** -- Sets the effect pattern to match the current effect palette. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. 
 
-* void **[reset()]()** -- Restarts the effect. Note that the effect may start mid breath after resetting.
-
-* void **[update()]()** -- Updates the effect.
+* Sets the effect pattern to match the current effect palette. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. 
+  ```C++
+  void setPaletteAsPattern();
+  ````
+* Restarts the effect. Note that the effect may start mid breath after resetting.
+  ```C++
+  void reset();
+  ```
+* Updates the effect.
+  ```C++
+  void update();
+  ```
 
 ## Other Settings:
+
 * CRGB **[bgColorOrig]()** -- The default target of the effect's `bgColor` pointer variable. Will be set to the passed in `bgColor` from the constructor. See [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect) and [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more details.
 
 * uint8_t **[randMode]()** (default 0, unless set by a constructor) -- see mode notes above.
