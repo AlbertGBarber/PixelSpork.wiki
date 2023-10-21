@@ -6,7 +6,7 @@ Pixel Spork uses Segment Sets to virtually arrange LEDs, which creates a layer o
 
 An example of using the namespace (to call the `turnSegSetOff()` function):
 
-```C++
+```C
 segDrawUtils::turnSegSetOff( mySegmentSet );
 ```
 The namespace includes a variety of functions including those to: find the physical address of a Segment Set LED, fill lengths of a Segment Set with color, set the color of a specific LED (taking into account a [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)), draw Segment Set lines, and more. 
@@ -61,7 +61,7 @@ Some other common argument names:
   ```
 
 * Sets part of a Segment in a Set to be a single color. `startSegPixel` and `endPixel` mark the _local_ starting and ending pixel numbers to that Segment.
-  ```C
+  ```C++
   uint16_t fillSegLengthColor( SegmentSetPS &SegSet, uint16_t segNum, uint16_t startSegPixel, uint16_t endPixel, const CRGB &color, uint8_t colorMode );
   ```
 
