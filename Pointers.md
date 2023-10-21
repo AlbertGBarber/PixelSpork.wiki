@@ -82,7 +82,7 @@ For example, say we have a pointer to a SegmentSet:
 *ptr = &mySegmentSet;
 ```
 We'd access the segmentSet's variables via (->):
-```C    
+```C   
 ptr->numSegs; //numSegs is a variable in the mySegmentSet object
 ```
 ### Pointers are always typed to match what they're pointing at. This tells the program how to read what's at the pointer's address. 
@@ -126,7 +126,7 @@ Using the effect update rate as an example:
 The update rate (*rate) for every effect is a pointer. By default it's bound to `rateOrig`, which equals the rate provided in the constructor.
 In code form:
 
-```C
+```C++
 rateOrig = Rate; //Rate is provided as a constructor argument        
 rate = &rateOrig; //Bind the effect's rate pointer to rateOrig
 ```
@@ -134,7 +134,7 @@ rate = &rateOrig; //Bind the effect's rate pointer to rateOrig
 So, to change the rate, you can change `rateOrig`, or you can tie the rate pointer to an external variable.
 For Example:
 
-```C
+```C++
 //Changing the rate directly by setting the rateOrig var
 yourEffect.rateOrig = 80;
         
@@ -152,7 +152,7 @@ Other effect pointers usually follow a similar setup, such as the background col
 The easiest way to pass objects to effects is via a pointer. The effect will have a corresponding pointer variable to store the address.
 For example, one of the constructors for the `LavaPS` effect takes a palette address as an argument:
 
-```C
+```C++
 LavaPS(SegmentSetPS &SegSet, palettePS &Palette, uint16_t BlendSteps, uint16_t BlendScale, uint16_t Rate);
 //                                  ^------The palette address argument  
 ```
@@ -160,14 +160,14 @@ LavaPS(SegmentSetPS &SegSet, palettePS &Palette, uint16_t BlendSteps, uint16_t B
 
 Meanwhile, the effect has a palette pointer variable, which is then bound to the passed in palette:
 
-```C
+```C++
 PalettePS *palette; //The effect's palette pointer is declared in the class definition
 palette = &Palette; //During construction, the palette pointer is bound to the passed in palette address
 ```
 Usually these pointers are public, so you can change the effect's palette by binding it to a new palette.
 For example:
 
-```C
+```C++
 yourLavaEffect.palette = &cybPnkPal_PS; 
 ```
 
@@ -175,7 +175,7 @@ Will change your lava effect palette to point to the `cybPnkPal_PS`, which will 
 
 You can also change an effect's palette using any [palette function](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions). For example, to shuffle the lava effect's palette you would:
 
-```
+```C++
 paletteUtilsPS::shuffle(*yourLavaEffect.palette); //shuffle(&palette), where *yourLavaEffect.palette is the address of the lava effect's palette
 ```
 
@@ -186,10 +186,10 @@ A similar case will be true for most objects passed via pointer (ie using a & or
 In some cases, we need to store an array of objects, like an array of `Segments`. The easiest way to do this is with an array of pointers. Each pointer in the array points to an object. 
 
 These complex arrays will all usually be declared in a similar way. Using a `paletteSet` as an example:
-```C
+```Rust
 //(assuming you've already declared palettes 1 and 2, etc)
 palettePS *paletteArr[] = { &palette1, &palette2 }; //The array of pointers to palettes
-paletteSetPS paletteSet = {paletteArr, SIZE(paletteArr), SIZE(paletteArr)}; //The paletteSet struct
+paletteSetPS paletteSet = { paletteArr, SIZE(paletteArr), SIZE(paletteArr) }; //The paletteSet struct
 ```
 The first line creates the array of pointers, filling it with addresses of palettes 1 and 2. The second line creates the `paletteSet` struct, which contains a pointer to the `paletteArr` and the length of the array (ignore the second `SIZE(paletteArr)`, you can read more about that on the palette's page linked above).
 
