@@ -26,17 +26,17 @@ Lets run through a quick example:
 
 Lets create a [Palette Blender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender) utility to constantly blend between random palettes over time:
 ```Rust
-      //Create two palettes with random colors, one with 3 colors and one with 2
-      CRGB palette1_arr[] = { colorUtilsPS::randColor(), colorUtilsPS::randColor(), colorUtilsPS::randColor()};
-      palettePS palette1 = {palette1_arr, SIZE(palette1_arr)};
+//Create two palettes with random colors, one with 3 colors and one with 2
+CRGB palette1_arr[] = { colorUtilsPS::randColor(), colorUtilsPS::randColor(), colorUtilsPS::randColor()};
+palettePS palette1 = {palette1_arr, SIZE(palette1_arr)};
 
-      CRGB palette2_arr[] = { colorUtilsPS::randColor(), colorUtilsPS::randColor()};
-      palettePS palette2 = {palette2_arr, SIZE(palette2_arr)};
+CRGB palette2_arr[] = { colorUtilsPS::randColor(), colorUtilsPS::randColor()};
+palettePS palette2 = {palette2_arr, SIZE(palette2_arr)};
 
-      PaletteBlenderPS paletteCycle1(palette1, palette2, true, 50, 100);
+PaletteBlenderPS paletteCycle1(palette1, palette2, true, 50, 100);
 
-      //Put in the Arduino Setup() function
-      paletteCycle1.randomize = true;
+//Put in the Arduino Setup() function
+paletteCycle1.randomize = true;
 ```
 
 After creating two random palettes, we create a `PaletteBlenderPS` instance named `paletteCycle1`. The instance name can be anything you like. The arguments in brackets, `(palette1, palette2, true, 50, 100)`, specify the options for the utility, including what palettes it will use, how quickly the it updates, and etc. The number and types of arguments correspond to one of the utility's constructors (utilities can have multiple constructors with different sets of options for different situations). The final line of the setup is explained after the constructor explanation below.
