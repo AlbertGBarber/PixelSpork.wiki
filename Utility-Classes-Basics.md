@@ -25,7 +25,7 @@ Lets run through a quick example:
 > Note that this example mirrors the effect example in [effect basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics), so if you've read that, you can skip this.
 
 Lets create a [Palette Blender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender) utility to constantly blend between random palettes over time:
-```Rust
+```PHP
 //Create two palettes with random colors, one with 3 colors and one with 2
 CRGB palette1_arr[] = { colorUtilsPS::randColor(), colorUtilsPS::randColor(), colorUtilsPS::randColor()};
 palettePS palette1 = {palette1_arr, SIZE(palette1_arr)};
@@ -58,7 +58,7 @@ Each utility is explained in detail on its own wiki page, including what the uti
 All utilities have an `update()` function. 
 
 Using the above example, to update our `paletteCycle1`, we would call:
-```Rust
+```C
 paletteCycle1.update();
 ```
 Note that the utility updates at its update rate (100ms in our example). This means that whenever we call `update()` the utility checks if 100ms have passed since the previous update. If so, then the utility updates, if not, then the update is skipped.
@@ -74,7 +74,7 @@ For utilities that perform an action, using them is usually as simple as updatin
 For utilities that produce a specific variable or object, you'll need to use their object in your effects. For example, `PaletteBlenderPS`, produces a new palette, `blendPalette`, that is the blended result of the two input palettes.
 
 To use this new palette in an effect (assuming the effect uses a palette) we would:
-```Rust
+```C
 <yourEffect>.palette = &paletteCycle1.blendPalette;
 ```
 Note that I'm assuming the effect's palette is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#2-object-pointers-within-effect-such-as-palettes-patterns-etc), as is usually the case.
