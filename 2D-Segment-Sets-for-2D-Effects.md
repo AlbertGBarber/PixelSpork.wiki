@@ -22,7 +22,7 @@ In this example we'll be creating two 2D Segment Sets: one where we split your s
 
 The code below defines our first Segment Set, which splits the strip into two equal halves. When we run our RainbowCycle effect on this Set, the rainbow will be mirrored on the halves. If you have your strip arranged like a matrix, the effect will shift a rainbow across the matrix. 
 
-```HTML+PHP
+```PHP
 //The first half of the strip, setup using a continuous section that starts at 0, and is NUM_LEDS/2 long
 const PROGMEM segmentSecCont halfSec0[] = { {0, NUM_LEDS / 2} };
 SegmentPS halfSeg0 = { halfSec0, SIZE(halfSec0), true };
