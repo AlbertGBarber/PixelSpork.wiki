@@ -83,7 +83,7 @@ This will work well with both our Segment Sets, but I encourage you to try chang
 
 Finally, we get to our actual runtime code. The code is fairly simple, we constantly update() our rainbowCycle effect, but every 10 seconds (handled by the FastLED `EVERY_N_MILLISECONDS()` macro), we swap what Segment Set we're using in the effect. We track the swapping using a bool, `flipFlop`. Changing the Segment Set changes how the effect is drawn. It automatically adjusts to the current Segment Set (note that for some effects, you'll need to call a function when switching Segment Sets, this should be explained on the effect's wiki page).
 
-```C++
+```Rust
 void loop() { 
 
     //every 10 sec, switch the rainbowCycle's segment set between quartSegsSet and halfSegsSet.
