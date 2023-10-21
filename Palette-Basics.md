@@ -4,7 +4,7 @@
 A Pixel Spork Palette is a struct that stores an array of [FastLED](https://github.com/FastLED/FastLED/wiki/Pixel-reference) colors and the array's length. They are commonly used as the source of colors for effects. For instance, if we had a Palette containing red, green, and blue, any effects using the Palette would use red, green, and blue for their colors. 
 
 For example, to define a palette using red, green, and blue for colors you would:
-```Groovy
+```PHP
 CRGB rgbPal_arr[] = { CRGB::Red, CRGB::Green, CRGB::Blue }; //create an array of CRGB colors
 palettePS rgbPalette = { rgbPal_arr, SIZE(rgbPal_arr) }; //Create the palette using the CRGB array and the array's length
 ```
@@ -24,7 +24,7 @@ As you can see, defining palettes is pretty easy, just stuff some colors in an a
 
 In general you don't change palettes directly, rather you use helper functions or utility classes to manage them. A list of helper functions is available [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions). As an example, we will swap the first and last colors in the `rgbPalette` above:
 
-```Rust
+```PHP
 //Below we will swap the the first and last colors in rgbPalette 
 CRGB firstColor = paletteUtils::getPaletteColor( rgbPalette, 0 ); //Get the first color from the palette, and store it in firstColor
 CRGB lastColor = paletteUtils::getPaletteColor( rgbPalette, rgbPalette.length - 1) ; //Get the last color from the palette, and store it in lastColor
@@ -61,7 +61,7 @@ These are also listed in the slide-bar on the right-hand side of this wiki page 
 
 If an effect uses a palette, it will probably be required in its constructor. In most effects, the effect's palette is a pointer, which is tied to the palette you provide in the constructor. This is covered in more detail [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers). To change an effect's palette you would: 
 
-```Rust
+```C
 yourEffect.palette = &yourNewPalette; 
 ```
 This changes the effect's palette address to be `yourNewPalette`. For some effects, you may need to use one of the effect's functions to change the palette. This should be specified in the effect's documentation. 
@@ -83,7 +83,7 @@ A `paletteSetPS` is a struct for storing an array of palette pointers. A set con
 Having a pointer to an array of addresses may sound complicated, but in practice, defining a paletteSet is fairly straight-forward, as shown in the example below:
 
 Example declaration:
-```Rust
+```PHP
 //(assuming you've already created palette 1 and 2, etc)
 palettePS *paletteArr[] = { &palette1, &palette2, etc}; //Create an array of palette pointers (using the address of palettes you've already created)
 paletteSetPS paletteSet = {paletteArr, SIZE(paletteArr), SIZE(paletteArr)}; //Create the PaletteSetPS struct, named "paletteSet"
@@ -98,18 +98,18 @@ The struct has two functions, `getPalette(uint8_t index)` and `setPalette(palett
 
 Example:
 
-```Rust
+```C
 palettePS *palettePtr = yourPaletteSet.getPalette(0);
 ```
 The line above sets `palettePtr`'s address to the first (0th index) palette in the set. You could then use the palette in an effect (assuming the effect uses a palette) via:
 
-```Rust
+```C
 yourEffect.palette = palettePtr;
 ```
 `setPalette(palettePS &palette, uint8_t index)` replaces the palette in the array at index with the new palette.
 
 Example: 
-```Rust
+```C
 yourPaletteSet.setPalette(yourPalette, 0);
 ```
 The line above sets the first (0th) palette in the set to be `yourPalette`.
