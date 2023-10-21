@@ -64,7 +64,7 @@ SegmentSetPS(CRGB *Leds, uint16_t LedArrSize, SegmentPS **SegArr, uint16_t NumSe
 
 ### Functions for Getting and Setting Segment Vars:
 
-*  Changes the segment set brightness (see `brightness` in reference vars below).
+* Changes the segment set brightness (see `brightness` in reference vars below).
   ```C++
   void setBrightness( uint8_t newBrightness );
   ```
