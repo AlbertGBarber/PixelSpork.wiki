@@ -160,14 +160,14 @@ LavaPS(SegmentSetPS &SegSet, palettePS &Palette, uint16_t BlendSteps, uint16_t B
 
 Meanwhile, the effect has a palette pointer variable, which is then bound to the passed in palette:
 
-```C++
+```C
 PalettePS *palette; //The effect's palette pointer is declared in the class definition
 palette = &Palette; //During construction, the palette pointer is bound to the passed in palette address
 ```
 Usually these pointers are public, so you can change the effect's palette by binding it to a new palette.
 For example:
 
-```C++
+```C
 yourLavaEffect.palette = &cybPnkPal_PS; 
 ```
 
@@ -175,7 +175,7 @@ Will change your lava effect palette to point to the `cybPnkPal_PS`, which will 
 
 You can also change an effect's palette using any [palette function](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions). For example, to shuffle the lava effect's palette you would:
 
-```C++
+```C
 paletteUtilsPS::shuffle(*yourLavaEffect.palette); //shuffle(&palette), where *yourLavaEffect.palette is the address of the lava effect's palette
 ```
 
@@ -186,7 +186,7 @@ A similar case will be true for most objects passed via pointer (ie using a & or
 In some cases, we need to store an array of objects, like an array of `Segments`. The easiest way to do this is with an array of pointers. Each pointer in the array points to an object. 
 
 These complex arrays will all usually be declared in a similar way. Using a `paletteSet` as an example:
-```Rust
+```PHP
 //(assuming you've already declared palettes 1 and 2, etc)
 palettePS *paletteArr[] = { &palette1, &palette2 }; //The array of pointers to palettes
 paletteSetPS paletteSet = { paletteArr, SIZE(paletteArr), SIZE(paletteArr) }; //The paletteSet struct
