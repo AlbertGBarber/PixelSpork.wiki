@@ -18,7 +18,7 @@ Note that if the effect requires a palette, you may need to create one yourself,
 
 For example, with [Rainbow Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle/), an example call is: 
 
-```Rust
+```PHP
 RainbowCyclePS rainbowCycle(mainSegments, 30, true, 80); 
 //Will draw rainbows of length 30, moving towards the end of the SegmentSet, at 80ms
 ```
@@ -27,7 +27,7 @@ You can then update the effect by calling `rainbowCycle.update();` in the Arduin
 
 Note that I always use `mainSegments` as the segment set for the example calls. In my code, and the library Arduino examples, `mainSegments` is always declared as a segment set holding all the LEDs in one segment. 
 ie:
-```Rust
+```PHP
 //NUM_LEDs is the total number of LEDs in your strip
 const PROGMEM segmentSecCont mainSec[] = { {0, NUM_LEDs} }; //Create a single segment section containing all the LEDs in the strip in order
 SegmentPS mainSegment = { mainSec, SIZE(mainSec), true }; //Create a segment for the single section
