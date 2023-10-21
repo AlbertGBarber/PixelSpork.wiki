@@ -27,7 +27,7 @@ I'll demonstrate temporary effects using an example below. In the example, I'll 
 In the example, I'll create a static [palette blender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender) utility and a temporary [streamer (SL)](https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-(Seg-Line)) effect that will be re-created with each Arduino loop() cycle. To keep the example concise, I'll omit most of the common setup code that defines the segment set, assigns the LEDs to a pin, etc.
 
 The palette blender is created like normal, before the Arduino setup() function:
-```Rust
+```PHP
 //<Before Arduino setup()>
 //Create two random palettes for the palette blender
 CRGB palette1_arr[] = { colorUtilsPS::randColor(), colorUtilsPS::randColor() };
@@ -42,7 +42,7 @@ PaletteBlenderPS PB(palette1, palette2, true, 30, 100);
 ```
 
 We'll then create the effect set to store our palette blender and streamer:
-```Rust
+```PHP
 //<Before Arduino setup()>
 //Create an effect array for the effect set, it is length 2 to store our palette blender and streamer effect
 //Since we already have out palette blender, we can add it to the array.
@@ -75,7 +75,7 @@ uint8_t effectNum = 0;
 Finally, we get to our main loop() function:
 (Note that I've wrapped the temporary effect in switch statement, 
 which isn't needed with one effect, but will help if you wanted to cycle through multiple effects)
-```Rust
+```C++
 void loop(){
    
    //This switch statement isn't needed for our single streamer effect,
@@ -130,7 +130,7 @@ Overall, the code is almost identical to the [effect set cycling example](https:
 **There are two notable sections:**
 
 1. Creating the temporary effect:
-  ```Rust
+  ```C++
   if ( !effectSetup ) {
      strem = new StreamerSL(mainSegments, PB.blendPalette, 4, 4, 0, 10, 50);
      effectSet.runTime = 10000;
@@ -142,7 +142,7 @@ Overall, the code is almost identical to the [effect set cycling example](https:
     After creating the effect, we add it to the effect array at index 1. (The palette blender is at index 0).
 
 2. De-allocating the temporary effect:
-  ```Rust
+  ```C++
   if (effectSet.done) {
       //since we only have one effect, the effectNum will stay 0
       effectNum = 0;  //(effectNum + 1) % numEffects; use this for multiple effects
