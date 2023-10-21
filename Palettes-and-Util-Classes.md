@@ -13,7 +13,7 @@ In Pixel Spork, a Palette is a set of FastLED [CRGB](https://github.com/FastLED/
 Defining a Palette is simple, all you need to do is create an array of CRGB colors. In this example, we create two palettes with three random colors each:
 
 The first palette:
-```Rust
+```PHP
 //Create an array of random CRGB colors
 CRGB palette0_arr[] = { colorUtilsPS::randColor(), colorUtilsPS::randColor(), colorUtilsPS::randColor() };
 
@@ -29,7 +29,7 @@ You can read more about Palettes [here](https://github.com/AlbertGBarber/PixelSp
 Pixel Spork also has a set of predefined Palettes listed [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Built-in-Palettes).
 
 Finally, the second palette is defined in much the same way as the first:
-```Rust
+```PHP
 //Create a second palette, "palette1"
 CRGB palette1_arr[] = { colorUtilsPS::randColor(), colorUtilsPS::randColor(), colorUtilsPS::randColor() };
 palettePS palette1 = { palette1_arr, SIZE(palette1_arr) };
@@ -41,7 +41,7 @@ Utility classes are helpers for your effects. The behave almost exactly like eff
 
 We'll setup our Palette Blender just like we would an effect:
 
-```Rust
+```PHP
 //Create a Palette Blender named PB using the two random palettes from above
 PaletteBlenderPS PB(palette0, palette1, true, 30, 100);
 ```
@@ -53,7 +53,7 @@ You may remember that in the intro I said we were going to set the Palette Blend
 
 With the Palette Blender created, we can create our [Twinkle](https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-(Seg-Line)) effect using the Palette Blender's blend palette:
 
-```Rust
+```PHP
 //Create a TwinkleSL effect named "twinkle"
 TwinkleSL twinkle(mainSegments, PB.blendPalette, 0, 1, 6, 6, 70);
 ```
@@ -65,7 +65,7 @@ The other inputs to the effect make the background blank (0), set that one LED w
 
 A mentioned above, we want our Palette Blender to randomize our Palettes when it loops, so that we have a constantly shifing set of colors. However, the "randomize" setting is not included in the Palette Blender's constructor options, so we need to set it during runtime. We only intend to set it once, so the easiest way is to set it during the Arduino setup() function:
 
-```Rust
+```C++
 void setup(){
 
     //<Some other, unrelated code>
@@ -81,7 +81,7 @@ With everything setup, we can create our runtime code. To run our Twinkle effect
 
 The overall result should be twinkling LED whose colors change as they fade in and out. At any time, the Twinkles will be one of three colors, corresponding to the three colors of the blended palette. 
 
-```Rust
+```C++
 void loop() {
 
     //Update both the Palette Blender and Twinkle
