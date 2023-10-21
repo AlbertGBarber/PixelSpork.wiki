@@ -7,7 +7,7 @@ This page contains the raw technical specs for segment sets for reference.
 For a full description and tutorial of segment sets, see [segment basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics) and [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage).
 
 ## Constructor Definition:
-``` C
+``` C++
 SegmentSetPS(CRGB *Leds, uint16_t LedArrSize, SegmentPS **SegArr, uint16_t NumSegs);
 ```
 ## Constructor Inputs:
