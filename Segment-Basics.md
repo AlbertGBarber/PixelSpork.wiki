@@ -72,14 +72,14 @@ Continuous sections are represented by a starting pixel, and a length. The start
 
 For a code example, lets refer back to the LED rings image above. Lets say we wanted to make the outer (24 LED) ring into a segment. The ring's LEDs are all wired in order going from 0 to 23, so we can represent it as a single continuous section:
 
-```C
+```Rust
 const PROGMEM segmentSecCont ringSec0 = {0, 24}; //outer ring, 24 pixels
 ```
 The line above creates a continuous section (`segmentSecCont`) named `ringSec0`. The section starts at the first LED in the strip, and has a length of 24 LEDs. Note that sections are stored in program memory, as indicated by the `const PROGMEM`. This saves run time memory (which is typically much smaller than programming memory), but does prevent you from modifying sections during run time. 
 
 For fun, let's also setup the next ring (16 LEDs) as a section. For this example, the 16 LED ring is connected at end of the outer ring, so that they form a single line of pixels. In other words, the 24th LED (counting from 0) is the first LED in the 16 pixel ring. 
 
-```C
+```Rust
 const PROGMEM segmentSecCont ringSec1 = {24, 16}; //inner ring 1, 16 pixels
 ```
 Here we've created a section for the 16 LED ring, named `ringSec1`. It starts at LED 24, and has a length of 16 LEDs. Pay close attention to the starting number. At first glance you might think it will overlap with the last LED in the outer ring. However, this is not the case because we start counting LEDs from 0 instead of 1, so the first LED in the strip is LED 0. So, although the outer ring is 24 LEDs long, it actually ends at LED 23 (try counting the LEDs starting with 0, and you'll see what I mean). This "off-by-1" is a common programming gotcha that you have to keep in mind when creating sections. 
@@ -92,7 +92,7 @@ Mixed sections are used to group LEDs that are in multiple separate parts of the
 
 For example, referring back to the LED rings, lets say I wanted to form a segment for the outer ring, but I wanted to skip the LEDs on the 0th, 6th, 12th, and 18th LEDs. I could use a mixed section like:
 
-```C
+```Rust
 const PROGMEM uint16_t ringSec0_arr = {1, 2, 3, 4, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23}; //The array of LED locations 
 const PROGMEM segmentSecMix ringMixSec0 = { ringSec0_arr, SIZE(ringSec0_arr) }; //SIZE() gets the length of the array (19)
 ```
@@ -109,7 +109,7 @@ Segments can only a single type of section, but not both, so it's important to p
 
 You may be looking at the mixed section example and thinking "hang on, you've just listed out the whole outer ring, save for the four skipped LEDs. Wouldn't it be better to use four continuous sections like so?"
 
-```C
+```Rust
 //Sections for the outer ring, skipping LEDs 0, 6, 12, 18
 const PROGMEM segmentSecCont ringSec1 = {1, 5};  //outer ring section 1 (LEDs 1 - 5)
 const PROGMEM segmentSecCont ringSec2 = {7, 5};  //outer ring section 2 (LEDs 7 - 11)
@@ -131,7 +131,7 @@ A segment is a group of sections that is treated as a continuous line of LEDs, g
 
 Segments are created using the `Segment` class. Segments are assembled from an array of sections (up to 256), the array's length (number of sections), and a direction. For example, let's create a segment for the outer ring of the LED disk pictured above (ie ringSec0 from the sections examples):
 
-```C
+```Rust
 const PROGMEM segmentSecCont ringSec0_arr[] = { {0, 24} }; //The outer ring section array (one section starting at the 0th LED, with length 24)
 SegmentPS ringSeg0 = { ringSec0_arr, SIZE(ringSec0_arr), true); //The outer ring segment, containing the outer ring section array
 ```
@@ -142,7 +142,7 @@ The second line above creates the segment, `ringSeg0`, using the section array, 
 
 For completeness, lets create a segment with multiple sections by revisiting the example above where we created ring sections skipping LEDs 0, 6, 12, 18.
 
-```C
+```Rust
 const PROGMEM segmentSecCont ringSec0_arr[] = { {1, 5}, {7, 5}, {13, 5}, {19, 5} }; //The outer ring, split into sections, skipping LEDs 0, 6, 12, and 18
 SegmentPS ringSeg0 = { ringSec0_arr, SIZE(ringSec0_arr), true); //The outer ring segment, containing the outer ring section array
 ```
@@ -158,7 +158,7 @@ To create a segment set, we need two things: an array of segments, and an array 
 
 For example, to create the disk using the rings from the previous example we would:
 
-```C
+```Rust
 //Create an array for storing the colors of all the LEDs in the rings (61 LEDs total)
 //This is also required by FastLED
 CRGB leds[61];
@@ -206,7 +206,7 @@ Segment sets also act as an interface for their individual segments, and include
 
 To access a segment set setting or function you would do (using the `DiskSet` segment set for example):
 
-```C
+```Rust
 DiskSet.flipSegDirects(); //Call flipSegDirect() to reverse the directions of all the segments in the DiskSet segment set
 DiskSet.runOffset = true; //Set the DiskSet's color mode runOffset value to true
 ```
