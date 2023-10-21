@@ -22,7 +22,7 @@ In this example we'll be creating two 2D Segment Sets: one where we split your s
 
 The code below defines our first Segment Set, which splits the strip into two equal halves. When we run our RainbowCycle effect on this Set, the rainbow will be mirrored on the halves. If you have your strip arranged like a matrix, the effect will shift a rainbow across the matrix. 
 
-```Rust
+```HTML+PHP
 //The first half of the strip, setup using a continuous section that starts at 0, and is NUM_LEDS/2 long
 const PROGMEM segmentSecCont halfSec0[] = { {0, NUM_LEDS / 2} };
 SegmentPS halfSeg0 = { halfSec0, SIZE(halfSec0), true };
@@ -43,7 +43,7 @@ Hopefully the code above is easy enough to follow, but in words: the Segment Set
 
 The code below defines our second Segment Set, which splits the strip into three Segments, one that is half the strip, and two that make up the remaining two quarters. This Segment Set demonstrates how effects map onto Segments of differing lengths. When we run our RainbowCycle effect on Set, the rainbow will be repeated on each Segment, automatically mapping from the larger to the smaller Segments so that the rainbows stay in sync. In other words, the rainbows will all "start" and "end" at the same time on all the Segments (follow a single color to see this clearly). The second quarter segment has its direction reversed, so it mirrors the first quarter, acting like a mini version of the halfSegsSet above. This kind of automatic mapping and syncing is true for all 2D effects. For more examples, see [Ring Segments](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example) page. 
 
-```Rust
+```PHP
 //Create the first quarter segment using a continuous section, starting at NUM_LEDS/2, with length NUM_LEDS/4
 const PROGMEM segmentSecCont quartSec0[] = { {NUM_LEDS / 2, NUM_LEDS / 4} };
 SegmentPS quartSeg0 = { quartSec0, SIZE(quartSec0), true };
@@ -64,7 +64,7 @@ The code above forms the half and quarters Segment Set, named "quartSegSet". Not
 
 To create our rainbow cycle effect we do:
 
-```Rust
+```PHP
 RainbowCycleSLSeg rainbowCycle( halfSegsSet, NUM_LEDS / 2, true, false, 80 );
 ```
 
@@ -83,7 +83,7 @@ This will work well with both our Segment Sets, but I encourage you to try chang
 
 Finally, we get to our actual runtime code. The code is fairly simple, we constantly update() our rainbowCycle effect, but every 10 seconds (handled by the FastLED `EVERY_N_MILLISECONDS()` macro), we swap what Segment Set we're using in the effect. We track the swapping using a bool, `flipFlop`. Changing the Segment Set changes how the effect is drawn. It automatically adjusts to the current Segment Set (note that for some effects, you'll need to call a function when switching Segment Sets, this should be explained on the effect's wiki page).
 
-```Rust
+```C++
 void loop() { 
 
     //every 10 sec, switch the rainbowCycle's segment set between quartSegsSet and halfSegsSet.
