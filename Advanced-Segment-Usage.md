@@ -6,13 +6,13 @@ Jump to: [Dummy LEDs](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-
 
 **This only applies to continuous sections!** Sometimes, you have a section that needs to be reversed to fit into a segment set, see [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example#example-5-rings-split-into-halves-each-half-is-one-segment-in-a-single-connected-line), for example. To save memory, sections don't have a direction setting, instead you can set their lengths to be negative. A negative length makes the section count in reverse from the starting LED. So if I had a section like:
 
-```Rust
+```PHP
 //A section that starts at LED 0, with length 12, ending at LED 11
 const PROGMEM segmentSecCont mySec = {0, 12}; 
 ```
 I could reverse it like:
 
-```Rust
+```PHP
 //Reverse of the above section
 //We start the section at 11, with a length 0f -12, so it ends at 0
 const PROGMEM segmentSecCont mySec_reversed = {11, -12}; 
@@ -36,7 +36,7 @@ If I wanted to scroll a pattern horizontally across the shades using the segment
 
 Looking at the shades, the top two rows are 17 LEDs long while the bottom 3 are only 14 LEDs, so the bottom rows will need 3 dummy LEDs. For this example, I'll share the dummy LEDs between the bottom rows. The shades have 76 LEDs in total, but I'll increase this to 79 for the extra dummy LEDs. Since the shades are wired in rows, I'll use continuous sections for each row. The bottom three rows will have 3 sections -- one section for each eye, and a center section for the dummy LEDs. The resulting code looks like:
 
-```Rust
+```PHP
 //Create the color storage array used for the LEDs, 
 //note that the shades have 76 LEDs, but I've made space for 79
 //The 3 extra spots are for the dummy LEDs
@@ -101,7 +101,7 @@ Note that the [Add Glitter](https://github.com/AlbertGBarber/PixelSpork/wiki/Add
 
 Occasionally you may encounter shapes where you'd like to treat a line of pixels as a single pixel. This is supported by the section `single` setting. You can configure a section to be "single" by passing an additional `bool` argument like so:
 
-```Rust
+```PHP
 const PROGMEM segmentSecCont mySingleSec = {0, 24, true};
 ```
 
@@ -123,7 +123,7 @@ So currently, if you want to transpose your segment set, you need to create a se
 
 Consider the [rings segment example](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example). Lets say that we have an effect that is drawn on the ring's segment lines, but we want to transpose it to draw on whole rings instead. While we could go through and create a new segment set to (made up of the ring's segment lines as segments), we could instead use "single" sections to mark each ring. Each "single" section is treated as a single LED, with the color being copied to all other LEDs in the section. By storing each ring as a "single" section in a single segment, we have effectively transposed our rings segment set. This results in the code below:
 
-```Rust
+```PHP
 //All the rings in one segment, with each ring being treated as one pixel
 const PROGMEM segmentSecCont ringSingleSec[] = { {0, 24, true}, {24, 16, true}, {40, 12, true}, {52, 8, true}, {60, 1} };
 SegmentPS ringSingleSeg = { ringSingleSec, SIZE(ringSingleSec), false };
