@@ -40,7 +40,7 @@ If an effect uses a pattern, the pattern will probably be required in its constr
 Often times there will a separate effect constructor only requiring a palette. In this case, a pattern is still being used internally, but it is being set to match the palette. For example, for a palette length 5, the pattern would be set to {0, 1, 2, 3, 4}, which is each color in the palette in order.
 
 To change an effect's pattern you would: 
-```Rust
+```C
 yourEffect.pattern = &yourNewPattern; 
 ```
 This changes the effect's pattern address to be `yourNewPattern`. For some effects, you may need to use one of the effect's functions to change the pattern. This should be specified in the effect's documentation. 
