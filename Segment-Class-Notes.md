@@ -8,11 +8,11 @@ For a full description and tutorial of segment sets, see [segment basics](https:
 
 ## Constructor Definitions:
 ```C++
-  //Constructor for creating a segment with a continuous section
-  SegmentPS(const segmentSecCont *segSecContArr, uint8_t NumSec, bool Direct = true);
+//Constructor for creating a segment with a continuous section
+SegmentPS(const segmentSecCont *segSecContArr, uint8_t NumSec, bool Direct = true);
 
-  //Constructor for creating a segment with a mixed section
-  SegmentPS(const segmentSecMix *segSecMixArr, uint8_t NumSec, bool Direct = true);
+//Constructor for creating a segment with a mixed section
+SegmentPS(const segmentSecMix *segSecMixArr, uint8_t NumSec, bool Direct = true);
 ```
 ## Constructor Inputs:
 
@@ -22,26 +22,41 @@ For a full description and tutorial of segment sets, see [segment basics](https:
 
 * bool **[direct]()** (defaults to true) -- The direction of the segment set. `true` means the segment set starts at the first section and ends at the last, `false` means the opposite. 
 
-### Class Functions:
+## Class Functions:
 
 > Note, these functions deal with the nitty-gritty of managing segments. Using these functions should be uncommon. Instead you should try to use the segment drawing functions [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions) if possible.
 
-_`secNum` is a section's position in a segment's section array_
+### Common Function Arguments:
 
-#### Functions for Getting Pixel Locations: 
+* `secNum` is a section's position in a segment's section array;
 
-* int16_t **[getSecLength( uint8_t secNum )]()** -- Returns the length of the specified section. Will return 1 if the section is "single". Works for both continuous and mixed sections.
+### Functions for Getting Pixel Locations: 
 
-* uint16_t **[getSecStartPixel( uint8_t secNum )]()** -- Returns the physical address of the first pixel in the specified section. (ie `getSecStartPixel(0)` would return the address of the first pixel of the first section). **(ONLY works for segments with continuous type sections!).** 
+* Returns the length of the specified section. Will return 1 if the section is "single". Works for both continuous and mixed sections.
+  ```C++
+  int16_t getSecLength( uint8_t secNum );
+  ```
 
-* uint16_t **[getSecMixPixel( uint8_t secNum, uint16_t pixelNum )]()** -- Returns the physical address of the specified pixel in a mixed section. **(ONLY works for segments with mixed type sections!).** 
+* Returns the physical address of the first pixel in the specified section. (ie `getSecStartPixel(0)` would return the address of the first pixel of the first section). **(ONLY works for segments with continuous type sections!).** 
+  ```C++
+  uint16_t getSecStartPixel( uint8_t secNum );
+  ```
 
-#### Functions for Handling "single" Segments: (See [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage))
+* Returns the physical address of the specified pixel in a mixed section. **(ONLY works for segments with mixed type sections!).** 
+  ```C++
+  uint16_t getSecMixPixel( uint8_t secNum, uint16_t pixelNum );
+  ```
+### Functions for Handling "single" Segments: (See [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage))
 
-* int16_t **[getSecTrueLength( uint8_t secNum )]()** -- Returns the real length of the section, ignoring if the segment is "single".
+* Returns the real length of the section, ignoring if the segment is "single".
+  ```C++
+  int16_t getSecTrueLength( uint8_t secNum );
+  ```
 
-* bool **[getSecIsSingle( uint8_t secNum )]()** -- Returns true if the specified section is "single".
-
+* Returns true if the specified section is "single".
+  ```C++
+  bool getSecIsSingle( uint8_t secNum );
+  ```
 ## Reference Vars:
 
 * bool **[hasSingle]()** -- Is true if the segment has any "single" sections.
