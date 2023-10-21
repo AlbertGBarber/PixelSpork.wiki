@@ -22,7 +22,7 @@ In this example we'll be creating two 2D Segment Sets: one where we split your s
 
 The code below defines our first Segment Set, which splits the strip into two equal halves. When we run our RainbowCycle effect on this Set, the rainbow will be mirrored on the halves. If you have your strip arranged like a matrix, the effect will shift a rainbow across the matrix. 
 
-```Motoko
+```Rust
 //The first half of the strip, setup using a continuous section that starts at 0, and is NUM_LEDS/2 long
 const PROGMEM segmentSecCont halfSec0[] = { {0, NUM_LEDS / 2} };
 SegmentPS halfSeg0 = { halfSec0, SIZE(halfSec0), true };
@@ -34,7 +34,7 @@ SegmentPS halfSeg1 = { halfSec1, SIZE(halfSec1), false };
 
 //Create the segment set using both segments (named halfSegSet)
 SegmentPS *halfSegs_arr[] = { &halfSeg0, &halfSeg1 };
-SegmentSetPS halfSegsSet(leds, NUM_LEDS, halfSegs_arr, SIZE(halfSegs_arr));
+SegmentSetPS halfSegsSet( leds, NUM_LEDS, halfSegs_arr, SIZE(halfSegs_arr) );
 ```
 
 Hopefully the code above is easy enough to follow, but in words: the Segment Set, named "halfSegsSet", is formed from two Segments, each having one Section that is half the strip. The first Segment starts at 0, and runs `NUM_LEDs/2`, where `NUM_LEDs` is your strip's length. The second Segment starts at `NUM_LEDs/2` and runs `NUM_LEDs/2`, to the end of the strip. Note that the second Segment is opposite in direction (set by the `false` flag in the Segment definition) from the first Segment. This will reverse the direction of the rainbow effect on the second Segment, so that it ends in the center of the strip, "mirroring" the effect.
@@ -43,7 +43,7 @@ Hopefully the code above is easy enough to follow, but in words: the Segment Set
 
 The code below defines our second Segment Set, which splits the strip into three Segments, one that is half the strip, and two that make up the remaining two quarters. This Segment Set demonstrates how effects map onto Segments of differing lengths. When we run our RainbowCycle effect on Set, the rainbow will be repeated on each Segment, automatically mapping from the larger to the smaller Segments so that the rainbows stay in sync. In other words, the rainbows will all "start" and "end" at the same time on all the Segments (follow a single color to see this clearly). The second quarter segment has its direction reversed, so it mirrors the first quarter, acting like a mini version of the halfSegsSet above. This kind of automatic mapping and syncing is true for all 2D effects. For more examples, see [Ring Segments](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example) page. 
 
-```Motoko
+```Rust
 //Create the first quarter segment using a continuous section, starting at NUM_LEDS/2, with length NUM_LEDS/4
 const PROGMEM segmentSecCont quartSec0[] = { {NUM_LEDS / 2, NUM_LEDS / 4} };
 SegmentPS quartSeg0 = { quartSec0, SIZE(quartSec0), true };
@@ -64,7 +64,7 @@ The code above forms the half and quarters Segment Set, named "quartSegSet". Not
 
 To create our rainbow cycle effect we do:
 
-```Motoko
+```Rust
 RainbowCycleSLSeg rainbowCycle( halfSegsSet, NUM_LEDS / 2, true, false, 80 );
 ```
 
