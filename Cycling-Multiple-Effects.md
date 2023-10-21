@@ -10,7 +10,7 @@ We'll use a basic Segment Set, that just replicates the strip as a 1D line as it
 
 To begin, we need to create our effects and utility class:
 
-```C
+```Rust
 //Create two effects and a utility: myStreamer (a StreamerSL), myTwinkle (a TwinkleSL), and myPB (a PaletteBlenderPS).
 
 //For the Palette Blender, we'll need to create two palettes first.
@@ -33,7 +33,7 @@ The above code creates two effects ("myStreamer" and "myTwinkle") and one utilit
 
 We want to run each of the effects after each other, with the utility always being updated. So we need some variables to track which effect we're on, how long we've been on it, how long it should run, etc:
 
-```C
+```C++
 //Variables we need to track the effect cycling
 bool effectSetup = false; //Flag for if an effect has been configured for updating
 uint8_t effectNum = 0;    //Tracks what effect we're on; 0 or 1 for myTwinkle and myStreamer
@@ -43,7 +43,7 @@ unsigned long currentTime, effectStartTime = 0; //For tracking how long an effec
 With the variables created, we can move on to our loop() cycle:
 (I'll explain the cycle after the code)
 
-```C
+```Rust
 void loop(){ //The Arduino loop function
     
     //Since we want the palette blender utility to always be running, we update it with every loop cycle
