@@ -29,20 +29,18 @@ Warning, this effect uses dynamic memory allocation related to <<X>>. If you pla
 
 ### Class Functions:
 
-> ```C
-> uint16_t someFunction( uint16_t someArg ); 
-> ```
-> blah
-
-> ```C
-> void setPaletteAsPattern();
-> ```
-> Sets the effect pattern to match the current effect palette. See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
-
-> ```C
-> void update();
-> ```
-> Updates the effect. 
+* blah
+  ```C
+  uint16_t someFunction( uint16_t someArg ); 
+  ```
+* Sets the effect pattern to match the current effect palette. See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
+  ```C
+  void setPaletteAsPattern();
+  ```
+* Updates the effect. 
+  ```C
+  void update();
+  ```
 
 ## Other Settings:
 
