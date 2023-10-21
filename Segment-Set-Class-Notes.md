@@ -20,13 +20,17 @@ SegmentSetPS(CRGB *Leds, uint16_t LedArrSize, SegmentPS **SegArr, uint16_t NumSe
 
 * uint16_t **[numSegs]()** -- How many segments are in the segment set (should be the length of the segArr).
 
-### Class Functions: 
+## Class Functions: 
 
 > Note, these functions deal with the nitty-gritty of managing segments. With the exception of the direction getting/setting functions, and maybe `setbrightness()`, using these functions should be uncommon. Instead you should try to use the segment drawing functions [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions) if possible.
 
-_`segNum` is a segment's position in the segment set segment array, while `secNum` is a section's position in a segment's section array_
+#### Common Function Inputs:
 
-#### Segment Direction Setting and Getting Functions:
+* `segNum` is a segment's position in the segment set segment array. 
+
+* `secNum` is a section's position in a segment's section array.
+
+### Segment Direction Setting and Getting Functions:
 
 * Returns the direction of the specified segment (bool).
   ```C++
@@ -58,7 +62,7 @@ _`segNum` is a segment's position in the segment set segment array, while `secNu
   void flipSegDirectionEvery( uint8_t freq, bool startAtFirst );
   ```
 
-#### Functions for Getting and Setting Segment Vars:
+### Functions for Getting and Setting Segment Vars:
 
 *  Changes the segment set brightness (see `brightness` in reference vars below).
   ```C++
@@ -95,7 +99,7 @@ _`segNum` is a segment's position in the segment set segment array, while `secNu
   void setNumLeds( void );
   ```
 
-#### Functions for Getting Pixel Locations: 
+### Functions for Getting Pixel Locations: 
 
 * Returns the length of the specified section in the specified segment. Will return 1 if the section is "single". Works for both continuous and mixed sections. Return type is int16_t.
   ```C++
@@ -122,7 +126,7 @@ _`segNum` is a segment's position in the segment set segment array, while `secNu
   segmentSecMix getSecMixArrPtr( uint16_t segNum );
   ```
 
-#### Functions for Handling "single" Segments: (See [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage))
+### Functions for Handling "single" Segments: (See [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage))
 
 * Returns true if the segment has any "single" sections.
   ```C++
@@ -140,7 +144,7 @@ _`segNum` is a segment's position in the segment set segment array, while `secNu
 							
 ## Other Settings:
 
-#### [Color Mode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) Settings:
+### [Color Mode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) Settings:
 
 * bool **[runOffset]()** (default false) -- If `true`, then the `gradOffset` will be shifted over time at the `offsetRate`.
 
@@ -168,7 +172,7 @@ _`segNum` is a segment's position in the segment set segment array, while `secNu
 
 * palettePS **[gradPalette]()** (defaults to a green and purple palette) -- The palette used for custom color mode gradients. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
 
-#### Brightness:
+### Brightness:
 
 * uint8_t **[brightness]()** (default 255) -- Brightness of the segment set. Is set relative to the brightness the FastLED global brightness value (set by `FastLED.setBrightness()` ). At 255, the segment set's brightness is the same as the global brightness, at 127 it's half as bright, at 0, it's off. DO NOT use this in effects, it is meant as a set-up once type of control. Note that [effect faders](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set-Fader) will change this value during fades (but should reset to the original value once finished). For more notes see [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#brightness).
 
