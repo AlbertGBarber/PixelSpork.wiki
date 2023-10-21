@@ -9,12 +9,12 @@ Warning, this effect uses dynamic memory allocation related to <<X>>. If you pla
 ## Inputs Guide & Notes:
 
 ## Example Calls: 
-``` C
+```C++
 
 ```
 
 ## Constructor Definitions:
-``` C
+```C++
 
 ```
 ## Constructor Inputs:
@@ -30,15 +30,15 @@ Warning, this effect uses dynamic memory allocation related to <<X>>. If you pla
 ### Class Functions:
 
 * blah
-  ```C
+  ```C++
   uint16_t someFunction( uint16_t someArg ); 
   ```
 * Sets the effect pattern to match the current effect palette. See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
-  ```C
+  ```C++
   void setPaletteAsPattern();
   ```
 * Updates the effect. 
-  ```C
+  ```C++
   void update();
   ```
 
