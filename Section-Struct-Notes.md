@@ -21,7 +21,7 @@ Continuous sections are a struct containing a starting pixel (uint16_t `startPix
 The start pixel is where the section starts, and the length is how long the section is. 
 
 For example:
-```C
+```Rust
 const PROGMEM segmentSecCont mySec = {0, 20};
 ```
 Creates a continuous section named `mySec` starting at LED 0, and running for 20 LEDS, ending at LED 19. The bool for the "single" section setting optional, and will default to false if omitted.
@@ -39,7 +39,7 @@ Continuous sections are a struct containing an pointer to an array of LED locati
 The array of LED locations contains the physical positions of the LEDs arranged in whatever order you want. The section's `length` is the length of the LED array. 
 
 For example:
-```C
+```Rust
 const PROGMEM uint16_t mySecMix_arr[] = {0, 2, 1};
 const PROGMEM segmentSecMix mySec = { mySecMix_arr, SIZE(mySecMix_arr) }; //SIZE() gets the length of the array (3)
 ```
