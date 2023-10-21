@@ -12,7 +12,7 @@ While each effect and utility is different, there are some frequently repeated s
 
   Note that `segSet` is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers), any changes made to the Segment Set will be shared with any other effects also using the Segment Set. 
 
-  ```Rust
+  ```C
   //Set a property of an effect's segment set to some hypothetical variable, "x"
   yourEffectName.segSet->someSegmentSetProperty = x;
   //Change the Segment Set your effect is using
@@ -30,11 +30,11 @@ While each effect and utility is different, there are some frequently repeated s
   bgColor = &bgColorOrig; //Bind the bgColor pointer to bgColorOrig
   ```
   To change the bgColor, you can either change the bgColorOrig: 
-  ```Rust
+  ```C
   yourEffect.bgColorOrig = newColor;
   ```
   Or change where it points to:
-  ```Rust
+  ```C
   yourEffect.bgColor = &newColor;
   ```
   See [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers) for more details.
@@ -52,7 +52,7 @@ While each effect and utility is different, there are some frequently repeated s
 ### Common Functions:
 
 * **[SIZE( <an array> )]()** -- This a macro (not a real function) used to determine an array's length automatically at compile time. It is commonly used when creating structs, such as palettes, patterns, etc. Using `SIZE()` makes our code easier to adjust in the future. For example, lets say we were creating a palette:
-  ```Groovy
+  ```PHP
   CRGB rgbPal_arr[] = { CRGB::Red, CRGB::Green, CRGB::Blue }; //create an array of CRGB colors
   palettePS rgbPalette = { rgbPal_arr, SIZE(rgbPal_arr) }; //Create the palette using the CRGB array and the array's length
   ```
