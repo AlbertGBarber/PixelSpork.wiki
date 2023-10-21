@@ -14,7 +14,7 @@ For the code we need:
 Pixel Spork uses the FastLED library to handle writing color data to the LEDs and various other behind-the-scenes interfacing tasks. So, to use Pixel Spork, we have to configure our LEDs using FastLED. Note that while an understanding of FastLED is useful, it is not required to use Pixel Spork; the basic FastLED setup shown below should be sufficient for almost all Pixel Spork programs.
 
 We do this using the code below:
-```Groovy
+```C
 //How many LEDs in your strip?
 #define NUM_LEDS 60
 
@@ -56,7 +56,7 @@ Segment Sets allow you to virtually arrange your LEDs, grouping sets of LEDs tha
 
 The Segment Set Code:
 
-```Groovy
+```C
 //The code below sets up a segment set that replicates your LED strip as it is connected IRL.
 const PROGMEM segmentSecCont mainSec[] = { {0, NUM_LEDS} }; //Create a segment section
 
@@ -103,7 +103,7 @@ In this example we'll use the basic, but ever-loved, `RainbowCyclePS` effect. Th
 
 To create the effect, we do:
 
-```Groovy
+```C
 //<<Placed before the Arduino setup() function>>
 RainbowCyclePS rainbowCycle(mainSegments, true, 80);
 //Creates an instance of the RainbowCyclePS effect, named "rainbowCycle"
@@ -116,7 +116,7 @@ In general, most effects include a Segment Set and update rate as inputs, but be
 
 With our effect created, to use it, we just need to update it in the Arduino's loop() function:
 
-```Groovy
+```C
 rainbowCycle.update(); //that's it!
 ```
 
