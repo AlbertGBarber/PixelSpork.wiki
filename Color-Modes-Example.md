@@ -34,7 +34,7 @@ To read about all the details of Color Modes, including a list of the mode numbe
 To view most of the Color Modes, we need a 2D Segment Set, ideally with more than 2 Segments. For this example, we'll create a generic Segment Set with 4 "rows" by splitting the strip into 4 equal Segments. If possible, you should arrange your strip into 4 rows to match the Segment Set. Alternatively, if you already have a 2D layout and Segment Set for your LEDs, I encourage you to use over the generic setup. Not only will the Color Modes look better, but you'll probably get a better understanding of what each Color Mode is doing. 
 
 To Create the Segment Set we do:
-```Rust
+```PHP
 //Segment 0, starting at LED 0 with length for NUM_LEDS/4
 const PROGMEM segmentSecCont sec0[] = { {0, NUM_LEDS / 4} };
 SegmentPS segment0 = { sec0, SIZE(sec0), true };
@@ -64,7 +64,7 @@ For this example, we'll create two effects; a [Color Mode Fill](https://github.c
 Color Mode Fill is a simple effect that fills in the Segment Set using a Color Mode. Without any extra adjustment, this just fills in the Set with a static rainbow, but later we'll change some settings to make the rainbows shift over time. 
 
 To create the Color Mode Fill, we do:
-```Rust
+```PHP
 ColorModeFillPS colorModeFill(quarterSegs, 1, 70);
 //Setup a ColorModeFillPS effect using our segment set and starting at Color Mode 1.
 //(we'll cycle the color mode later)
@@ -74,7 +74,7 @@ Theater Chase is another simple effect that shifts bands of color across the Seg
 
 To create the effect, we do:
 
-```Rust
+```PHP
 TheaterChaseSL theaterChase(quarterSegs, CRGB::Red, 0, 3, 2, 100);
 //Setup a theaterChaseSL effect using red as the running color on a blank background
 //(since we're using color modes, the red will be overridden by the color mode)
@@ -94,7 +94,7 @@ The length of a gradient is how many Segments, Segment Lines, or LEDs the gradie
 
 By default, all the Color Mode rainbow/gradients are static (except modes 4, 9, 5, and 10). We can set a gradient to move over time by setting `runOffset` to true and change gradient's speed using `offsetRateOrig`. We do this in the example code in the Arduino setup():
 
-```Rust
+```C
 quarterSegs.runOffset = true;     //tell the segment set to shift the color mode gradients over time
 quarterSegs.offsetRateOrig = 60;  //Set the rate that the gradient shifts at in ms
 ```
@@ -104,7 +104,7 @@ Note that these settings are tied to our quarterSegs Segment Set, and so, will b
 
 By default, Color Mode gradients have 256 color steps, one step for each color in a FastLED CRGB rainbow. The gradient moves by increasing what step each LED is on. Depending on our cycle rate, this can cause the gradient to move very slowly. Rather than forcing you to run your cycles (and effects) very fast, we can adjust how many color steps are taken each cycle using `offsetStep`. In the example code, we set it in the Arduino setup() function:
 
-```Rust
+```C
 quarterSegs.offsetStep = 3;
 ```
 
@@ -127,7 +127,7 @@ Note that `effectChangeTime` sets the time when we swap from the colorModeFill t
 
 Then we can create our loop() code:
 
-```Rust
+```C++
 void loop() {
     //Finally we get to the actual code:
 
