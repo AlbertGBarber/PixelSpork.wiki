@@ -50,7 +50,7 @@ Some other common argument names:
   uint16_t fillSegSetLengthColor( SegmentSetPS &SegSet, uint16_t startSegPixel, uint16_t endPixel, const CRGB &color, uint8_t colorMode ); 
   ``` 
 
-*  Sets a single Segment in a Set to a single color.
+* Sets a single Segment in a Set to a single color.
   ```C++
   uint16_t fillSegColor( SegmentSetPS &SegSet, uint16_t segNum, const CRGB &color, uint8_t colorMode );
   ```
@@ -59,6 +59,7 @@ Some other common argument names:
   ```C++
   uint16_t fillSegSecColor( SegmentSetPS &SegSet, uint16_t segNum, uint16_t secNum, uint16_t pixelCount, const CRGB &color, uint8_t colorMode );
   ```
+
 * Sets part of a Segment in a Set to be a single color. `startSegPixel` and `endPixel` mark the _local_ starting and ending pixel numbers to that Segment.
   ```C
   uint16_t fillSegLengthColor( SegmentSetPS &SegSet, uint16_t segNum, uint16_t startSegPixel, uint16_t endPixel, const CRGB &color, uint8_t colorMode );
@@ -71,9 +72,9 @@ Some other common argument names:
 (more knowledge means faster execution)
 
 * Returns the address of an LED using only its local position in the Segment Set.
- ```C++
- uint16_t getSegmentPixel( SegmentSetPS &SegSet, uint16_t segPixelNum );
- ```
+  ```C++
+  uint16_t getSegmentPixel( SegmentSetPS &SegSet, uint16_t segPixelNum );
+  ```
 
 * Returns the address of an LED using its local position in a Segment. 
   ```C++
