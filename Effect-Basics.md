@@ -30,7 +30,7 @@ Before going further, it's important to understand that every effect is drawn on
 
 The effect's segment set will be bound to the effect's `segSet` pointer. Should you need to, you can access or change the effect's segment set like:
 
-```Rust
+```C
 //Set a hypothetical variable "aVar" equal to a property of you effect's Segment Set 
 aVar =  yourEffectName.segSet->someSegmentSetProperty;
 
@@ -45,7 +45,7 @@ All effects have an `update()` function, that updates and draws the effect.
 
 Using the above example, to update our `rainbowCycle`, we would call:
 
-```Rust
+```C
 rainbowCycle.update();
 ```
 
@@ -58,12 +58,12 @@ There are some additional tricks when working with multiple effects, read about 
 Changing effect variables is similar to calling the `update()` above. 
 Using `rainbowCycle` as an example again. To change the effect's direction, we would do:
 
-```Rust
+```C
 rainbowCycle.direct = false;
 ```
 Note that not all effect settings can be changed directly, some may require a function call, such as changing the `length` of our `rainbowCycle`:
 
-```Rust
+```C
 rainbowCycle.setLength(50);
 ```
 This changes the length of the rainbows to 50. Functions are usually needed when multiple variables need to be changed at once, often behind the scenes. These functions and settings are specified on the effect's wiki page. 
