@@ -34,7 +34,7 @@ With the array created, we can create the Effect Set. It takes our effect array,
 
 With the effect set created, we can create our effects like in the "Cycling Multiple Effects" example:
 
-```Rust
+```PHP
 //Create two effects and a utility: myStreamer (a StreamerSL), myTwinkle (a TwinkleSL), and myPB (a PaletteBlenderPS).
 //Assume the palettes have already been created, using 3 random colors each
 PaletteBlenderPS myPB(palette0, palette1, true, 30, 100);
@@ -46,7 +46,7 @@ StreamerSL myStreamer(mainSegments, myPB.blendPalette, 4, 3, 0, 8, 60);
 
 Whenever we update the effect set, it will automatically update all the effects in the set. We want to switch between the Twinkle and Streamer effects, so we'll need to swap them in and out of the effect set _later_, during runtime. On the other hand, we always want to be updating the Palette Blender utility, so we _can_ add that to the effect set now (in the Arduino Setup() function):
 
-```Rust
+```C
 effectSet.setEffect(&myPB, 0);
 ```
 To add the Palette Blender, "myPB" to the Effect Set, we use its `setEffect` function, which takes a pointer to an effect (hence the "&"), and the index in the effect array where it will be placed. In this case, we place "myPB" in the first index (0) of our effect array. We'll use the second index for our effects. 
@@ -55,7 +55,7 @@ To add the Palette Blender, "myPB" to the Effect Set, we use its `setEffect` fun
 
 Now let's move on to the main Arduino `loop()` and the loop management variables, it looks somewhat similar to the loop from the "Cycling Multiple Effects" example:
 
-```Rust
+```C++
 //Variables we need to track the effect cycling
 bool effectSetup = false;  //Flag for if an effect has been configured for updating
 uint8_t effectNum = 0;     //Tracks what effect we're on; 0 or 1 for myTwinkle and myStreamer
@@ -113,7 +113,7 @@ The overall code structure is the same as the first example; each loop cycle we 
 
 First, in the switch case, we have:
 
-```Rust
+```C++
 if( !effectSetup ) { 
    effectSet.setEffect(&myStreamer, 1); //add the effect to the effect set
    effectSet.runTime = 10000; //set the effect to run for 10 sec
@@ -129,7 +129,7 @@ The `else{}` clause allows you to do things while the effect is running. You cou
 
 Next, with the effects set up, we can start updating them. To do this we call `effectSet.update()` every loop cycle:
 
-```Rust
+```C++
 //update all the effects and utilities in the effect set
 effectSet.update();
 ```
@@ -138,7 +138,7 @@ This updates all the effects and utilities in the set. We don't need to update e
 
 Finally, we need to handle cycling to the next effect:
 
-```Rust
+```C++
 if ( effectSet.done ) {
      effectNum = (effectNum + 1) % 2;
      effectSetup = false;
