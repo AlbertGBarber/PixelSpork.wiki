@@ -38,7 +38,7 @@ In this example we will represent the rings as one long segment, in the order th
 
 #### The code:
 
-```Rust
+```PHP
 //A section array with a single section, with all the LEDs in order from 0 to 60.
 const PROGMEM segmentSecCont mainSec[] = { {0, 61} }; 
 
@@ -70,7 +70,7 @@ In this example, we form the rings into a 2D disk by organizing each ring into a
 
 #### The Code:
 
-```Rust
+```PHP
 //Create a segment for each ring using one continuous section for each
 const PROGMEM segmentSecCont ringSec0[] = { {0, 24} }; //ring 0, 24 pixels
 SegmentPS ringSegment0 = { ringSec0, SIZE(ringSec0),  true };
@@ -115,7 +115,7 @@ In the setup below, we make each ring a "single" section, with the yellow line o
 
 #### The Code:
 
-```Rust
+```PHP
 //Place all the rings in one segment, each as a separate section, 
 //Each ring is treated as one pixel (indicated by the additional "true" in the section definitions)
 //You'll notice that the sections are the same as the rings from the 2D disk example
@@ -149,7 +149,7 @@ In this example, we'll split disk into two halves by splitting each ring into tw
 
 #### The Code:
 
-```Rust
+```PHP
 //Rings split in halves, and join them into a two segments,
 //so we have series of ring half sections, each belonging to one of two segments
 const PROGMEM segmentSecCont halfSec0[] = { {0, 12}, {24, 8}, {40, 6}, {52, 4}, {60, 1} }; //The right half segment
@@ -183,7 +183,7 @@ For this situation, it may be easier to use a mixed section for each half, and j
 Firstly, to trace a continuous line, some sections need to be reversed. We can handle this by setting their lengths to be negative, as explained [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage). Next, to mirror the segments, we need the center vertical line of LEDs to be shared between both segments. There's no problem with sharing pixels, but it makes the left side sections more complicated. The left half sections want to start or end on the top center LEDs, but the ends of the sections don't connect to these LEDs. To include them, we'll need to insert them as single length sections. 
 
 The code:
-```Rust
+```PHP
 //To mirror the two ring halves, we need to have both segments share the center line of LEDs
 //We also need to connect the ring halves so they form an unbroken line, instead of jumping around
 //To do this we need to use negative section lengths because we need to connect at the end of some sections
