@@ -6,7 +6,7 @@ Pixel Spork uses Segment Sets to virtually arrange LEDs, which creates a layer o
 
 An example of using the namespace (to call the `turnSegSetOff()` function):
 
-```C
+```C++
 segDrawUtils::turnSegSetOff( mySegmentSet );
 ```
 The namespace includes a variety of functions including those to: find the physical address of a Segment Set LED, fill lengths of a Segment Set with color, set the color of a specific LED (taking into account a [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)), draw Segment Set lines, and more. 
@@ -36,34 +36,33 @@ Some other common argument names:
 ## Functions for Filling Some or all of a Segment Set:
 
 * Sets a Segment Set's color to black (turns off the LEDs).
-  ```C
+  ```C++
   void turnSegSetOff( SegmentSeg &SegSet ); 
   ```
 
 * Sets a whole Segment Set to a single color.
-  ```C
+  ```C++
   void fillSegSetColor( SegmentSetPS &SegSet, const CRGB &color, uint8_t colorMode );
   ```
 
 * Sets part of a Segment Set to a single color. `startSegPixel` and `endPixel` mark the _local_ starting and ending pixel numbers.  
-  ```C
+  ```C++
   uint16_t fillSegSetLengthColor( SegmentSetPS &SegSet, uint16_t startSegPixel, uint16_t endPixel, const CRGB &color, uint8_t colorMode ); 
   ``` 
 
-> ```C
-> uint16_t fillSegColor( SegmentSetPS &SegSet, uint16_t segNum, const CRGB &color, uint8_t colorMode );
-> ```
-> Sets a single Segment in a Set to a single color.
+*  Sets a single Segment in a Set to a single color.
+  ```C++
+  uint16_t fillSegColor( SegmentSetPS &SegSet, uint16_t segNum, const CRGB &color, uint8_t colorMode );
+  ```
 
-> ```C
-> uint16_t fillSegSecColor( SegmentSetPS &SegSet, uint16_t segNum, uint16_t secNum, uint16_t pixelCount, const CRGB &color, uint8_t colorMode );
-> ```
-> Sets a single Section in a Segment to a single color. 
-
-> ```C
-> uint16_t fillSegLengthColor( SegmentSetPS &SegSet, uint16_t segNum, uint16_t startSegPixel, uint16_t endPixel, const CRGB &color, uint8_t colorMode );
-> ```
-> Sets part of a Segment in a Set to be a single color. `startSegPixel` and `endPixel` mark the _local_ starting and ending pixel numbers to that Segment.
+* Sets a single Section in a Segment to a single color. 
+  ```C++
+  uint16_t fillSegSecColor( SegmentSetPS &SegSet, uint16_t segNum, uint16_t secNum, uint16_t pixelCount, const CRGB &color, uint8_t colorMode );
+  ```
+* Sets part of a Segment in a Set to be a single color. `startSegPixel` and `endPixel` mark the _local_ starting and ending pixel numbers to that Segment.
+  ```C
+  uint16_t fillSegLengthColor( SegmentSetPS &SegSet, uint16_t segNum, uint16_t startSegPixel, uint16_t endPixel, const CRGB &color, uint8_t colorMode );
+  ```
 
 ## Functions for Drawing Segment Lines:
 
@@ -71,20 +70,20 @@ Some other common argument names:
 
 (more knowledge means faster execution)
 
-> ````
-> uint16_t getSegmentPixel( SegmentSetPS &SegSet, uint16_t segPixelNum );
-> ````
-> Returns the address of an LED using only its local position in the Segment Set.
+* Returns the address of an LED using only its local position in the Segment Set.
+ ```C++
+ uint16_t getSegmentPixel( SegmentSetPS &SegSet, uint16_t segPixelNum );
+ ```
 
-> ````
-> uint16_t getSegmentPixel( SegmentSetPS &SegSet, uint16_t segNum, uint16_t segPixelNum );
-> ````
-> Returns the address of an LED using its local position in a Segment. 
+* Returns the address of an LED using its local position in a Segment. 
+  ```C++
+  uint16_t getSegmentPixel( SegmentSetPS &SegSet, uint16_t segNum, uint16_t segPixelNum );
+  ```
 
-> ````
-> uint16_t getPixelNumFromLineNum( SegmentSetPS &SegSet, uint16_t numLines, uint16_t segNum, uint16_t lineNum );
-> ````
-> Returns the address of an LED based on its line number and what segment it's in. 
+* Returns the address of an LED based on its line number and what segment it's in. 
+  ```C++
+  uint16_t getPixelNumFromLineNum( SegmentSetPS &SegSet, uint16_t numLines, uint16_t segNum, uint16_t lineNum );
+  ```
 
 ## Functions for Finding What Segment or Line Number you Pixel is on:
 
