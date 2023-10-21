@@ -12,31 +12,31 @@ While each effect and utility is different, there are some frequently repeated s
 
   Note that `segSet` is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers), any changes made to the Segment Set will be shared with any other effects also using the Segment Set. 
 
-> ```C
-> //Set a property of an effect's segment set to some hypothetical variable, "x"
-> yourEffectName.segSet->someSegmentSetProperty = x;
-> //Change the Segment Set your effect is using
-> //(note that you may need to reset() an effect if you change its segment set, check the effect's wiki page!)
-> yourEffectName.segSet = &newSegmentSet;
-> ```
+  ```Rust
+  //Set a property of an effect's segment set to some hypothetical variable, "x"
+  yourEffectName.segSet->someSegmentSetProperty = x;
+  //Change the Segment Set your effect is using
+  //(note that you may need to reset() an effect if you change its segment set, check the effect's wiki page!)
+  yourEffectName.segSet = &newSegmentSet;
+  ```
 
 * palettePS **[palette]()** -- This is the set of colors that an effect will use when drawing. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics) for more info. Note that the `palette` effect variable is almost always a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#2-object-pointers-within-effect-such-as-palettes-patterns-etc).
 
 * patternPS **[pattern]()** -- Is a pattern used for drawing the palette colors. See [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics) for more info. Note that the `pattern` effect variable is almost always a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#2-object-pointers-within-effect-such-as-palettes-patterns-etc).
 
 * CRGB **[bgColor]()** and **[bgColorOrig]()** -- The background color for an effect. Note that the `bgColor` is usually a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). By default it's pointed to `bgColorOrig` during construction:
-
-      bgColorOrig = BgColor; //BgColor is provided as a constructor argument        
-      bgColor = &bgColorOrig; //Bind the bgColor pointer to bgColorOrig
-
+  ```C++
+  bgColorOrig = BgColor; //BgColor is provided as a constructor argument        
+  bgColor = &bgColorOrig; //Bind the bgColor pointer to bgColorOrig
+  ```
   To change the bgColor, you can either change the bgColorOrig: 
-
-      yourEffect.bgColorOrig = newColor;
-
+  ```Rust
+  yourEffect.bgColorOrig = newColor;
+  ```
   Or change where it points to:
-
-      yourEffect.bgColor = &newColor;
-
+  ```Rust
+  yourEffect.bgColor = &newColor;
+  ```
   See [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers) for more details.
 
 * uint8_t **[colorMode]()** and **[bgColorMode]()** (default 0) -- Sets the [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) that will be used with either the drawn or background pixels. The distinction between drawn and background pixels is generally that drawn pixels have been modified by the effect, while background pixels have not. This probably more easily understood by viewing an effect rather than in words. _A lot_ of effects have these settings. The default of 0 means the effects will just use colors as they normally would (from a palette, chosen at random, etc). 
@@ -52,10 +52,10 @@ While each effect and utility is different, there are some frequently repeated s
 ### Common Functions:
 
 * **[SIZE( <an array> )]()** -- This a macro (not a real function) used to determine an array's length automatically at compile time. It is commonly used when creating structs, such as palettes, patterns, etc. Using `SIZE()` makes our code easier to adjust in the future. For example, lets say we were creating a palette:
-
-      CRGB rgbPal_arr[] = { CRGB::Red, CRGB::Green, CRGB::Blue }; //create an array of CRGB colors
-      palettePS rgbPalette = { rgbPal_arr, SIZE(rgbPal_arr) }; //Create the palette using the CRGB array and the array's length
-
+  ```Groovy
+  CRGB rgbPal_arr[] = { CRGB::Red, CRGB::Green, CRGB::Blue }; //create an array of CRGB colors
+  palettePS rgbPalette = { rgbPal_arr, SIZE(rgbPal_arr) }; //Create the palette using the CRGB array and the array's length
+  ```
   The palettePS struct takes an array of colors and the array's length as inputs. To prevent bugs, the length input should always equal the number of colors in the color array. However, lets say, that instead of using SIZE(), we used "3", for the length input. This is correct for the example above, but in the future, if we ever edit our code and change the number of palette colors, we must remember to update the length as well. A mismatch would not be caught by the compiler, it's entirely on you to change it. On the other hand, SIZE() places and changes the length automatically, removing any human error. 
 
 * void **[setPaletteAsPattern()]()** -- Only featured in effects that use patterns. Sets the effect [pattern](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics) to match the current effect [palette](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). For example, for a palette length 5, the pattern would be {0, 1, 2, 3, 4}, which is each color in the palette in order. The pattern is usually stored in the effect's `patternTemp` pattern variable. Note that `patternTemp` will be allocated dynamically, re-sizing only if the current pattern isn't big enough to match the palette. This is only relevant if you plan to change palettes during runtime, and helps prevent memory fragmentation. You can read more about that [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation).
@@ -70,7 +70,7 @@ In PixelSpork, rather than using arrays directly, I typically use a struct consi
 
 A generic setup is shown below:
 
-```C
+```C++
 struct myStruct {
   uint8_t *structArr; //pointer to an array of uint8_t's 
   uint8_t myArrayLength; //The array's length
@@ -81,7 +81,7 @@ The struct can be passed to functions and classes, giving them access to the arr
 You'll see this kind of structure repeated numerous times for [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics), [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics), etc.
 
 To create an instance of the struct you would:
-```C
+```C++
 uint8_t myArray[] = { 1, 2, 3 }; //Create an array of uint8_t's
 myStruct newStruct = { myArray, SIZE(myArray) } //Create the struct using the array and its length
 ```
@@ -93,8 +93,8 @@ Where the first line creates an array of uint8_t's, and the second creates the s
 
 Usually access to the struct's members will be provided by helper functions, but you can access them directly like:
 
-```C
-  myStruct.structArr[0] = 5; //set the value of the 0th array member to 0
-  uint8_t len = myStruct.length; //Store the struct's length in len
+```C++
+myStruct.structArr[0] = 5; //set the value of the 0th array member to 0
+uint8_t len = myStruct.length; //Store the struct's length in len
 ```
 Note that some structs will also include an additional `maxLength` variable. This is used to help manage memory. You shouldn't ever need to interact with it.
