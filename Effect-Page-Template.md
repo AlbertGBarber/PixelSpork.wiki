@@ -9,7 +9,7 @@ Warning, this effect uses dynamic memory allocation related to <<X>>. If you pla
 ## Inputs Guide & Notes:
 
 ## Example Calls: 
-```C
+```Rust
 
 ```
 
