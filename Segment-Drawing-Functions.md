@@ -13,9 +13,9 @@ The namespace includes a variety of functions including those to: find the physi
 
 In general, you probably won't need to use these functions unless you're writing your own effects.
 
-**All numbers count from 0 unless otherwise noted.**
+**All numbers count from 0 unless otherwise noted!**
 
-**Note that, as a naming convention, a `segPixelNum` argument refers to an LEDs _local_ position in its Segment Set, while `pixelNum` refers to the LED's _physical_ address.** For example, the 5th LED in a Segment Set `segPixelNum` is 5, but its actual position on the strip is 10, so its `pixelNum` is 10.
+**Note that, as a naming convention, a `segPixelNum` argument refers to an LEDs _local_ position in its Segment Set, while `pixelNum` refers to the LED's _physical_ address.** For example, the 5th LED in a Segment Set `segPixelNum` is 5, but its actual address on the strip is 10, so its `pixelNum` is 10. **Note that both these variables count from 0!**
 
 Some other common argument names:
 
@@ -100,17 +100,17 @@ Some other common argument names:
 
 * Finds what Segment a pixel is on and its position local to the Segment. The data is stored in a `locData` array, whose address is passed in as an argument. `segPixelNum` is the pixel's location local to the overall Segment Set. For example, I want to find what Segment the 10th pixel in my Segment Set is in. I pass in 9 (counting from 0!) as `segPixelNum` and a `uint16_t locData[2]` array. The function fills in the array; the first index is set to the pixel's Segment number (let's say 2 for example), and the second index is set to the Pixel's location within the Segment (let's say its the 5th pixel). I would get a `locData` that is `{2, 5}`. If `segPixelNum` is not in the Segment Set, the array will be set to {0, D_LED_PS}, which will prevent the pixel from being drawn, but allow the program to continue to run.
   ```C++
-  void getSegLocationFromPixel(SegmentSetPS &SegSet, uint16_t segPixelNum, uint16_t &locData);
+  void getSegLocationFromPixel(SegmentSetPS &SegSet, uint16_t segPixelNum, uint16_t *locData); //locData is length 2!!
   ```
 
-* 
+* Returns the Segment Line number a pixel is on based only on its _local location within the overall Segment Set_. 
   ```C++
-  getLineNumFromPixelNum(SegmentSetPS &SegSet, uint16_t segPixelNum);
+  uint16_t getLineNumFromPixelNum(SegmentSetPS &SegSet, uint16_t segPixelNum);
   ```
 
-* 
+* Returns the Segment Line number a pixel is on based on what Segment it's in and its _position local to the Segment_. Should execute faster than the previous function.
   ```C++
-  getLineNumFromPixelNum(SegmentSetPS &SegSet, uint16_t segPixelNum, uint16_t segNum);
+  uint16_t getLineNumFromPixelNum(SegmentSetPS &SegSet, uint16_t segPixelNum, uint16_t segNum);
   ```
 ## Functions for Setting the Color of a Pixel (for differing levels of knowledge about its local location):
 
