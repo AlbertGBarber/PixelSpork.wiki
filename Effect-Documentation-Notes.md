@@ -33,6 +33,8 @@ SegmentPS *main_arr[] = { &mainSegment }; //Create the segment array for the sin
 SegmentSetPS mainSegments( leds, NUM_LEDs, main_arr, SIZE(main_arr) ); //Final segment set definition, leds is your FastLED led array.
 ```
 
+Also note that if the effect requires a [palette](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics), the built-in `cybPnkPal_PS` palette will be used (see [built-in palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Built-in-Palettes)), but you are free to substitute your own. The same is true for any [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics), with a default pattern of `{0, 2, 1}` being used. 
+
 ## Constructor Definitions: 
 
 This section lists all the possible class constructors for the effect. 
