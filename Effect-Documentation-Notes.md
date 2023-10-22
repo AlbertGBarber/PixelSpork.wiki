@@ -14,18 +14,16 @@ This section is used in more complex effects to explain how a set of effect vari
 
 This section will list a declaration(s) of the effect class in real, usable code. The intent is that you can copy-and-paste this code to test the effect without having to read/understand all the inputs. I usually include an example for each unique constructor, as well as a brief description of the args, and how they will influence the final effect. 
 
-Note that if the effect requires a [palette](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics), the built-in `cybPnkPal_PS` palette will be used (see [built-in palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Built-in-Palettes)), but you are free to substitute your own. The same is true for any [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics), with a default pattern of `{0, 2, 1}` being used. 
-
 For example, with [Rainbow Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle/), an example call is: 
 
 ```PHP
 RainbowCyclePS rainbowCycle(mainSegments, 30, true, 80); 
 //Will draw rainbows of length 30, moving towards the end of the SegmentSet, at 80ms
 ```
-Pace this code before the Arduino `setup()` function. This creates an instance of `RainbowCyclePS` called `rainbowCycle`.
+Place this code before the Arduino `setup()` function; it creates an instance of `RainbowCyclePS` called `rainbowCycle`.
 You can then update the effect by calling `rainbowCycle.update();` in the Arduino loop().
 
-Note that I always use `mainSegments` as the segment set for the example calls. In my code, and the library Arduino examples, `mainSegments` is always declared as a segment set holding all the LEDs in one segment. 
+Note that I always use `mainSegments` as the Segment Set for the example calls. In my code, and the library code examples, `mainSegments` is always a 1D Segment Set that arranges the LEDs to replicate how they are physically connected. 
 ie:
 ```PHP
 //NUM_LEDs is the total number of LEDs in your strip
