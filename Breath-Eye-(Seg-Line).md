@@ -40,53 +40,52 @@ Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki
 * 4: Colors will be from the rainbow (the hue is offset by `rainbowRate` each time a color is chosen)
 
 ## Example Calls: 
-``` C
-    uint8_t pattern_arr = {0, 1, 2};
-    patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
+```PHP
+uint8_t pattern_arr = {0, 1, 2};
+patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
 
-    BreathEyeSL breathEye(mainSegments, pattern, cybPnkPal_PS, 0, 10, true, true, 10, 50);
-    /* Does a breathing cycle using the colors from cybPnkPal_PS, following the pattern above
-    The background is blank
-    The eyeHalfSize is 10, the eye wraps, and the eye position will be set randomly for each cycle.
-    The breathFreq is 10, the effect updates at 50ms */
+BreathEyeSL breathEye(mainSegments, pattern, cybPnkPal_PS, 0, 10, true, true, 10, 50);
+/* Does a breathing cycle using the colors from cybPnkPal_PS, following the pattern above
+The background is blank
+The eyeHalfSize is 10, the eye wraps, and the eye position will be set randomly for each cycle.
+The breathFreq is 10, the effect updates at 50ms */
 
-    BreathEyeSL breathEye(mainSegments, cybPnkPal_PS, 0, 8, true, false, 5, 50);
-    /* Does a breathing cycle using the colors from cybPnkPal_PS in order
-    The background is blank
-    The eyeHalfSize is 8, the eye wraps,
-    The eye position will be fixed (defaulting to the center point of the longest segment),
-    The breathFreq is 5, the effect updates at 50ms */
+BreathEyeSL breathEye(mainSegments, cybPnkPal_PS, 0, 8, true, false, 5, 50);
+/* Does a breathing cycle using the colors from cybPnkPal_PS in order
+The background is blank
+The eyeHalfSize is 8, the eye wraps,
+The eye position will be fixed (defaulting to the center point of the longest segment),
+The breathFreq is 5, the effect updates at 50ms */
 
-    BreathEyeSL breathEye(mainSegments, CRGB::Red, CRGB::Blue, 200, 10, false, true, 5, 50);
-    /* Does a breathing cycle in red only
-    The background is blue
-    The maximum fade amount is capped at 200
-    The eyeHalfSize is 10, the eye does not wrap, and the eye position will be set randomly for each cycle.
-    The breathFreq is 5, the effect updates at 50ms */
+BreathEyeSL breathEye(mainSegments, CRGB::Red, CRGB::Blue, 200, 10, false, true, 5, 50);
+/* Does a breathing cycle in red only
+The background is blue
+The maximum fade amount is capped at 200
+The eyeHalfSize is 10, the eye does not wrap, and the eye position will be set randomly for each cycle.
+The breathFreq is 5, the effect updates at 50ms */
 
-    BreathEyeSL breathEye(mainSegments, 0, 25, 5, true, true, 10, 50);
-    /* Does a breathing cycle using a rainbow
-    The background is blank
-    The rainbow hue advances 25 steps with each breath
-    (the rainbowRate is how the rainbow's color changes with each breath, out of 255)
-    The eyeHalfSize is 5, the eye wraps, and the eye position will be set randomly for each cycle.
-    The breathFreq is 10, the effect updates at 50ms */
+BreathEyeSL breathEye(mainSegments, 0, 25, 5, true, true, 10, 50);
+/* Does a breathing cycle using a rainbow
+The background is blank
+The rainbow hue advances 25 steps with each breath
+(the rainbowRate is how the rainbow's color changes with each breath, out of 255)
+The eyeHalfSize is 5, the eye wraps, and the eye position will be set randomly for each cycle.
+The breathFreq is 10, the effect updates at 50ms */
 ```
 
 ## Constructor Definitions:
-``` C
-    //Constructor for using a pattern and palette
-    BreathEyeSL(SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, CRGB BgColor, uint16_t EyeHalfSize, bool Wrap, bool RandEyePos, uint8_t BreathFreq, uint16_t Rate);
+```C++
+//Constructor for using a pattern and palette
+BreathEyeSL(SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, CRGB BgColor, uint16_t EyeHalfSize, bool Wrap, bool RandEyePos, uint8_t BreathFreq, uint16_t Rate);
 
-     //Constructor for using palette as pattern
-     BreathEyeSL(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, uint16_t EyeHalfSize, bool Wrap, bool RandEyePos, uint8_t BreathFreq, uint16_t Rate);
+//Constructor for using palette as pattern
+BreathEyeSL(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, uint16_t EyeHalfSize, bool Wrap, bool RandEyePos, uint8_t BreathFreq, uint16_t Rate);
 
-     //Constructor for a single color breath (pass in 0 as the color to trigger randMode 2, fully random)
-     BreathEyeSL(SegmentSetPS &SegSet, CRGB color, CRGB BgColor, uint8_t MaxBreath, uint16_t EyeHalfSize, bool Wrap, bool RandEyePos, uint8_t BreathFreq, uint16_t Rate); 
+//Constructor for a single color breath (pass in 0 as the color to trigger randMode 2, fully random)
+BreathEyeSL(SegmentSetPS &SegSet, CRGB color, CRGB BgColor, uint8_t MaxBreath, uint16_t EyeHalfSize, bool Wrap, bool RandEyePos, uint8_t BreathFreq, uint16_t Rate); 
 
-      //Constructor for rainbow mode
-      BreathEyeSL(SegmentSetPS &SegSet, CRGB BgColor, uint8_t RainbowRate, uint16_t EyeHalfSize, bool Wrap, bool RandEyePos, uint8_t BreathFreq, uint16_t Rate);
-
+//Constructor for rainbow mode
+BreathEyeSL(SegmentSetPS &SegSet, CRGB BgColor, uint8_t RainbowRate, uint16_t EyeHalfSize, bool Wrap, bool RandEyePos, uint8_t BreathFreq, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
@@ -115,11 +114,19 @@ Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki
 
 ## Class Functions:
 
-* void **[setPaletteAsPattern()]()** -- Sets the effect pattern to match the current effect palette. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. 
+* Sets the effect pattern to match the current effect palette. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. 
+  ```C++
+  void setPaletteAsPattern();
+  ```
+* Restarts the effect. Note that the effect may start mid breath after resetting.
+  ```C++
+  void reset();
+  ```
 
-* void **[reset()]()** -- restarts the effect. Note that the effect may start mid breath after resetting.
-
-* void **[update()]()** -- Updates the effect.
+* Updates the effect.
+  ```C++
+  void update();
+  ```
 
 ## Other Settings:
 * CRGB **[bgColorOrig]()** -- The default target of the effect's `bgColor` pointer variable. Will be set to the passed in `bgColor` from the constructor. See [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect) and [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more details.
