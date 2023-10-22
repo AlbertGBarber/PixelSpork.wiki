@@ -22,7 +22,7 @@ ColorModeFillPS(SegmentSetPS &SegSet, uint8_t ColorMode, uint16_t Rate);
 ### Class Functions:
 * Updates the effect.
   ```C++
-  void **[update();
+  void update();
   ```
 ### Other Settings:
 
