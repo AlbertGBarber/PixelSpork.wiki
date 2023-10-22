@@ -10,7 +10,7 @@ As part of the effect, colors are dimmed in accordance with a wave, leaving larg
 The effect is adapted to work on segment lines for 2D use, but you can keep it 1D by passing in a SegmentSet with only one segment containing the whole strip.
 
 ## Example Calls: 
-``` C
+```PHP
     ColorMeltSL colorMelt(mainSegments, 15, 3, true, 80);
     /* Will do a melt with a meltFreq of 15 and a phaseFreq of 3
     Rainbow colors will be used
@@ -32,15 +32,15 @@ The effect is adapted to work on segment lines for 2D use, but you can keep it 1
 ```
 
 ## Constructor Definitions:
-``` C
-   //Constructor for rainbow mode
-   ColorMeltSL(SegmentSetPS &SegSet, uint8_t MeltFreq, uint8_t PhaseFreq, bool BriInvert, uint16_t Rate);  
+```C++
+//Constructor for rainbow mode
+ColorMeltSL(SegmentSetPS &SegSet, uint8_t MeltFreq, uint8_t PhaseFreq, bool BriInvert, uint16_t Rate);  
 
-   //Constructor for colors from palette
-   ColorMeltSL(SegmentSetPS &SegSet, palettePS &Palette, uint8_t MeltFreq, uint8_t PhaseFreq, bool BriInvert, uint16_t Rate);
+//Constructor for colors from palette
+ColorMeltSL(SegmentSetPS &SegSet, palettePS &Palette, uint8_t MeltFreq, uint8_t PhaseFreq, bool BriInvert, uint16_t Rate);
 
-   //Constructor for a randomly created palette
-   ColorMeltSL(SegmentSetPS &SegSet, uint8_t numColors, uint8_t MeltFreq, uint8_t PhaseFreq, bool BriInvert, uint16_t Rate);
+//Constructor for a randomly created palette
+ColorMeltSL(SegmentSetPS &SegSet, uint8_t numColors, uint8_t MeltFreq, uint8_t PhaseFreq, bool BriInvert, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
@@ -58,7 +58,10 @@ The effect is adapted to work on segment lines for 2D use, but you can keep it 1
 
 ## Class Functions:
 
-* void **[update()]()** -- Updates the effect.
+* Updates the effect.
+  ```C++
+  void update();
+  ```
 
 ## Other Settings:
 
