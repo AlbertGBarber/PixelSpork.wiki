@@ -77,7 +77,7 @@ You can adjust most of the effect variables (`wipeDirect`, `simult`, etc) on the
 The only restriction are the `wipeLength` and `segMode`, which must be set using `setWipeLength()`, and `setSegMode()`.
 
 ## Example Calls: 
-``` C
+```PHP
 ColorWipeSLSeg colorWipeSL(mainSegments, cybPnkPal_PS, 0, 1, false, false, true, false, 140);
 /* Will do a color wipe along mainSegment's lines using colors from cybPnkPal_PS
 (A pattern will be generated to match the palette)
@@ -106,7 +106,7 @@ The first wipe will move in the negative direction, updating at 140ms */
 ```
 
 ## Constructor Definitions:
-``` C
+```C++
 //Constructor using pattern and palette
 ColorWipeSLSeg(SegmentSetPS &SegSet, palettePS &Palette, patternPS &Pattern, uint16_t WipeLength, uint8_t Style, bool Simult, bool Alternate, bool WipeDirect, bool SegMode, uint16_t Rate);  
         
@@ -140,19 +140,41 @@ ColorWipeSLSeg(SegmentSetPS &SegSet, CRGB WipeColor, uint16_t WipeLength, uint8_
 * uint16_t **[rate]()** -- Update rate (ms). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
 
 ## Class Functions:
-* void **[reset()]()** -- Resets the effect vars, restarting the wipes.
 
-* void **[setPaletteAsPattern()]()** -- Sets the effect pattern to match the current effect palette. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. 
+* Resets the effect vars, restarting the wipes.
+  ```C++
+  void reset();
+  ```
 
-* void **[setWipeLength( uint16_t newWipeLength )]()** -- Sets the wipe length, does NOT restart the effect.
+* Sets the effect pattern to match the current effect palette. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. 
+  ```C++
+  void setPaletteAsPattern();
+  ```
 
-* void **[setSegMode( bool newSegMode )]()** -- Changes the segMode and changes the wipeLength to either segWipeLen or lineWipeLen (recalculating numWipes) (see segMode notes above).
+* Sets the wipe length, does _NOT_ restart the effect.
+  ```C++
+  void setWipeLength( uint16_t newWipeLength );
+  ```
 
-* void **[resetLoop()]()** -- Resets the current loop, will switch to the next loop, only relevant when looping (you shouldn't need to call this).
+* Changes the `segMode`. Also changes the `wipeLength` to either `segWipeLen` or` lineWipeLen` (recalculating `numWipes`) (see `segMode` notes above). 
+  ```C++
+  void setSegMode( bool newSegMode );
+  ```
 
-* void **[setUpLoop( bool nLooped, uint8_t nBgLoopFreq, bool nBgLoop, uint8_t nLoopFreq, bool nShiftPatLoop, bool nAltWipeDirLoop, bool nBgAltLoop, bool nAltSegDirLoop, bool nAltSegModeLoop )]()** -- A quick way of setting all the loop variables (see intro for notes on loops).
+* Resets the current loop, will switch to the next loop, only relevant when looping (you shouldn't need to call this).
+  ```C++
+  void resetLoop();
+  ```
 
-* void **[update()]()** -- Updates the effect.
+* A quick way of setting all the loop variables (see intro for notes on loops for var meanings).
+  ```C++
+  void setUpLoop( bool nLooped, uint8_t nBgLoopFreq, bool nBgLoop, uint8_t nLoopFreq, bool nShiftPatLoop, bool nAltWipeDirLoop, bool nBgAltLoop, bool nAltSegDirLoop, bool nAltSegModeLoop );
+  ```
+
+* Updates the effect.
+  ```C++
+  void update();
+  ```
 
 ## Other Settings:
 
