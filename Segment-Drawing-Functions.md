@@ -29,7 +29,7 @@ Some other common argument names:
 
 * `color` -- A CRGB color.
 
-* `locData[2]` -- An array containing { segment number, pixel number in segment (local) }. Usually passed to a function that then fills in the array.
+* `locData[2]` -- An array containing `{ segment number, pixel number in segment (local) }`. Usually passed to a function that then fills in the array.
 
 ## Functions for Filling Some or all of a Segment Set:
 
