@@ -35,6 +35,8 @@ Some other common argument names:
 
 ## Functions for Filling Some or all of a Segment Set:
 
+These functions fill different parts of the Segment Set with solid colors. There's a function for each level of a Segment Set, so one function fills in a whole Set, while another fills in a single Section. There are also functions for filling fixed lengths of Segment Sets. 
+
 * Sets a Segment Set's color to black (turns off the LEDs).
   ```C++
   void turnSegSetOff( SegmentSeg &SegSet ); 
@@ -67,7 +69,9 @@ Some other common argument names:
 
 ## Functions for Drawing Segment Lines:
 
-* Draws a single color segment line. Remember that the total number of segment lines is always equal to the length of the longest segment. Each line is the "straightest" path through all segments for a given LED number. 
+These funtions draw Segment Lines on the Segment Set, taking into account Color Modes. Remember that the total number of Segment Lines is always equal to the length of the longest segment. Each line is the "straightest" path through all segments for a given LED number. See [Segment Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics#what-is-a-segment-line) for more.
+
+* Draws a single color segment line.
   ```C++
   void drawSegLine(SegmentSetPS &SegSet, uint16_t lineNum, const CRGB &color, uint8_t colorMode);
   ```
@@ -79,7 +83,7 @@ Some other common argument names:
 
 ## Functions for Finding the _Physical_ Address of an LED (differing levels of knowledge about its local location):
 
-(more knowledge means faster execution)
+Because Pixel Spork uses Segment Sets to virtually arrange LEDs, we need translation functions to go from an LED's virtual position to its physical address. The functions below handle these translations for different levels of knowledge about where your LED is in the Segment Set. In general, more knowledge means faster execution. **Note that these functions all return the LEDs _physical address_, not local to the Segment Set!**
 
 * Returns the address of an LED using only its local position in the Segment Set.
   ```C++
@@ -91,12 +95,14 @@ Some other common argument names:
   uint16_t getSegmentPixel( SegmentSetPS &SegSet, uint16_t segNum, uint16_t segPixelNum );
   ```
 
-* Returns the address of an LED based on its line number and what segment it's in. 
+* Returns the address of an LED based on its line number and what segment it's in. Remember that Segment Lines are "straight" lines between Segments. Then number of lines is always equal to the length of the longest Segment. This function maps a Segment's LED into the closest line. This means that, for shorter Segments, their LEDs will be in multiple lines. See [Segment Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics#what-is-a-segment-line) for more.
   ```C++
-  uint16_t getPixelNumFromLineNum( SegmentSetPS &SegSet, uint16_t numLines, uint16_t segNum, uint16_t lineNum );
+  uint16_t getPixelNumFromLineNum( SegmentSetPS &SegSet, uint16_t segNum, uint16_t lineNum );
   ```
 
 ## Functions for Finding What Segment or Line Number you Pixel is on:
+
+Often when trying to color an LED, you'll know some info about where it is, but may need a more complete picture to properly draw it. Say you know where the pixel is in the overall Segment Set, but need to know what Segment it's in. These functions help fill in the missing bits of info. 
 
 * Finds what Segment a pixel is on and its position local to the Segment. The data is stored in a `locData` array, whose address is passed in as an argument. `segPixelNum` is the pixel's location local to the overall Segment Set. For example, I want to find what Segment the 10th pixel in my Segment Set is in. I pass in 9 (counting from 0!) as `segPixelNum` and a `uint16_t locData[2]` array. The function fills in the array; the first index is set to the pixel's Segment number (let's say 2 for example), and the second index is set to the Pixel's location within the Segment (let's say its the 5th pixel). I would get a `locData` that is `{2, 5}`. If `segPixelNum` is not in the Segment Set, the array will be set to {0, D_LED_PS}, which will prevent the pixel from being drawn, but allow the program to continue to run.
   ```C++
@@ -114,23 +120,52 @@ Some other common argument names:
   ```
 ## Functions for Setting the Color of a Pixel (for differing levels of knowledge about its local location):
 
-* 
+These functions are used to set a pixel's color, including handling Color Modes. They are all different variations of the same function, because you can have different levels of knowledge about where a pixel is. In general, knowing more leads to faster execution.
+
+* Sets the color of a pixel, `segPixelNum` is the pixel's location _relative to the entire Segment Set_. ex, "the 5th pixel in the Segment Set".
   ```C++
-  
+  void setPixelColor(SegmentSetPS &SegSet, uint16_t segPixelNum, const CRGB &color, uint8_t colorMode);
+  ```
+
+* Sets the color of a pixel, knowing both what Segment it's in (`segNum`), and its location in the Segment (`segPixelNum`). ex, "the 5th pixel in the 2nd Segment."
+  ```C++
+  void setPixelColor(SegmentSetPS &SegSet, uint16_t segPixelNum, const CRGB &color, uint8_t colorMode, uint16_t segNum);
+  ```
+
+* Sets the color of a pixel, knowing what Segment it's in (`segNum`), its address (`pixelNum`), and its line number (`lineNum`). `segNum` and `lineNum` are used for handling Color Modes. **Note that `pixelNum` is the physical address of the LED, not it's location local to the Segment Set!**
+  ```C++
+  void setPixelColor(SegmentSetPS &SegSet, uint16_t pixelNum, const CRGB &color, uint8_t colorMode, uint16_t segNum, uint16_t lineNum); 
   ```
 
 ## Functions for Determining the Color of Pixel Based on the Color Mode:
 
+The output color of a pixel can be changed by different Color Modes, replacing what color the effect sets it to. Sometimes you need to know what color a pixel is going to be as part of an effect (like if you're blending colors for example). Note that a `color` is required as an input for all these functions, this is the pixel's color before being replaced by a Color Mode. Ie if an effect wants to set the pixel to CRGB::Red, you'd pass in CRGB::Red as the color. If the Color Mode is 0, the original pixel color, `color`, will be returned as is. 
+
+* Gets the color a pixel will be when drawn and its location data using the pixel's location local to the whole Segment Set. The data is stored in `pixelInfo`, which is a struct you provide to the function. Generally, when getting a pixel's color, you also want to know its address, Segment number etc. This function servers as a shortcut to get all the data using `pixelInfo`. See pixelInfo.h for the struct details. 
+  ```C++
+  void getPixelColor(SegmentSetPS &SegSet, uint16_t segPixelNum, pixelInfoPS *pixelInfo, const CRGB &color, uint8_t colorMode);
+  ```
+
+* Returns the color a pixel will be when drawn using its _physical address_, `pixelNum`, what Segment it's in, and its Line Number. `segNum` and `lineNum` are only used if the Color Mode is non-zero. 
+  ```C++
+  CRGB getPixelColor(SegmentSetPS &SegSet, uint16_t pixelNum, const CRGB &color, uint8_t colorMode, uint16_t segNum, uint16_t lineNum);
+  ```
+
+## Functions Used When "Showing" Pixels and other Misc Functions:
+
 * 
   ```C++
   
   ```
 
-## Functions Used When "Showing" Pixels:
-
 * 
   ```C++
   
+  ```
+
+* 
+  ```C++
+  void setGradOffset(SegmentSetPS &SegSet, uint16_t offsetMax);  //Handles updating the rainbow offset vals in the segment set.
   ```
 
 ## Functions for Dimming the Segment Set, or Parts of it:
