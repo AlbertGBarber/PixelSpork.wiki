@@ -2,7 +2,7 @@
 
 Pixel Spork uses Segment Sets to virtually arrange LEDs, which creates a layer of abstraction between what LED you're writing to, and what the physical address of the LED actually is. For example, I may want to write to the 5th LED in a Segment Set, but due the arrangement of the Segment Set, the 5th LED is actually the 10th physical LED. To translate between the virtual Segment LEDs and their physical counterparts, I've written a suite of helper functions listed below. These functions are stored under the `segDrawUtils` namespace. 
 
-An example of using the namespace (to call the `turnSegSetOff()` function):
+An example of using the namespace to call the `turnSegSetOff()` function:
 
 ```C
 segDrawUtils::turnSegSetOff( mySegmentSet );
