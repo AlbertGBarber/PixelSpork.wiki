@@ -13,8 +13,6 @@ The namespace includes a variety of functions including those to: find the physi
 
 In general, you probably won't need to use these functions unless you're writing your own effects.
 
-**All numbers count from 0 unless otherwise noted!**
-
 **Note that, as a naming convention, a `segPixelNum` argument refers to an LEDs _local_ position in its Segment Set, while `pixelNum` refers to the LED's _physical_ address.** For example, the 5th LED in a Segment Set `segPixelNum` is 5, but its actual address on the strip is 10, so its `pixelNum` is 10. **Note that both these variables count from 0!**
 
 Some other common argument names:
