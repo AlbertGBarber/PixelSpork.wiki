@@ -1,19 +1,19 @@
 ## Intro:
 
-Pixel Spork uses Segment Sets to virtually arrange LEDs, which creates a layer of abstraction between what LED you're writing to, and what the physical address of the LED actually is. For example, I may want to write to the 5th LED in a Segment Set, but due the arrangement of the Segment Set, the 5th LED is actually the 10th physical LED. To translate between the virtual Segment Set LEDs and the physical ones, I've written a suite of helper functions listed below. These functions are stored under the `segDrawUtils` namespace. 
-
-**You can find these functions in "segDrawUtils.h".**
+Pixel Spork uses Segment Sets to virtually arrange LEDs, which creates a layer of abstraction between what LED you're writing to, and what the physical address of the LED actually is. For example, I may want to write to the 5th LED in a Segment Set, but due the arrangement of the Segment Set, the 5th LED is actually the 10th physical LED. To translate between the virtual Segment LEDs and their physical counterparts, I've written a suite of helper functions listed below. These functions are stored under the `segDrawUtils` namespace. 
 
 An example of using the namespace (to call the `turnSegSetOff()` function):
 
 ```C
 segDrawUtils::turnSegSetOff( mySegmentSet );
 ```
-The namespace includes a variety of functions including those to: find the physical address of a Segment Set LED, fill lengths of a Segment Set with color, set the color of a specific LED (taking into account a [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)), draw Segment Set lines, and more. 
+The namespace includes a variety of functions including those to: find the physical address of a Segment Set LED, fill lengths of a Segment Set with color, set the color of a specific LED (taking into account a [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)), draw Segment Lines, and more. 
 
 In general, you probably won't need to use these functions unless you're writing your own effects.
 
-**Note that, as a naming convention, a `segPixelNum` argument refers to an LEDs _local_ position in its Segment Set, while `pixelNum` refers to the LED's _physical_ address.** For example, the 5th LED in a Segment Set `segPixelNum` is 5, but its actual address on the strip is 10, so its `pixelNum` is 10. **Note that both these variables count from 0!**
+**You can also find these functions in "segDrawUtils.h" and segDrawUtils.cpp.**
+
+**Note that, as a naming convention, a `segPixelNum` argument refers to an LED's _local_ position in its Segment Set, while `pixelNum` refers to the LED's _physical_ address.** For example, the 5th LED in a Segment Set `segPixelNum` is 5, but its actual address on the strip is 10, so its `pixelNum` is 10. **Note that both these variables count from 0!**
 
 Some other common argument names:
 
@@ -67,7 +67,7 @@ These functions fill different parts of the Segment Set with solid colors. There
 
 ## Functions for Drawing Segment Lines:
 
-These funtions draw Segment Lines on the Segment Set, taking into account Color Modes. Remember that the total number of Segment Lines is always equal to the length of the longest segment. Each line is the "straightest" path through all segments for a given LED number. See [Segment Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics#what-is-a-segment-line) for more.
+These functions draw Segment Lines on the Segment Set, taking into account Color Modes. Remember that the total number of Segment Lines is always equal to the length of the longest segment. Each line is the "straightest" path through all segments for a given LED number. See [Segment Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics#what-is-a-segment-line) for more.
 
 * Draws a single color segment line.
   ```C++
