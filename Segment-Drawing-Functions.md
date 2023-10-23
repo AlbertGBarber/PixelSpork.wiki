@@ -57,7 +57,7 @@ These functions fill different parts of the Segment Set with solid colors. There
   uint16_t fillSegColor( SegmentSetPS &SegSet, uint16_t segNum, const CRGB &color, uint8_t colorMode );
   ```
 
-* Sets a single Section in a Segment to a single color. 
+* Sets a single Section of a Segment to a single color. 
   ```C++
   uint16_t fillSegSecColor( SegmentSetPS &SegSet, uint16_t segNum, uint16_t secNum, uint16_t pixelCount, const CRGB &color, uint8_t colorMode );
   ```
@@ -151,28 +151,45 @@ The output color of a pixel can be changed by different Color Modes, replacing w
   CRGB getPixelColor(SegmentSetPS &SegSet, uint16_t pixelNum, const CRGB &color, uint8_t colorMode, uint16_t segNum, uint16_t lineNum);
   ```
 
-## Functions Used When "Showing" Pixels and other Misc Functions:
+## Functions Used When "Showing" Pixels:
 
-* 
+These functions deal directly with drawing pixels.
+
+* Writes out the pixel color data to your strip. It is the Pixel Strip equivalent of FastLED's `show()`. It also handles coloring [Single Sections](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#single-segment-sections), hence the Segment Set argument. If `showNow` is false, the function will _not_ write data to the strip. It is used to help handle multiple simultaneous effects, as explained [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#multiple-effects-at-the-same-time).
   ```C++
-  
+  show(SegmentSetPS &SegSet, bool showNow);
   ```
 
-* 
+* Fades an individual pixel to match the brightness of the segment set. This is automatically called by the other color setting functions in `segDrawUtils`, but you _**must**_ call it manually if you ever set a pixel's color manually. EX, you do `SegSet.leds[5] = CRGB::Red`. You must then call `handleBri( SegSet, 5 )` to dim the LED. Note that FastLED doesn't track each pixel's brightness directly, so calling this twice on the same pixel will fade it twice. Therefore make sure you only call this once after you set a pixel's color. For more on brightness, see [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#brightness).
   ```C++
-  
+  handleBri(SegmentSetPS &SegSet, uint16_t pixelNum)
   ```
 
-* 
+## Misc Functions:
+
+* Increments/decrements a Segment Set's `gradOffset` to shift a Color Mode over time (if configured to do so). `gradOffset` wraps at `offsetMax`. 
+This is automatically called by the `setPixelColor()` functions above, so you shouldn't ever need to touch it. For more on shifting Color Modes, see [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#shifting-gradients-over-time).
   ```C++
-  void setGradOffset(SegmentSetPS &SegSet, uint16_t offsetMax);  //Handles updating the rainbow offset vals in the segment set.
+  void setGradOffset(SegmentSetPS &SegSet, uint16_t offsetMax);
   ```
 
 ## Functions for Dimming the Segment Set, or Parts of it:
 
-* 
+These functions all fade various parts of a Segment Set towards black by a certain percentage. The percentage is out of 255, with 255 being fully black; so 127 is ~50% faded. Note that these functions use FastLED's `fadeSegToBlackBy` functions, and only fade the LED colors once. They do not set a general brightness. To do so you can either set a Segment Set's brightness directly, see [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#brightness), or set a global brightness using `FastLED.setBrightness(uint8_t brightness)`.
+
+* Fades an entire Segment Set towards black by a certain percentage.
   ```C++
-  
+  void fadeSegSetToBlackBy(SegmentSetPS &SegSet, uint8_t val)
+  ```
+
+* Fades a single segment towards black by a certain percentage.
+  ```C++
+  void fadeSegToBlackBy(SegmentSetPS &SegSet, uint16_t segNum, uint8_t val)
+  ```
+
+* Fades a single Section of a Segment towards black by a certain percentage.
+  ```C++
+  void fadeSegSecToBlackBy(SegmentSetPS &SegSet, uint16_t segNum, uint16_t secNum, uint8_t val);
   ```
 
 
