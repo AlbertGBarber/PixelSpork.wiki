@@ -85,7 +85,7 @@ To use these functions you create an empty Palette and then call one of the func
 
 ```C++
 palettePS myPal = {0, nullpt}; //Create an empty Palette.
-myPal = makeSingleColorPalette(CRGB::Red); //Makes a single color Palette, and copies it into myPal
+myPal = paletteUtilsPS::makeSingleColorPalette(CRGB::Red); //Makes a single color Palette, and copies it into myPal
 ```
 
 #### Functions:
