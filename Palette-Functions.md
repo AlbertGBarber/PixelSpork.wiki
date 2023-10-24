@@ -8,7 +8,7 @@ An example of using the namespace to call the `getPaletteColor()` function:
 paletteUtilsPS::getPaletteColor( myPalette, 0); //returns the color at the 0th index in "myPalette"
 ```
 
-The namespace includes a variety of functions, including those to retrive Palette colors, set Palette colors, create simple Palettes, and more.
+While you probably won't use most of these functions directly, as they're mainly for use in effects or the Palette utility classes, the namespace includes a functions for: retrieving Palette colors, settting Palette colors, creating simple Palettes, and more.
 
 _You can also find these functions in "paletteUtilsPS.h" and "paletteUtilsPS.cpp"._
 
@@ -28,25 +28,80 @@ These functions return a color from a Palette. While this includes just getting 
   CRGB *getColorPtr(palettePS &palette, uint8_t index); 
   ```
 
-*
+* Returns a random color from the Palette that is different from the current color, `currentPaletteVal`. The goal of the function is to give you a Palette color that is different from the current color you're using in an effect. Note that if your Palette has repeated colors, it is possible to get the same color back.
   ```C++
   CRGB getShuffleColor(palettePS &palette, CRGB &currentPaletteVal);
   ```
 
-*
+* Returns the blended result of two Palette colors. `startIndex` and `endIndex` are the starting and ending Palette color indexes. `step` is the blend amount, out of `totalSteps`. So a blend at `step` 5 out of 10 `totalSteps` would be 50% blended towards the `endIndex` color.
   ```C++
-  
+  CRGB getBlendedPaletteColor(palettePS &palette, uint8_t startIndex, uint8_t endIndex, uint8_t step, uint8_t totalSteps);
   ```
 
-*
+* Returns a blended color from the whole Palette, treating the Palette as one long gradient between all its colors. `totalSteps` is the length of the whole gradient, with `step` marking the slice of the gradient you want. `offset` increments the `step` value and can be used for shift the whole gradient. The number of gradient steps between each color will be `totalSteps/palette.length`.
   ```C++
-  
+  CRGB getPaletteGradColor(palettePS &palette, uint16_t step, uint16_t offset, uint16_t totalSteps);
   ```
 
-*
+* Exactly the same as the above `getPaletteGradColor()`, but takes the number of steps between each color as an argument: `gradLength`. This slightly speeds up execution when fetching multiple gradient colors because you can pre-calculate `gradLength`, rather than forcing the function to re-do it with each call. `gradLength` should always be `totalSteps/palette.length`.
   ```C++
-  
+  CRGB getPaletteGradColor(palettePS &palette, uint16_t step, uint16_t offset, uint16_t totalSteps, uint16_t gradLength);
   ```
 
+## Functions for Changing Palettes:
 
+These functions focus on changing a Palette, going from changing a single Palette color, to shuffling or randomizing the whole Palette. 
+
+* Changes the Palette color at the `index` to the passed-in `color`.
+  ```C++
+  void setColor(palettePS &palette, CRGB color, uint8_t index);
+  ```
+
+* Sets the color at the `index` to a random color.
+  ```C++
+  void randomizeCol(palettePS &palette, uint8_t index);
+  ```
+
+* Sets all the colors in a Palette to random colors. Can be used with the `comp` argument omitted. If `comp` is true, then the function will try to pick complimentary colors for the Palette, starting with a random hue, with a limited random saturation value. This allows you to make random split, tirad, tetrad, and complimentary palettes. ie a palette of length 3, would make a triad complimentary palette. 
+  ```C++
+  void randomize(palettePS &palette, bool comp = false);
+  ```
+
+* Randomizes the order of colors in a palette.
+  ```C++
+  void shuffle(palettePS &palette);
+  ```
+
+* Reverses the order of colors in a palette.
+  ```C++
+  void reverse(palettePS &palette);
+  ```
+
+## Functions for Quickly Creating Palettes:
+
+These functions can be used to quickly create new Palettes. Note that the Palettes are created [dynamically](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation), so you must free them after you are done with them by calling `free( youPalette.paletteArr );`. This frees the memory for the palette's color array to the rest of the program. Warning!! Repeatedly creating and freeing Palettes may lead to memory fragmentation! (See the previous link for info).
+
+To use these functions you create an empty Palette and then call one of the functions to fill it in:
+
+```C++
+palettePS myPal = {0, nullpt}; //Create an empty Palette.
+myPal = makeSingleColorPalette(CRGB::Red); //Makes a single color Palette, and copies it into myPal
+```
+
+#### Functions:
+
+* Returns a single entry Palette with a single `color`. 
+  ```C++
+  palettePS makeSingleColorPalette(CRGB color);
+  ```
+
+* 
+  ```C++
+  palettePS makeRandomPalette(uint8_t length, bool comp = false);
+  ```
+
+* 
+  ```C++
+  palettePS makeCompPalette(uint8_t length, uint8_t baseHue, uint8_t sat, uint8_t val);
+  ```
 
