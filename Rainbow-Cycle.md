@@ -27,9 +27,11 @@ RainbowCyclePS(SegmentSet &SegSet, uint16_t Length, bool Direct, uint16_t Rate);
 ```
 ### Constructor Inputs:
 
-* length (optional) -- The length of each rainbow, if omitted, the rainbow will be set to the default of 255 
-* direct-- The direction the rainbows will move in (true is forward) 
-* rate -- Update rate (ms). See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. 
+* uint16_t **[length]()** (optional) -- The length of each rainbow, if omitted, the rainbow will be set to the default of 255. Any value above 255 will "stretch" the rainbow b/c it only has 255 unique colors. 
+
+* bool **[direct]()** -- The direction the rainbows will move in (true is forward).
+
+* uint16_t **[rate]()** -- Update rate (ms). See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. 
 
 ### Class Functions:
 
@@ -45,9 +47,10 @@ RainbowCyclePS(SegmentSet &SegSet, uint16_t Length, bool Direct, uint16_t Rate);
 
 ### Other Settings:
 
-* sat (default 255) -- Rainbow saturation value
-* val (default 255) -- Rainbow value value
+* uint8_t **[sat]()** (default 255) -- Rainbow saturation value.
+
+* uint8_t **[val]()** (default 255) -- Rainbow "value" value.
 
 ### Reference Vars:
 
-* length -- The length of the rainbow. Set using setLength().
+* uint16_t **[length]()** -- The length of the rainbow. Set using setLength().
