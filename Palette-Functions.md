@@ -83,8 +83,8 @@ These functions can be used to quickly create new Palettes. Note that the Palett
 
 To use these functions you create an empty Palette and then call one of the functions to fill it in:
 
-```C++
-palettePS myPal = {0, nullpt}; //Create an empty Palette.
+```PHP
+palettePS myPal = {0, nullptr}; //Create an empty Palette.
 myPal = paletteUtilsPS::makeSingleColorPalette(CRGB::Red); //Makes a single color Palette, and copies it into myPal
 ```
 
