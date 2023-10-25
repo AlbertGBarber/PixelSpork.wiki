@@ -62,7 +62,7 @@ These functions focus on changing a Palette, going from changing a single Palett
   void randomizeCol(palettePS &palette, uint8_t index);
   ```
 
-* Sets all the colors in a Palette to random colors. Can be used with the `comp` argument omitted. If `comp` is true, then the function will try to pick complimentary colors for the Palette, starting with a random hue, using a limited random saturation value. This allows you to make random split, triad, tetrad, and complimentary Palettes. ie a Palette of length 3, would make a triad complimentary Palette. 
+* Sets all the colors in a Palette to random colors. Can be used with the `comp` argument omitted. If `comp` is true, then the function will try to pick complimentary colors for the Palette, starting with a random hue, using a limited random saturation value. This allows you to make random triad, tetrad, and complimentary Palettes. ie a Palette of length 3, would make a triad complimentary Palette. 
   ```C++
   void randomize(palettePS &palette, bool comp = false);
   ```
@@ -96,12 +96,12 @@ myPal = paletteUtilsPS::makeSingleColorPalette(CRGB::Red); //Makes a single colo
   palettePS makeSingleColorPalette(CRGB color);
   ```
 
-* Returns a Palette with a random set of colors of size `length`. Can be used with the `comp` argument omitted. If `comp` is true, then the function will try to pick complimentary colors for the Palette, starting with a random hue, with a limited random saturation value. This allows you to make random split, triad, tetrad, and complimentary Palettes. ie a Palette of `length` 3, would make a triad complimentary Palette. 
+* Returns a Palette with a random set of colors of size `length`. Can be used with the `comp` argument omitted. If `comp` is true, then the function will try to pick complimentary colors for the Palette, starting with a random hue, with a limited random saturation value. This allows you to make random triad, tetrad, and complimentary Palettes. ie a Palette of `length` 3, would make a triad complimentary Palette. 
   ```C++
   palettePS makeRandomPalette(uint8_t length, bool comp = false);
   ```
 
-* Returns a Palette with a set of complimentary colors using `baseHue` as the starting hue. `length` sets the number of colors in the Palette, allowing you to quickly generate split, triad, and tetrad complimentary Palettes. Note that the colors are [HSV](https://github.com/FastLED/FastLED/wiki/Pixel-reference#setting-hsv-colors-) based. `sat` and `val` adjust the saturation and value of the resulting Palette colors.
+* Returns a Palette with a set of complimentary colors using `baseHue` as the starting hue. `length` sets the number of colors in the Palette, allowing you to quickly generate triad, tetrad, and complimentary Palettes. Note that the colors are [HSV](https://github.com/FastLED/FastLED/wiki/Pixel-reference#setting-hsv-colors-) based. `sat` and `val` adjust the saturation and value of the resulting Palette colors.
   ```C++
   palettePS makeCompPalette(uint8_t length, uint8_t baseHue, uint8_t sat, uint8_t val);
   ```
