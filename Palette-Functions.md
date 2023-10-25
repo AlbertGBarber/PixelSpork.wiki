@@ -62,7 +62,7 @@ These functions focus on changing a Palette, going from changing a single Palett
   void randomizeCol(palettePS &palette, uint8_t index);
   ```
 
-* Sets all the colors in a Palette to random colors. Can be used with the `comp` argument omitted. If `comp` is true, then the function will try to pick complimentary colors for the Palette, starting with a random hue, with a limited random saturation value. This allows you to make random split, tirad, tetrad, and complimentary palettes. ie a palette of length 3, would make a triad complimentary palette. 
+* Sets all the colors in a Palette to random colors. Can be used with the `comp` argument omitted. If `comp` is true, then the function will try to pick complimentary colors for the Palette, starting with a random hue, with a limited random saturation value. This allows you to make random split, triad, tetrad, and complimentary Palettes. ie a Palette of length 3, would make a triad complimentary Palette. 
   ```C++
   void randomize(palettePS &palette, bool comp = false);
   ```
@@ -79,7 +79,7 @@ These functions focus on changing a Palette, going from changing a single Palett
 
 ## Functions for Quickly Creating Palettes:
 
-These functions can be used to quickly create new Palettes. Note that the Palettes are created [dynamically](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation), so you must free them after you are done with them by calling `free( youPalette.paletteArr );`. This frees the memory for the palette's color array to the rest of the program. Warning!! Repeatedly creating and freeing Palettes may lead to memory fragmentation! (See the previous link for info).
+These functions can be used to quickly create new Palettes. Note that the Palettes are created [dynamically](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation), so you must free them after you are done with them by calling `free( youPalette.paletteArr );`. This frees the memory for the Palette's color array to the rest of the program. Warning!! Repeatedly creating and freeing Palettes may lead to memory fragmentation! (See the previous link for info).
 
 To use these functions you create an empty Palette and then call one of the functions to fill it in:
 
@@ -95,12 +95,12 @@ myPal = paletteUtilsPS::makeSingleColorPalette(CRGB::Red); //Makes a single colo
   palettePS makeSingleColorPalette(CRGB color);
   ```
 
-* 
+* Returns a Palette with a random set of colors of size `length`. Can be used with the `comp` argument omitted. If `comp` is true, then the function will try to pick complimentary colors for the Palette, starting with a random hue, with a limited random saturation value. This allows you to make random split, triad, tetrad, and complimentary Palettes. ie a Palette of `length` 3, would make a triad complimentary Palette. 
   ```C++
   palettePS makeRandomPalette(uint8_t length, bool comp = false);
   ```
 
-* 
+* Returns a Palette with a set of complimentary colors using `baseHue` as the starting hue. `length` sets the number of colors in the Palette, allowing you to quickly generate split, triad, and tetrad complimentary Palettes. Note that the colors are [HSV](https://github.com/FastLED/FastLED/wiki/Pixel-reference#setting-hsv-colors-) based. `sat` and `val` adjust the saturation and value of the resulting Palette colors.
   ```C++
   palettePS makeCompPalette(uint8_t length, uint8_t baseHue, uint8_t sat, uint8_t val);
   ```
