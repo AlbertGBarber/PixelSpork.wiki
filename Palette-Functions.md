@@ -1,6 +1,6 @@
 ## Intro:
 
-This page lists a series of utility functions for working with Palettes. While Palettes are fairly simple, i recommend you use these functions for manipulating them, rather than doing it manually. These functions are stored under the namespace, `paletteUtilsPS`. 
+This page lists a series of utility functions for working with Palettes. While Palettes are fairly simple, I recommend you use these functions for manipulating them, rather than doing it manually. These functions are stored under the namespace, `paletteUtilsPS`. 
 
 An example of using the namespace to call the `getPaletteColor()` function:
 
@@ -8,11 +8,11 @@ An example of using the namespace to call the `getPaletteColor()` function:
 paletteUtilsPS::getPaletteColor( myPalette, 0); //returns the color at the 0th index in "myPalette"
 ```
 
-While you probably won't use most of these functions directly, as they're mainly for use in effects or the Palette utility classes, the namespace includes a functions for: retrieving Palette colors, settting Palette colors, creating simple Palettes, and more.
+While you probably won't use most of these functions directly, as they're mainly for use in effects or the Palette utility classes, the namespace includes a functions for: retrieving Palette colors, setting Palette colors, creating simple Palettes, and more.
 
 _You can also find these functions in "paletteUtilsPS.h" and "paletteUtilsPS.cpp"._
 
-Note that when getting and setting colors, Palettes wrap. So if you ask for a color at an index that is greater than the Palette's length, the code will wrap back to the start of the Palette (using `mod`) so that some color is always returned. This helps prevent crashes and also makes blending Palettes of different lengths together much easier. For example, if I have a Palette with 3 colors, and I ask for a 4th color, the code wraps the request back to the start of the palette, so I'd actually get the 1st color back. If I asked for a 5th, I'd get the 2nd, etc. 
+Note that when getting and setting colors, Palettes wrap. So if you ask for a color at an index that is greater than the Palette's length, the code will wrap back to the start of the Palette (using `mod`) so that some color is always returned. This helps prevent crashes and also makes blending Palettes of different lengths together much easier. For example, if I have a Palette with 3 colors, and I ask for a 4th color, the code wraps the request back to the start of the Palette, so I'd actually get the 1st color back. If I asked for a 5th, I'd get the 2nd, etc. 
 
 ## Functions for Getting Colors from Palettes:
 
@@ -23,17 +23,17 @@ These functions return a color from a Palette. While this includes just getting 
   CRGB getPaletteColor(palettePS &palette, uint8_t index);
   ```
 
-* Returns a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers) to the Palette color at the specified `index`. Useful for binding an external color to a Palette color. You could then blend the Palette using one of the Palette utility classes, and external color would change too.
+* Returns a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers) to the Palette color at the specified `index`. Useful for binding an external color to a Palette color. You could then blend the Palette using one of the Palette utility classes, and the external color would change too.
   ```C++
   CRGB *getColorPtr(palettePS &palette, uint8_t index); 
   ```
 
-* Returns a random color from the Palette that is different from the current color, `currentPaletteVal`. The goal of the function is to give you a Palette color that is different from the current color you're using in an effect. Note that if your Palette has repeated colors, it is possible to get the same color back.
+* Returns a random color from the Palette that is different from the current color you're using, `currentPaletteVal`. Ex, if my effect is currently using Red from my Palette, it can ask this function for a random Palette color that will not be Red. Note that if your Palette has repeated colors, it is possible to get the same color back.
   ```C++
   CRGB getShuffleColor(palettePS &palette, CRGB &currentPaletteVal);
   ```
 
-* Returns the blended result of two Palette colors. `startIndex` and `endIndex` are the starting and ending Palette color indexes. `step` is the blend amount, out of `totalSteps`. So a blend at `step` 5 out of 10 `totalSteps` would be 50% blended towards the `endIndex` color.
+* Returns the blended result of two Palette colors. `startIndex` and `endIndex` are the starting and ending Palette color indexes. `step` is the blend amount out of `totalSteps`. So a blend at `step` 5 out of 10 `totalSteps` would be 50% blended towards the `endIndex` color.
   ```C++
   CRGB getBlendedPaletteColor(palettePS &palette, uint8_t startIndex, uint8_t endIndex, uint8_t step, uint8_t totalSteps);
   ```
@@ -62,7 +62,7 @@ These functions focus on changing a Palette, going from changing a single Palett
   void randomizeCol(palettePS &palette, uint8_t index);
   ```
 
-* Sets all the colors in a Palette to random colors. Can be used with the `comp` argument omitted. If `comp` is true, then the function will try to pick complimentary colors for the Palette, starting with a random hue, with a limited random saturation value. This allows you to make random split, triad, tetrad, and complimentary Palettes. ie a Palette of length 3, would make a triad complimentary Palette. 
+* Sets all the colors in a Palette to random colors. Can be used with the `comp` argument omitted. If `comp` is true, then the function will try to pick complimentary colors for the Palette, starting with a random hue, using a limited random saturation value. This allows you to make random split, triad, tetrad, and complimentary Palettes. ie a Palette of length 3, would make a triad complimentary Palette. 
   ```C++
   void randomize(palettePS &palette, bool comp = false);
   ```
@@ -83,6 +83,7 @@ These functions can be used to quickly create new Palettes. Note that the Palett
 
 To use these functions you create an empty Palette and then call one of the functions to fill it in:
 
+Example:
 ```PHP
 palettePS myPal = {0, nullptr}; //Create an empty Palette.
 myPal = paletteUtilsPS::makeSingleColorPalette(CRGB::Red); //Makes a single color Palette, and copies it into myPal
