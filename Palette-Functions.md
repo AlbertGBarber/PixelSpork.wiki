@@ -23,7 +23,7 @@ These functions return a color from a Palette. While this includes just getting 
   CRGB getPaletteColor(palettePS &palette, uint8_t index);
   ```
 
-* Returns a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers) to the Palette color at the specified `index`. Useful for binding an external color to a Palette color. You could then blend the Palette using one of the Palette utility classes, and the external color would change too. 
+* Returns a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers) to the Palette color at the specified `index`. Useful for binding an external color to a Palette color. You could then blend the Palette using one of the Palette utility classes, and the external color would change too as they are considered the same.  
   ```C++
   CRGB *getColorPtr(palettePS &palette, uint8_t index); 
   ```
