@@ -8,7 +8,7 @@ This is the 1D version of the effect. See [Rainbow Cycle (Seg Line or Seg)](http
 Comparing the two may help you learn how drawing on segment lines works.
 
 ### Example Calls: 
-``` C
+```PHP
 RainbowCyclePS rainbowCycle(mainSegments, 30, true, 80); 
 //Will draw rainbows of length 30, moving towards the end of the SegmentSet, at 80ms
 
@@ -18,7 +18,7 @@ RainbowCyclePS rainbowCycle(mainSegments, true, 80);
 ```
 
 ### Constructor Definitions:
-``` C
+```C++
 //Using a default rainbow length of 255:
 RainbowCyclePS(SegmentSet &SegSet, bool Direct, uint16_t Rate);
         
@@ -33,13 +33,20 @@ RainbowCyclePS(SegmentSet &SegSet, uint16_t Length, bool Direct, uint16_t Rate);
 
 ### Class Functions:
 
-* `setLength(uint16_t newLength)` -- Sets a new rainbow length
-* `update()` -- updates the effect 
+* Sets a new rainbow length.
+  ```C++
+  setLength(uint16_t newLength);
+  ```
+
+* Updates the effect .
+  ```C++
+  update();
+  ```
 
 ### Other Settings:
 
-* satur (default 255) -- Rainbow saturation value
-* value (default 255) -- Rainbow value value
+* sat (default 255) -- Rainbow saturation value
+* val (default 255) -- Rainbow value value
 
 ### Reference Vars:
 
