@@ -24,19 +24,19 @@ These functions return a value from a Pattern.
 
 * Returns a [pointer]([pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers)) to the value of a Pattern at the specified `index`. Allows you to bind an external value to the Pattern value. If the Pattern value changes, the external value will too, as they are consider to be the same. 
   ```C++
-  uint8_t *getValPtr(patternPS &pattern, uint16_t index)
+  uint8_t *getValPtr(patternPS &pattern, uint16_t index);
   ```
 
 
 * Returns a random value from the Pattern.
   ```C++
-  uint8_t getRandVal(patternPS &pattern)
+  uint8_t getRandVal(patternPS &pattern);
   ```
 
 
 * Returns a random value from the Pattern that is different from the current value you're using, `currentPatternVal`. Ex, your effect is using a Pattern value of 3 (which corresponds to a Palette color or something), it can ask this function for a random Pattern value other than 3. Note that works by looping through the Pattern from a random starting index until if finds a new value. _DO NOT_ use this with a Pattern that has a single value, as it will loop through all of the Pattern and then just spit back out the `currentPatternVal`, wasting time.
   ```C++
-  uint8_t getShuffleVal(patternPS &pattern, uint8_t currentPatternVal)
+  uint8_t getShuffleVal(patternPS &pattern, uint8_t currentPatternVal);
   ```
 
 ## Functions for Changing Patterns:
