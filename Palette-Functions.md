@@ -1,6 +1,6 @@
 ## Intro:
 
-This page lists a series of utility functions for working with Palettes. While Palettes are fairly simple, I recommend you use these functions for manipulating them, rather than doing it manually. These functions are stored under the namespace, `paletteUtilsPS`. 
+This page lists a series of utility functions for working with Palettes. While Palettes are fairly simple, I recommend using these functions for manipulating them, rather than doing it manually. These functions are stored under the namespace, `paletteUtilsPS`. 
 
 An example of using the namespace to call the `getPaletteColor()` function:
 
