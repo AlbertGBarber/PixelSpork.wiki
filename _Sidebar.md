@@ -143,7 +143,7 @@
 
   * [Color Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Utils)
   * [General Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/General-Utils)
-  * [Math Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Math-Utils)
+  * [Math Utils and Macros](https://github.com/AlbertGBarber/PixelSpork/wiki/Math-Utils-and-Macros)
 
 <summary><b><u>Contributing</u></b></summary>
 
