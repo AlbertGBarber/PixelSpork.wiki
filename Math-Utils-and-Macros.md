@@ -24,6 +24,16 @@ _You can also find these functions in "mathUtilsPS.h" and "mathUtilsPS.cpp"._
   uint16_t clamp16PS(int32_t in, uint16_t min, uint16_t max);
   ```
 
+* Digital unsigned subtraction, subtracting `y` from `x`. If `y > x`, the result is `y`, otherwise the result is 0. For unsigned 8 or 16 bit numbers.
+  ```C++
+  uint16_t qSubD_PS(uint16_t x, uint16_t y);
+  ```
+
+* Analog unsigned subtraction, subtracting `y` from `x`. If `y > x`, the result is `x - y`, otherwise the result is 0. For unsigned 8 or 16 bit numbers.
+  ```C++
+  uint16_t qSubA_PS(uint16_t x, uint16_t y);
+  ```
+
 ## Macros:
 
 Note that, although using a macro feels like using a function, macros are _not_ functions, they are snippets of code that are executed at compile time, replacing the macro with its output. The output can be a fixed value, such as the size of an array, or an entire program expression where the macro fills in the inputs. You can read more about macros [here](https://www.geeksforgeeks.org/macros-and-its-types-in-c-cpp/).
@@ -31,5 +41,15 @@ Note that, although using a macro feels like using a function, macros are _not_ 
 * Returns the length of an array,`x`. Works for multidimensional arrays, but returns the length of the outer most dimension for the input. ie for an array `x[2][3]`, `SIZE(x)` returns 2, while `SIZE(x[0])` returns 3. 
   ```C++
   SIZE(x);
+  ```
+
+* Returns the _largest_ of the two arguments, `a` and `b`. 
+  ```C++
+  maxPS(a, b);
+  ```
+
+* Returns the _smallest_ of the two arguments, `a` and `b`. 
+  ```C++
+  minPS(a, b);
   ```
 
