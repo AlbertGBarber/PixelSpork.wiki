@@ -24,7 +24,7 @@ While each effect and utility is different, there are some frequently repeated s
 
 * patternPS **[pattern]()** -- Is a pattern used for drawing the palette colors. See [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics) for more info. Note that the `pattern` effect variable is almost always a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#2-object-pointers-within-effect-such-as-palettes-patterns-etc).
 
-* CRGB **[bgColor]()** and **[bgColorOrig]()** -- The background color for an effect. Note that the `bgColor` is usually a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). By default it's pointed to `bgColorOrig` during construction:
+* CRGB **[bgColor]()** and **[bgColorOrig]()** -- The background color for an effect. Note that the `bgColor` is usually a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). By default it's pointed to `bgColorOrig`, which you set the color of during the effect's creation:
   ```C++
   bgColorOrig = BgColor; //BgColor is provided as a constructor argument        
   bgColor = &bgColorOrig; //Bind the bgColor pointer to bgColorOrig
