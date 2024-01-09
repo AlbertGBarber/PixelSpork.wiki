@@ -4,7 +4,7 @@ While each effect and utility is different, there are some frequently repeated s
 
 ### Common Variables:
 
-* bool **[showNow]()** (default true) -- All effects have this setting. If false, then the effect will be updated as normal, but it will skip displaying the physical pixels (the color data is still written to FastLED's led color buffer array, but it does not call FastLED `show()`). Useful for limiting writes if you have multiple simultaneous effects. For more info, see [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#multiple-effects-at-the-same-time).
+* bool **[showNow]()** (default true) -- All effects have this setting (and any utility classes that draw directly). If false, then the effect will be updated as normal, but it will skip displaying the physical pixels (the color data is still written to FastLED's led color buffer array, but it does not call FastLED `show()`). Useful for limiting writes if you have multiple simultaneous effects. For more info, see [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#multiple-effects-at-the-same-time).
 
 * uint16_t **[rate]()** -- This sets the effect's update interval in ms. Every effect has a rate. Note that the rate is a pointer, so that you can tie it to an external variable. This is explained in more detail in [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
 
@@ -46,6 +46,8 @@ While each effect and utility is different, there are some frequently repeated s
 * uint8_t **[randMode]()** (or similar, default 0) -- Sometimes an effect will have multiple ways for choosing colors, which will usually be selected by a mode value. The effect wiki page will have a list of the modes, but usually 0 will draw the effect as normal, 1 will use completely random colors, and 2/3 will pick colors from the palette at random (if there is one), one mode allowing the same color to be chosen repeatedly, with the other keeping colors unique. 
 
 * uint16_t **[pauseTime]()** and bool **[paused]()** (default 0 and false) -- Mostly used in [Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics). Will pause the effect for the `pauseTime` in ms after the effect has finished some action, at which point the `paused` flag will be set true. For example, the [PaletteBlender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender) utility has an optional `hangTime` that starts once it has finished blending from one palette to the next, once the pause time is over, the blender will start blending to the next palette. 
+
+* bool **[active]()** (default true) -- _Currently only used in utility classes._ If false, the utility will be entirely blocked from updating. This is handy for quickly "switching off" utility classes. Note that this is not the same as the `showNow` from above. `showNow` allows effects to update, but blocks them from drawing, while `active` skips the update altogether.
 
 * uint16_t or uint8_t **[numCycles]()** (or similar) -- This is usually a reference variable that tracks how many update cycles an effect has completed. 
 
