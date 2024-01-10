@@ -1,13 +1,13 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
 ## Description:
-An effect based on the `RainbowMelt` pattern in [PixelBlaze](https://electromage.com/patterns) which produces rainbow bands that shift in an out. Basically a whole mess of rainbows. You can also supply your own colors with a palette. The effect is mostly the same as the original, but I've added the ability to change the melting frequency to speed up or slow down the melts, and also to slowly shift the melts across the strip.
+An effect based on the "RainbowMelt" pattern in [PixelBlaze](https://electromage.com/patterns) which produces rainbow bands that shift in an out. Basically a whole mess of rainbows. You can also supply your own colors with a palette. The effect is mostly the same as the original, but I've added the ability to change the melting frequency to speed up or slow down the melts, and also to slowly shift the melts across the strip.
 
 The melt shifting can cause some weirdness so you can disable it completely with `phaseEnable = false` or by setting the `phaseFreq = 0` in the constructor.
 
 As part of the effect, colors are dimmed in accordance with a wave, leaving large dark areas. I have given you to option to invert the brightness, making the dark areas bright and bright areas dim. (In my opinion, the effect looks better with them inverted)
 
-The effect is adapted to work on segment lines for 2D use, but you can keep it 1D by passing in a SegmentSet with only one segment containing the whole strip.
+The effect is adapted to work on segment lines for 2D use.
 
 ## Example Calls: 
 ```PHP
@@ -44,7 +44,9 @@ ColorMeltSL(SegmentSetPS &SegSet, uint8_t numColors, uint8_t MeltFreq, uint8_t P
 ```
 ## Constructor Inputs:
 
-* palettePS **[palette]()** (optional, see constructors) -- The set of colors the effect will use. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
+* SegmentSetPS **[segSet]()** -- The Segment Set the effect will draw on. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `segSet` entry for more details.
+
+* palettePS **[palette]()** (optional, see constructors) -- The set of colors the effect will use. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `palette` entry for more details.
 
 * uint8_t **[numColors]()** (optional, see constructors) -- How many colors will be in the randomly created palette.
 
@@ -52,9 +54,9 @@ ColorMeltSL(SegmentSetPS &SegSet, uint8_t numColors, uint8_t MeltFreq, uint8_t P
 
 * uint8_t **[phaseFreq]()** -- How quickly the melts are shifted around, can cause weirdness. Recommend values between 1 - 5. Passing in 0 to constructor will set `phaseEnable` to false.
 
-* boo **[briInvert]()** -- If true, then the brightness wave will be inverted, producing larger areas of color (see intro above).
+* bool **[briInvert]()** -- If true, then the brightness wave will be inverted, producing larger areas of color (see intro above).
 
-* uint16_t **[rate]()** -- Update rate (ms). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
+* uint16_t **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
 
 ## Class Functions:
 
@@ -67,9 +69,11 @@ ColorMeltSL(SegmentSetPS &SegSet, uint8_t numColors, uint8_t MeltFreq, uint8_t P
 
 * bool **[phaseEnable]()** (default true) -- Allows the phase to shift over time at the `phaseFreq`.
 
-* uint8_t **[phase]()** -- The phase offset. This is changed over time when `phaseEnable` is true, but you can set it to a specific value if you like.
+* uint8_t **[phase]()** (default 0) -- The phase offset. This is changed over time when `phaseEnable` is true, but you can set it to a specific value if you like.
 
 * bool **[rainbowMode]()** (default false) -- If true, colors from the rainbow will be used. This is set automatically to true for the rainbow mode constructor.
 
 * uint8_t **[hlDiv]()** (default 2) -- Sets the melt divisions, the default of 2 is taken from the original effect. It's hard to describe what this does, but increasing it sort of shortens the melt waves.
+
+* uint8_t **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
 
