@@ -171,7 +171,7 @@ For example:
 yourLavaEffect.palette = &cybPnkPal_PS; 
 ```
 
-Will change your lava effect palette to point to the `cybPnkPal_PS`, which will then be used for the effect's colors. As with other pointers, if you change the colors in the `cybPnkPal_PS`, these will also be reflected in the effect. 
+Will change your Lava effect palette to point to the `cybPnkPal_PS`, which will then be used for the effect's colors. As with other pointers, if you change the colors in the `cybPnkPal_PS`, these will also be reflected in the effect. 
 
 You can also change an effect's palette using any [palette function](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions). For example, to shuffle the lava effect's palette you would:
 
@@ -179,7 +179,17 @@ You can also change an effect's palette using any [palette function](https://git
 paletteUtilsPS::shuffle(*yourLavaEffect.palette); //shuffle(&palette), where *yourLavaEffect.palette is the address of the lava effect's palette
 ```
 
-A similar case will be true for most objects passed via pointer (ie using a & or *). For instance a pattern will be tied to a pattern pointer, and could be modified using [pattern functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Functions). Likewise, an effect's segment set is tied to the effect's `SegSet` pointer variable. To switch to a different segment set, you'd change what set `SegSet` points to. 
+Note that effects sometimes will create palettes automatically, usually if you want a random set of colors. The Lava effect has this as one of its constructor options, where you ask for a number of colors rather than supplying a palette. In these cases, the effect still uses its palette pointer, but instead binds it to a palette it creates locally (usually named `paletteTemp`):
+
+```C
+paletteTemp = paletteUtilsPS::makeRandomPalette(numColors); //creates a random palette with a set number of colors, storing it locally in paletteTemp
+palette = &paletteTemp; //The effect's palette pointer is bound to paletteTemp, just as it would be bound to an external palette. 
+```
+The local `paletteTemp` behaves exactly like any other palette, but it is local to the effect, so it _only_ exists while the effect does. 
+
+#### Other Object Pointers:
+
+Other types of object, such as Patterns, will also be passed as pointers and are usually handled in a similar way to Palettes. For instance a pattern will be tied to a pattern pointer, can be modified using [pattern functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Functions), and may be bound locally to an effect's `patternTemp` if created within the effect. Likewise, an effect's segment set is tied to the effect's `SegSet` pointer variable. To switch to a different segment set, you'd change what set `SegSet` points to. **Unless otherwise noted, assume any effect objects are handled as pointers within the effect.**
 
 ### 3. Pointers are used when creating more complex objects, such as [SegmentSets](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics), [paletteSets](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics), [particleSets](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Struct-Info), [EffectSets](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set), etc.
 
