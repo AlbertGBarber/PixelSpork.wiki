@@ -5,9 +5,7 @@ Classic breathing/heartbeat effect. The segment set slowly fades between a main 
 
 Based on code by found [ldirko](https://www.reddit.com/user/ldirko/) code found here: https://pastebin.com/gqxUnmMa
 
-The background color is a pointer so you can bind it to an external variable. By default it is bound to `bgColorOrig`. See [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect) and [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more details..
-
-The speed of the breathing is set by `breathFreq`. I've set this to be a pointer like the effect update rate. So you can bind it externally. By default the `breathFreq` will be bound to `breathFreqOrig`, so change that if you want to change the speed directly. See [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
+The speed of the breathing is set by `breathFreq`. I've set this to be a pointer like the effect update rate. So you can bind it externally. By default the `breathFreq` will be bound to `breathFreqOrig`, so change that if you want to change the speed directly. See [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect) for more info.
 
 I recommend a `breathFreq` between 5 and 20, otherwise it gets quite slow.
 
@@ -22,9 +20,9 @@ Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki
 #### `randModes` (uint8_t):
   * 0: Colors will be chosen in order from the pattern (not random)
   * 1: Colors will be chosen completely at random
-  * 2: Colors will be chosen randomly from the palette (not allowing repeats)
-  * 3: Colors will be chosen randomly from the palette (allowing repeats)
-  * 4: Colors will be from the rainbow (the hue is offset by `rainbowRate` each time a color is chosen)
+  * 2: Colors will be chosen randomly from the pattern (not allowing repeats)
+  * 3: Colors will be chosen randomly from the pattern (allowing repeats)
+  * 4: Colors will be from the rainbow (the hue is offset by `hueRate` each time a color is chosen)
 
 ## Example Calls: 
 ```PHP
@@ -71,24 +69,23 @@ BreathPS( SegmentSetPS &SegSet, CRGB BgColor, uint8_t RainbowRate, uint8_t Breat
 ```
 ## Constructor Inputs:
 
-* palettePS **[palette]()** (optional, see constructors) -- The set of colors the effect will use. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
+* SegmentSetPS **[segSet]()** -- The Segment Set the effect will draw on. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `segSet` entry for more details.
 
-* patternPS **[pattern]()** (optional, see constructors) -- The color pattern the effect will use. See [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
+* palettePS **[palette]()** (optional, see constructors) -- The set of colors the effect will use. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `palette` entry for more details.
 
-* CRGB **[color]()** (optional, see constructors) -- Will do the breathing in a single color. 
-                                         Note that the color will be placed in a palette called `paletteTemp`.
-                                         If you pass in 0 as the color then the effect will switch to `randMode` 1 (full random).
+* patternPS **[pattern]()** (optional, see constructors) -- The color pattern the effect will use. See [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `pattern` entry for more details.
+
+* CRGB **[color]()** (optional, see constructors) -- Will do the breathing in a single color. Note that the color will be placed in a palette called `paletteTemp`. If you pass in 0 as the color then the effect will switch to `randMode` 1 (full random).
 
 * uint8_t **[maxBreath]()** (optional, default 255) -- How far the breath color will fade towards the background. Only used as a constructor input when creating a single color breath. Using lower than 255 with multiple colors causes the colors to jump with each breath. **Must be** greater than `minBreath` (default 60, see other settings below).
 
-* uint8_t **[rainbowRate]()** (optional, default 20) -- How the rainbow's color changes with each breath, out of 255.
-                                         Only used for the rainbow `randColor` mode (4).
+* uint8_t **[hueRate]()** (optional, default 20) -- How the rainbow's color changes with each breath, out of 255. Only used for the rainbow `randColor` mode (4).
 
-* CRGB **[bgColor]()** -- The color that the breaths will fade to (usually blank). See `bgColorOrig` below for more info. 
+* CRGB **[bgColor]()** -- The color that the breaths will fade to (usually blank). Is a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `bgColorOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
 
-* uint8_t **[breathFreq]()** -- The speed of the breathing, between 5 and 20 works well. It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect)
+* uint8_t **[breathFreq]()** -- The speed of the breathing, between 5 and 20 works well. It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect), by default it's bound to `breathFreqOrig`.
 
-* uint16_t **[rate]()** -- Update rate (ms). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
+* uint16_t **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
 
 ## Class Functions:
 
@@ -107,8 +104,6 @@ BreathPS( SegmentSetPS &SegSet, CRGB BgColor, uint8_t RainbowRate, uint8_t Breat
 
 ## Other Settings:
 
-* CRGB **[bgColorOrig]()** -- The default target of the effect's `bgColor` pointer variable. Will be set to the passed in `bgColor` from the constructor. See [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect) and [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more details.
-
 * uint8_t **[randMode]()** (default 0, unless set by a constructor) -- see mode notes above.
 
 * uint8_t **[minBreath]()** (default 60, min 0) -- The minimum breath fade amount. Should be less than `maxBreath` (see constructors above). 60 was taken from the original code by ldirko.
@@ -121,6 +116,8 @@ BreathPS( SegmentSetPS &SegSet, CRGB BgColor, uint8_t RainbowRate, uint8_t Breat
 
 * uint8_t **[rainbowVal]()** (default 255) -- The value of the rainbow mode (as part of setting the rainbow color).
 
+* uint8_t **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
+
 ## Reference Vars:
 
-* uint16_t **[breathCount]()** -- The number of breath cycles we've gone through.
+* uint16_t **[breathCount]()** -- The number of breath cycles we've gone through. Does not have a capped value.
