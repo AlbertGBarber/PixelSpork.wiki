@@ -2,7 +2,7 @@
 
 ## Types of Utility Classes
 
-Utility classes are helpers for your effects or overall program. While they are not effects themselves, they behave very similarly, having a lot of the same aspects of effects. They usually fall into one of the following categories:
+Utility classes are helpers for your effects or overall program. While they are not effects themselves, they behave very similarly. They usually fall into one of the following categories:
 
 * Palette utility classes: These utilities usually take single or multiple palettes and change them over time, outputting a new palette. For example, a [Palette Blender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender) takes two palettes and creates a new palette that shifts from one palette to the next over a set time period.
 
@@ -16,9 +16,13 @@ Utility classes are helpers for your effects or overall program. While they are 
 
 Note that each utility is explained in detail on it's own wiki page; listed in the slide-bar on the right-hand side of this wiki page, organized into the sub-categories: Palette Utility Classes, Effect Utility Classes, Drawing and General Utility Classes, and Update Rate Utility Classes.
 
-## Using Utility Classes
+Overall, utilities are coded very similarly to effects, they even inherit from the same base effect class (this allows you to use them as part of an [Effect Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set)). Like effects, all utilities have have an `update()` function, and an update `rate`. 
 
-Overall, utilities are coded in basically the same way as effects, they even inherit from the same base effect class (this allows you to use them as part of an [Effect Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set)). Like effects, all utilities have have an `update()` function, an update `rate`. However (with the exception of drawing utils), utilities do not draw anything, so they don't require a Segment Set, and will ignore the [drawNow](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) setting.
+However, most utilities do not draw anything, so they don't require a Segment Set, and will ignore the [`showNow`](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) setting, unless otherwise noted. In place of `showNow`, utility classes have an `active` boolean setting. If false, the utility will be entirely blocked from updating. This is handy for quickly "switching off" utility classes.
+
+## Creating Utility Classes:
+
+You create a utility class instance in much the same way as you would an effect.
 
 Lets run through a quick example:
 
