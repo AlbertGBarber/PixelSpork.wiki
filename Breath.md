@@ -49,7 +49,7 @@ BreathPS breath(mainSegments, 0, 25, 10, 50);
 //Does a breathing cycle using a rainbow
 //The background is blank
 //The rainbow hue advances 25 steps with each breath
-//(the rainbowRate is how the rainbow's color changes with each breath, out of 255)
+//(the hueRate is how the rainbow's color changes with each breath, out of 255)
 //The breathFreq is 10, the effect updates at 50ms
 ```
 
