@@ -6,7 +6,7 @@ While each effect and utility is different, there are some frequently repeated s
 
 * bool **[showNow]()** (default true) -- All effects have this setting (and any utility classes that draw directly). If false, then the effect will be updated as normal, but it will skip displaying the physical pixels (the color data is still written to FastLED's led color buffer array, but it does not call FastLED `show()`). Useful for limiting writes if you have multiple simultaneous effects. For more info, see [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#multiple-effects-at-the-same-time).
 
-* uint16_t **[rate]()** -- This sets the effect's update interval in ms. Every effect has a rate. Note that the rate is a pointer, so that you can tie it to an external variable. This is explained in more detail in [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
+* uint16_t **[rate]()** and **[rateOrig]()** -- `rate` sets the effect's update interval in ms. Every effect has a rate. Note that the rate is a pointer, so that you can tie it to an external variable. By default it is bound to the effect's local variable, `rateOrig`, which is set during effect construction. The binding is explained in more detail in the [pointer examples](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
 
 * SegmentSet **[*segSet]()** -- Every effect (and a few utilities) have a `segSet` pointer variable, which is tied to the effect's Segment Set. In general, you won't need to interact with this variable unless you want to replace the effect's Segment Set, or need to access the Segment Set via the effect, which should be uncommon. Below are some example interactions.
 
@@ -39,7 +39,6 @@ While each effect and utility is different, there are some frequently repeated s
   ```C
   yourEffect.bgColor = &newColor;
   ```
-  See [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers) for more details.
 
 * uint8_t **[colorMode]()** and **[bgColorMode]()** (default 0) -- Sets the [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) that will be used with either the drawn or background pixels. The distinction between drawn and background pixels is generally that drawn pixels have been modified by the effect, while background pixels have not. This probably more easily understood by viewing an effect rather than in words. _A lot_ of effects have these settings. The default of 0 means the effects will just use colors as they normally would (from a palette, chosen at random, etc). 
 
