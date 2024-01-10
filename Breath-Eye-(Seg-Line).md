@@ -2,23 +2,14 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 
 ## Description:
 
-Similar to the classic [breathing/heartbeat effect](https://github.com/AlbertGBarber/PixelSpork/wiki/Breath) where segment set slowly fades between a main color and a background color. But instead of the whole segment set being one color, a gradient is used from a central point. This creates something akin to a robotic glowing eye that fades in and out. Other than that, the effect is largely identical to [BreathPS](https://github.com/AlbertGBarber/PixelSpork/wiki/Breath). With the addition of being able to set the eye's center position and how large it is.
+Similar to the classic [breathing/heartbeat effect](https://github.com/AlbertGBarber/PixelSpork/wiki/Breath) where segment set slowly fades between a main color and a background color. But instead of the whole segment set being one color, a gradient is used from a central point. This creates something akin to a robotic glowing eye that fades in and out. Other than that, the effect is largely identical to [BreathPS](https://github.com/AlbertGBarber/PixelSpork/wiki/Breath). 
 
+* You can set the eye's center position and how large it is.
 * The effect is set to use multiple colors based on a given pattern and palette.
 * The effect will cycle through the colors with each "breath".
 * There are also a few random color modes and a rainbow mode (more on those below).
 
 Note that the effect uses segment lines, so the eye will be 2d for a set with multiple segments.
-
-The eye is made of a center point and two "arms" sprouting from each side. The two arms fade to the background at their ends, while the center eye is fully bright (up to the current breath value). You can set the center point with `eyePos`, the center point size with `eyeCenterSize` (the actual center size will be double the value), and the arm length with `eyeHalfSize`. The `eyePos` can be set to be chosen randomly after every fade, making the eye jump around. If it's not chosen randomly, the `eyePos` will be defaulted to the center point of the longest segment. The `centerEyeSize` will be defaulted to 1/8 the `eyeHalfSize` (see `init()`), which seemed to look good in my tests.
-
-* Note that the total size of the eye is `eyeHalfSize * 2` (the arms always start from the eye center pos, so they will be overlapped if the `eyeCenterSize` is > 0)
-
-You can also have the `eyeHalfSize` be set randomly for each eye cycle by setting `randEyeSize` true and setting a maximum `eyeHalfSize` by setting `eyeHalfSizeMax` (which is defaulted to `eyeHalfSize` on `init()`). The eyes will have a random size from `eyeHalfSize` to `eyeHalfSizeMax`.
-
-You can either have the eye wrap or end if it runs off either end of the segment set. 
-
-The background color is a pointer so you can bind it to an external variable. See [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect) and [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more details.
 
 The speed of the breathing is set by `breathFreq`. I've set this to be a pointer like the effect update rate. So you can bind it externally.  By default the `breathFreq` will be bound to `breathFreqOrig`, so change that if you want to change the speed directly. See [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
 
@@ -32,12 +23,22 @@ Note that you can change variables freely while the effect is running.
 
 Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes).
 
-#### `randModes` (uint8_t):
+### Eye Sizing and Position:
+
+The eye is made of a center point and two "arms" sprouting from each side. The two arms fade to the background at their ends, while the center eye is fully bright (up to the current breath value). You can set the center point with `eyePos`, the center point size with `eyeCenterSize` (the actual center size will be double the value), and the arm length with `eyeHalfSize`. The `eyePos` can be set to be chosen randomly after every fade, making the eye jump around. If it's not chosen randomly, the `eyePos` will be defaulted to the center point of the longest segment. The `centerEyeSize` will be defaulted to 1/8 the `eyeHalfSize` (see `init()` in the code), which seemed to look good in my tests.
+
+* Note that the total size of the eye is `eyeHalfSize * 2` (the arms always start from the eye center pos, so they will be overlapped if the `eyeCenterSize` is > 0)
+
+You can also have the `eyeHalfSize` be set randomly for each eye cycle by setting `randEyeSize` true and setting a maximum `eyeHalfSize` by setting `eyeHalfSizeMax` (which is defaulted to `eyeHalfSize` on `init()`). The eyes will have a random size from `eyeHalfSize` to `eyeHalfSizeMax`.
+
+You can either have the eye wrap or end if it runs off either end of the segment set. 
+
+### `randModes` (uint8_t):
 * 0: Colors will be chosen in order from the pattern (not random)
 * 1: Colors will be chosen completely at random
-* 2: Colors will be chosen randomly from the palette (not allowing repeats)
-* 3: Colors will be chosen randomly from the palette (allowing repeats)
-* 4: Colors will be from the rainbow (the hue is offset by `rainbowRate` each time a color is chosen)
+* 2: Colors will be chosen randomly from the pattern (not allowing repeats)
+* 3: Colors will be chosen randomly from the pattern (allowing repeats)
+* 4: Colors will be from the rainbow (the hue is offset by `hueRate` each time a color is chosen)
 
 ## Example Calls: 
 ```PHP
@@ -68,7 +69,7 @@ BreathEyeSL breathEye(mainSegments, 0, 25, 5, true, true, 10, 50);
 /* Does a breathing cycle using a rainbow
 The background is blank
 The rainbow hue advances 25 steps with each breath
-(the rainbowRate is how the rainbow's color changes with each breath, out of 255)
+(the hueRate is how the rainbow's color changes with each breath, out of 255)
 The eyeHalfSize is 5, the eye wraps, and the eye position will be set randomly for each cycle.
 The breathFreq is 10, the effect updates at 50ms */
 ```
@@ -85,22 +86,24 @@ BreathEyeSL(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, uint16_t Eye
 BreathEyeSL(SegmentSetPS &SegSet, CRGB color, CRGB BgColor, uint8_t MaxBreath, uint16_t EyeHalfSize, bool Wrap, bool RandEyePos, uint8_t BreathFreq, uint16_t Rate); 
 
 //Constructor for rainbow mode
-BreathEyeSL(SegmentSetPS &SegSet, CRGB BgColor, uint8_t RainbowRate, uint16_t EyeHalfSize, bool Wrap, bool RandEyePos, uint8_t BreathFreq, uint16_t Rate);
+BreathEyeSL(SegmentSetPS &SegSet, CRGB BgColor, uint8_t HueRate, uint16_t EyeHalfSize, bool Wrap, bool RandEyePos, uint8_t BreathFreq, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
-* palettePS **[palette]()** (optional, see constructors) -- The set of colors the effect will use. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
+* SegmentSetPS **[segSet]()** -- The Segment Set the effect will draw on. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `segSet` entry for more details.
 
-* patternPS **[pattern]()** (optional, see constructors) -- The color pattern the effect will use. See [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
+* palettePS **[palette]()** (optional, see constructors) -- The set of colors the effect will use. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `palette` entry for more details.
+
+* patternPS **[pattern]()** (optional, see constructors) -- The color pattern the effect will use. See [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `pattern` entry for more details.
 
 * CRGB **[color]()** (optional, see constructors) -- Will do the breathing in a single color. Note that the color will be placed in a palette called `paletteTemp`. If you pass in 0 as the color then the effect will switch to `randMode` 1 (full random).
 
 * uint8_t **[maxBreath]()** (optional, default 255) -- How far the breath color will fade towards the background. Only used as a constructor input when creating a single color breath. Using lower than 255 with multiple colors causes the colors to jump with each breath. **Must be** greater than `minBreath` (default 60, see other settings below).
 
-* uint8_t **[rainbowRate]()** (optional, default 20) -- How the rainbow's color changes with each breath, out of 255.
+* uint8_t **[hueRate]()** (optional, default 20) -- How the rainbow's color changes with each breath, out of 255.
                                           Only used for the rainbow `randColor` mode (4).
 
-* CRGB **[bgColor]()** -- The color that the breaths will fade to (usually blank). See `bgColorOrig` below for more info. 
+* CRGB **[bgColor]()** -- The color used for background pixels. Is a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `bgColorOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
 
 * uint16_t **[eyeHalfSize]()** -- How long each arm of the eye is (see effect description above).
 
@@ -110,7 +113,7 @@ BreathEyeSL(SegmentSetPS &SegSet, CRGB BgColor, uint8_t RainbowRate, uint16_t Ey
 
 * uint8_t **[breathFreq]()** -- The speed of the breathing, between 5 and 20 works well. It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect)
 
-* uint16_t **[rate]()** -- Update rate (ms). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
+* uint16_t **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
 
 ## Class Functions:
 
@@ -122,14 +125,12 @@ BreathEyeSL(SegmentSetPS &SegSet, CRGB BgColor, uint8_t RainbowRate, uint16_t Ey
   ```C++
   void reset();
   ```
-
 * Updates the effect.
   ```C++
   void update();
   ```
 
 ## Other Settings:
-* CRGB **[bgColorOrig]()** -- The default target of the effect's `bgColor` pointer variable. Will be set to the passed in `bgColor` from the constructor. See [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect) and [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more details.
 
 * uint16_t **[eyePos]()** -- The center position of the eye, defaulted to the center of the longest segment.
 
@@ -141,7 +142,7 @@ BreathEyeSL(SegmentSetPS &SegSet, CRGB BgColor, uint8_t RainbowRate, uint16_t Ey
 
 * bool **[randEyeSize]()** -- If true then the eyeHalfSize will be randomized between `eyeHalfSize` and `eyeHalfSizeMax` for each cycle.
 
-* bool **[fillBG]()** -- sets if the background is to be filled before after each fade, only needed if your `maxBreath` isn't 255 and you have multiple colors.
+* bool **[fillBg]()** (default false) -- If true, then all pixels will be re-colored with each update(), rather than just drawing those that have changed. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `fillBg` entry for more details.
 
 * uint8_t **[randMode]()** (default 0, unless set by a constructor) -- see mode notes above.
 
@@ -155,6 +156,8 @@ BreathEyeSL(SegmentSetPS &SegSet, CRGB BgColor, uint8_t RainbowRate, uint16_t Ey
 
 * uint8_t **[rainbowVal]()** (default 255) -- The value of the rainbow mode (as part of setting the rainbow color).
 
+* uint8_t **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
+
 ## Reference Vars:
 
-* uint16_t **[breathCount]()** -- The number of breath cycles we've gone through.
+* uint16_t **[breathCount]()** -- The number of breath cycles we've gone through. Does not have a capped value.
