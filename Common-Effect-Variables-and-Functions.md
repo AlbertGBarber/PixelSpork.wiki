@@ -8,9 +8,9 @@ While each effect and utility is different, there are some frequently repeated s
 
 * uint16_t **[rate]()** and **[rateOrig]()** -- `rate` sets the effect's update interval in ms. Every effect has a rate. Note that the rate is a pointer, so that you can tie it to an external variable. By default it is bound to the effect's local variable, `rateOrig`, which is set during effect construction. The binding is explained in more detail in the [pointer examples](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
 
-* SegmentSet **[*segSet]()** -- Every effect (and a few utilities) have a `segSet` pointer variable, which is tied to the effect's Segment Set. In general, you won't need to interact with this variable unless you want to replace the effect's Segment Set, or need to access the Segment Set via the effect, which should be uncommon. Below are some example interactions.
+* SegmentSet **[*segSet]()** -- Every effect (and a few utilities) has a `segSet` pointer variable. It is bound to the Segment Set supplied during the effect's construction. In general, you won't need to interact with this variable unless you want to replace the effect's Segment Set, or need to access the Segment Set via the effect, which should be uncommon. Below are some example interactions.
 
-  Note that `segSet` is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers), any changes made to the Segment Set will be shared with any other effects also using the Segment Set. 
+  Note that `segSet` is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers) so any changes made to the Segment Set will be shared with any other effects also using the Segment Set. 
 
   ```C
   //Set a property of an effect's segment set to some hypothetical variable, "x"
@@ -20,9 +20,9 @@ While each effect and utility is different, there are some frequently repeated s
   yourEffectName.segSet = &newSegmentSet;
   ```
 
-* palettePS **[palette]()** -- This is the set of colors that an effect will use when drawing. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics) for more info. Note that the `palette` effect variable is almost always a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#2-object-pointers-within-effect-such-as-palettes-patterns-etc).
+* palettePS **[palette]()** -- This is the set of colors that an effect will use when drawing. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics) for more info. Note that the effect `palette` is almost always a pointer. Usually a palette is either supplied by you as part of the constructor, or is automatically assembled by the effect. In the former case, the effect's `palette` pointer will bound to your input palette, like in this [pointer example](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#2-object-pointers-within-effect-such-as-palettes-patterns-etc). If the palette is created by the effect, the `palette` pointer will be bound to the effect's local palette, `paletteTemp`.
 
-* patternPS **[pattern]()** -- Is a pattern used for drawing the palette colors. See [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics) for more info. Note that the `pattern` effect variable is almost always a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#2-object-pointers-within-effect-such-as-palettes-patterns-etc).
+* patternPS **[pattern]()** -- Is a pattern used for drawing the palette colors. See [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics) for more info. Note that the effect `pattern` is almost always a pointer, and is treated just like `palettes` above ( ie using the pointer is either bound to a pattern you supply, or to a local `patternTemp`.
 
 * CRGB **[bgColor]()** and **[bgColorOrig]()** -- `bgColor` is the background color for an effect. Note that the `bgColor` is usually a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). This allows you to bind it to an external color variable, such as one in a palette. By default it's pointed to the color variable, `bgColorOrig`, in the effect. `bgColorOrig` is set during the effect's creation using a CRGB `BgColor` in the effect's constructor. 
 
