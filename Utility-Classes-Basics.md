@@ -4,7 +4,7 @@
 
 Utility classes are helpers for your effects or overall program. They usually serve to enhance or manage some aspect of your effects. For example, the [Palette Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Cycle) utility allows you to smoothly blend between a set of palettes, changing your effect's colors over time. 
 
-While they are not effects themselves, utility classes behave very similarly, they even inherit from the same base effect class (this allows you to use them as part of an [Effect Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set)). Like effects, all utilities have have an `update()` function, and an update `rate`, and are created using a class constructor. 
+While they are not effects themselves, utility classes behave very similarly, they even inherit from the same base effect class (this allows you to use them as part of an [Effect Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set)). Like effects, all utilities have have an `update()` function, an update `rate`, and are created using a class constructor. 
 
 However, most utilities do not draw anything, so they don't require a Segment Set, and will ignore the [`showNow`](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) setting (but use `active` instead, see "Updating Utilities" below for more).
 
