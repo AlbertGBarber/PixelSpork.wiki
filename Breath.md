@@ -65,7 +65,7 @@ BreathPS( SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, uint8_t Breath
 BreathPS( SegmentSetPS &SegSet, CRGB color, CRGB BgColor, uint8_t MaxBreath, uint8_t BreathFreq, uint16_t Rate ); 
 
 //Constructor for rainbow mode
-BreathPS( SegmentSetPS &SegSet, CRGB BgColor, uint8_t RainbowRate, uint8_t BreathFreq, uint16_t Rate );
+BreathPS( SegmentSetPS &SegSet, CRGB BgColor, uint8_t HueRate, uint8_t BreathFreq, uint16_t Rate );
 ```
 ## Constructor Inputs:
 
