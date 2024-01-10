@@ -1,8 +1,14 @@
 > Note that all the utilities discussed on this page are class based, if you are looking for standalone utility functions, [general utils](https://github.com/AlbertGBarber/PixelSpork/wiki/General-Utils), [color utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Utils), [math utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Math-Utils), [segment functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Vars-and-Functions), [pattern functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Functions), or [palette functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions) are where to look.
 
-## Types of Utility Classes
+## Intro and Types of Utility Classes:
 
-Utility classes are helpers for your effects or overall program. While they are not effects themselves, they behave very similarly. They usually fall into one of the following categories:
+Utility classes are helpers for your effects or overall program. They usually serve to enhance or manage some aspect of your effects. For example, the [Palette Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Cycle) utility allows you to smoothly blend between a set of palettes, changing your effect's colors over time. 
+
+While they are not effects themselves, utility classes behave very similarly, they even inherit from the same base effect class (this allows you to use them as part of an [Effect Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set)). Like effects, all utilities have have an `update()` function, and an update `rate`, and are created using a class constructor. 
+
+However, most utilities do not draw anything, so they don't require a Segment Set, and will ignore the [`showNow`](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) setting (but use `active` instead, see "Updating Utilities" below for more).
+
+Utility classes usually fall into one of the following categories:
 
 * Palette utility classes: These utilities usually take single or multiple palettes and change them over time, outputting a new palette. For example, a [Palette Blender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender) takes two palettes and creates a new palette that shifts from one palette to the next over a set time period.
 
@@ -10,15 +16,11 @@ Utility classes are helpers for your effects or overall program. While they are 
 
 * Rate Utilities: These utilities help control effect update rates. For example, [Rate Randomizer](https://github.com/AlbertGBarber/PixelSpork/wiki/Rate-Randomizer), produces a random output rate that changes at set intervals. Useful for adding some variation to effects!
 
-* Drawing Utilities: These are basically full on effects, but they are either intended to be used along side effects, or are designed for testing effects or segment sets. For example, [Add Glitter](https://github.com/AlbertGBarber/PixelSpork/wiki/Add-Glitter) adds random sparkles to other effects, while [Segment Set Check](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Check) helps you visually check your segment set layout.
+* Drawing Utilities: These are basically full on effects, but they are either intended to be used along side effects, or are designed for testing effects or segment sets. For example, [Add Glitter](https://github.com/AlbertGBarber/PixelSpork/wiki/Add-Glitter) adds random sparkles to other effects, while [Segment Set Check](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Check) helps you visually check your segment set layout. Note that, unlike other utilities, these do require a Segment Set for drawing and use the [`showNow`](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) setting.
 
 * Other/General Utilities: Anything that doesn't fit into the above categories. Probably modifies a specific effect or segment set variable.
 
 Note that each utility is explained in detail on it's own wiki page; listed in the slide-bar on the right-hand side of this wiki page, organized into the sub-categories: Palette Utility Classes, Effect Utility Classes, Drawing and General Utility Classes, and Update Rate Utility Classes.
-
-Overall, utilities are coded very similarly to effects, they even inherit from the same base effect class (this allows you to use them as part of an [Effect Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set)). Like effects, all utilities have have an `update()` function, and an update `rate`. 
-
-However, most utilities do not draw anything, so they don't require a Segment Set, and will ignore the [`showNow`](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) setting, unless otherwise noted. In place of `showNow`, utility classes have an `active` boolean setting. If false, the utility will be entirely blocked from updating. This is handy for quickly "switching off" utility classes.
 
 ## Creating Utility Classes:
 
@@ -66,6 +68,8 @@ Using the above example, to update our `paletteCycle1`, we would call:
 paletteCycle1.update();
 ```
 Note that the utility updates at its update rate (100ms in our example). This means that whenever we call `update()` the utility checks if 100ms have passed since the previous update. If so, then the utility updates, if not, then the update is skipped.
+
+Note that, because utilities do not draw (unless otherwise noted), they ignore the [`showNow`](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) setting. In place of `showNow`, utility classes have the `active` boolean setting. If false, the utility will be entirely blocked from updating. This is handy for quickly "switching off" utility classes.
 
 There are some additional tricks when working with multiple utilities and effects, read about them on the [Effects Advanced](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced) page.
 
