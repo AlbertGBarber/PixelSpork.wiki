@@ -33,7 +33,7 @@ You can also have the `eyeHalfSize` be set randomly for each eye cycle by settin
 
 You can either have the eye wrap or end if it runs off either end of the segment set. 
 
-### `randModes` (uint8_t):
+#### `randMode`'s (uint8_t):
 * 0: Colors will be chosen in order from the pattern (not random)
 * 1: Colors will be chosen completely at random
 * 2: Colors will be chosen randomly from the pattern (not allowing repeats)
