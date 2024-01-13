@@ -24,7 +24,7 @@ Also note that the gradients in these images look _a lot_ better in real life, c
 
 <table>
 <tr>
-<td align="center">Linearly Across all LEDs (Rings Spiral Inward)</td>
+<td align="center">Linearly Across all LEDs (Rings Spiral Inward Clockwise)</td>
 <td align="center">Radial Gradient</td>
 <td align="center">Linearly Across Segment Lines</td>
 </tr>
