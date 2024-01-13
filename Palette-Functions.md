@@ -23,7 +23,7 @@ These functions return a color from a Palette. While this includes just getting 
   CRGB getPaletteColor(palettePS &palette, uint8_t index);
   ```
 
-* Returns a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers) to the Palette color at the specified `index`. Useful for binding an external color to a Palette color. You could then blend the Palette using one of the Palette utility classes, and the external color would change too as they are considered the same.  
+* Returns a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers) to the Palette color at the specified `index`. Useful for binding an external color to a Palette color, such as the background color of an effect. You could then blend the Palette using one of the Palette utility classes, and the external color would change too as they are considered the same. Background binding example: `yourEffect.bgColor = paletteUtilsPS::getColorPtr(yourPalette, colorIndex);`
   ```C++
   CRGB *getColorPtr(palettePS &palette, uint8_t index); 
   ```
@@ -81,7 +81,7 @@ These functions focus on changing a Palette, going from changing a single Palett
 
 ## Functions for Quickly Creating Palettes:
 
-These functions can be used to quickly create new Palettes. Note that the Palettes are created [dynamically](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation), so you must free them after you are done with them by calling `free( youPalette.paletteArr );`. This frees the memory for the Palette's color array to the rest of the program. Warning!! Repeatedly creating and freeing Palettes may lead to memory fragmentation! (See the previous link for info).
+These functions can be used to quickly create new Palettes. Note that the Palettes are created [dynamically](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation) (unless otherwise noted), so you must free them after you are done with them by calling `free( youPalette.paletteArr );`. This frees the memory for the Palette's color array to the rest of the program. Warning!! Repeatedly creating and freeing Palettes may lead to memory fragmentation! (See the previous link for info).
 
 To use these functions you create an empty Palette and then call one of the functions to fill it in:
 
@@ -106,5 +106,20 @@ myPal = paletteUtilsPS::makeSingleColorPalette(CRGB::Red); //Makes a single colo
 * Returns a Palette with a set of complimentary colors using `baseHue` as the starting hue. `length` sets the number of colors in the Palette, allowing you to quickly generate triad, tetrad, and complimentary Palettes. Note that the colors are [HSV](https://github.com/FastLED/FastLED/wiki/Pixel-reference#setting-hsv-colors-) based. `sat` and `val` adjust the saturation and value of the resulting Palette colors.
   ```C++
   palettePS makeCompPalette(uint8_t length, uint8_t baseHue, uint8_t sat, uint8_t val);
+  ```
+
+* Returns a palette that is a subsection of an input palette. The subsection starts at the `startIndex` of the input palette, and is `splitLength` colors long. So the ending color index is `startIndex + (splitLength - 1)` (because we include the start index color). Note that the output palette re-uses the pointer to the input palette's color array, but offset by the `startIndex`. This means that any changes to the original palette will be reflected in the split palette automatically. This is great for blending palettes, but if you ever change the original palette's color array pointer, you must update the split palette (most easily by calling the split function again)!
+
+  Examples:
+  * Ex 1: I have an input palette with 5 colors, I want a sub-palette with the last 3 colors.
+
+      I would do `splitPalette( inputPalette, 2, 3 );` to capture the input palette color indexes 2, 3, 4 (ie the last 3 colors).
+
+  * EX 2: I want to capture only the first color in the input palette.
+
+      I would do `splitPalette( inputPalette, 0, 1 );`
+
+  ```C++
+  splitPalettePtr(palettePS &inputPalette, uint8_t startIndex, uint8_t splitLength);
   ```
 
