@@ -34,7 +34,7 @@ SegmentSetPS(CRGB *Leds, uint16_t LedArrSize, SegmentPS **SegArr, uint16_t NumSe
 
 * ```C++
   bool getSegDirection( uint16_t segNum );
-  ```
+  ``` 
   Returns the direction of the specified segment (bool).
 
 * ```C++
