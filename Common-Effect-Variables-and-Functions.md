@@ -39,6 +39,7 @@ While each effect and utility is different, there are some frequently repeated s
   ```C
   yourEffect.bgColor = &newColor;
   ```
+  Hint: you can use the "getColorPtr()" and "splitPalettePtr()" functions in [Palette Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions) to use one color from a palette for the background and the rest for the effect colors.
 
 * uint8_t **[colorMode]()** and **[bgColorMode]()** (default 0) -- Sets the [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) that will be used with either the drawn or background pixels. The distinction between drawn and background pixels is generally that drawn pixels have been modified by the effect, while background pixels have not. This probably more easily understood by viewing an effect rather than in words. _A lot_ of effects have these settings. The default of 0 means the effects will just use colors as they normally would (from a palette, chosen at random, etc). 
 
