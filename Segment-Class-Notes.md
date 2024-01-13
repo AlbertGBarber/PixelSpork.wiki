@@ -32,31 +32,33 @@ SegmentPS(const segmentSecMix *segSecMixArr, uint8_t NumSec, bool Direct = true)
 
 ### Functions for Getting Pixel Locations: 
 
-* Returns the length of the specified section. Will return 1 if the section is "single". Works for both continuous and mixed sections.
-  ```C++
+* ```C++
   int16_t getSecLength( uint8_t secNum );
   ```
+  Returns the length of the specified section. Will return 1 if the section is "single". Works for both continuous and mixed sections.
 
-* Returns the physical address of the first pixel in the specified section. (ie `getSecStartPixel(0)` would return the address of the first pixel of the first section). **(ONLY works for segments with continuous type sections!).** 
-  ```C++
+* ```C++
   uint16_t getSecStartPixel( uint8_t secNum );
   ```
+  Returns the physical address of the first pixel in the specified section. (ie `getSecStartPixel(0)` would return the address of the first pixel of the first section). **(ONLY works for segments with continuous type sections!).** 
 
-* Returns the physical address of the specified pixel in a mixed section. **(ONLY works for segments with mixed type sections!).** 
-  ```C++
+* ```C++
   uint16_t getSecMixPixel( uint8_t secNum, uint16_t pixelNum );
   ```
+  Returns the physical address of the specified pixel in a mixed section. **(ONLY works for segments with mixed type sections!).** 
+
 ### Functions for Handling "single" Segments: (See [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage))
 
-* Returns the real length of the section, ignoring if the segment is "single".
-  ```C++
+* ```C++
   int16_t getSecTrueLength( uint8_t secNum );
   ```
-
-* Returns true if the specified section is "single".
-  ```C++
+  Returns the real length of the section, ignoring if the segment is "single".
+  
+* ```C++
   bool getSecIsSingle( uint8_t secNum );
   ```
+  Returns true if the specified section is "single".
+  
 ## Reference Vars:
 
 * bool **[hasSingle]()** -- Is true if the segment has any "single" sections.
