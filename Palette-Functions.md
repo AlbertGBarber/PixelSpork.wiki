@@ -18,10 +18,12 @@ Note that when getting and setting colors, Palettes wrap. So if you ask for a co
 
 These functions return a color from a Palette. While this includes just getting the plain color from a certain Palette index, there are also functions for getting colors that are a blend between two Palette colors, choosing a color at random, etc.
 
-* Returns the color in the Palette at the specified `index`. Note that Palettes wrap, see the intro for more.
+*
   ```C++
   CRGB getPaletteColor(palettePS &palette, uint8_t index);
   ```
+  Returns the color in the Palette at the specified `index`. Note that Palettes wrap, see the intro for more.
+
 
 * Returns a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers) to the Palette color at the specified `index`. Useful for binding an external color to a Palette color, such as the background color of an effect. You could then blend the Palette using one of the Palette utility classes, and the external color would change too as they are considered the same. Background binding example: `yourEffect.bgColor = paletteUtilsPS::getColorPtr(yourPalette, colorIndex);`
   ```C++
