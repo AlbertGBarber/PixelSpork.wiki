@@ -67,9 +67,11 @@ These functions focus on changing a Palette, going from changing a single Palett
   void randomize(palettePS &palette, bool comp = false);
   ```
 
-* Randomizes the order of colors in a palette.
+* Randomizes the order of colors in a palette. Note that it does not check against the current order, so it's possible to get the same palette order back. The likely-hood of this is 1/(palette.length!), ie 1/3! => 1/6 for a palette length of 3. The function also includes an optional `indexOrder` array input. It is set to match the shuffled index order, allowing you to track the palette changes over time without checking colors. 
+
+  For example, for a palette of 3 colors, if the shuffled palette only swaps the last to colors, the `indexOrder` would be [0, 2, 1]. NOTE that `indexOrder`'s length should be equal to `palette.length`, and it should be pre-filled with the palette indexes (ie for a palette of length 3, it would be [0, 1, 2]).
   ```C++
-  void shuffle(palettePS &palette);
+  shuffle(palettePS &palette, uint8_t *indexOrder = nullptr);
   ```
 
 * Reverses the order of colors in a palette.
