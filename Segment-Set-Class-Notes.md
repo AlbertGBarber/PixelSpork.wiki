@@ -32,11 +32,10 @@ SegmentSetPS(CRGB *Leds, uint16_t LedArrSize, SegmentPS **SegArr, uint16_t NumSe
 
 ### Segment Direction Setting and Getting Functions:
 
-*   ```C++
+* ```C++
   bool getSegDirection( uint16_t segNum );
   ```
   Returns the direction of the specified segment (bool).
-
 
 * ```C++
   void setSegDirection( uint16_t segNum, bool direct );
@@ -58,12 +57,10 @@ SegmentSetPS(CRGB *Leds, uint16_t LedArrSize, SegmentPS **SegArr, uint16_t NumSe
   ```
   Sets the direction of every `freq` segment, starting with the first segment `startAtFirst` is true, skipping it if not.
   
-
 * ```C++
   void flipSegDirectionEvery( uint8_t freq, bool startAtFirst );
   ```
-  Flips the direction of every `freq` segment, starting with the first segment `startAtFirst` is true, skipping it if not.
-  
+  Flips the direction of every `freq` segment, starting with the first segment `startAtFirst` is true, skipping it if not.  
 
 ### Functions for Getting and Setting Segment Vars:
 
