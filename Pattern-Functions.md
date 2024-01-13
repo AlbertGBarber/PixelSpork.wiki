@@ -16,41 +16,41 @@ Note that when getting and setting values, Patterns wrap. So if you ask for a va
 
 These functions return a value from a Pattern.
 
-* Returns the value of a Pattern at the specified `index`. Note that Patterns wrap, see the intro for more.
-  ```C++
+* ```C++
   uint8_t getPatternVal(patternPS &pattern, uint16_t index);
   ```
+  Returns the value of a Pattern at the specified `index`. Note that Patterns wrap, see the intro for more.
 
-* Returns a [pointer]([pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers)) to the value of a Pattern at the specified `index`. Allows you to bind an external value to the Pattern value. If the Pattern value changes, the external value will too, as they are consider to be the same. 
-  ```C++
+* ```C++
   uint8_t *getValPtr(patternPS &pattern, uint16_t index);
   ```
+  Returns a [pointer]([pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers)) to the value of a Pattern at the specified `index`. Allows you to bind an external value to the Pattern value. If the Pattern value changes, the external value will too, as they are consider to be the same. 
 
-* Returns a random value from the Pattern.
-  ```C++
+* ```C++
   uint8_t getRandVal(patternPS &pattern);
   ```
+  Returns a random value from the Pattern.
 
-* Returns a random value from the Pattern that is different from the current value you're using, `currentPatternVal`. Ex, your effect is using a Pattern value of 3 (which corresponds to a Palette color or something), it can ask this function for a random Pattern value other than 3. Note that works by looping through the Pattern from a random starting index until if finds a new value. _DO NOT_ use this with a Pattern that has a single value, as it will loop through all of the Pattern and then just spit back out the `currentPatternVal`, wasting time.
-  ```C++
+* ```C++
   uint8_t getShuffleVal(patternPS &pattern, uint8_t currentPatternVal);
   ```
+  Returns a random value from the Pattern that is different from the current value you're using, `currentPatternVal`. Ex, your effect is using a Pattern value of 3 (which corresponds to a Palette color or something), it can ask this function for a random Pattern value other than 3. Note that works by looping through the Pattern from a random starting index until if finds a new value. _DO NOT_ use this with a Pattern that has a single value, as it will loop through all of the Pattern and then just spit back out the `currentPatternVal`, wasting time.
 
 ## Functions for Changing Patterns:
 
 These functions change part of a Pattern, ranging from a single value to shuffling the whole Pattern.
 
-* Sets the Pattern value at the `index` to `val`.
-  ```C++
+* ```C++
   void setVal(patternPS &pattern, uint8_t val, uint16_t index);
   ```
+  Sets the Pattern value at the `index` to `val`.
 
-* Randomizes the order of the Pattern.
-  ```C++
+* ```C++
   void shuffle(patternPS &pattern);
   ```
+  Randomizes the order of the Pattern.
 
-* Reverses the order of the Pattern.
-  ```C++
+* ```C++
   void reverse(patternPS &pattern);
   ```
+  Reverses the order of the Pattern.
