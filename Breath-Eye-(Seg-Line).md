@@ -117,18 +117,20 @@ BreathEyeSL(SegmentSetPS &SegSet, CRGB BgColor, uint8_t HueRate, uint16_t EyeHal
 
 ## Class Functions:
 
-* Sets the effect pattern to match the current effect palette. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. 
-  ```C++
+* ```C++
   void setPaletteAsPattern();
   ```
-* Restarts the effect. Note that the effect may start mid breath after resetting.
-  ```C++
+  Sets the effect pattern to match the current effect palette. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. 
+
+* ```C++
   void reset();
   ```
-* Updates the effect.
-  ```C++
+  Restarts the effect. Note that the effect may start mid breath after resetting.
+  
+* ```C++
   void update();
   ```
+  Updates the effect.
 
 ## Other Settings:
 
