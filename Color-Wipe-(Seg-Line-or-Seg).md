@@ -137,40 +137,40 @@ ColorWipeSLSeg(SegmentSetPS &SegSet, CRGB WipeColor, uint16_t WipeLength, uint8_
 
 ## Class Functions:
 
-* Resets the effect vars, restarting the wipes.
-  ```C++
+* ```C++
   void reset();
   ```
+  Resets the effect vars, restarting the wipes.
 
-* Sets the effect pattern to match the current effect palette. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. 
-  ```C++
+* ```C++
   void setPaletteAsPattern();
   ```
+  Sets the effect pattern to match the current effect palette. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. 
 
-* Sets the wipe length, does _NOT_ restart the effect.
-  ```C++
+* ```C++
   void setWipeLength( uint16_t newWipeLength );
   ```
+  Sets the wipe length, does _NOT_ restart the effect.
 
-* Changes the `segMode`. Also changes the `wipeLength` to either `segWipeLen` or` lineWipeLen` (recalculating `numWipes`) (see `segMode` notes above). 
-  ```C++
+* ```C++
   void setSegMode( bool newSegMode );
   ```
+  Changes the `segMode`. Also changes the `wipeLength` to either `segWipeLen` or` lineWipeLen` (recalculating `numWipes`) (see `segMode` notes above). 
 
-* Resets the current loop, will switch to the next loop, only relevant when looping (you shouldn't need to call this).
-  ```C++
+* ```C++
   void resetLoop();
   ```
+  Resets the current loop, will switch to the next loop, only relevant when looping (you shouldn't need to call this).
 
-* A quick way of setting all the loop variables (see intro for notes on loops for var meanings).
-  ```C++
+* ```C++
   void setUpLoop( bool nLooped, uint8_t nBgLoopFreq, bool nBgLoop, uint8_t nLoopFreq, bool nShiftPatLoop, bool nAltWipeDirLoop, bool nBgAltLoop, bool nAltSegDirLoop, bool nAltSegModeLoop );
   ```
+  A quick way of setting all the loop variables (see intro for notes on loops for var meanings).
 
-* Updates the effect.
-  ```C++
+* ```C++
   void update();
   ```
+  Updates the effect.
 
 ## Other Settings:
 
