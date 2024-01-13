@@ -116,26 +116,30 @@ ColorWipeSeg(SegmentSetPS &SegSet, CRGB WipeColor, uint8_t Style, bool Alternate
 
 ### Class Functions:
 
-* Sets the effect pattern to match the current effect palette. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
-  ```C++
+* ```C++
   void setPaletteAsPattern();
   ```
-* A quick way of setting all the loop variables (see intro for notes on loops).
-  ```C++
+  Sets the effect pattern to match the current effect palette. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
+  
+* ```C++
   void setUpLoop(looped, bgLoop, shiftPatLoop, patShiftDir, altWipeDirLoop, bgAltLoop, altSegWipeDirLoop) 
   ```
-* Resets the effect vars, restarting the wipes.
-  ```C++
+  A quick way of setting all the loop variables (see intro for notes on loops).
+  
+* ```C++
   void reset();
   ```
-* Resets the current loop, will switch to the next loop, only relevant when looping (you shouldn't need to call this).
-  ```C++
+  Resets the effect vars, restarting the wipes.
+  
+* ```C++
   void resetLoop();
   ```
-* Updates the effect. 
-  ```C++
+  Resets the current loop, will switch to the next loop, only relevant when looping (you shouldn't need to call this).
+  
+* ```C++
   void update();
   ```
+  Updates the effect. 
 
 ## Other Settings:
 
