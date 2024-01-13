@@ -60,10 +60,10 @@ ColorMeltSL(SegmentSetPS &SegSet, uint8_t numColors, uint8_t MeltFreq, uint8_t P
 
 ## Class Functions:
 
-* Updates the effect.
-  ```C++
+* ```C++
   void update();
   ```
+  Updates the effect.
 
 ## Other Settings:
 
