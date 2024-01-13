@@ -32,115 +32,119 @@ SegmentSetPS(CRGB *Leds, uint16_t LedArrSize, SegmentPS **SegArr, uint16_t NumSe
 
 ### Segment Direction Setting and Getting Functions:
 
-* Returns the direction of the specified segment (bool).
-  ```C++
+*   ```C++
   bool getSegDirection( uint16_t segNum );
   ```
+  Returns the direction of the specified segment (bool).
 
-* Sets the direction of the specified segment.
-  ```C++
+
+* ```C++
   void setSegDirection( uint16_t segNum, bool direct );
   ```
+  Sets the direction of the specified segment.
 
-* Flips the direction of all the segments in the segment set, ie all segments with direct = true become false, and visa versa.
-  ```C++
+* ```C++
   void flipSegDirects( void );
   ```
+  Flips the direction of all the segments in the segment set, ie all segments with direct = true become false, and visa versa.
 
-* Sets all the segments in the segment set to the specified direction.
-  ```C++
+* ```C++
   void setAllSegDirection( bool direct );
   ```
+  Sets all the segments in the segment set to the specified direction.
 
-* Sets the direction of every `freq` segment, starting with the first segment `startAtFirst` is true, skipping it if not.
-  ```C++
+* ```C++
   void setSegDirectionEvery( uint8_t freq, bool direction, bool startAtFirst );
   ```
+  Sets the direction of every `freq` segment, starting with the first segment `startAtFirst` is true, skipping it if not.
+  
 
-* Flips the direction of every `freq` segment, starting with the first segment `startAtFirst` is true, skipping it if not.
-  ```C++
+* ```C++
   void flipSegDirectionEvery( uint8_t freq, bool startAtFirst );
   ```
+  Flips the direction of every `freq` segment, starting with the first segment `startAtFirst` is true, skipping it if not.
+  
 
 ### Functions for Getting and Setting Segment Vars:
 
-* Changes the segment set brightness (see `brightness` in reference vars below).
-  ```C++
+* ```C++
   void setBrightness( uint8_t newBrightness );
   ```
+  Changes the segment set brightness (see `brightness` in reference vars below).
 
-* Resets the [color mode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#the-segment-set-length-settings-are) gradient length variables to their defaults.
-  ```C++
+* ```C++
   void resetGradVals( void );
   ```
+  Resets the [color mode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#the-segment-set-length-settings-are) gradient length variables to their defaults.
 
-* Returns the `totalLength` of the specified segment, ie the total number of LEDs in the Segment.
-  ```C++
+* ```C++
   uint16_t getTotalSegLength( uint16_t segNum );
   ```
+  Returns the `totalLength` of the specified segment, ie the total number of LEDs in the Segment.
 
-* Returns the total number of sections in the specified segment.
-  ```C++
+* ```C++
   uint16_t getTotalNumSec( uint16_t segNum );
   ```
+  Returns the total number of sections in the specified segment.
 
-* Returns a pointer to the specified segment object. Return type is a Segment.
-  ```C++
+* ```C++
   Segment **[getSegPtr( uint16_t segNum );
   ```
+  Returns a pointer to the specified segment object. Return type is a Segment.
 
-* Re-calculates the number of lines in the segment set. You only need to call this if you change what segments or segment sections are in the segment set.
-  ```C++
+* ```C++
   void setNumLines( void );
   ```	
+  Re-calculates the number of lines in the segment set. You only need to call this if you change what segments or segment sections are in the segment set.
 
-* Re-calculates the number of leds in the segment set (taking account of any "single" sections). You only need to call this if you change what segments or segment sections are in the segment set.
-  ```C++
+* ```C++
   void setNumLeds( void );
   ```
+  Re-calculates the number of leds in the segment set (taking account of any "single" sections). You only need to call this if you change what segments or segment sections are in the segment set.
 
 ### Functions for Getting Pixel Locations: 
 
-* Returns the length of the specified section in the specified segment. Will return 1 if the section is "single". Works for both continuous and mixed sections. Return type is int16_t.
-  ```C++
+* ```C++
   int16_t getSecLength( uint16_t segNum, uint8_t secNum );
   ```
+  Returns the length of the specified section in the specified segment. Will return 1 if the section is "single". Works for both continuous and mixed sections. Return type is int16_t.
 
-* Returns the physical address of the first pixel in the specified section in the specified segment. (ie `getSecStartPixel(0, 0)` would return the address of the first pixel of the first section in the first segment in the segment set). **(ONLY works for segments with continuous type sections!).**
-  ```C++
+* ```C++
   uint16_t getSecStartPixel( uint16_t segNum, uint8_t secNum );
   ```
+  Returns the physical address of the first pixel in the specified section in the specified segment. (ie `getSecStartPixel(0, 0)` would return the address of the first pixel of the first section in the first segment in the segment set). **(ONLY works for segments with continuous type sections!).**
 
-* Returns the physical address of the specified pixel in a mixed section. **(ONLY works for segments with mixed type sections!).**
-  ```C++
+* ```C++
   uint16_t getSecMixPixel( uint16_t segNum, uint8_t secNum, uint16_t pixelNum );
   ```
+  Returns the physical address of the specified pixel in a mixed section. **(ONLY works for segments with mixed type sections!).**
 
-* Returns a pointer to the segment's `secContPtr` section array, returns null if there isn't one. Return type is `segmentSecCont`.
-  ```C++
+* ```C++
   uint16_t getSecContArrPtr( uint16_t segNum );
   ```
+  Returns a pointer to the segment's `secContPtr` section array, returns null if there isn't one. Return type is `segmentSecCont`.
 
-* Returns a pointer to the segment's `secMixPtr` section array, returns null if there isn't one. Return type is `segmentSecMix`.
-  ```C++
+* ```C++
   segmentSecMix getSecMixArrPtr( uint16_t segNum );
   ```
+  Returns a pointer to the segment's `secMixPtr` section array, returns null if there isn't one. Return type is `segmentSecMix`.
 
 ### Functions for Handling "single" Segments: (See [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage))
 
-* Returns true if the segment has any "single" sections.
-  ```C++
+* ```C++
   bool getSegHasSingle( uint16_t segNum );
   ```
-* Returns true if the specified section is "single". 
-  ```C++					
+  Returns true if the segment has any "single" sections.
+  
+* ```C++					
   bool getSecIsSingle( uint16_t segNum, uint8_t secNum );
   ```
+  Returns true if the specified section is "single". 
 
-* Returns the real length of the section, ignoring if the segment is "single". Return type is int16_t.
-  ```C++
+* ```C++
   int16_t getSecTrueLength( uint16_t segNum, uint8_t secNum );
   ```
+  Returns the real length of the section, ignoring if the segment is "single". Return type is int16_t.
 							
 ## Other Settings:
 
