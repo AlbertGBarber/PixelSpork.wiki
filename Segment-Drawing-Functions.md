@@ -25,7 +25,7 @@ Some other common argument names:
 
 * `lineNum` -- A line number in a Segment Set, ie the "5th" line in a set.
 
-* `colorMode` -- The [Color Mode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)) you're using (leave as 0 if not using a Color Mode).
+* `colorMode` -- The [Color Mode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) you're using (leave as 0 if not using a Color Mode).
 
 * `color` -- A CRGB color.
 
