@@ -33,22 +33,25 @@ Warning, this effect uses dynamic memory allocation related to <<X>>. If you pla
 
 ### Class Functions:
 
-* blah
-  ```C++
+* ```C++
   uint16_t someFunction( uint16_t someArg ); 
   ```
-* Sets the effect pattern to match the current effect palette. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
-  ```C++
+  blah
+
+* ```C++
   void setPaletteAsPattern();
   ```
-* Restarts the effect from its initial state.  
-  ```C++
+  Sets the effect pattern to match the current effect palette. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
+
+* ```C++
   void reset();
   ```
-* Updates the effect. 
-  ```C++
+  Restarts the effect from its initial state.
+
+* ```C++
   void update();
   ```
+  Updates the effect. 
 
 ## Other Settings:
 
