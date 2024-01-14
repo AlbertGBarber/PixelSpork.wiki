@@ -46,6 +46,11 @@ Warning, this effect uses dynamic memory allocation related to <<X>>. If you pla
   Sets the effect pattern to match the current effect palette. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
 
 * ```C++
+  void setPatternAsPattern(patternPS &inputPattern, uint8_t colorLength, uint8_t spacing) 
+  ```
+  Takes an input pattern and creates a color pattern from with streamers of `colorLength` and `spacing` background spaces in-between. A short-hand for turning a short pattern into a full pattern for the effect.  See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
+
+* ```C++
   void reset();
   ```
   Restarts the effect from its initial state.
