@@ -79,4 +79,4 @@ Warning, this effect uses dynamic memory allocation related to <<X>>. If you pla
 
 ## Flags:
 
-* type **[var]()** -- desc
+* bool **[var]()** -- desc
