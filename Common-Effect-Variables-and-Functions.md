@@ -55,16 +55,38 @@ While each effect and utility is different, there are some frequently repeated s
 
 ### Common Functions:
 
-* **[SIZE( <an array> )]()** -- This a macro (not a real function) used to determine an array's length automatically at compile time. It is commonly used when creating structs, such as palettes, patterns, etc. Using `SIZE()` makes our code easier to adjust in the future. For example, lets say we were creating a palette:
+* ```C++
+  SIZE( <an array> );
+  ```
+  This a macro (not a real function) used to determine an array's length automatically at compile time. It is commonly used when creating structs, such as palettes, patterns, etc. Using `SIZE()` makes our code easier to adjust in the future. For example, lets say we were creating a palette:
   ```PHP
   CRGB rgbPal_arr[] = { CRGB::Red, CRGB::Green, CRGB::Blue }; //create an array of CRGB colors
   palettePS rgbPalette = { rgbPal_arr, SIZE(rgbPal_arr) }; //Create the palette using the CRGB array and the array's length
   ```
   The palettePS struct takes an array of colors and the array's length as inputs. To prevent bugs, the length input should always equal the number of colors in the color array. However, lets say, that instead of using SIZE(), we used "3", for the length input. This is correct for the example above, but in the future, if we ever edit our code and change the number of palette colors, we must remember to update the length as well. A mismatch would not be caught by the compiler, it's entirely on you to change it. On the other hand, SIZE() places and changes the length automatically, removing any human error. 
 
-* void **[setPaletteAsPattern()]()** -- Only featured in effects that use patterns. Sets the effect [pattern](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics) to match the current effect [palette](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). For example, for a palette length 5, the pattern would be {0, 1, 2, 3, 4}, which is each color in the palette in order. The pattern is usually stored in the effect's `patternTemp` pattern variable. Note that `patternTemp` will be allocated dynamically, re-sizing only if the current pattern isn't big enough to match the palette. This is only relevant if you plan to change palettes during runtime, and helps prevent memory fragmentation. You can read more about that [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation).
+* ```C++
+  void setPaletteAsPattern();
+  ```
+  Only featured in effects that use patterns. Sets the effect [pattern](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics) to match the current effect [palette](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). For example, for a palette length 5, the pattern would be {0, 1, 2, 3, 4}, which is each color in the palette in order. The pattern is usually stored in the effect's `patternTemp` pattern variable. Note that `patternTemp` will be allocated dynamically, re-sizing only if the current pattern isn't big enough to match the palette. This is only relevant if you plan to change palettes during runtime, and helps prevent memory fragmentation. You can read more about that [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation).
 
-* void **[reset()]()** -- Usually calling this function restarts the effect from the beginning.
+* ```C++
+  void setPatternAsPattern(patternPS &inputPattern, uint8_t colorLength, uint8_t spacing);
+  ```
+  Featured in some pattern-based effects. It serves as a shorthand for making a longer pattern out of a smaller input pattern. Uses an input pattern to shape the effect's pattern with set color length and usually a spacing. The spacing value is usually 255. An example should make this more clear:
+
+  Example using a pattern of {1, 2, 3} in our input pattern:
+  ```C++
+  setPatternAsPattern(inputPattern, 2, 3);
+  ``` 
+  Results in an effect pattern of { 1, 1, 255, 255, 255, 2, 2, 255, 255, 255, 3, 3 }. This is the values from the pattern, repeated `colorLength` (2) number of times with spaces (marked as 255) of length `spacing` (3) between each pattern value. Spaces are usually set to the effect's background color. 
+
+  The pattern is usually stored in the effect's `patternTemp` pattern variable. Note that `patternTemp` will be allocated dynamically, re-sizing only if the current pattern isn't big enough to match the output pattern. This is only relevant if you plan to change patterns during runtime, and helps prevent memory fragmentation. You can read more about that [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation).
+
+* ```C++
+  void reset();
+  ```
+  Usually calling this function restarts the effect from the beginning.
 
 ## A Common Struct:
 
