@@ -18,11 +18,11 @@ Note that you can change variables freely while the effect is running.
 Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes).
 
 #### `randMode`'s (uint8_t):
-  * 0: Colors will be chosen in order from the pattern (not random)
-  * 1: Colors will be chosen completely at random
-  * 2: Colors will be chosen randomly from the pattern (not allowing repeats)
-  * 3: Colors will be chosen randomly from the pattern (allowing repeats)
-  * 4: Colors will be from the rainbow (the hue is offset by `hueRate` each time a color is chosen)
+* 0: Colors will be chosen in order from the pattern (not random)
+* 1: Colors will be chosen completely at random
+* 2: Colors will be chosen randomly from the pattern (not allowing repeats)
+* 3: Colors will be chosen randomly from the pattern (allowing repeats)
+* 4: Colors will be from the rainbow (the hue is offset by `hueRate` each time a color is chosen)
 
 ## Example Calls: 
 ```PHP
@@ -118,7 +118,7 @@ BreathPS( SegmentSetPS &SegSet, CRGB BgColor, uint8_t HueRate, uint8_t BreathFre
 
 * uint8_t **[rainbowVal]()** (default 255) -- The value of the rainbow mode (as part of setting the rainbow color).
 
-* uint8_t **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
+* bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
 
 ## Reference Vars:
 
