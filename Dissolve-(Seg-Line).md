@@ -16,14 +16,14 @@ You can use [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-
 
 !!Warning, this effect uses dynamic memory allocation to store a bool for each LED in your Segment Set, so be aware of your memory usage.
 
-### `lineMode`'s 
+#### `lineMode`'s (bool): 
 You can use `lineMode` to control how pixels are filled in: 
 * true (default): Whole segment lines will be dissolved, rather than each pixel.
 * false: Individual pixels will be dissolved (only really useful when using certain color modes).
 
 `lineMode` is set using `setLineMode()`.
-### `randMode`'s:
 
+#### `randMode`'s (uint8_t):
 * 0: Each dissolve is a solid color following the pattern
 * 1: Each dissolve is a set of randomly chosen colors (dif color for each pixel)
 * 2: Each dissolve is a set of random colors chosen from the pattern (dif color for each pixel)
@@ -69,7 +69,7 @@ DissolveSL(SegmentSetPS &SegSet, uint8_t RandMode, uint16_t SpawnRateInc, uint16
 
 * patternPS **[pattern]()** (optional, see constructors) -- The color pattern the effect will use. See [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `pattern` entry for more details.
 
-* uint8_t **[randMode]()** -- The randMode that will be used for the dissolves (see intro above).
+* uint8_t **[randMode]()** -- The `randMode` that will be used for the dissolves (see intro above).
 
 * uint16_t **[spawnRateInc]()** -- The rate increase at which the total number of lines that are set each cycle (ms). Setting this close-ish (up to double?) to the update rate looks the best.
 
@@ -112,7 +112,7 @@ DissolveSL(SegmentSetPS &SegSet, uint8_t RandMode, uint16_t SpawnRateInc, uint16
 
 * uint8_t **[maxNumSpawnBase]()** (default 1) -- The starting value of the number of segment lines set in one cycle. Higher numbers may work better for longer segment set lengths.
 
-* uint8_t **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
+* bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
 
 ## Reference Vars:
 
