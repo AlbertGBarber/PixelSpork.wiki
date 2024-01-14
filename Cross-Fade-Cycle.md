@@ -11,9 +11,9 @@ The effect is adapted to work on segment lines for 2D use.
 Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes).
 
 ### `randMode`'s are: (default 0)
-    0: Colors will be chosen in order from the pattern (not random)
-    1: Colors will be chosen completely at random
-    2: Colors will be chosen randomly from the palette (not allowing repeats)
+* 0: Colors will be chosen in order from the pattern (not random)
+* 1: Colors will be chosen completely at random
+* 2: Colors will be chosen randomly from the palette (not allowing repeats)
 
 ## Example Calls: 
 ```PHP
@@ -51,7 +51,7 @@ CrossFadeCyclePS(SegmentSetPS &SegSet, uint8_t Steps, uint16_t Rate);
 
 * patternPS **[pattern]()** (optional, see constructors) -- The color pattern the effect will use. See [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `pattern` entry for more details.
 
-* uint16_t **[steps]()** -- How many steps for each fade.
+* uint8_t **[steps]()** -- How many steps for each fade.
 
 * uint16_t **[rate]()** -- Update rate (ms) (time between fade steps). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
 
@@ -74,11 +74,11 @@ CrossFadeCyclePS(SegmentSetPS &SegSet, uint8_t Steps, uint16_t Rate);
 
 ## Other Settings:
 
-* type **[randMode]()** (default 0) -- See rand modes notes in intro.
+* uint8_t **[randMode]()** (default 0) -- See rand modes notes in intro.
 
-* type **[pauseTime]()** (default 0) -- The time that the effect will pause for between fades (ms).
+* uint16_t **[pauseTime]()** (default 0) -- The time that the effect will pause for between fades (ms).
 
-* uint8_t **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
+* bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
 
 ## Reference Vars:
 
@@ -86,4 +86,4 @@ CrossFadeCyclePS(SegmentSetPS &SegSet, uint8_t Steps, uint16_t Rate);
 
 ## Flags:
 
-* type **[paused]()** -- If true then the effect is paused, it will begin fading again after `pauseTime` has passed.
+* bool **[paused]()** -- If true then the effect is paused, it will begin fading again after `pauseTime` has passed.
