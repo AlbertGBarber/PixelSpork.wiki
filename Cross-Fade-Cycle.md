@@ -10,7 +10,7 @@ The effect is adapted to work on segment lines for 2D use.
 
 Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes).
 
-### `randMode`'s are: (default 0)
+#### `randMode`'s (uint8_t) are: (default 0)
 * 0: Colors will be chosen in order from the pattern (not random)
 * 1: Colors will be chosen completely at random
 * 2: Colors will be chosen randomly from the palette (not allowing repeats)
