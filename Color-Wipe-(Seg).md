@@ -102,7 +102,7 @@ ColorWipeSeg(SegmentSetPS &SegSet, CRGB WipeColor, uint8_t Style, bool Alternate
 
 * patternPS **[pattern]()** (optional, see constructors) -- The color pattern the effect will use. See [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `pattern` entry for more details.
 
-* CRGB **[color]()** (optional, see constructors) -- A single color for all the wipes.
+* CRGB **[color]()** (optional, see constructors) -- A single color for all the wipes. The color will be placed in the effect's local palette, `paletteTemp`. The local pattern, `patternTemp`, will be set to match the palette (ie a single entry for the single color).
 
 * uint8_t **[style]()** -- How the colors are displayed for the wipe(s) (see notes in intro above).
 
