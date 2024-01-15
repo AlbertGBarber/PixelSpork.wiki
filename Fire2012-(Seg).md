@@ -17,9 +17,6 @@ The `cooling` and `sparking` settings largely shape your fire, they will probabl
 
 Does not support [color modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes).
 
-Note that the effect stores a uint8_t value for each led in the segment set
-so watch your memory usage
-
 Note that the effect stores a uint8_t heat value for each pixel in your segment set. This heat array is allocated dynamically, so, make sure you have enough memory for it. Likewise, if you change your segment set mid-effect, you'll need to create a new array. This may cause memory fragmentation issues. See [Memory Management](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation) for more details. 
 
 ## Example Calls: 
