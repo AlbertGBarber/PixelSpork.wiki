@@ -6,6 +6,8 @@ The effect is adapted to work on segment lines for 2D use.
 
 Supports [color modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) for both the main and background colors.
 
+These are allocated dynamically, so, to avoid memory fragmentation, when you create the effect, you should set `numTwinkles` to the maximum value you expect to use. See [Memory Management](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation) for more details. 
+
 Warning, this effect uses dynamic memory allocation related to <<X>>. If you plan changing <<X>> during runtime you should set its length to the maximum expected value when you create the effect. This helps prevent memory fragmentation while ensuring that you have enough memory to run the effect. You can read more about memory management [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation). Also note that if you create this effect without a pattern (ie using your palette as the pattern), a pattern will be created dynamically. This is also true if you call `setPaletteAsPattern()` later.
 
 ## Inputs Guide & Notes:
@@ -36,7 +38,7 @@ Warning, this effect uses dynamic memory allocation related to <<X>>. If you pla
 ### Class Functions:
 
 * ```C++
-  uint16_t someFunction( uint16_t someArg ); 
+  void someFunction( uint16_t someArg ); 
   ```
   blah
 
