@@ -43,7 +43,7 @@ Fire2012Seg(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, uint8_t Cool
 
 * uint8_t **[sparking]()** -- Indicates the chance (out of 255) that a spark will ignite. A higher value makes the fire more active. Suggested values lay between 50 and 200. 90 & 120 work well.
 
-* uint16_t **[blend]()** -- Determines if the fire colors will be blended together according to temperature. Blended fires are smoother, but need more processing power.
+* bool **[blend]()** -- Determines if the fire colors will be blended together according to temperature. Blended fires are smoother, but need more processing power.
 
 * uint16_t **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
 
