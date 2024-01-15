@@ -17,7 +17,7 @@ randModes sets how each twinkle color will be set.
 
 #### `segMode` (uint8_t):
 The effect is adapted to work on segment lines, whole segments for 2D use, or on single pixels (1D) 
-This is controlled by the s`egMode` var:
+This is controlled by the `segMode` var:
 * 0: Twinkles will be drawn on segment lines.
 * 1: Twinkles will be drawn on whole segments.
 * 2: Twinkles will be drawn on individual pixels.
@@ -33,16 +33,16 @@ Requires an uint16_t array and CRGB array of length `numTwinkles` to work, make 
 ## Example Calls: 
 ```PHP
 FairyLightsSLSeg fairyLights(mainSegments, palette, 5, 0, 0, 1, 150);
-*/ Will choose 5 segments (segMode 1) to cycle to/from colors chosen from the palette, using a blank background, 
+/* Will choose 5 segments (segMode 1) to cycle to/from colors chosen from the palette, using a blank background, 
 Each segment will be turned on one at a time, before resetting them all at once (mode 0), with 150ms between each cycle
 (segments are used over segment lines because segMode is true) */
 
 FairyLightsSLSeg fairyLights(mainSegments, CRGB::Red, 10, CRGB::Blue, 1, 0, 100);
-*/ Will choose 10 lines (segMode 0) to set to red before resetting, using a blue background, 
+/* Will choose 10 lines (segMode 0) to set to red before resetting, using a blue background, 
 The lines will be turned on one at a time, and then off one at a time (mode 1), with 100ms between each cycle */
 
 FairyLightsSLSeg fairyLights(mainSegments, 20, 0, 2, 3, 80);
-*/ Will choose 20 pixels (segMode 2) each cycle to set to random colors, using a blank background, 
+/* Will choose 20 pixels (segMode 2) each cycle to set to random colors, using a blank background, 
 (note this sets randMode = 1)
 Each cycle, a new line will be turned on, while an old is turned off (mode 2), with 80ms in between each cycle */
 ```
