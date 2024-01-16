@@ -50,13 +50,13 @@ Each cycle, a new line will be turned on, while an old is turned off (mode 2), w
 ## Constructor Definitions:
 ```C++
 //Palette based constructor
-FairyLightsSLSeg(SegmentSetPS &SegSet, palettePS &Palette, uint8_t NumTwinkles, CRGB BGColor, uint8_t Tmode, uint8_t SegMode, uint16_t Rate);
+FairyLightsSLSeg(SegmentSetPS &SegSet, palettePS &Palette, uin16_t NumTwinkles, CRGB BGColor, uint8_t Tmode, uint8_t SegMode, uint16_t Rate);
 
 //Single color constructor
-FairyLightsSLSeg(SegmentSetPS &SegSet, CRGB Color, uint8_t NumTwinkles, CRGB BGColor, uint8_t Tmode, uint8_t SegMode, uint16_t Rate);
+FairyLightsSLSeg(SegmentSetPS &SegSet, CRGB Color, uint16_t NumTwinkles, CRGB BGColor, uint8_t Tmode, uint8_t SegMode, uint16_t Rate);
 
 //Random colors constructor
-FairyLightsSLSeg(SegmentSetPS &SegSet, uint8_t NumTwinkles, CRGB BGColor, uint8_t Tmode, uint8_t SegMode, uint16_t Rate);
+FairyLightsSLSeg(SegmentSetPS &SegSet, uint16_t NumTwinkles, CRGB BGColor, uint8_t Tmode, uint8_t SegMode, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
@@ -66,7 +66,7 @@ FairyLightsSLSeg(SegmentSetPS &SegSet, uint8_t NumTwinkles, CRGB BGColor, uint8_
 
 * CRGB **[color]()** (optional, see constructors) -- For the single color constructor, sets the color that the twinkles will be. Note that the effect will create a local palette, `paletteTemp` for the color. 
 
-* uint8_t **[numTwinkles]()** -- The number of random twinkles chosen for twinkling. Can be later adjusted by calling `setNumTwinkles()`.
+* uint16_t **[numTwinkles]()** -- The number of random twinkles chosen for twinkling. Can be later adjusted by calling `setNumTwinkles()`.
 
 * CRGB **[bgColor]()** -- The color used for background pixels. Is a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `bgColorOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
 
@@ -84,7 +84,7 @@ FairyLightsSLSeg(SegmentSetPS &SegSet, uint8_t NumTwinkles, CRGB BGColor, uint8_
   Sets the effect to use a single color for the twinkles, will restart the effect. Uses the local palette, `paletteTemp` for the color.
 
 * ```C++
-  void setNumTwinkles( utin8_t newNumTwinkles );
+  void setNumTwinkles( utin16_t newNumTwinkles );
   ```
   Changes the number of twinkles, re-spawns them. Also clears out any old twinkles by filling in the background.
     
@@ -124,9 +124,9 @@ FairyLightsSLSeg(SegmentSetPS &SegSet, uint8_t NumTwinkles, CRGB BGColor, uint8_
 
 ## Reference Vars:
 
-* uint8_t **[cycleNum]()** -- How many twinkles have been drawn (resets once `numTwinkles` updates have been done).
+* uint16_t **[cycleNum]()** -- How many twinkles have been drawn (resets once `numTwinkles` updates have been done).
 
-* uint8_t **[numTwinkles]()** -- The amount of random twinkles chosen for twinkling, set using `setNumTwinkles()`.
+* uint16_t **[numTwinkles]()** -- The amount of random twinkles chosen for twinkling, set using `setNumTwinkles()`.
 
 * uint8_t **[segMode]()** -- (see intro notes), set using `setSegMode()`.
 
