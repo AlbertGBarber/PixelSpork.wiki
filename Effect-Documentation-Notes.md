@@ -12,16 +12,18 @@ This section is used in more complex effects to explain how a set of effect vari
 
 ## Example Calls:
 
-This section will list a declaration(s) of the effect class in real, usable code. The intent is that you can copy-and-paste this code to test the effect without having to read/understand all the inputs. I usually include an example for each unique constructor, as well as a brief description of the args, and how they will influence the final effect. 
+This section will list a declaration(s) of the effect class in real, usable code. The intent is that you can copy-and-paste this code to test the effect without having to read/understand all the inputs. I usually include an example for each unique constructor, as well as a brief description of the arguments, and how they will influence the final effect. 
 
 For example, with [Rainbow Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle/), an example call is: 
 
 ```PHP
 RainbowCyclePS rainbowCycle(mainSegments, 30, true, 80); 
-//Will draw rainbows of length 30, moving towards the end of the SegmentSet, at 80ms
+//Will draw rainbows of length 30, moving towards the end of the SegmentSet (direct is true), at 80ms
 ```
 Place this code before the Arduino `setup()` function; it creates an instance of `RainbowCyclePS` called `rainbowCycle`.
 You can then update the effect by calling `rainbowCycle.update();` in the Arduino loop().
+
+The commented description below the example gives you information about how the effect will look, specifically about what each input is doing. The text should be in the same order as the inputs so you can match the inputs up to what they do. In the `rainbowCycle` example above, the text follows the constructor inputs, stating the length, direction, and update rate (30, true, 80). Hopefully this helps you if you want to tweak the effect's inputs. 
 
 Note that I always use `mainSegments` as the Segment Set for the example calls. In my code, and the library code examples, `mainSegments` is always a 1D Segment Set that arranges the LEDs to replicate how they are physically connected. 
 ie:
