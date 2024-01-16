@@ -79,14 +79,14 @@ The effect updates at 80ms */
 ## Constructor Definitions:
 ```C++
 //Constructor for effect with palette
-FirefliesSL(SegmentSetPS &SegSet, palettePS &Palette, uint8_t MaxNumFireflies, uint8_t SpawnChance, uint16_t LifeBase, uint16_t LifeRange, uint16_t SpeedBase, uint16_t SpeedRange, uint16_t Rate);
+FirefliesSL(SegmentSetPS &SegSet, palettePS &Palette, uint16_t MaxNumFireflies, uint8_t SpawnChance, uint16_t LifeBase, uint16_t LifeRange, uint16_t SpeedBase, uint16_t SpeedRange, uint16_t Rate);
 
 //Constructor for effect with palette of random colors
-FirefliesSL(SegmentSetPS &SegSet, uint8_t numColors, uint8_t MaxNumFireflies, uint8_t SpawnChance, uint16_t LifeBase, uint16_t LifeRange, uint16_t SpeedBase, uint16_t SpeedRange, uint16_t Rate);
+FirefliesSL(SegmentSetPS &SegSet, uint8_t numColors, uint16_t MaxNumFireflies, uint8_t SpawnChance, uint16_t LifeBase, uint16_t LifeRange, uint16_t SpeedBase, uint16_t SpeedRange, uint16_t Rate);
 
 //constructor for effect with single color
 //!!If using pre-build FastLED colors you need to pass them as CRGB( *color code* )
-FirefliesSL(SegmentSetPS &SegSet, CRGB Color, uint8_t MaxNumFireflies, uint8_t SpawnChance, uint16_t LifeBase, uint16_t LifeRange, uint16_t SpeedBase, uint16_t SpeedRange, uint16_t Rate);
+FirefliesSL(SegmentSetPS &SegSet, CRGB Color, uint16_t MaxNumFireflies, uint8_t SpawnChance, uint16_t LifeBase, uint16_t LifeRange, uint16_t SpeedBase, uint16_t SpeedRange, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
@@ -98,7 +98,7 @@ FirefliesSL(SegmentSetPS &SegSet, CRGB Color, uint8_t MaxNumFireflies, uint8_t S
 
 * CRGB **[color]()** (optional, see constructors) -- A single color for all the fireflies. The color will be placed into the effect's local palette, `paletteTemp` for use.
 
-* uint8_t **[maxNumFireflies]()** -- The maximum number of simultaneous fireflies that can be active at one time. Can be adjusted later using `setupFireflies()`.
+* uint16_t **[maxNumFireflies]()** -- The maximum number of simultaneous fireflies that can be active at one time. Can be adjusted later using `setupFireflies()`.
 
 * uint8_t **[spawnChance]()** -- How likely an inactive firefly is to spawn each update cycle (a percent out of 100).
 
@@ -115,7 +115,7 @@ FirefliesSL(SegmentSetPS &SegSet, CRGB Color, uint8_t MaxNumFireflies, uint8_t S
 ### Class Functions:
 
 * ```C++
-  void setupFireflies( uint8_t maxNumFireflies );
+  void setupFireflies( uint16_t maxNumFireflies );
   ```
   Creates the data structures for a set of fireflies. You should call this if you ever want to change `maxNumFireflies`. Will also clear any active fireflies from the segment set by filling in the background.
 
@@ -144,4 +144,4 @@ FirefliesSL(SegmentSetPS &SegSet, CRGB Color, uint8_t MaxNumFireflies, uint8_t S
 
 ## Reference Vars:
 
-* uint8_t **[maxNumFireflies]()** -- The maximum number of fireflies that can be active at any one time, call setupFireflies() to change.
+* uint16_t **[maxNumFireflies]()** -- The maximum number of fireflies that can be active at any one time, call setupFireflies() to change.
