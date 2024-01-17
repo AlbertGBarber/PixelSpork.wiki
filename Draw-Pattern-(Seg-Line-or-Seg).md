@@ -21,6 +21,8 @@ You can freely change any of the effect's variables during runtime.
 Note that while each entry in the pattern is a uint8_t, if you have a lot of colors, with long streamers, your patterns may be quite large
 so watch your memory usage. Likewise, if you re-size the waves, the pattern may also be dynamically re-sized. See [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation) for more on memory management.
 
+Also, remember that the pattern length is limited to 65,025 (uint16_t max), so make sure your (colorLength + spacing) * <num palette colors> is less than the limit.
+
 ## Example Calls: 
 ```PHP
 uint8_t pattern_arr = {0, 255, 255, 255, 1, 1, 255, 255};
@@ -62,14 +64,14 @@ DrawPatternSLSeg(SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, C
 
 //Constructor for building the pattern from the passed in pattern and the palette,
 //using the passed in colorLength and spacing
-DrawPatternSLSeg(SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, uint8_t ColorLength, uint8_t Spacing, CRGB BgColor, uint8_t SegMode, uint16_t Rate);
+DrawPatternSLSeg(SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, uint16_t ColorLength, uint16_t Spacing, CRGB BgColor, uint8_t SegMode, uint16_t Rate);
 
 //Constructor for building the pattern using all the colors in the passed in palette,
 //using the colorLength and spacing for each color
-DrawPatternSLSeg(SegmentSetPS &SegSet, palettePS &Palette, uint8_t ColorLength, uint8_t Spacing, CRGB BgColor, uint8_t SegMode, uint16_t Rate);
+DrawPatternSLSeg(SegmentSetPS &SegSet, palettePS &Palette, uint16_t ColorLength, uint16_t Spacing, CRGB BgColor, uint8_t SegMode, uint16_t Rate);
 
 //Constructor for doing a single colored pattern, using colorLength and spacing
-DrawPatternSLSeg(SegmentSetPS &SegSet, CRGB Color, uint8_t ColorLength, uint8_t Spacing, CRGB BgColor, uint8_t SegMode, uint16_t Rate);
+DrawPatternSLSeg(SegmentSetPS &SegSet, CRGB Color, uint16_t ColorLength, uint16_t Spacing, CRGB BgColor, uint8_t SegMode, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
@@ -83,9 +85,9 @@ DrawPatternSLSeg(SegmentSetPS &SegSet, CRGB Color, uint8_t ColorLength, uint8_t 
 
 * CRGB **[bgColor]()** -- The color used for background pixels. Is a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `bgColorOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
 
-* uint8_t **[colorLength]()** (optional, see constructors, max 255) -- The number pixels a color band is. Used for automated pattern creation.
+* uint16_t **[colorLength]()** (optional, see constructors, max 255) -- The number pixels a color band is. Used for automated pattern creation.
 
-* uint8_t **[spacing]()** (optional, see constructors, max 255) -- The number of pixels between each color band (will be set to `bgColor`). Used for automated pattern creation.
+* uint16_t **[spacing]()** (optional, see constructors, max 255) -- The number of pixels between each color band (will be set to `bgColor`). Used for automated pattern creation.
 
 * uint8_t **[segMode]()** -- Sets if the pattern will be drawn along segment lines, whole segments, or in 1D (see intro `segMode` notes).
 
@@ -94,14 +96,14 @@ DrawPatternSLSeg(SegmentSetPS &SegSet, CRGB Color, uint8_t ColorLength, uint8_t 
 ### Class Functions:
 
 * ```C++
-  void setPatternAsPattern(patternPS &inputPattern, uint8_t colorLength, uint8_t spacing);
+  void setPatternAsPattern(patternPS &inputPattern, uint16_t colorLength, uint16_t spacing);
   ```
-  Takes an input pattern and creates a color pattern from with streamers of `colorLength` and `spacing` background spaces in-between. A short-hand for turning a short pattern into a full pattern for the effect.  See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more.                                                            
+  Takes an input pattern and creates a color pattern from with streamers of `colorLength` and `spacing` background spaces in-between. A short-hand for turning a short pattern into a full pattern for the effect. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more.                                                            
 
 * ```C++
-  void setPaletteAsPattern();
+  void setPaletteAsPattern(uint16_t colorLength, uint16_t spacing);
   ```
-  Sets the effect pattern to match the current effect palette. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
+  Sets the effect pattern to match the current effect palette, with streamers of `colorLength` and `spacing` background spaces in-between for each color in the palette. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
 
 * ```C++
   void update();
