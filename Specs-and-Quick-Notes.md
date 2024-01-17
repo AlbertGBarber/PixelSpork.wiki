@@ -70,7 +70,7 @@ Jump to: [Performance](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-an
 
   * Continuous sections have a minimum length of -32,768, and a maximum of 32,768 LEDs (negative length are used to represent reversed sets of LEDs).
 
-* While the individual size limits of Segment Sets, Segments, and Sections, are quite large, when combined, this limit is reduced because of their 2D aspects. Overall you must keep the ( "number of Segments in your Set" * "The number of LEDs in the longest Segment" ) less than 65,534, which should be okay in most effects. This amounts to a 255 x 255 matrix as a maximum size. However, note that I never intended for Pixel Spork to control anything close to that large, so it may become quite buggy.
+* While the individual size limits of Segment Sets, Segments, and Sections, are quite large, when combined, this limit is reduced because of their 2D aspects. Overall you must keep the ( "number of Segments in your Set" * "The number of LEDs in the longest Segment" ) less than 65,534, which should be okay in most effects. This amounts to a 256 x 256 matrix as a maximum size. However, note that I never intended for Pixel Spork to control anything close to that large, so it may become quite buggy.
 
 * The [segDrawUtils](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions) namespace contains various helper functions for drawing with Segment Sets.
 
