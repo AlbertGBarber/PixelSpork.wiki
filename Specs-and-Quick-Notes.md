@@ -60,7 +60,7 @@ Jump to: [Performance](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-an
 
 * Any Segment Set with more than one segment is "2D".
 
-* Segment Sets can have 256 segments. The maximum _total_ number of LEDs you can have in a set is 65,534. 
+* Segment Sets can have 65,534 segments, however, the maximum _total_ number of LEDs you can have in a set is 65,534.
 
 * Segments can have 256 sections. The maximum total number of LEDs you can have in a single section is 65,534. 
 
@@ -69,6 +69,8 @@ Jump to: [Performance](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-an
   * Mixed sections have a minimum length of 0, and a maximum of 32,768 LEDs.
 
   * Continuous sections have a minimum length of -32,768, and a maximum of 32,768 LEDs (negative length are used to represent reversed sets of LEDs).
+
+* While the individual size limits of Segment Sets, Segments, and Sections, are quite large, when combined, this limit is reduced because of their 2D aspects. Overall you must keep the ( <<number of Segments in your Set>> * <<The number of LEDs in the longest Segment>>) less than 65,534, which should be okay in most effects. This amounts to a 255 x 255 matrix as a maximum size. However, note that I never intended for Pixel Spork to control anything close to that large, so it may become quite buggy.
 
 * The [segDrawUtils](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions) namespace contains various helper functions for drawing with Segment Sets.
 
@@ -108,7 +110,7 @@ Jump to: [Performance](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-an
 
 * Palettes consist of any array of CRGB colors and a length.
 
-* The maximum number of colors in a palette is 255.
+* The maximum number of colors in a palette is 256.
 
 * The [paletteUtilsPS](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions) namespace contains various helper functions for interacting with palettes. 
 
