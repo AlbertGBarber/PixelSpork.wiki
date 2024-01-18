@@ -10,6 +10,8 @@ Colors a number of segment lines (or segments) one at a time, turning them off i
 * 1: Turns on each twinkle one at a time, then off one at a time.
 * 2: Each cycle, a new twinkle is turned on while an old is turned off (first on first off).
 
+Note that you can have the effect prefill a set of pixels on the first update using the `prefill` setting, causing the effect to act as if a full cycle had been completed and we're ready to turn off the pixels. See Other Settings below.
+
 #### `randMode`'s (uint8_t):
 randModes sets how each twinkle color will be set.
 * 0: Picks colors from the palette
@@ -50,13 +52,13 @@ Each cycle, a new line will be turned on, while an old is turned off (mode 2), w
 ## Constructor Definitions:
 ```C++
 //Palette based constructor
-FairyLightsSLSeg(SegmentSetPS &SegSet, palettePS &Palette, uin16_t NumTwinkles, CRGB BGColor, uint8_t Tmode, uint8_t SegMode, uint16_t Rate);
+FairyLightsSLSeg(SegmentSetPS &SegSet, palettePS &Palette, uin16_t NumTwinkles, CRGB BgColor, uint8_t Tmode, uint8_t SegMode, uint16_t Rate);
 
 //Single color constructor
-FairyLightsSLSeg(SegmentSetPS &SegSet, CRGB Color, uint16_t NumTwinkles, CRGB BGColor, uint8_t Tmode, uint8_t SegMode, uint16_t Rate);
+FairyLightsSLSeg(SegmentSetPS &SegSet, CRGB Color, uint16_t NumTwinkles, CRGB BgColor, uint8_t Tmode, uint8_t SegMode, uint16_t Rate);
 
 //Random colors constructor
-FairyLightsSLSeg(SegmentSetPS &SegSet, uint16_t NumTwinkles, CRGB BGColor, uint8_t Tmode, uint8_t SegMode, uint16_t Rate);
+FairyLightsSLSeg(SegmentSetPS &SegSet, uint16_t NumTwinkles, CRGB BgColor, uint8_t Tmode, uint8_t SegMode, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
@@ -86,22 +88,16 @@ FairyLightsSLSeg(SegmentSetPS &SegSet, uint16_t NumTwinkles, CRGB BGColor, uint8
 * ```C++
   void setNumTwinkles( utin16_t newNumTwinkles );
   ```
-  Changes the number of twinkles, re-spawns them. Also clears out any old twinkles by filling in the background.
-    
+  Changes the number of twinkles, re-spawns them, and calls `reset()` to clear out any existing pixels.
 * ```C++
   void setSegMode( uint8_t newSegMode ) ;
   ```
-  Sets if twinkles will be drawn on segment lines, whole segments or individual pixels (See segMode notes above) (will reset the current set of twinkles).
-
-* ```C++
-  void spawnTwinkles(); 
-  ```
-  Creates a set of randomly placed twinkles based on the segMode (you shouldn't need to call this).
+  Sets if twinkles will be drawn on segment lines, whole segments or individual pixels (See segMode notes above) (will `reset()` the current set of twinkles).
 
 * ```C++
   void reset();
   ```
-  Resets the startup variables, restarting the effect, you probably don't need to ever call this manually.
+  Restarts the effect by clearing our any existing pixels and spawning a new set. (will also trigger prefill if set)
 
 * ```C++
   void update();
@@ -119,6 +115,8 @@ FairyLightsSLSeg(SegmentSetPS &SegSet, uint16_t NumTwinkles, CRGB BGColor, uint8
 * bool **[fillBg]()** (default false) -- If true, then all pixels will be re-colored with each update(), rather than just drawing those that have changed. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `fillBg` entry for more details.
 
 * bool **[reDrawAll]()** (default false) -- Will re-draw all the twinkles each cycle, but does not re-draw the whole background. You need this if you want change the number of twinkles during runtime. It is automatically set true if `fillBG` is true.
+
+* bool **[prefill]()** (default false) -- If true, the effect pre-draws a full set of twinkles on the first update, as if a full cycle had been completed and we're ready to turn off the pixels. Won't work for `tMode` 0 since all the pixels will be immediately turned off. (Which is fine, since that's what that mode does).
 
 * bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
 
