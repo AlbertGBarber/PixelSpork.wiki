@@ -29,9 +29,9 @@ Warning, this effect uses dynamic memory allocation related to <<X>>. If you pla
 
 * patternPS* **[pattern]()** (optional, see constructors) -- The color pattern the effect will use. See [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `pattern` entry for more details.
 
-* uint8_t **[numColors]()** -- The number of randomly chosen colors for fireworks. The colors will be placed into the effect's local palette, `paletteTemp` for use.
+* uint8_t **[numColors]()** -- The number of randomly chosen colors for the effect. The colors will be placed into the effect's local palette, `paletteTemp` for use.
 
-* CRGB **[color]()** (optional, see constructors) -- A single color for all the fireworks. The color will be placed into the effect's local palette, `paletteTemp` for use.
+* CRGB **[color]()** (optional, see constructors) -- A single color for the effect. The color will be placed into the effect's local palette, `paletteTemp` for use.
 
 * CRGB* **[bgColor]()** -- The color used for background pixels. Is a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `bgColorOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
 
