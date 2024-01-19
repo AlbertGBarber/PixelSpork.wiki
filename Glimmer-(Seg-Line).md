@@ -110,7 +110,7 @@ GlimmerSL(SegmentSetPS &SegSet, uint16_t NumGlims, CRGB GlimmerColor, CRGB BgCol
 
 * bool **[twoPixelSets]()** -- See notes in Intro, set using `setTwoSets()`.
 
-* uint8_t **[numGlims ]()** -- The number of glimmering pixels, set using `setNumGlims()`.
+* uint16_t **[numGlims ]()** -- The number of glimmering pixels, set using `setNumGlims()`.
 
 ## Flags:
 
