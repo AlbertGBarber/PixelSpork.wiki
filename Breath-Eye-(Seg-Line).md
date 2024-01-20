@@ -42,7 +42,7 @@ You can either have the eye wrap or end if it runs off either end of the segment
 
 ## Example Calls: 
 ```PHP
-uint8_t pattern_arr = {0, 1, 2};
+uint8_t pattern_arr = {0, 2, 1};
 patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
 
 BreathEyeSL breathEye(mainSegments, pattern, cybPnkPal_PS, 0, 10, true, true, 10, 50);
