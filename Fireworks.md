@@ -100,7 +100,7 @@ FireworksPS fireworks(mainSegments, CRGB(CRGB::White), 5, 4, 50, 2000, 10, 80, 8
    The sparks have a maximum life of 2000ms (+ a random(500) from the default life range)
    The spark's speed decays at 10 percent per update
    The fastest particles will update at 80ms, while the slowest will be 80 + 80ms
-   !!If using pre-build FastLED colors you need to pass them as CRGB( *color code* ) */
+   !!If using pre-build FastLED colors you need to pass them as CRGB( *color code* ) -> ex CRGB(CRGB::Blue)*/
 ```
 
 ## Constructor Definitions:
