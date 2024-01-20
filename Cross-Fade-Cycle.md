@@ -22,15 +22,15 @@ patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
 
 CrossFadeCyclePS crossFadeCycle(mainSegments, pattern, cybPnkPal_PS, 40, 30);
 /* Will fade from color 0, to color 1, to color 4 of the palette
-taking 40 steps for each fade, with 30ms between steps */
+   taking 40 steps for each fade, with 30ms between steps */
 
 CrossFadeCyclePS crossFadeCycle(mainSegments, cybPnkPal_PS, 40, 30);
 /* Will fade through the colors of the palette in order
-taking 40 steps for each fade, with 30ms between steps */
+   taking 40 steps for each fade, with 30ms between steps */
 
 CrossFadeCyclePS crossFadeCycle(mainSegments, 40, 30);
 /* Will fade from one random color to the next
-taking 40 steps for each fade, with 30ms between steps */
+   taking 40 steps for each fade, with 30ms between steps */
 ```
 
 ## Constructor Definitions:
