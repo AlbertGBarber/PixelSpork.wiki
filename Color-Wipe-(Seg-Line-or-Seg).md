@@ -74,29 +74,29 @@ The Loop Options:
 ```PHP
 ColorWipeSLSeg colorWipeSL(mainSegments, cybPnkPal_PS, 0, 1, false, false, true, false, 140);
 /* Will do a color wipe along mainSegment's lines using colors from cybPnkPal_PS
-(A pattern will be generated to match the palette)
-Only one wipe will happen, it is the full length of the segment set
-(passing 0 in as the wipe length automatically sets the wipe length to the number of lines in the segment set)
-The style is 1, each line will alternate colors according to the pattern.
-Both simlut and alternate are false (they don't matter for a single wipe)
-The wipe will move in the positive direction, updating at 140ms */
+   (A pattern will be generated to match the palette)
+   Only one wipe will happen, it is the full length of the segment set
+   (passing 0 in as the wipe length automatically sets the wipe length to the number of lines in the segment set)
+   The style is 1, each line will alternate colors according to the pattern.
+   Both simlut and alternate are false (they don't matter for a single wipe)
+   The wipe will move in the positive direction, updating at 140ms */
     
 uint8_t pattern_arr = {0, 2, 1};
 patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
 
 ColorWipeSLSeg colorWipeSL(mainSegments, cybPnkPal_PS, pattern, 8, 0, true, false, false, false, 140);
 /* Will do a color wipe along mainSegment's lines using colors from cybPnkPal_PS, according to pattern1
-The wipe length is 8 (assumed to be shorter than the segment set num lines)
-The style is 0, each wipe will alternate colors according to the pattern.
-The wipes will occur simultaneously with each wipe being in the same direction
-The wipes will move in the negative direction, updating at 140ms */
+   The wipe length is 8 (assumed to be shorter than the segment set num lines)
+   The style is 0, each wipe will alternate colors according to the pattern.
+   The wipes will occur simultaneously with each wipe being in the same direction
+   The wipes will move in the negative direction, updating at 140ms */
 
 ColorWipeSLSeg colorWipeSL(mainSegments, CRGB(CRGB::Red), 2, 0, true, true, false, true, 140);
 /* Will do a color wipe along mainSegment's segments using CRGB::Red as the only color
-The wipe length is 2 (assumed to be shorter than the segment set num segments)
-The style is 0 (doesn't matter b/c we only have one color)
-The wipes will occur in sequence with each wipe alternating direction
-The first wipe will move in the negative direction, updating at 140ms */
+   The wipe length is 2 (assumed to be shorter than the segment set num segments)
+   The style is 0 (doesn't matter b/c we only have one color)
+   The wipes will occur in sequence with each wipe alternating direction
+   The first wipe will move in the negative direction, updating at 140ms */
 ```
 
 ## Constructor Definitions:
