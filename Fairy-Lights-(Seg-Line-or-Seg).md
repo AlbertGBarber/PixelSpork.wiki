@@ -36,17 +36,17 @@ Requires an uint16_t array and CRGB array of length `numTwinkles` to work, make 
 ```PHP
 FairyLightsSLSeg fairyLights(mainSegments, palette, 5, 0, 0, 1, 150);
 /* Will choose 5 segments (segMode 1) to cycle to/from colors chosen from the palette, using a blank background, 
-Each segment will be turned on one at a time, before resetting them all at once (mode 0), with 150ms between each cycle
-(segments are used over segment lines because segMode is true) */
+   Each segment will be turned on one at a time, before resetting them all at once (mode 0), with 150ms between each cycle
+   (segments are used over segment lines because segMode is true) */
 
 FairyLightsSLSeg fairyLights(mainSegments, CRGB::Red, 10, CRGB::Blue, 1, 0, 100);
 /* Will choose 10 lines (segMode 0) to set to red before resetting, using a blue background, 
-The lines will be turned on one at a time, and then off one at a time (mode 1), with 100ms between each cycle */
+   The lines will be turned on one at a time, and then off one at a time (mode 1), with 100ms between each cycle */
 
 FairyLightsSLSeg fairyLights(mainSegments, 20, 0, 2, 3, 80);
 /* Will choose 20 pixels (segMode 2) each cycle to set to random colors, using a blank background, 
-(note this sets randMode = 1)
-Each cycle, a new line will be turned on, while an old is turned off (mode 2), with 80ms in between each cycle */
+   (note this sets randMode = 1)
+   Each cycle, a new line will be turned on, while an old is turned off (mode 2), with 80ms in between each cycle */
 ```
 
 ## Constructor Definitions:
