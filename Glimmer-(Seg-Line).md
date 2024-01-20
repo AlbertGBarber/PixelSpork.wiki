@@ -38,8 +38,8 @@ GlimmerSL glimmer(mainSegments, 8, CRGB::Blue, 0, true, 10, 50);
 
 GlimmerSL glimmer(mainSegments, 10, CRGB::Blue, CRGB::Red, false, 20, 100, 255, 60);
 /* Will choose 10 pixels to to cycle to/from CRGB::Red to CRGB::Blue (red is the background)
-    One set of pixels will be faded in then out before a new set is chosen
-    The range of the fades will be between 100 and 255, with 20 fade steps, with 60ms between each step */
+   One set of pixels will be faded in then out before a new set is chosen
+   The range of the fades will be between 100 and 255, with 20 fade steps, with 60ms between each step */
 ```
 
 ## Constructor Definitions:
