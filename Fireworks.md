@@ -73,34 +73,34 @@ Note that to help avoid fireworks from spawning very close to either end of the 
 
 FireworksPS fireworks(mainSegments, 5, 3, 10, 10, 2000, 10, 40, 300);
 /* Will do a set of fireworks using colors from a randomly generated palette of 5 colors
-There is a maximum of 3 fireworks active at one time.
-Each firework has 10 sparks
-There is a 10% chance a new firework spawns during an update
-The sparks have a maximum life of 2000ms (+ a random(500) from the default life range)
-The spark's speed decays at 10 percent per update
-The fastest particles will update at 40ms, while the slowest will be 40 + 300ms */
+   There is a maximum of 3 fireworks active at one time.
+   Each firework has 10 sparks
+   There is a 10% chance a new firework spawns during an update
+   The sparks have a maximum life of 2000ms (+ a random(500) from the default life range)
+   The spark's speed decays at 10 percent per update
+   The fastest particles will update at 40ms, while the slowest will be 40 + 300ms */
 
 FireworksPS fireworks(mainSegments, cybPnkPal_PS, 3, 20, 10, 4000, 5, 40, 500);
 /* Will do a set of fireworks using colors from a cybPnkPal_PS
-There is a maximum of 3 fireworks active at one time.
-Each firework has 20 sparks
-There is a 10% chance a new firework spawns during an update
-The sparks have a maximum life of 4000ms (+ a random(500) from the default life range)
-The spark's speed decays at 5 percent per update
-The fastest particles will update at 40ms, while the slowest will be 40 + 500ms */
+   There is a maximum of 3 fireworks active at one time.
+   Each firework has 20 sparks
+   There is a 10% chance a new firework spawns during an update
+   The sparks have a maximum life of 4000ms (+ a random(500) from the default life range)
+   The spark's speed decays at 5 percent per update
+   The fastest particles will update at 40ms, while the slowest will be 40 + 500ms */
 
 FireworksPS fireworks(mainSegments, CRGB(CRGB::White), 5, 4, 50, 2000, 10, 80, 80);
 /* Small, but fast fireworks on a shifting background
-fireworks.bgColorMode = 6; //Put in Arduino setup()
-fireworks.fillBG = true; //Put in Arduino setup()
-Will do a set of fireworks using white as the color
-There is a maximum of 5 fireworks active at one time.
-Each firework has 4 sparks
-There is a 50% chance a new firework spawns during an update
-The sparks have a maximum life of 2000ms (+ a random(500) from the default life range)
-The spark's speed decays at 10 percent per update
-The fastest particles will update at 80ms, while the slowest will be 80 + 80ms
-!!If using pre-build FastLED colors you need to pass them as CRGB( *color code* ) */
+   fireworks.bgColorMode = 6; //Put in Arduino setup()
+   fireworks.fillBG = true; //Put in Arduino setup()
+   Will do a set of fireworks using white as the color
+   There is a maximum of 5 fireworks active at one time.
+   Each firework has 4 sparks
+   There is a 50% chance a new firework spawns during an update
+   The sparks have a maximum life of 2000ms (+ a random(500) from the default life range)
+   The spark's speed decays at 10 percent per update
+   The fastest particles will update at 80ms, while the slowest will be 80 + 80ms
+   !!If using pre-build FastLED colors you need to pass them as CRGB( *color code* ) */
 ```
 
 ## Constructor Definitions:
@@ -112,7 +112,7 @@ FireworksPS(SegmentSetPS &SegSet, palettePS &Palette, uint8_t MaxNumFireworks, u
 FireworksPS(SegmentSetPS &SegSet, uint16_t numColors, uint8_t MaxNumFireworks, uint8_t MaxNumSparks, uint8_t SpawnChance, uint16_t LifeBase, uint8_t SpeedDecay, uint16_t Rate, uint16_t SpeedRange);
 
 //Constructor for fireworks of a single color
-//!!If using pre-build FastLED colors you need to pass them as CRGB( *color code* )
+//!!If using pre-build FastLED colors you need to pass them as CRGB( *color code* ) -> ex CRGB(CRGB::Blue)
 FireworksPS(SegmentSetPS &SegSet, CRGB Color, uint8_t MaxNumFireworks, uint8_t MaxNumSparks, uint8_t SpawnChance, uint16_t LifeBase, uint8_t SpeedDecay, uint16_t Rate, uint16_t SpeedRange);
 
 ```
