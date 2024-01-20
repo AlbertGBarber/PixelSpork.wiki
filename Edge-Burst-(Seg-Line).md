@@ -30,16 +30,16 @@ The original PixelBlaze effect locked the wave start point to halfway along the 
 
 EdgeBurstSL edgeBurst(mainSegments, 15, 80);
 /* Will do a a rainbow edge burst with a burst freq of 15
-The effect updates at 80ms */
+   The effect updates at 80ms */
 
 EdgeBurstSL edgeBurst(mainSegments, cybPnkPal_PS, 10, 80);
 /* Will do a an edge burst using colors from cybPnkPal_PS with a burst freq of 10
-The effect updates at 80ms */
+   The effect updates at 80ms */
 
 EdgeBurstSL edgeBurst(mainSegments, 3, true, 10, 80);
 /* Will do a an edge burst using a palette of 3 random colors with a burst freq of 10
-The palette colors will be randomly picked for each wave
-The effect updates at 80ms */
+   The palette colors will be randomly picked for each wave
+   The effect updates at 80ms */
 ```
 
 ## Constructor Definitions:
