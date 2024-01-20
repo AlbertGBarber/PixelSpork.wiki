@@ -36,15 +36,15 @@ uint8_t pattern_arr = {0, 2, 1};
 patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
 
 GradientCycleFastSL gradientCycleFast(mainSegments, pattern, cybPnkPal_PS, 10, 100);
-*/  Will do a gradient cycle from color 0, to color 1, to color 4, of the palette
+/*  Will do a gradient cycle from color 0, to color 1, to color 4, of the palette
     with 10 steps to each gradient, and a 100ms update rate */
 
 GradientCycleFastSL gradientCycleFast(mainSegments, cybPnkPal_PS, 10, 100);
-*/  Will do a gradient cycle using the colors in the palette, with 10 steps to each gradient,
+/*  Will do a gradient cycle using the colors in the palette, with 10 steps to each gradient,
     and a 100ms update rate */
 
 GradientCycleFastSL gradientCycleFast(mainSegments, 3, 15, 80);
-*/  Will do a gradient cycle using 3 randomly chosen colors, with 15 steps to each gradient,
+/*  Will do a gradient cycle using 3 randomly chosen colors, with 15 steps to each gradient,
     and an 80ms update rate */
 ```
 
