@@ -2,8 +2,7 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 
 ## Description:
 
-An effect based on the "EdgeBurst" pattern in [PixelBlaze](* SegmentSetPS* **[segSet]()** -- The Segment Set the effect will draw on. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `segSet` entry for more details.) that produces a rainbow burst half-way along the strip, that then expands and reflects back.
-The effect is mostly the same as the original, but I've set the start point of the waves to be picked randomly (a random segment line) for each wave by default. This adds some nice variation to the effect. You can also set your own start point using `userOffset`. 
+An effect based on the "EdgeBurst" pattern in [PixelBlaze](https://electromage.com/patterns) that produces a rainbow burst half-way along the strip, that then expands and reflects back. The effect is mostly the same as the original, but I've set the start point of the waves to be picked randomly (a random segment line) for each wave by default. This adds some nice variation to the effect. You can also set your own start point using `userOffset`. 
 
 I've also added the ability to use a palette for the wave colors. You can also have them be chosen randomly for each wave, or mapped to a rainbow (set by `rainbowMode`).
 
