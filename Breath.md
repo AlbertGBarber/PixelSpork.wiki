@@ -26,7 +26,7 @@ Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki
 
 ## Example Calls: 
 ```PHP
-uint8_t pattern_arr = {0, 1, 2};
+uint8_t pattern_arr = {0, 2, 1};
 patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
 
 BreathPS breath(mainSegments, pattern, cybPnkPal_PS, 0, 10, 50);
