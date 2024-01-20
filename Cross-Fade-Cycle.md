@@ -17,8 +17,9 @@ Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki
 
 ## Example Calls: 
 ```PHP
-uint8_t pattern_arr = {0, 1, 2};
+uint8_t pattern_arr = {0, 2, 1};
 patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
+
 CrossFadeCyclePS crossFadeCycle(mainSegments, pattern, cybPnkPal_PS, 40, 30);
 /* Will fade from color 0, to color 1, to color 4 of the palette
 taking 40 steps for each fade, with 30ms between steps */
