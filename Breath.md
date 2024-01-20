@@ -30,23 +30,23 @@ uint8_t pattern_arr = {0, 2, 1};
 patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
 
 BreathPS breath(mainSegments, pattern, cybPnkPal_PS, 0, 10, 50);
-*/ Does a breathing cycle using the colors from the cybPnkPal_PS, following the pattern above
+/* Does a breathing cycle using the colors from the cybPnkPal_PS, following the pattern above
    The background is blank
    The breathFreq is 10, the effect updates at 50ms */
 
 BreathPS breath(mainSegments, cybPnkPal_PS, 0, 5, 50);
-*/ Does a breathing cycle using the colors from cybPnkPal_PS in order
-  The background is blank
-  The breathFreq is 5, the effect updates at 50ms */
+/* Does a breathing cycle using the colors from cybPnkPal_PS in order
+   The background is blank
+   The breathFreq is 5, the effect updates at 50ms */
 
 BreathPS breath(mainSegments, CRGB::Red, CRGB::Blue, 200, 5, 50);
-*/ Does a breathing cycle in red only
+/* Does a breathing cycle in red only
    The background is blue
    The maximum fade amount is capped at 200
    The breathFreq is 5, the effect updates at 50ms */
 
 BreathPS breath(mainSegments, 0, 25, 10, 50);
-*/ Does a breathing cycle using a rainbow
+/* Does a breathing cycle using a rainbow
    The background is blank
    The rainbow hue advances 25 steps with each breath
    (the hueRate is how the rainbow's color changes with each breath, out of 255)
