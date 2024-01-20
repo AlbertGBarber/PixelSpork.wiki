@@ -11,21 +11,21 @@ The effect is adapted to work on segment lines for 2D use.
 
 ## Example Calls: 
 ```PHP
-    ColorMeltSL colorMelt(mainSegments, 15, 3, true, 80);
-    /* Will do a melt with a meltFreq of 15 and a phaseFreq of 3
+ColorMeltSL colorMelt(mainSegments, 15, 3, true, 80);
+/*  Will do a melt with a meltFreq of 15 and a phaseFreq of 3
     Rainbow colors will be used
     The brightness waves will be inverted for more color
     The effect updates at 80ms */
 
-    ColorMeltSL colorMelt(mainSegments, cybPnkPal_PS, 9, 0, true, 80);
-    /* Will do a melt with a meltFreq of 9 and a phaseFreq of 0
+ColorMeltSL colorMelt(mainSegments, cybPnkPal_PS, 9, 0, true, 80);
+/*  Will do a melt with a meltFreq of 9 and a phaseFreq of 0
     Colors from cybPnkPal_PS will be used
     Because the phaseFreq is 0, phaseEnable will be set false as part of the constructor
     The brightness waves will be inverted for more color
     The effect updates at 80ms */
 
-    ColorMeltSL colorMelt(mainSegments, 3, 9, 1, false 80);
-    /* Will do a melt with a meltFreq of 9 and a phaseFreq of 1
+ColorMeltSL colorMelt(mainSegments, 3, 9, 1, false 80);
+/*  Will do a melt with a meltFreq of 9 and a phaseFreq of 1
     A palette of 3 random colors will be used
     The brightness waves will NOT be inverted
     The effect updates at 80ms */
