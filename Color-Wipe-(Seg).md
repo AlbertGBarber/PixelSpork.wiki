@@ -62,8 +62,9 @@ The wipe direction is false, while the segWipeDir is true so wipes will go from 
 starting at the end of each segment
 The effect updates at 60ms */
 
-uint8_t pattern_arr = {0, 1, 2};
+uint8_t pattern_arr = {0, 2, 1};
 patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
+
 ColorWipeSeg colorWipeSeg(mainSegments, cybPnkPal_PS, pattern, 1, true, true, true, 60);
 /* Will do a color wipe along mainSegment's segments using colors from cybPnkPal_PS according to pattern
 The style is 1, each segment pixel will alternate colors according to the pattern.
