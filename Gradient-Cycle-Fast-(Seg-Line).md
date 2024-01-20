@@ -92,6 +92,8 @@ GradientCycleFastSL(SegmentSetPS &SegSet, uint8_t NumColors, uint8_t GradLength,
 
 ## Other Settings:
 
+* uint8_t **[randMode]()** (default 0) --  Sets how colors are chosen (see notes in Intro)
+
 * bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
 
 ## Reference Vars:
