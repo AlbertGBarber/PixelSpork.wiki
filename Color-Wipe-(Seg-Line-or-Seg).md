@@ -81,7 +81,7 @@ The style is 1, each line will alternate colors according to the pattern.
 Both simlut and alternate are false (they don't matter for a single wipe)
 The wipe will move in the positive direction, updating at 140ms */
     
-uint8_t pattern_arr = {0, 1, 2};
+uint8_t pattern_arr = {0, 2, 1};
 patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
 
 ColorWipeSLSeg colorWipeSL(mainSegments, cybPnkPal_PS, pattern, 8, 0, true, false, false, false, 140);
