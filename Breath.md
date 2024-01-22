@@ -114,9 +114,9 @@ BreathPS( SegmentSetPS &SegSet, CRGB BgColor, uint8_t HueRate, uint8_t BreathFre
 
 * uint8_t **[breathEndOffset]()** (default 5) -- The brightness threshold difference from `maxBreath` for changing breath colors, shouldn't need to change this, see comments in update() function in the code.
 
-* uint8_t **[rainbowSat]()** (default 255) -- The saturation of the rainbow mode.
+* uint8_t **[sat]()** (default 255) -- The HSV saturation of the rainbow mode.
 
-* uint8_t **[rainbowVal]()** (default 255) -- The value of the rainbow mode (as part of setting the rainbow color).
+* uint8_t **[val]()** (default 255) -- The HSV "value" value of the rainbow mode.
 
 * bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
 
