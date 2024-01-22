@@ -151,9 +151,9 @@ SegmentSetPS(CRGB *Leds, uint16_t LedArrSize, SegmentPS **SegArr, uint16_t NumSe
 
 * bool **[offsetDirect]()** (default true) -- Sets the direction of any color mode gradients. `True` means the gradient starts at the beginnign of the segment set and moves towards the end, `false` is the opposite. 
 
-* uint8_t **[rainbowVal]()** (default 255) -- HSV _value_ for any color mode rainbows.
+* uint8_t **[val]()** (default 255) -- HSV _value_ for any color mode rainbows.
 
-* uint8_t **[rainbowSatur]()** (default 255) -- HSV _saturation_ for any color mode rainbows.
+* uint8_t **[sat]()** (default 255) -- HSV _saturation_ for any color mode rainbows.
 
 * uint8_t **[offsetStep]()** (default 3) -- The number of steps `gradOffset` is increased by when it updates. Larger values make your gradient move faster.
 
