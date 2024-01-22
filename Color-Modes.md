@@ -69,7 +69,7 @@ Gradients can have any positive length you wish, up to 65535. For example, lets 
 
 For gradient lengths greater than the default lengths stated above, you can change the visible portion of the gradient using `gradOffset` (see [Shifting Gradients Over Time](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#shifting-gradients-over-time) below). 
 
-You can also change the rainbow's [HSV](https://github.com/FastLED/FastLED/wiki/FastLED-HSV-Colors) saturation and value via the `rainbowSatur` and `rainbowVal` in the segment set. Both are defaulted to 255, producing a fully bright rainbow. 
+You can also change the rainbow's [HSV](https://github.com/FastLED/FastLED/wiki/FastLED-HSV-Colors) saturation and value via the `sat` and `val` in the segment set. Both are defaulted to 255, producing a fully bright rainbow. 
 
 ### For the time varying gradient:
 
