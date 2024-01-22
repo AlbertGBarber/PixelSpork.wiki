@@ -53,6 +53,8 @@ While each effect and utility is different, there are some frequently repeated s
 
 * uint16_t or uint8_t **[numCycles]()** (or similar) -- This is usually a reference variable that tracks how many update cycles an effect has completed. 
 
+* uint8_t **[sat]()** and **[val]()** (both default 255) -- These variables are used in effects with rainbow modes, but can also be found in Segment Sets for tuning [color modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes). They set the [HSV](https://github.com/FastLED/FastLED/wiki/FastLED-HSV-Colors) "value" and "saturation" for the effect's rainbow. Both are always defaulted to 255 for a fully typical rainbow.
+
 ### Common Functions:
 
 * ```C++
