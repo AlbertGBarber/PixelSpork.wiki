@@ -85,16 +85,20 @@ LavaPS(SegmentSetPS &SegSet, uint8_t numColors, uint16_t BlendSteps, uint16_t Bl
 
 ## Other Settings:
 
-* bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
+* bool **[hueCycle]()** (default false) -- If true, the center of the noise will shift over time (see hueCycle notes in intro)
 
-* type **[var]()** (default 255) -- desc
+* uint16_t* **[hueRate]()** (default bound to `hueRateOrig`) -- The hue shifting time (ms). It's a pointer so you can bind it externally. By default it's bound the effect's local variable, `hueRateOrig` (like how `rate` is bound to `rateOrig`). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
+
+* uint16_t **[hueRateOrig]()** (default 235) -- Default hue shifting time (ms), does a complete hue cycle ~every min for rainbow (255 steps).
+
+* bool **[rainbowMode]()** (default false) -- If true, rainbow colors will be used for the lava colors (see rainbow mode notes in intro).
+
+* uint8_t **[sat]()** and **[val]()** (both default 255) -- HSV saturation and "value" values for rainbow mode. See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) "sat and hue" entry for more.
+
+* uint8_t **[brightnessScale]()** (default 150) -- Sets the noise range for the brightness. It doesn't seem to change much in my testing.
+
+* bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
 
 ## Reference Vars:
 
-* uint16_t **[numCycles]()** -- Tracks how many full cycles the effect has completed.
-
-* type **[var]()** -- desc
-
-## Flags:
-
-* bool **[var]()** -- desc
+* uint8_t **[hue]()** -- The amount to offset the noise center by, see `hueCycle` notes in intro.
