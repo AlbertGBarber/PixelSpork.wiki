@@ -79,7 +79,7 @@ While each effect and utility is different, there are some frequently repeated s
 
   Example using a pattern of {1, 2, 3} in our input pattern:
   ```C++
-  setPatternAsPattern(inputPattern, 2, 3);
+  void setPatternAsPattern(inputPattern, 2, 3);
   ``` 
   Results in an effect pattern of { 1, 1, 255, 255, 255, 2, 2, 255, 255, 255, 3, 3 }. This is the values from the pattern, repeated `colorLength` (2) number of times with spaces (marked as 255) of length `spacing` (3) between each pattern value. Spaces are usually set to the effect's background color. 
 
