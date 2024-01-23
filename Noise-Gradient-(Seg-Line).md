@@ -43,7 +43,7 @@ The brightness patches are generated with noise, similar to the [Lava](https://g
     
 ## Example Calls: 
 ```PHP
-*/  For this example, I'm showing you how to set the blendStepsRange so that one complete palette gradient 
+/*  For this example, I'm showing you how to set the blendStepsRange so that one complete palette gradient 
     fits into the segment set. This tends to look good because you always have all the colors showing, and they'll
     either spread out into one full wave, or make multiple smaller waves as the blendSteps shifts.
     For this, you want your "max blend steps" * "number of palette colors" to equal the number of segment lines.
@@ -53,7 +53,7 @@ The brightness patches are generated with noise, similar to the [Lava](https://g
     In my instance the mainSegments have a maximum length of 24, so stepsRange is 5. */
 
 NoiseGradSL noiseGrad(mainSegments, numColors, 0, minSteps, stepsRange, 10, 20, 30, 5000, 80);
-*/  Will produce an effect using a palette of 3 random colors
+/*  Will produce an effect using a palette of 3 random colors
     The background is blank.
     There are a minimum of 3 blendSteps and range of 5 for a maximum blendSteps of 8 (as calculated above)
     The phaseScale is 10, the freqScale is 20, and the briScale is 30.
@@ -62,7 +62,7 @@ NoiseGradSL noiseGrad(mainSegments, numColors, 0, minSteps, stepsRange, 10, 20, 
 
 NoiseGradSL noiseGrad(mainSegments, cybPnkPal_PS, 0, 8, 16, 5, 20, 10, 3000, 80);
 NoiseGradSL.bgColorMode = 6; //put in Arduino Setup()
-*/  Will produce an effect using colors from cybPnkPal_PS
+/*  Will produce an effect using colors from cybPnkPal_PS
     The background is blank (but using bgColorMode of 6, ie a shifting rainbow)
     There are a minimum of 8 blendSteps and range of 16 for a maximum blendSteps of 24
     The phaseScale is 5, the freqScale is 20, and the briScale is 10.
