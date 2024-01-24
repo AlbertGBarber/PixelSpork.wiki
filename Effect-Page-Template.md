@@ -57,7 +57,7 @@ Warning, this effect uses dynamic memory allocation related to <<X>>. If you pla
 
 * type **[var]()** (default 255) -- desc
 
-### Class Functions:
+## Class Functions:
 
 * ```C++
   void someFunction( uint16_t someArg ); 
