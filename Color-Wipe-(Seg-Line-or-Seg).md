@@ -11,9 +11,11 @@ The effect can also be set to loop, repeating the wipes continuously, with a var
 The effect uses a pattern and palette for colors and various styles to display them:
 
 #### `style`'s (uint8_t):
-* 0: The colors alternate with each wipe. Ie if you have 4 wipe sections, each will be a different color from the pattern.
-* 1: The colors alternates with each segment line.
-* 2: The colors alternate with each segment.
+* 0 -- The colors alternate with each wipe. Ie if you have 4 wipe sections, each will be a different color from the pattern.
+
+* 1 -- The colors alternates with each segment line.
+
+* 2 -- The colors alternate with each segment.
 
 The effect is compatible with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes). They will override the style setting.
 
