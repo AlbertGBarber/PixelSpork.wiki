@@ -42,7 +42,7 @@ The offset cycling is controlled by the settings below. Note that the cycling is
 
 * `hue` -- Offsets the center of the FastLED noise, allowing you to shift the "center" color of the palette. By default it is incremented during every update cycle, but can also be set to a fixed value with cycling turned off. 
 
-* `hueCycle` (default true) -- Controls the hue offset cycling. When off (false) the hue offset will be fixed to its current value.
+* `hueCycle` (default true) -- Controls the `hue` offset cycling. When off (false) the `hue` offset will be fixed to its current value.
 
 ## Example Calls: 
 ```PHP
@@ -88,13 +88,6 @@ NoiseWavesSL(SegmentSetPS &SegSet, uint8_t numColors, CRGB BgColor, uint16_t Ble
 
 * uint16_t* **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
 
-### Class Functions:
-
-* ```C++
-  void update();
-  ```
-  Updates the effect. 
-
 ## Other Settings:
 
 * uint8_t **[bgColorMode]()** (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) used for the background pixels, also see [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `colorMode` entry for more details.
@@ -108,3 +101,10 @@ NoiseWavesSL(SegmentSetPS &SegSet, uint8_t numColors, CRGB BgColor, uint16_t Ble
 * uint16_t **[blendSteps]()** (default 30) -- How many steps there are between colors. Doesn't really change anything in the effect unless you make it very small.
 
 * bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
+
+### Class Functions:
+
+* ```C++
+  void update();
+  ```
+  Updates the effect. 
