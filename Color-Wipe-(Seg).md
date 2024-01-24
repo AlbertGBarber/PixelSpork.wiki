@@ -127,7 +127,7 @@ ColorWipeSeg(SegmentSetPS &SegSet, CRGB WipeColor, uint8_t Style, bool Alternate
 
 * For loop settings see Loop Options in intro.
 
-### Class Functions:
+## Class Functions:
 
 * ```C++
   void setPaletteAsPattern();
