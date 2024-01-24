@@ -55,12 +55,12 @@ The noise that FastLED produces tends to be grouped in the middle of the noise r
 
 ## Example Calls: 
 ```PHP
-NoiseSL noiseSL(mainSegments, 4, 20, 30, 60, 10, 0, 80);
+NoiseSL noiseSL(mainSegments, 4, 20, 30, 60, 10, 1, 80);
 /*  Will produce a noise effect with a palette of 4 randomly chosen colors
     There are 20 blend steps between each color
     A base scaling value of 30 will be applied with a range of 60 (so max scale is 90)
     The speed is 10
-    cMode is 0
+    cMode is 1
     The effect updates at 80ms */
     
 NoiseSL noiseSL(mainSegments, cybPnkPal_PS, 40, 5, 95, 20, 0, 80);
@@ -100,18 +100,6 @@ NoiseSL(SegmentSetPS &SegSet, palettePS &Palette, uint16_t BlendSteps, uint16_t 
 
 * uint16_t* **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
 
-### Class Functions:
-
-* ```C++
-  void setupNoiseArray(); 
-  ```
-  Creates the array for storing the noise data (will be matrix of uint8_t's, `numLines x numSegs`). Only call this if you change the segment set dimensions.
-
-* ```C++
-  void update();
-  ```
-  Updates the effect. 
-
 ## Other Settings:
 
 * CRGB* **[bgColor]()** (default 0, blank) -- The color used for background pixels. Is a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `bgColorOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
@@ -123,3 +111,15 @@ NoiseSL(SegmentSetPS &SegSet, palettePS &Palette, uint16_t BlendSteps, uint16_t 
 * uint16_t **[hueCycle]()** (default 0) -- The position of the noise center, is automatically adjusted if `hueCycle` is on. But you can also set if yourself to a specific value if needed (see inputs guide above). Range is 0 - 255 for `cMode`'s 0, 2, 3, and 0 - `<<palette length>> * blendSteps` for `cMode` 1.
 
 * bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
+
+## Class Functions:
+
+* ```C++
+  void setupNoiseArray(); 
+  ```
+  Creates the array for storing the noise data (will be matrix of uint8_t's, `numLines x numSegs`). Only call this if you change the segment set dimensions.
+
+* ```C++
+  void update();
+  ```
+  Updates the effect. 
