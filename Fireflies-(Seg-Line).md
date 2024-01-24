@@ -59,7 +59,7 @@ FirefliesSL fireflies(mainSegments, CRGB(222, 144, 9), 15, 5, 2000, 3000, 3, 6, 
    The effect updates at 80ms
    !!When using a single color constructor, if you use a pre-build FastLED color make sure you pass in as
    CRGB(*colorCode*), ex CRGB(CRGB::Red)
-   Otherwise it will get confused and call the random palette constructor */
+   Otherwise the compiler will get confused and call the random palette constructor */
 
 FirefliesSL fireflies(mainSegments, cybPnkPal_PS, 5, 20, 3000, 4000, 6, 14, 70);
 /* Will do a set of fireflies using colors from cybPnkPal_PS
@@ -112,18 +112,6 @@ FirefliesSL(SegmentSetPS &SegSet, CRGB Color, uint16_t MaxNumFireflies, uint8_t 
 
 * uint16_t* **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
 
-### Class Functions:
-
-* ```C++
-  void setupFireflies( uint16_t maxNumFireflies );
-  ```
-  Creates the data structures for a set of fireflies. You should call this if you ever want to change `maxNumFireflies`. Will also clear any active fireflies from the segment set by filling in the background.
-
-* ```C++
-  void update();
-  ```
-  Updates the effect. 
-
 ## Other Settings:
 
 * uint8_t **[colorMode]()** (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) use for the effect, also see [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `colorMode` entry for more details.
@@ -141,6 +129,18 @@ FirefliesSL(SegmentSetPS &SegSet, CRGB Color, uint16_t MaxNumFireflies, uint8_t 
 * bool **[fillBg]()** (default false) -- If true, then all pixels will be re-colored with each update(), rather than just drawing those that have changed. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `fillBg` entry for more details.
 
 * bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
+
+### Class Functions:
+
+* ```C++
+  void setupFireflies( uint16_t maxNumFireflies );
+  ```
+  Creates the data structures for a set of fireflies. You should call this if you ever want to change `maxNumFireflies`. Will also clear any active fireflies from the segment set by filling in the background.
+
+* ```C++
+  void update();
+  ```
+  Updates the effect. 
 
 ## Reference Vars:
 
