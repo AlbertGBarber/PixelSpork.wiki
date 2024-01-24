@@ -58,13 +58,6 @@ ColorMeltSL(SegmentSetPS &SegSet, uint8_t numColors, uint8_t MeltFreq, uint8_t P
 
 * uint16_t* **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
 
-## Class Functions:
-
-* ```C++
-  void update();
-  ```
-  Updates the effect.
-
 ## Other Settings:
 
 * bool **[phaseEnable]()** (default true) -- Allows the phase to shift over time at the `phaseFreq`.
@@ -76,4 +69,11 @@ ColorMeltSL(SegmentSetPS &SegSet, uint8_t numColors, uint8_t MeltFreq, uint8_t P
 * uint8_t **[hlDiv]()** (default 2) -- Sets the melt divisions, the default of 2 is taken from the original effect. It's hard to describe what this does, but increasing it sort of shortens the melt waves.
 
 * bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
+
+## Class Functions:
+
+* ```C++
+  void update();
+  ```
+  Updates the effect.
 
