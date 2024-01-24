@@ -28,18 +28,18 @@ You can also set the offset directly by setting the `hue` value. If `hueCycle` i
 ## Example Calls: 
 ```PHP
 LavaPS lava(mainSegments, 30);
-/*  Will do a lava effect, using the default lavaPal_PS,
+/*  Will do a lava effect, using the default lavaPal_PS palette,
     with default blendSteps (30) and blendScale (80) values
     updating at 30ms */
 
-LavaPS lava(mainSegments, 20, 20, 30);
+LavaPS lava(mainSegments, 20, 30, 40);
 /*  Will do a lava effect, with 20 blendSteps
-    and a blendScale of 20
-    at an update rate of 30ms */
+    and a blendScale of 30
+    at an update rate of 40ms */
 
 LavaPS lava(mainSegments, cybPnkPal_PS, 20, 80, 30);
 /*  Will do a lava effect using cybPnkPal_PS for colors, 
-    with 20 blendSteps and a blendScale of 100
+    with 20 blendSteps and a blendScale of 80
     at an update rate of 30ms */
 
 LavaPS lava(mainSegments, 3, 20, 80, 30);
@@ -76,13 +76,6 @@ LavaPS(SegmentSetPS &SegSet, uint8_t numColors, uint16_t BlendSteps, uint16_t Bl
 
 * uint16_t* **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
 
-### Class Functions:
-
-* ```C++
-  void update();
-  ```
-  Updates the effect. 
-
 ## Other Settings:
 
 * bool **[hueCycle]()** (default false) -- If true, the center of the noise will shift over time (see hueCycle notes in intro)
@@ -98,6 +91,13 @@ LavaPS(SegmentSetPS &SegSet, uint8_t numColors, uint16_t BlendSteps, uint16_t Bl
 * uint8_t **[brightnessScale]()** (default 150) -- Sets the noise range for the brightness. It doesn't seem to change much in my testing.
 
 * bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
+
+## Class Functions:
+
+* ```C++
+  void update();
+  ```
+  Updates the effect. 
 
 ## Reference Vars:
 
