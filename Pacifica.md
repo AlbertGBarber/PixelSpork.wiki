@@ -10,6 +10,8 @@ The palettes can be found in "pacificaPalette.h" in the code. I tried to adapt t
 
 Recommend brightness >80 and rate > 20ms. For low brightness values I recommend turning off dithering using `FastLED.setDither(0)`.
 
+The effect is 1D only. [Pacifica Hue](https://github.com/AlbertGBarber/PixelSpork/wiki/Pacifica-Hue-(Seg-Line)) for a 2D version.
+
 The effect is a bit computationally heavy.
 
 Note, I've made the background color a pointer so you can bind it externally (as it is in other effects). You probably shouldn't change it tho, b/c it heavily influences the effect.
