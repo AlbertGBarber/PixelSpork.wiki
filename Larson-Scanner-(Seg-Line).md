@@ -54,7 +54,17 @@ LarsonScannerSL(SegmentSetPS &SegSet, uint8_t ScanType, CRGB ScanColor, CRGB BgC
 
 * uint16_t* **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. Note that this is synced with all the scan particles.
 
-### Class Functions:
+## Other Settings:
+
+* palettePS **[palette]()** -- The palette used for the particles color This is always a single length palette since scanners are a single color. Note that this is _not_ a pointer.
+
+* ParticlesSL* **[scannerInst]()** -- The pointer to the effect's [Particles-(Seg-Line)](https://github.com/AlbertGBarber/PixelSpork/wiki/Particles-(Seg-Line)) instance.
+
+* particleSetPS **[particleSet]()** -- The [particle set](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Struct-Info) used to store the scan particles (and passed to the ParticleSL instance).
+
+* bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
+
+## Class Functions:
 
 * ```C++
   void setColorMode(uint8_t colorMode, bool bgColorMode); 
@@ -95,16 +105,6 @@ LarsonScannerSL(SegmentSetPS &SegSet, uint8_t ScanType, CRGB ScanColor, CRGB BgC
   void update();
   ```
   Updates the effect. 
-
-## Other Settings:
-
-* palettePS **[palette]()** -- The palette used for the particles color This is always a single length palette since scanners are a single color. Note that this is _not_ a pointer.
-
-* ParticlesSL* **[scannerInst]()** -- The pointer to the effect's [Particles-(Seg-Line)](https://github.com/AlbertGBarber/PixelSpork/wiki/Particles-(Seg-Line)) instance.
-
-* particleSetPS **[particleSet]()** -- The [particle set](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Struct-Info) used to store the scan particles (and passed to the ParticleSL instance).
-
-* bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
 
 ## Reference Vars:
 
