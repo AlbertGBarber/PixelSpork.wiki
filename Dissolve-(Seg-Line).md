@@ -40,7 +40,7 @@ uint8_t pattern_arr = {0, 2, 1};
 patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
 
 DissolveSL dissolve(mainSegments, pattern, cybPnkPal_PS, 0, 150, 70);
-/* Will dissolve from color 0 in the palette to color 1, to color 3, etc using randMode 0 (see below) 
+/* Will dissolve from color 0 in the palette to color 2, to color 1, etc using randMode 0 (see below) 
    with the number of LEDs set on one cycle increasing every 150ms with the effect updating every 70ms */
 
 DissolveSL dissolve(mainSegments, cybPnkPal_PS, 4, 100, 100);
