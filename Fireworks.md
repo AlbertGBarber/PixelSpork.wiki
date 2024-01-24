@@ -140,18 +140,6 @@ FireworksPS(SegmentSetPS &SegSet, CRGB Color, uint8_t MaxNumFireworks, uint8_t M
 
 * uint16_t **[speedRange]()** -- The cap for the slowest speed for the sparks ( speed is rate + random(speedRange) ) (ms).
 
-### Class Functions:
-
-* ```C++
-  void setupFireworks(uint8_t maxFireworks, uint8_t maxSparks);
-  ```
-  Creates the data structures for a set of fireworks. You should call this if you ever want to change `maxNumFireworks` or `maxNumSparks`. Will also clear any active fireworks from the segment set by filling in the background.
-
-* ```C++
-  void update();
-  ```
-  Updates the effect. 
-
 ## Other Settings:
 
 * uint8_t **[colorMode]()** (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) use for the effect, also see [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `colorMode` entry for more details.
@@ -183,6 +171,18 @@ FireworksPS(SegmentSetPS &SegSet, CRGB Color, uint8_t MaxNumFireworks, uint8_t M
 * uint8_t **[spawnRangeDiv]()** (default 5) -- Sets what range of the strip fireworks spawn in: from `numLEDs / spawnRangeDiv to ( numLEDs - (numLEDs / spawnRangeDiv) )`.
 
 * bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
+
+## Class Functions:
+
+* ```C++
+  void setupFireworks(uint8_t maxFireworks, uint8_t maxSparks);
+  ```
+  Creates the data structures for a set of fireworks. You should call this if you ever want to change `maxNumFireworks` or `maxNumSparks`. Will also clear any active fireworks from the segment set by filling in the background.
+
+* ```C++
+  void update();
+  ```
+  Updates the effect. 
 
 ## Reference Vars:
 
