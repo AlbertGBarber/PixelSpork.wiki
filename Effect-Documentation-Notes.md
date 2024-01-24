@@ -55,11 +55,16 @@ RainbowCyclePS(SegmentSetPS &SegSet, uint16_t Length, bool Direct, uint16_t Rate
 Usually any omitted variables will have some default value, or be set automatically in some other way, which will be indicated in the following sections.
 
 ## Constructor Inputs:
+
 This section lists all the possible constructor arguments along with a description of what the argument does. An argument tagged with (optional) means that it isn't needed in at least one constructor. 
 
 Most constructor args are also variables within the effect, which you are usually free to adjust after the effect is created.
 
 For example, using the `rainbowCycle` instance from the **Example Calls** above, you could add `rainbowCycle.direct = false;` to your Arduino setup() or loop() to reverse the rainbow's movement direction.
+
+## Other Settings:
+
+This section lists any other effect variables that are not included in the constructors. They will have a default value listed, along with a short description of what their purpose. Usually these are lower priority variables, that you may only need to change in specific circumstances. These variables can usually be changed freely while the effect is running unless otherwise noted. 
 
 ## Class Functions:
 
@@ -68,10 +73,6 @@ This section lists the functions you can call after the effect has been created,
 For example, the [Rainbow Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle/) has a function: `setLength(uint16_t newLength)`, which changes the rainbow's length.
 
 Using the `rainbowCycle` instance from the **Example Calls** above, you could add `rainbowCycle.setLength(30);` to your Arduino setup() or loop() to reverse the rainbow's length to 30 from 255.
-
-## Other Settings:
-
-This section lists any other effect variables that are not included in the constructors. They will have a default value listed, along with a short description of what their purpose. Usually these are lower priority variables, that you may only need to change in specific circumstances. These variables can usually be changed freely while the effect is running unless otherwise noted. 
 
 ## Reference Vars (read-only):
 
