@@ -73,6 +73,12 @@ GradientCycleFastSL(SegmentSetPS &SegSet, uint8_t NumColors, uint8_t GradLength,
 
 * uint16_t* **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
 
+## Other Settings:
+
+* uint8_t **[randMode]()** (default 0) --  Sets how colors are chosen (see notes in Intro)
+
+* bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
+
 ## Class Functions:
 
 * ```C++
@@ -89,12 +95,6 @@ GradientCycleFastSL(SegmentSetPS &SegSet, uint8_t NumColors, uint8_t GradLength,
   void update();
   ```
   Updates the effect. 
-
-## Other Settings:
-
-* uint8_t **[randMode]()** (default 0) --  Sets how colors are chosen (see notes in Intro)
-
-* bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
 
 ## Reference Vars:
 
