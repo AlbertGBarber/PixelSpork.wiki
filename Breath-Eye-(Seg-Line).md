@@ -115,23 +115,6 @@ BreathEyeSL(SegmentSetPS &SegSet, CRGB BgColor, uint8_t HueRate, uint16_t EyeHal
 
 * uint16_t* **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
 
-## Class Functions:
-
-* ```C++
-  void setPaletteAsPattern();
-  ```
-  Sets the effect pattern to match the current effect palette. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. 
-
-* ```C++
-  void reset();
-  ```
-  Restarts the effect. Note that the effect may start mid breath after resetting.
-  
-* ```C++
-  void update();
-  ```
-  Updates the effect.
-
 ## Other Settings:
 
 * uint16_t **[eyePos]()** -- The center position of the eye, defaulted to the center of the longest segment.
@@ -159,6 +142,23 @@ BreathEyeSL(SegmentSetPS &SegSet, CRGB BgColor, uint8_t HueRate, uint16_t EyeHal
 * uint8_t **[val]()** (default 255) -- HSV "value" value for rainbow mode. See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) "sat and hue" entry for more.
 
 * bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
+
+## Class Functions:
+
+* ```C++
+  void setPaletteAsPattern();
+  ```
+  Sets the effect pattern to match the current effect palette. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) for more. 
+
+* ```C++
+  void reset();
+  ```
+  Restarts the effect. Note that the effect may start mid breath after resetting.
+  
+* ```C++
+  void update();
+  ```
+  Updates the effect.
 
 ## Reference Vars:
 
