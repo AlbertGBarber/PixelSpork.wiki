@@ -70,13 +70,6 @@ EdgeBurstSL(SegmentSetPS &SegSet, uint8_t numColors, bool RandomizePal, bool Ran
 
 * uint16_t **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
 
-### Class Functions:
-
-* ```C++
-  void update();
-  ```
-  Updates the effect. 
-
 ## Other Settings:
 
 * uin8t_ **[burstPause]()** (default 2, original code value was 4) -- Adjusts how long there is between bursts. Factors of 2 work best. 2 is almost no time, while 4 is roughly equal time between on and off. Note that higher values also increase wave speed, so you'll want to reduce your `burstFreq`.
@@ -86,6 +79,13 @@ EdgeBurstSL(SegmentSetPS &SegSet, uint8_t numColors, bool RandomizePal, bool Ran
 * uint16_t **[userOffset]()** (default 0) -- A fixed, user controlled offset for the wave start points. Only useful if `randomizeStart` is false, (see randomize notes in intro).
 
 * bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
+
+### Class Functions:
+
+* ```C++
+  void update();
+  ```
+  Updates the effect. 
 
 ## Reference Vars:
 
