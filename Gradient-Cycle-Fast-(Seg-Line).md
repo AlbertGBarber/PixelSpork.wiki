@@ -36,7 +36,7 @@ uint8_t pattern_arr = {0, 2, 1};
 patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
 
 GradientCycleFastSL gradientCycleFast(mainSegments, pattern, cybPnkPal_PS, 10, 100);
-/*  Will do a gradient cycle from color 0, to color 1, to color 4, of the palette
+/*  Will do a gradient cycle from color 0, to color 2, to color 1, of the palette
     with 10 steps to each gradient, and a 100ms update rate */
 
 GradientCycleFastSL gradientCycleFast(mainSegments, cybPnkPal_PS, 10, 100);
@@ -73,7 +73,7 @@ GradientCycleFastSL(SegmentSetPS &SegSet, uint8_t NumColors, uint8_t GradLength,
 
 * uint16_t* **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
 
-### Class Functions:
+## Class Functions:
 
 * ```C++
   void setPaletteAsPattern();
