@@ -40,17 +40,17 @@ uint8_t pattern_arr = {0, 2, 1};
 patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
 
 DissolveSL dissolve(mainSegments, pattern, cybPnkPal_PS, 0, 150, 70);
-/* Will dissolve from color 0 in the palette to color 1, to color 4, etc using randMode 0 (see below) 
-   with the number of leds set on one cycle increasing every 150ms with the effect updating every 70ms */
+/* Will dissolve from color 0 in the palette to color 1, to color 3, etc using randMode 0 (see below) 
+   with the number of LEDs set on one cycle increasing every 150ms with the effect updating every 70ms */
 
 DissolveSL dissolve(mainSegments, cybPnkPal_PS, 4, 100, 100);
 /* Will dissolve from one palette color to the next using randMode 4 (see below) 
-   with the number of leds set on one cycle increasing every 100ms with the effect updating every 100ms */
+   with the number of LEDs set on one cycle increasing every 100ms with the effect updating every 100ms */
 
 DissolveSL dissolve(mainSegments, 3, 150, 70);
-/* Will dissolve using random colors set according to randMode 3
+/* Will dissolve using 3 random colors set according to randMode 3
    (use randMode 2 or 3 with this constructor)
-   with the number of leds set on one cycle increasing every 150ms with the effect updating every 70ms */
+   with the number of LEDs set on one cycle increasing every 150ms with the effect updating every 70ms */
 ```
 
 ## Constructor Definitions:
