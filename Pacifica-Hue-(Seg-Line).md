@@ -36,14 +36,14 @@ In addition to the above, I've also allowed you to cap the white light level of 
 ## Example Calls: 
 ```PHP
 PacificaHueSL pacificaHue(mainSegments, 40);
-*/ That's it, updates at 40ms
+/* That's it, updates at 40ms
    (addWhiteCaps is default false, and the hue will default to 130 to match the original Pacifica colors) */
 
 PacificaHueSL pacificaHue(mainSegments, true, 130, 40);
-*/  Sets addWhiteCaps to true and the hue to 130, updates at 40ms */
+/*  Sets addWhiteCaps to true and the hue to 130, updates at 40ms */
 
 PacificaHueSL pacificaHue(mainSegments, true, 50, 500, 40);
-*/  Sets addWhiteCaps to true, with the hue starting at 50 and incrementing every 500ms
+/*  Sets addWhiteCaps to true, with the hue starting at 50 and incrementing every 500ms
     The effect updates at 40ms */
 ```
 
