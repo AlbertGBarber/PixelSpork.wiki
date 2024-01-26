@@ -169,7 +169,7 @@ Note that the mostly functions use the particle settings as inputs. So that an i
   `dimPow`:
   The blending is made non-linear using the `dimPow` adjustment. This allows you to adjust brightness of the trail vs the body of the particle, making the particles "pop" more. A `dimPow` of 0 will produce a normal linear gradient, but for more shimmery waves we can dial the brightness down. `dimPow` of 80 gives a good effect, and is the default in most effects. `dimPow` has a range of -128 to 128, negative values of `dimPow` decrease the blending (but seems to bug-out below -80). Negative values work well if your effect uses a colored background because it makes your particles standout more.
 
-### functions for Deleting or Resetting Particles:
+### Functions for Deleting or Resetting Particles:
 
 * ```C++
   void resetParticle( particlePS *particle ); 
