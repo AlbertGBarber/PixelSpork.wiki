@@ -81,9 +81,9 @@ ParticlesSL particles(mainSegments, particleSet, cybPnkPal_PS, CRGB::Red);
 ## Constructor Definitions:
 ```C++
 //Constructor for having the effect generate a set of particles
-ParticlesSL(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, uint16_t numParticles, uint8_t direction, uint16_t baseSpeed, //
-            uint16_t speedRange, uint16_t size, uint16_t sizeRange, uint8_t trailType, uint8_t trailSize, uint8_t trailRange, //
-            uint8_t bounce, uint8_t colorIndex, bool randColor);
+ParticlesSL(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, uint16_t numParticles, uint8_t direction, //
+            uint16_t baseSpeed, uint16_t speedRange, uint16_t size, uint16_t sizeRange, uint8_t trailType, //
+            uint8_t trailSize, uint8_t trailRange, uint8_t bounce, uint8_t colorIndex, bool randColor);
 
 //Constructor for using a predefined set of particles
 ParticlesSL(SegmentSetPS &SegSet, particleSetPS &ParticleSet, palettePS &Palette, CRGB BgColor);
