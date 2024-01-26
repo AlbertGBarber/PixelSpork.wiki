@@ -39,13 +39,13 @@ Note that the mostly functions use the particle settings as inputs. So that an i
 
   * uint16_t **[speedRange]()** -- A random factor added to each particle's base speed, ie `speed = baseSpeed + random(speedRange)`. 
 
-  * uint16_t **[size]()** -- The size of the particles.
+  * uint16_t **[size]()** -- The size of the particle's bodies (not trails), min of 1.
 
   * uint16_t **[sizeRange]()** -- A random factor added to each particle's base size, ie `size = size + random(sizeRange)`. 
 
   * uint8_t **[trailType]()** -- The trail type for the particles, a value > 4 (the highest trail type) the trails will be chosen randomly from the first three trail types (0, 1, 2). (see setTrailRand() for configuring a custom set or random trails).
 
-  * uint8_t **[trailSize]()** -- The length of the particle trails.
+  * uint8_t **[trailSize]()** -- The length of the particle trails, min of 1.
 
   * uint8_t **[trailRange]()** -- A random factor added to each particle's trail size, ie `trailSize = trailSize + random(trailSize)`. 
   
