@@ -3,7 +3,7 @@ Particle Utils are a set of helper functions for working with [particles and par
 The helper functions are intended to simplify creating sets of particles and adjusting them. It also includes various functions for randomizing aspects of a set.
 
 To call a particle util function you would do:
-```C++
+```C
 particleUtilsPS::setParticleSetSpeed( yourParticleSet, 0, 50, 0 ):
 //Sets the speed first (0th) particle in your particle set to 50
 //(with a randomness range of 0, more on that later)
@@ -142,3 +142,25 @@ Note that the mostly functions use the particle settings as inputs. So that an i
   void someFunction( uint16_t someArg ); 
   ```
   blah
+
+### Functions for getting colors of particles:
+
+* ```C++
+  void someFunction( uint16_t someArg ); 
+  ```
+  blah
+
+### functions for deleting or resetting particles:
+
+* ```C++
+  void someFunction( uint16_t someArg ); 
+  ```
+  blah
+
+### Other Functions:
+
+* ```C++
+  void someFunction( uint16_t someArg ); 
+  ```
+  blah
+
