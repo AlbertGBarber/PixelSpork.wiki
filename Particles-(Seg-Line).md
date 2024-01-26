@@ -1,9 +1,8 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
 ## Description:
-
-/* 
-An effect for updating a set of particles. A particle is a moving pixel. A particle has a direction, speed, and can leave a trail that blends cleanly into the background color over the trail length (like waving a flame around, or a comet trail). Particles are grouped into particle sets. Each particle in a set has its own properties, so you can have multiple particles with different sizes, speeds, trails, etc. This effect animates a set of particles. For this effect, you have the option of using your own particle set, or have the effect create one for you. 
+ 
+An effect for driving a set of particles. A particle is a moving pixel. A particle has a direction, speed, and can leave a trail that blends cleanly into the background color over the trail length (like waving a flame around, or a comet trail). Particles are grouped into particle sets. Each particle in a set has its own properties, so you can have multiple particles with different sizes, speeds, trails, etc. This effect animates a set of particles. For this effect, you have the option of using your own particle set, or have the effect create one for you. 
 
 You have a lot of options when creating a particle set, so you can use this effect to build some really great looks! Please take a look at the [Particles page](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Struct-Info), and the [Particle Utils page](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils) for the full details on particles. Of particular interest are the `buildParticleSet()` and `setAllTrailRand()` util functions.
 
