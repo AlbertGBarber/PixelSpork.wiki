@@ -139,16 +139,34 @@ Note that the mostly functions use the particle settings as inputs. So that an i
 ### Functions for More Trail Mode Control:
 
 * ```C++
-  void someFunction( uint16_t someArg ); 
+  void setTrailRand( particleSetPS &particleSet, uint16_t partNum, bool noTrails, //
+                    bool oneTrail, bool twoTrail, bool revTrail, bool infTrail ); 
   ```
-  blah
+  Sets the type of a particle's (`partNum`) trail randomly according to the passed in flags. Each flag allows a trail type to be chosen randomly.
+  
+  Flags:
+  *  `noTrails` -- trail type 0
+  * `oneTrail` -- trail type 1
+  * `twoTrail` -- trail type 2
+  * `revTrail` -- trail type 3
+  * `infTrail` -- trail type 4
+
+  Example: `setTrailRand( yourSet, 0, true, false, false, false, true )`, would set the trail of particle 0 randomly to either trail type 0 or 4. 
+
+* ```C++
+  void setAllTrailRand( particleSetPS &particleSet, bool noTrails, //
+                       bool oneTrail, bool twoTrail, bool revTrail, bool infTrail ); 
+  ```
+  Calls the above `setTrailRand()` for all particles in the particle set, randomizing all their trails.
 
 ### Functions for getting colors of particles:
 
 * ```C++
-  void someFunction( uint16_t someArg ); 
+  CRGB getTrailColor( CRGB &color, CRGB &targetColor, uint8_t step, uint8_t totalSteps, int8_t dimPow ); 
   ```
-  blah
+  Returns a particle trail color, blended towards the `targetColor` by the ratio `steps / totalSteps`. `step == totalSteps` is fully blended. Note that the function offset totalSteps by 1, so we never actually reach full blend. This was done to keep trail lengths consistent, because if we allow a full blend, the final trail color will be the `targetColor`, effectively shortening the trail.
+
+  The blending is made non-linear using the dimPow adjustment. This allows you to adjust brightness of the trail vs the body of the particle. A `dimPow` 0 will produce a normal linear gradient, but for more shimmery waves we can dial the brightness down. `dimPow` of 80 gives a good effect, and is the default in most effects. `dimPow` has a range of -128 - 128, negative values of `dimPow` decrease the blending, which works well if your effect uses a colored background.
 
 ### functions for deleting or resetting particles:
 
