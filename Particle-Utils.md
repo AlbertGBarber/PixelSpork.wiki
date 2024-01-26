@@ -55,7 +55,7 @@ Note that the mostly functions use the particle settings as inputs. So that an i
 
   * uint8_t **[randColor]()** -- If true, each particle will be set to a index, randomized up to the `colorIndex` setting value. In other words, if yuo want to randomize the particle colors, pass your palette's length as the `colorIndex`.
 
-  Finally, note that the particles are created using dynamic memory. Once you have finished with the particles, you must call freeParticleSet() to release their memory. See [Memory Management](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation) for more details. 
+  Finally, note that the particles are created using dynamic memory. Once you have finished with the particles, you must call `freeParticleSet()` to release their memory. See [Memory Management](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation) for more details. 
 
 ### Functions for Randomizing Particle Sets and Particles:
 
@@ -164,21 +164,48 @@ Note that the mostly functions use the particle settings as inputs. So that an i
 * ```C++
   CRGB getTrailColor( CRGB &color, CRGB &targetColor, uint8_t step, uint8_t totalSteps, int8_t dimPow ); 
   ```
-  Returns a particle trail color, blended towards the `targetColor` by the ratio `steps / totalSteps`. `step == totalSteps` is fully blended. Note that the function offset totalSteps by 1, so we never actually reach full blend. This was done to keep trail lengths consistent, because if we allow a full blend, the final trail color will be the `targetColor`, effectively shortening the trail.
+  Used in effects to calculate trail colors. Returns a color, blended towards the `targetColor` by the ratio `steps / totalSteps`. `step == totalSteps` is fully blended. Note that the function offset totalSteps by 1, so we never actually reach full blend. This was done to keep trail lengths consistent, because if we allow a full blend, the final trail color will be the `targetColor`, effectively shortening the trail.
+  
+  `dimPow`:
+  The blending is made non-linear using the `dimPow` adjustment. This allows you to adjust brightness of the trail vs the body of the particle, making the particles "pop" more. A `dimPow` of 0 will produce a normal linear gradient, but for more shimmery waves we can dial the brightness down. `dimPow` of 80 gives a good effect, and is the default in most effects. `dimPow` has a range of -128 to 128, negative values of `dimPow` decrease the blending (but seems to bug-out below -80). Negative values work well if your effect uses a colored background because it makes your particles standout more.
 
-  The blending is made non-linear using the dimPow adjustment. This allows you to adjust brightness of the trail vs the body of the particle. A `dimPow` 0 will produce a normal linear gradient, but for more shimmery waves we can dial the brightness down. `dimPow` of 80 gives a good effect, and is the default in most effects. `dimPow` has a range of -128 - 128, negative values of `dimPow` decrease the blending, which works well if your effect uses a colored background.
-
-### functions for deleting or resetting particles:
+### functions for Deleting or Resetting Particles:
 
 * ```C++
-  void someFunction( uint16_t someArg ); 
+  void resetParticle( particlePS *particle ); 
   ```
-  blah
+  Resets a particle back to its starting position and sets its update time to 0.
+
+* ```C++
+  void resetParticle( particleSetPS &particleSet, uint16_t partNum ); 
+  ```
+  Resets a particle in a particle set back to its starting position and sets its update time to 0.
+
+* ```C++
+  void resetParticleSet( particleSetPS &particleSet ); 
+  ```
+  Resets all the particles in a particle set to their starting positions and sets their update times to 0.
+
+* ```C++
+  void freeParticle( particleSetPS &particleSet, uint16_t partNum ); 
+  ```
+  Frees the pointer to a particle in a particle set to free its memory. Should only be used if the particles was generated dynamically! You will probably only need to call this if you generated a particle set using `buildParticleSet()` above. Effects will handle the deletion of any particle sets they create. 
+
+* ```C++
+  void freeParticleSet( particleSetPS &particleSet ); 
+  ```
+  Frees all the pointers in a particle set, ie the pointer to the particle array and all the pointers in the array, to free all a particle set's memory. Call when you're finished with a particle set that was created using `buildParticleSet()`. Effects will handle the deletion of any particle sets they create.
+
+* ```C++
+  void freeAllParticles( particleSetPS &particleSet ); 
+  ```
+  Like frees all the particles pointers like `freeParticleSet()`, but frees all particles up to the `maxLength` of the set's particle array. You probably won't need to ever use this, unless you're in deep with particles.
+
 
 ### Other Functions:
 
 * ```C++
-  void someFunction( uint16_t someArg ); 
+  bool getDirectStep( bool direction ); 
   ```
-  blah
+  Used by effects to get direction multipliers based on a `boolean` input. Returns either 1 or -1. Uses the convention that true is forward (1) and false is backwards (-1). 
 
