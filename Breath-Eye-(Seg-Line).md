@@ -123,7 +123,7 @@ BreathEyeSL(SegmentSetPS &SegSet, CRGB BgColor, uint8_t HueRate, uint16_t EyeHal
 
 * uint16_t **[eyeCenterSize]()** (default 1/8 of the `eyeHalfSize`) -- The size of the center eye portion (see description above).
 
-* int8_t **[dimPow]()** (default 80, min -127, max 127) -- Adjusts the rate of dimming for the trails (see `dimPow` in [Particles](https://github.com/AlbertGBarber/PixelSpork/wiki/Particles-(Seg-Line))).
+* int8_t **[dimPow]()** (default 80, min -127, max 127) -- Adjusts the rate of dimming for the trails (see `dimPow` [Particle Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils#functions-for-getting-colors-of-particles)).
 
 * bool **[randEyeSize]()** -- If true then the eyeHalfSize will be randomized between `eyeHalfSize` and `eyeHalfSizeMax` for each cycle.
 
