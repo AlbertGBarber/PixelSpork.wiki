@@ -86,7 +86,7 @@ With all this info, we can create the shift pattern using its constructor:
 shiftPatternPS(SegmentSetPS &SegSet, uint16_t PatRowLength, uint16_t *PatternArr, uint16_t Length);
 ```
 Where:
-* SegmentSetPS **[segSet]()** -- The segment set we want to draw the pattern on. (`horzLines` in the example above).
+* SegmentSetPS* **[segSet]()** -- The segment set we want to draw the pattern on. (`horzLines` in the example above).
 
 * uint16_t **[patRowLength]()** -- How long each "row" of the pattern is. (part 2 of the array in the example above).
 
