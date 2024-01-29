@@ -2,18 +2,18 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 
 ## Description:
 
-An effect used to move [shift patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Shift-Patterns) along segments. Shift patterns are manually created, and are used to draw more complex patterns like arrows, text?, flags, etc. Also see [Pattern Shifter (Seg Line)](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Shifter-%28Seg-Line%29/) for an alternate version of this effect. 
+An effect used to move [shift patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Shift-Patterns) along _segments_. Shift patterns are manually created, and are used to draw more complex patterns like arrows, text?, flags, etc. Also see [Pattern Shifter (Seg Line)](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Shifter-%28Seg-Line%29/) for an alternate, orthogonal, version of this effect. 
 
-This effect moves a shift pattern from one segment to another, wrapping at the segment set end. Ie if you had a pattern where a single segment was lit up, it would be shifted from one segment to the next as the effect runs. (This doesn't change the pattern, all the movement is local to the effect). You can set the direction of the motion (first to last segment) or visa versa. For this effect, patterns can have more segments than the segment set (ie the shift pattern rows can be longer than `numSegs`). The pattern will cycle across the segments as the effect runs. However, because the pattern is not shifted across segment lines, the pattern cannot be longer than `numLines`, anything extra won't be drawn.
+This effect moves a shift pattern from one _segment_ to another, wrapping at the segment set end. Ie if you had a pattern where a single segment was lit up, it would be shifted from one segment to the next as the effect runs. (This doesn't change the pattern, all the movement is local to the effect). You can set the direction of the motion (first to last segment) or visa versa. For this effect, patterns can have more segments than the segment set (ie the shift pattern rows can be longer than `numSegs`). The pattern will cycle across the segments as the effect runs. However, because the pattern is not shifted across segment lines, the pattern cannot be longer than `numLines`, anything extra won't be drawn.
 
 For example, if I have an 4x4 matrix, arranged into 4 segment rows, and use the following pattern:
 
 ```C
-uint16_t basicPattern_arr[(5 + 2) * 2] = { <--(<<how long each "row"is>>) * <<number of rows>>
-    0, 2,    0, 255, 0, 255, 0, 255
-    2, 5,   255, 0, 255, 0, 255, 0
-    5, 5,    0,  0,  0,  0,  0,  0 // <-- This row won't be drawn b/c we only have 4 segment lines, but it wants to be drawn on the 5th line.
-//                          [--^--]   <-- These columns will be drawn despite our matrix only having 4 segments because the effect shifts the pattern across segments.                                    
+uint16_t basicPattern_arr[(6 + 2) * 3] = { <--(<<how long each "row"is>>) * <<number of rows>>
+    0, 2,    0, 255, 0, 255, 0, 0
+    2, 5,   255, 0, 255, 0,  0, 0
+    5, 6,    0,  0,  0,  0,  0, 0 // <-- This row WON'T be drawn b/c we only have 4 segment lines, but it wants to be drawn on the 5th line.
+//                          [-^^-]   <-- These columns will be drawn despite our matrix only having 4 segments because the effect shifts the pattern across segments.                                    
 };
 ```
 The line number of the final row is line 5, but our segment set only has 4 lines (4 matrix columns). The extra 5th line will never be draw because the effect doesn't shift the pattern across segment lines. However, note that the pattern in each row (excluding the first 2 line markers) is length 6, with an alternating pattern. Although this is longer than our 4 matrix segments, the full row will be drawn eventually because the effect shifts the pattern across segments. So the final two columns will be cycled on/off as the pattern moves. 
@@ -37,8 +37,8 @@ Note that the effect has a `segSet` pointer like other effects, but the effect d
 
 ## Example Calls: 
 ```PHP
-/*  Note that I cannot provide a universal shift pattern for all segment sets
-    See shiftPatternPS.h for how to create one.
+/*  Note that I cannot provide a universal shift pattern for all segment sets.
+    See the Shift Pattern wiki page for how to create one.
 
     Instead, I will provide a super basic pattern for a segment set with a single segment (one strip).
     The pattern has two dots which will blink on and off (they are cycling on and off the segment).
@@ -94,7 +94,7 @@ PatternShifterSeg(shiftPatternPS &ShiftPattern, palettePS &Palette, CRGB BgColor
 * ```C++
   void setShiftPattern( shiftPatternPS *newShiftPattern ); 
   ```
-  Sets the effect shift pattern.
+  Sets the effect's shift pattern.
 
 * ```C++
   void setRepeat( bool newRepeatSeg, bool newRepeatLine); 
