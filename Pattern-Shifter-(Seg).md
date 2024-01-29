@@ -1,8 +1,8 @@
-See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
+See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section. 
 
 ## Description:
 
-An effect used to move [shift patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Shift-Patterns) along segments. Shift patterns are manually created, and are used to draw more complex patterns like arrows, text?, flags, etc.
+An effect used to move [shift patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Shift-Patterns) along segments. Shift patterns are manually created, and are used to draw more complex patterns like arrows, text?, flags, etc. Also see [Pattern Shifter (Seg Line)](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Shifter-%28Seg-Line%29/) for an alternate version of this effect. 
 
 This effect moves a shift pattern from one segment to another, wrapping at the segment set end. Ie if you had a pattern where a single segment was lit up, it would be shifted from one segment to the next as the effect runs. (This doesn't change the pattern, all the movement is local to the effect). You can set the direction of the motion (first to last segment) or visa versa. For this effect, patterns can have more segments than the segment set (ie the shift pattern rows can be longer than `numSegs`). The pattern will cycle across the segments as the effect runs. However, because the pattern is not shifted across segment lines, the pattern cannot be longer than `numLines`, anything extra won't be drawn.
 
