@@ -9,7 +9,7 @@ This effect moves a shift pattern from one _segment line_ to another, wrapping a
 For example, if I have an 4x4 matrix, arranged into 4 segment rows, and use the following pattern:
 
 ```C
-uint16_t basicPattern_arr[(5 + 2) * 2] = { <--(<<how long each "row"is>>) * <<number of rows>>
+uint16_t basicPattern_arr[(6 + 2) * 3] = { <--(<<how long each "row"is>>) * <<number of rows>>
     0, 2,    0, 255, 0, 255, 0, 0
     2, 5,   255, 0, 255, 0,  0, 0
     5, 6,    0,  0,  0,  0,  0, 0 // <-- This row will be drawn even though we only have 4 segment lines, 
