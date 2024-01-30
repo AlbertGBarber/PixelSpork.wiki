@@ -83,7 +83,7 @@
     * [Shift Patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Shift-Patterns)
   * [Pattern Shifter](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Shifter-(Seg)) **_Seg_**
   * [Plasma](https://github.com/AlbertGBarber/PixelSpork/wiki/Plasma-(Seg-Line)) **_Seg Line_**
-  * [Police Strobe](https://github.com/AlbertGBarber/PixelSpork/wiki/Police-Strobe-(Seg-Line)) **_Seg Line_**
+  * [Police Strobe](https://github.com/AlbertGBarber/PixelSpork/wiki/Police-Strobe-(Seg-Line-or-Seg)) **_Seg Line or Seg_**
   * [Pride With Pal](https://github.com/AlbertGBarber/PixelSpork/wiki/Pride-With-Pal-(Seg-Line)) **_Seg Line_**
   * [Pride With Pal 2](https://github.com/AlbertGBarber/PixelSpork/wiki/Pride-With-Pal-2-(Seg-Line)) **_Seg Line_**
   * [Rainbow Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle)
