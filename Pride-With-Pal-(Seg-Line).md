@@ -2,7 +2,7 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 
 ## Description:
 
-An effect based on [Pride2015](https://gist.github.com/kriegsman) by Mark Kriegsman, and the work done by Jason Coon [here](https://github.com/jasoncoon/fibonacci-demoreel). Like the original effect, this version draws bands of color and brightness, creating ever-changing waves of color that shift and blend, however, I have adapted the effect to work in 2D using segment lines, and to use a palette for colors (the original effect can still be achieved by using a 1D segment set, with certain rainbow settings).
+An effect based on [Pride2015](https://gist.github.com/kriegsman) by Mark Kriegsman, and the work done by Jason Coon [here](https://github.com/jasoncoon/fibonacci-demoreel). Like the original effect, this version draws bands of color and brightness, creating ever-changing waves of color that shift and blend, however, I have adapted the effect to work in 2D using segment lines, and to use a palette for colors (the original effect can still be achieved by using a 1D segment set and rainbow mode).
 
 I have created two versions of this effect. In this version, the color bands and brightness both move together along segment lines. This is closer to the original Pride2015, but expanded into 2D by extended the colors down each segment line. In the other version of the effect, [Pride With Palette 2](https://github.com/AlbertGBarber/PixelSpork/wiki/Pride-With-Pal-2-(Seg-Line)), the brightness waves remain the same, but the colors are "rotated 90 degrees" so that they move across segments instead. 
 
@@ -32,7 +32,7 @@ The brightness waves can be set to either rotate with or contra to the colors.
 Note that I only have functions for randomizing `briThetaInc16Min`, `briThetaInc16Max`, and `briThetaFreq`. These produce the most dramatic change in the effect, and both have a wide range of inputs where the effect still works. You can vary the other settings, but the effects will be more subtle.
         
 ### Color Wave Settings: 
-* `hueChangeMin` and `hueChangeMax` -- Sets the minimum and maximum shifts for colors in the palette. This effects how quickly colors will change and shift. The defaults for these are 5 and 9. The actual shift value will vary between the min and max over time. Lower -> slower shifts.
+* `hueChangeMin` and `hueChangeMax` -- Sets the minimum and maximum shifts for colors in the palette. This effects how quickly colors will change and shift, "hueInc". The defaults for these are 5 and 9. The actual shift value will vary between the min and max over time. Lower -> slower shifts.
 
 * `gradLength` -- Sets how many steps we take to blend from one color to another. Default is 20. Lower numbers will increase the speed that colors appear, but I wouldn't set it below 10ish, or the shift will become more jagged. The effect of this is pretty subtle, so you may just want to leave it alone. Does not effect the rainbow mode.
 
