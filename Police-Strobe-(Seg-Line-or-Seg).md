@@ -79,16 +79,16 @@ PoliceStrobeSLSeg policeStrobe(mainSegments, pattern, cybPnkPal_PS, CRGB:green, 
 ## Constructor Definitions:
 ```C++
 //Constructor for a traditional two color strobe
-PoliceStrobeSL(SegmentSetPS &SegSet, CRGB ColorOne, CRGB ColorTwo, CRGB BgColor, uint8_t NumPulses, uint16_t PauseTime, 
-               uint8_t PulseMode, bool SegMode, uint16_t Rate);
+PoliceStrobeSLSeg(SegmentSetPS &SegSet, CRGB ColorOne, CRGB ColorTwo, CRGB BgColor, uint8_t NumPulses, uint16_t PauseTime, 
+                  uint8_t PulseMode, bool SegMode, uint16_t Rate);
 
 //Constructor using both pattern and palette
-PoliceStrobeSL(SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, CRGB BgColor, uint8_t NumPulses, 
-               uint16_t PauseTime, uint8_t PulseMode, bool SegMode, uint16_t Rate);
+PoliceStrobeSLSeg(SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, CRGB BgColor, uint8_t NumPulses, 
+                  uint16_t PauseTime, uint8_t PulseMode, bool SegMode, uint16_t Rate);
 
 //Constructor for using palette as the pattern
-PoliceStrobeSL(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, uint8_t NumPulses, uint16_t PauseTime, 
-               uint8_t PulseMode, bool SegMode, uint16_t Rate);
+PoliceStrobeSLSeg(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, uint8_t NumPulses, uint16_t PauseTime, 
+                  uint8_t PulseMode, bool SegMode, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
