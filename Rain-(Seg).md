@@ -54,7 +54,7 @@ When a rain drop particle is spawned, it's speed, size, and trail size are set t
 
 * `trailRange` -- The amount the `trailSize` can vary from the base size ( ie `trailSize + random(trailRange)` ).
 
-* sizeRange -- The amount the size can vary from the base size ( ie `size + random(sizeRange)` ).
+* `sizeRange` -- The amount the size can vary from the base size ( ie `size + random(sizeRange)` ).
 
 ### Blending:
 Due to the way the effect is programmed, particles at the end in the particle set will run "in front"
@@ -89,7 +89,7 @@ RainSeg rainSeg(mainSegments, cybPnkPal_PS, 0, true, 10, 4, 1, 1, 5, 80);
     Also comes as a palette variant; replace the color with a palette in the constructor */
 
 RainSeg rainSeg(mainSegments, CRGB::Green, CRGB::Red, false, 10, 4, 1, 3, 2, 4, true, true, false, false, false, 60, 40);
-    Will spawn green drops on the mainSegments set
+/*  Will spawn green drops on the mainSegments set
     The background is red, and it will not be pre-filled before the drops spawn
     The drops have a spawn chance of 10/100 (10% chance of spawning each update cycle)
     There is a maximum of 4 drops running concurrently on each segment
@@ -97,7 +97,7 @@ RainSeg rainSeg(mainSegments, CRGB::Green, CRGB::Red, false, 10, 4, 1, 3, 2, 4, 
     The drops have minimum trail size (if they have them) of 2 with a range of 4 (max size 6)
     Drops can spawn with no trails or a single trial,
     but will not spawn with double, reversed, or infinite trails
-    Drops will have a base speed of 60ms and a speed range of 40ms (for a min speed of 100ms)
+    Drops will have a base speed of 60ms and a speed range of 40ms (for a min speed of 100ms) */
 ```
 
 ## Constructor Definitions:
@@ -130,22 +130,35 @@ RainSeg(SegmentSetPS &SegSet, CRGB Color, CRGB BgColor, bool BgPrefill, uint8_t 
 
 * CRGB* **[bgColor]()** -- The color used for background pixels. Is a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `bgColorOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
 
-* uint16_t **[Var]()** -- Blah.
+* bool **[bgPrefill]()** -- If true, then the background will be filled when the effect first runs. Otherwise the drops will fill it in as they move along (see Background Pre-filling in Inputs Guide).
 
-* uint16_t **[Var]()** -- Blah.
+* uint8_t **[spawnChance]()** -- The chance a drop will spawn (if able) each cycle out of 100, higher val => more likely to spawn.
 
-* uint16_t **[Var]()** -- Blah.
+* uint8_t **[maxNumDrops]()** -- The maximum number of rain drop particles that can be active on a segment (not the whole segment Set!) at one time. Can be changed later using `setupDrops()`.
+    
+* uint16_t **[size]()** -- The minimum size of the body of the drops (doesn't include trails) (min value 1).
 
-* uint16_t **[Var]()** -- Blah.
+* uint16_t **[sizeRange]()** (optional, see constructors) -- The amount the size can vary from the base size (see Size Settings in Inputs Guide).
 
-* uint16_t **[Var]()** -- Blah.
+* uint8_t **[trailType]()** -- The type of trails used for the drops (see Trail Settings in Inputs Guide). Pass in 5 to set the trails randomly between 0, 1, and 2 trails. Pass in 6 to set the trails based on the trail flags.
 
-* uint16_t **[Var]()** -- Blah.
+* uint8_t **[trailSize]()** -- The length of the rain drop trails (if the particle has them, min val 1).
 
-* uint16_t **[Var]()** -- Blah.
-* uint16_t **[Var]()** -- Blah.
+* uint8_t **[trailRange]()** (optional, see constructors) -- The amount the `trailSize` can vary from the base size (see Size Settings in Inputs Guide).
+
+* bool **[noTrails]()** (optional, default false) -- Used with `trailType` 6, allows drops with no trails (see Randomizing Trail Types above).
+
+* bool **[oneTrail]()** (optional, default false) -- Used with `trailType` 6, allows drops with one trailing trail (see Randomizing Trail Types above).
+
+* bool **[twoTrail]()** (optional, default false) -- Used with `trailType` 6, allows drops with two trails (see Randomizing Trail Types above).
+
+* bool **[revTrail]()** (optional, default false) -- Used with `trailType` 6, allows drops with one reversed trails (see Randomizing Trail Types above).
+
+* bool **[infTrail]()** (optional, default false) -- Used with `trailType` 6, allows drops with infinite trails (see Randomizing Trail Types above).
 
 * uint16_t* **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
+
+* uint16_t **[speedRange]()** -- The amount the speed may vary up from the `rate` (ms) (see Size Settings in Inputs Guide)
 
 ## Other Settings:
 
@@ -153,39 +166,25 @@ RainSeg(SegmentSetPS &SegSet, CRGB Color, CRGB BgColor, bool BgPrefill, uint8_t 
 
 * uint8_t **[bgColorMode]()** (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) used for the background pixels, also see [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `colorMode` entry for more details.
 
-* CRGB **[bgColorOrig]()** -- The default target of the effect's `bgColor` pointer. Will be set to the passed in `BgColor` from the constructor. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
+* int8_t **[dimPow]()** (default 80, min -127, max 127)  -- Adjusts the rate of dimming for the trails (see `dimPow` notes in [Particle Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils#functions-for-getting-colors-of-particles)).
 
-* CRGB **[rateOrig]()** -- The default target of the effect's `rate` pointer. Will be set to the passed in `Rate` from the constructor. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more details.
+* bool **[blend]()** (default false) -- Causes rain drops to add their colors to the strip's pixels, rather than set them (see Blend notes in Inputs Guide).
 
 * bool **[fillBg]()** (default false) -- If true, then all pixels will be re-colored with each update(), rather than just drawing those that have changed. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `fillBg` entry for more details.
 
-* uint8_t **[sat]()** and **[val]()** (both default 255) -- HSV saturation and "value" values for rainbow mode. See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) "sat and hue" entry for more.
-
 * bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
-
-* type **[var]()** (default 255) -- desc
 
 ## Class Functions:
 
 * ```C++
-  void someFunction( uint16_t someArg ); 
+  void setupDrops( uint8_t newMaxNumDrops ); 
   ```
-  blah
+  Changes the maximum number of drops. Also calls `reset()` to reset the drop's spawns. Note that any active drops will be left on the segments. If `bgPrefill` is true, then the background will be re-filled in the next update to clear them. !!If you change the segment set, you should re-call this function to re-configure the drop particle set!!
 
 * ```C++
-  void setPaletteAsPattern();
+  void reset(); 
   ```
-  Sets the effect pattern to match the current effect palette. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
-
-* ```C++
-  void setPatternAsPattern(patternPS &inputPattern, uint8_t colorLength, uint8_t spacing);
-  ```
-  Takes an input pattern and creates a color pattern from with streamers of `colorLength` and `spacing` background spaces in-between. A short-hand for turning a short pattern into a full pattern for the effect. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
-
-* ```C++
-  void reset();
-  ```
-  Restarts the effect from its initial state.
+  Resets the effect by setting all particles to inactive. Configures the background to be cleared on the next update if `bgPrefill` is true.
 
 * ```C++
   void update();
@@ -194,10 +193,4 @@ RainSeg(SegmentSetPS &SegSet, CRGB Color, CRGB BgColor, bool BgPrefill, uint8_t 
 
 ## Reference Vars:
 
-* uint16_t **[numCycles]()** -- Tracks how many full cycles the effect has completed.
-
-* type **[var]()** -- desc
-
-## Flags:
-
-* bool **[var]()** -- desc
+* uint8_t **[maxNumDrops]()** -- (see Constructor Inputs above) set using `setupDrops()`.
