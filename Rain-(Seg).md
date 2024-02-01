@@ -65,14 +65,60 @@ You can adjust this behavior by turning on `blend`, which will add particle colo
 
 2. For colored backgrounds, the particles colors are added to the background colors. This will in most cases significantly change the particle colors. For example, blue particles running on a red background will appear purple (blue +  red = purple). While this can be used to create some nice effects, (like ocean-ish of lava-ish looking things), overall I do not recommend using blend for colored backgrounds.
 
+### Background Pre-filling:
+As the rain drops move, they naturally fill in the background behind them. This allows you to create a neat start to the effect by letting the first rain drops replace whatever was previously on the segment set over time as the spawn in and move. You can also opt to pre-fill the background instead. the `bgPrefill` setting controls this behavior (true will pre-fill the background). The effect also features the more standard `fillBg`, which fills the background every cycle. Finally, note that backgrounds are not drawn by drops with infinite trails (trail mode 4), and that turning on `fillBg` will break their trails.
+
 ## Example Calls: 
 ```PHP
 
+/*  A "quick" constructor without options for size, trail, or speed ranges and only one trail type supported.
+    All ranges are default to 0.
+    There is a similar constructor for using a single color, just replace the palette with a color. */
+
+//rainSeg.bgColorMode = 6; //=> optional for next effect, will cycle the background through the rainbow, place in Arduino setup()
+RainSeg rainSeg(mainSegments, cybPnkPal_PS, 0, true, 10, 4, 1, 1, 5, 80);
+/*  Will spawn drops on the mainSegments set, picking colors from cybPnkPal_PS
+    The background is blank, and it will be pre-filled before the drops spawn
+    The drops have a spawn chance of 10/100 (10% chance of spawning each update cycle)
+    There is a maximum of 4 drops running concurrently on each segment
+    The drops are size 1 and have a single trail trail of length 5 (trail mode 1)
+    The drops move with a base speed of 80ms
+    
+
+/*  A more extensive constructor will all the options for drops
+    Also comes as a palette variant; replace the color with a palette in the constructor */
+
+RainSeg rainSeg(mainSegments, CRGB::Green, CRGB::Red, false, 10, 4, 1, 3, 2, 4, true, true, false, false, false, 60, 40);
+    Will spawn green drops on the mainSegments set
+    The background is red, and it will not be pre-filled before the drops spawn
+    The drops have a spawn chance of 10/100 (10% chance of spawning each update cycle)
+    There is a maximum of 4 drops running concurrently on each segment
+    The drops have a minimum size of 1, with a range of 3 (max size 4)
+    The drops have minimum trail size (if they have them) of 2 with a range of 4 (max size 6)
+    Drops can spawn with no trails or a single trial,
+    but will not spawn with double, reversed, or infinite trails
+    Drops will have a base speed of 60ms and a speed range of 40ms (for a min speed of 100ms)
 ```
 
 ## Constructor Definitions:
 ```C++
+//Constructor for palette colors, no range options
+RainSeg(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, bool BgPrefill, uint8_t SpawnChance, uint8_t MaxNumDrops, 
+        uint16_t Size, uint8_t TrailMode, uint8_t TrailSize, uint16_t Rate);
 
+//Constructor for palette colors with range and trail options
+RainSeg(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, bool BgPrefill, uint8_t SpawnChance, uint8_t MaxNumDrops, 
+        uint16_t Size, uint16_t SizeRange, uint8_t TrailSize, uint8_t TrailRange, 
+        bool NoTrails, bool OneTrail, bool TwoTrail, bool RevTrail, bool InfTrail, uint16_t Rate, uint16_t SpeedRange);
+
+//Constructor for single color, no range options
+RainSeg(SegmentSetPS &SegSet, CRGB Color, CRGB BgColor, bool BgPrefill, uint8_t SpawnChance, uint8_t MaxNumDrops, 
+        uint16_t Size, uint8_t TrailType, uint8_t TrailSize, uint16_t Rate);
+
+//Constructor for single colors with range and trail options
+RainSeg(SegmentSetPS &SegSet, CRGB Color, CRGB BgColor, bool BgPrefill, uint8_t SpawnChance, uint8_t MaxNumDrops, 
+        uint16_t Size, uint16_t SizeRange, uint8_t TrailSize, uint8_t TrailRange, 
+        bool NoTrails, bool OneTrail, bool TwoTrail, bool RevTrail, bool InfTrail, uint16_t Rate, uint16_t SpeedRange);
 ```
 ## Constructor Inputs:
 
@@ -80,14 +126,23 @@ You can adjust this behavior by turning on `blend`, which will add particle colo
 
 * palettePS* **[palette]()** (optional, see constructors) -- The set of colors the effect will use. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `palette` entry for more details.
 
-* patternPS* **[pattern]()** (optional, see constructors) -- The color pattern the effect will use. See [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `pattern` entry for more details.
-
-* uint8_t **[numColors]()** (optional, see constructors) -- The number of randomly chosen colors for the effect. The colors will be placed into the effect's local palette, `paletteTemp` for use.
-
 * CRGB **[color]()** (optional, see constructors) -- A single color for the effect. The color will be placed into the effect's local palette, `paletteTemp` for use.
 
 * CRGB* **[bgColor]()** -- The color used for background pixels. Is a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `bgColorOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
 
+* uint16_t **[Var]()** -- Blah.
+
+* uint16_t **[Var]()** -- Blah.
+
+* uint16_t **[Var]()** -- Blah.
+
+* uint16_t **[Var]()** -- Blah.
+
+* uint16_t **[Var]()** -- Blah.
+
+* uint16_t **[Var]()** -- Blah.
+
+* uint16_t **[Var]()** -- Blah.
 * uint16_t **[Var]()** -- Blah.
 
 * uint16_t* **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
