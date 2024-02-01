@@ -35,9 +35,7 @@ For example, with a trail length of 4, and a body size of 1, the modes will prod
 * 4: `*****`
 
 ### Blending:
-Due to the way the effect is programmed, particles at the end in the particle set will run "in front"
-of those earlier in the set. This means that when two particles pass each other, the later one will be drawn 
-over the earlier one.
+Due to the way the effect is programmed, particles at the end in the particle set will run "in front" of those earlier in the set. This means that when two particles pass each other, the later one will be drawn over the earlier one.
 
 You can adjust this behavior by turning on `blend`, which will add particle colors together as they pass by each other. However this does have a few draw backs:
 1. Due to the way particle trails are drawn, this forces the background to be re-drawn each update cycle, which may have a performance impact depending on your strip length, update rate, etc.
@@ -129,9 +127,9 @@ Note, I'm only going over the inputs for the constructor that builds a particle 
 
 * uint8_t **[bgColorMode]()** (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) used for the background pixels, also see [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `colorMode` entry for more details.
 
-* type **[dimPow]()** (default 80, min -127, max 127)  -- Adjusts the rate of dimming for the trails (see `dimPow` notes in [Particle Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils#functions-for-getting-colors-of-particles)).
+* int8_t **[dimPow]()** (default 80, min -127, max 127)  -- Adjusts the rate of dimming for the trails (see `dimPow` notes in [Particle Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils#functions-for-getting-colors-of-particles)).
 
-* type **[blend]()** (default false) --  Causes particles to add their colors to the strip's pixels, rather than set them (see blend notes in intro).
+* bool **[blend]()** (default false) -- Causes particles to add their colors to the strip's pixels, rather than set them (see blend notes in intro).
 
 * bool **[fillBg]()** (default false) -- If true, then all pixels will be re-colored with each update(), rather than just drawing those that have changed. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `fillBg` entry for more details.
 
