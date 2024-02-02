@@ -4,6 +4,8 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 
 An effect for producing a random set of falling particles, like rain, or the classic "Matrix" code animation. Drops spawn at the start of each _segment_ in the segment set and "fall down" to the end of the segment. This effect uses particles as the rain drops. See [Particles](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Struct-Info), and [Particle Utils page](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils) for the full details on particles.
 
+For a similar effect see [Rain (Seg Line)](https://github.com/AlbertGBarber/PixelSpork/wiki/Rain-%28Seg-Line%29/), which moves drops along segment lines rather than segment (making it "orthogonal" to this effect).
+
 There are numerous options for customizing the rain drops, such as trail type, speed, size, etc. You can also configure each drop's properties to be chosen at random from set ranges. There are also more general settings for how often drops spawn, how the background is drawn, and if the drops should blend together if they pass over each other. The drop colors can either be a static color or picked randomly from a palette.
 
 Supports [color modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) for both the main and background colors.
@@ -83,7 +85,6 @@ RainSeg rainSeg(mainSegments, cybPnkPal_PS, 0, true, 10, 4, 1, 1, 5, 80);
     There is a maximum of 4 drops running concurrently on each segment
     The drops are size 1 and have a single trail trail of length 5 (trail mode 1)
     The drops move with a base speed of 80ms
-    
 
 /*  A more extensive constructor will all the options for drops
     Also comes as a palette variant; replace the color with a palette in the constructor */
