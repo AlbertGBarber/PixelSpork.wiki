@@ -48,9 +48,9 @@ The fireworks have 7 core inputs:
 
 * `speedDecay` -- How fast the sparks slow down. This is a percent of their current speed -> `speed = speed - speed * speedDecay`.
 
-* `rate` -- The fastest particle speed (speed is the update time in ms, so lower rate => higher speed). This is also the update rate for the effect.
+* `speed` -- The fastest particle speed (speed is the update time in ms, so lower rate => higher speed).
 
-* `speedRange` -- The range added to a particle's base speed. A spark's speed is set when it spawns as `rate + random( speedRange )`.
+* `speedRange` -- The range added to a particle's base speed. A spark's speed is set when it spawns as `speed + random( speedRange )`.
 
 There are some other, secondary variables listed in the Other Settings section below, but you probably won't need to tweak these initially.
 
@@ -60,7 +60,7 @@ More info:
 
 `speedDecay` is the percent the speed decreases each time the particle is drawn. I recommend starting between 5 - 10, and adjusting as needed. A lower value will let the sparks spread out more. 
 
-`rate` and `speedRange` do a lot of work in shaping how the firework looks. `rate` sets how fast the average spark moves, while `speedRange` sets how different spark speeds are from one another. So you can have low speeds and low ranges to make a slow, clumped up firework, or have high speeds and high range so that the sparks move quick and spread out more. I recommend starting with a `rate` of 40-60 and a `speedRange` of 300 - 600. For higher speed ranges, increasing the number of sparks will help "fill out" the firework.
+`speed` and `speedRange` do a lot of work in shaping how the firework looks. `speed` sets how fast the average spark moves, while `speedRange` sets how different spark speeds are from one another. So you can have low speeds and low ranges to make a slow, clumped up firework, or have high speeds and high range so that the sparks move quick and spread out more. I recommend starting with a `speed` of 40-60 and a `speedRange` of 300 - 600. For higher speed ranges, increasing the number of sparks will help "fill out" the firework.
 
 The fade rate of the sparks is proportional to their speed, so faster sparks fade slower. This seems to produce a good look.
 
@@ -71,16 +71,17 @@ Note that to help avoid fireworks from spawning very close to either end of the 
 ## Example Calls: 
 ```PHP
 
-FireworksPS fireworks(mainSegments, 5, 3, 10, 10, 2000, 10, 40, 300);
+FireworksPS fireworks(mainSegments, 5, 3, 10, 10, 2000, 20, 40, 300);
 /* Will do a set of fireworks using colors from a randomly generated palette of 5 colors
    There is a maximum of 3 fireworks active at one time.
    Each firework has 10 sparks
    There is a 10% chance a new firework spawns during an update
    The sparks have a maximum life of 2000ms (+ a random(500) from the default life range)
-   The spark's speed decays at 10 percent per update
+   The spark's speed decays at 20 percent per update
    The fastest particles will update at 40ms, while the slowest will be 40 + 300ms */
 
 FireworksPS fireworks(mainSegments, cybPnkPal_PS, 3, 20, 10, 4000, 5, 40, 500);
+// Big fireworks with long lasting sparks
 /* Will do a set of fireworks using colors from a cybPnkPal_PS
    There is a maximum of 3 fireworks active at one time.
    Each firework has 20 sparks
@@ -106,14 +107,14 @@ FireworksPS fireworks(mainSegments, CRGB(CRGB::White), 5, 4, 50, 2000, 10, 80, 8
 ## Constructor Definitions:
 ```C++
 //Constructor for fireworks using a palette
-FireworksPS(SegmentSetPS &SegSet, palettePS &Palette, uint8_t MaxNumFireworks, uint8_t MaxNumSparks, uint8_t SpawnChance, uint16_t LifeBase, uint8_t SpeedDecay, uint16_t Rate, uint16_t SpeedRange);
+FireworksPS(SegmentSetPS &SegSet, palettePS &Palette, uint8_t MaxNumFireworks, uint8_t MaxNumSparks, uint8_t SpawnChance, uint16_t LifeBase, uint8_t SpeedDecay, uint16_t Speed, uint16_t SpeedRange);
 
 //Constructor for fireworks using a palette of random colors
-FireworksPS(SegmentSetPS &SegSet, uint16_t numColors, uint8_t MaxNumFireworks, uint8_t MaxNumSparks, uint8_t SpawnChance, uint16_t LifeBase, uint8_t SpeedDecay, uint16_t Rate, uint16_t SpeedRange);
+FireworksPS(SegmentSetPS &SegSet, uint16_t numColors, uint8_t MaxNumFireworks, uint8_t MaxNumSparks, uint8_t SpawnChance, uint16_t LifeBase, uint8_t SpeedDecay, uint16_t Speed, uint16_t SpeedRange);
 
 //Constructor for fireworks of a single color
 //!!If using pre-build FastLED colors you need to pass them as CRGB( *color code* ) -> ex CRGB(CRGB::Blue)
-FireworksPS(SegmentSetPS &SegSet, CRGB Color, uint8_t MaxNumFireworks, uint8_t MaxNumSparks, uint8_t SpawnChance, uint16_t LifeBase, uint8_t SpeedDecay, uint16_t Rate, uint16_t SpeedRange);
+FireworksPS(SegmentSetPS &SegSet, CRGB Color, uint8_t MaxNumFireworks, uint8_t MaxNumSparks, uint8_t SpawnChance, uint16_t LifeBase, uint8_t SpeedDecay, uint16_t Speed, uint16_t SpeedRange);
 
 ```
 ## Constructor Inputs:
