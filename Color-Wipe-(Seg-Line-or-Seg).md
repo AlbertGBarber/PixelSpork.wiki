@@ -104,13 +104,16 @@ ColorWipeSLSeg colorWipeSL(mainSegments, CRGB(CRGB::Red), 2, 0, true, true, fals
 ## Constructor Definitions:
 ```C++
 //Constructor using pattern and palette
-ColorWipeSLSeg(SegmentSetPS &SegSet, palettePS &Palette, patternPS &Pattern, uint16_t WipeLength, uint8_t Style, bool Simult, bool Alternate, bool WipeDirect, bool SegMode, uint16_t Rate);  
+ColorWipeSLSeg(SegmentSetPS &SegSet, palettePS &Palette, patternPS &Pattern, uint16_t WipeLength, uint8_t Style, 
+               bool Simult, bool Alternate, bool WipeDirect, bool SegMode, uint16_t Rate);  
         
 //Constructor using palette alone 
-ColorWipeSLSeg(SegmentSetPS &SegSet, palettePS &Palette, uint16_t WipeLength, uint8_t Style, bool Simult, bool Alternate, bool WipeDirect, bool SegMode, uint16_t Rate); 
+ColorWipeSLSeg(SegmentSetPS &SegSet, palettePS &Palette, uint16_t WipeLength, uint8_t Style, bool Simult, 
+               bool Alternate, bool WipeDirect, bool SegMode, uint16_t Rate); 
 
 //Constructor for a single color wipe
-ColorWipeSLSeg(SegmentSetPS &SegSet, CRGB WipeColor, uint16_t WipeLength, uint8_t Style, bool Simult, bool Alternate, bool WipeDirect, bool SegMode, uint16_t Rate); 
+ColorWipeSLSeg(SegmentSetPS &SegSet, CRGB WipeColor, uint16_t WipeLength, uint8_t Style, bool Simult,
+               bool Alternate, bool WipeDirect, bool SegMode, uint16_t Rate); 
 ```
 ## Constructor Inputs:
 
