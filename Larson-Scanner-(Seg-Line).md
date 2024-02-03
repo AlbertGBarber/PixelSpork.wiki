@@ -19,7 +19,7 @@ Three scanner types are built in:
 
 Note that because [Particles-(Seg-Line)](https://github.com/AlbertGBarber/PixelSpork/wiki/Particles-(Seg-Line)) works along segment lines, this effect does too, but be aware that for scan mode 2, the colors are added together when particles meet, which may lead to some weird colors for segment sets with multiple length segments.
 
-By default all the scanner particles will bounce back at either strip end. You can change this by calling `setBounce( bool newBounceVal )`.
+By default all the scanner particles will bounce back at either strip end. You can change this by calling `setBounce()`.
 
 Supports [color modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) for both the main and background colors.
 
@@ -36,7 +36,8 @@ LarsonScannerSL larsonScanner(mainSegments, 0, CRGB::Red, 2, 3, 0, 80);
 
 ## Constructor Definitions:
 ```C++
-LarsonScannerSL(SegmentSetPS &SegSet, uint8_t ScanType, CRGB ScanColor, CRGB BgColor, uint16_t EyeSize, uint8_t TrailLength, uint16_t Rate);
+LarsonScannerSL(SegmentSetPS &SegSet, uint8_t ScanType, CRGB ScanColor, CRGB BgColor, uint16_t EyeSize, 
+                uint8_t TrailLength, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
