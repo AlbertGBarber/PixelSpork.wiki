@@ -63,10 +63,14 @@ Noise16PS noise16PS(mainSegments, cybPnkPal_PS, 20, 600, 1, 0, 2, 200, 10, 5, 60
 ## Constructor Definitions:
 ```C++
 //Constructor with palette
-Noise16PS(SegmentSetPS &SegSet, palettePS &Palette, uint8_t BlendSteps, uint16_t BlendScale, uint8_t X_mode, uint8_t Y_mode, uint8_t Z_mode, uint16_t X_val, uint16_t Y_val, uint16_t Z_val, uint16_t Rate);
+Noise16PS(SegmentSetPS &SegSet, palettePS &Palette, uint8_t BlendSteps, uint16_t BlendScale, 
+          uint8_t X_mode, uint8_t Y_mode, uint8_t Z_mode, 
+          uint16_t X_val, uint16_t Y_val, uint16_t Z_val, uint16_t Rate);
 
 //Constructor with randomly generated palette
-Noise16PS(SegmentSetPS &SegSet, uint8_t numColors, uint8_t BlendSteps, uint16_t BlendScale, uint8_t X_mode, uint8_t Y_mode, uint8_t Z_mode, uint16_t X_val, uint16_t Y_val, uint16_t Z_val, uint16_t Rate);
+Noise16PS(SegmentSetPS &SegSet, uint8_t numColors, uint8_t BlendSteps, uint16_t BlendScale, 
+          uint8_t X_mode, uint8_t Y_mode, uint8_t Z_mode, 
+          uint16_t X_val, uint16_t Y_val, uint16_t Z_val, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
