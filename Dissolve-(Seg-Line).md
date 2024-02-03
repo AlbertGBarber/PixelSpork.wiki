@@ -56,7 +56,8 @@ DissolveSL dissolve(mainSegments, 3, 150, 70);
 ## Constructor Definitions:
 ```C++
 //constructor for pattern
-DissolveSL(SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, uint8_t RandMode, uint16_t SpawnRateInc, uint16_t Rate);
+DissolveSL(SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, uint8_t RandMode, 
+           uint16_t SpawnRateInc, uint16_t Rate);
 
 //constructor for palette as pattern
 DissolveSL(SegmentSetPS &SegSet, palettePS &Palette, uint8_t RandMode, uint16_t SpawnRateInc, uint16_t Rate);
