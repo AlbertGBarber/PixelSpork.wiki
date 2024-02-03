@@ -52,13 +52,16 @@ FairyLightsSLSeg fairyLights(mainSegments, 20, 0, 2, 3, 80);
 ## Constructor Definitions:
 ```C++
 //Palette based constructor
-FairyLightsSLSeg(SegmentSetPS &SegSet, palettePS &Palette, uin16_t NumTwinkles, CRGB BgColor, uint8_t Tmode, uint8_t SegMode, uint16_t Rate);
+FairyLightsSLSeg(SegmentSetPS &SegSet, palettePS &Palette, uin16_t NumTwinkles, CRGB BgColor, 
+                 uint8_t Tmode, uint8_t SegMode, uint16_t Rate);
 
 //Single color constructor
-FairyLightsSLSeg(SegmentSetPS &SegSet, CRGB Color, uint16_t NumTwinkles, CRGB BgColor, uint8_t Tmode, uint8_t SegMode, uint16_t Rate);
+FairyLightsSLSeg(SegmentSetPS &SegSet, CRGB Color, uint16_t NumTwinkles, CRGB BgColor, uint8_t Tmode,
+                 uint8_t SegMode, uint16_t Rate);
 
 //Random colors constructor
-FairyLightsSLSeg(SegmentSetPS &SegSet, uint16_t NumTwinkles, CRGB BgColor, uint8_t Tmode, uint8_t SegMode, uint16_t Rate);
+FairyLightsSLSeg(SegmentSetPS &SegSet, uint16_t NumTwinkles, CRGB BgColor, uint8_t Tmode, 
+                 uint8_t SegMode, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
