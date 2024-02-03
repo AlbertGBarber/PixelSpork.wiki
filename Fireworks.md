@@ -2,11 +2,11 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 
 ## Description:
 
-A 1D firework simulation inspired heavily by https://www.reddit.com/r/arduino/comments/c3sd46/i_made_this_fireworks_effect_for_my_led_strips/. Spawns multiple fireworks across the strip that explode into a series of sparks that drift apart. There are a lot of options for adjusting how the fireworks look. It is probably best to start with the inputs guide below, or try out one of the constructor examples.
+A 1D firework simulation inspired heavily by [this effect](https://www.reddit.com/r/arduino/comments/c3sd46/i_made_this_fireworks_effect_for_my_led_strips/). Spawns multiple fireworks across the strip that explode into a series of sparks that drift apart. There are a lot of options for adjusting how the fireworks look. It is probably best to start with the inputs guide below, or try out one of the constructor examples.
 
 Firework colors are picked randomly from a palette. The effect can make a random palette for you (stored in the local `paletteTemp` palette).
 
-All fireworks "burst" as initially before fading to their spark color. The burst color is stored as `burstColor`, which is a pointer, so you can bind it to an external variable. By default it is bound to `burstColOrig`, which is set to white. (The same was as bgColor is typically bound to bgColorOrig, see [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details).
+All fireworks "burst" initially before fading to their spark color. The burst color is stored as `burstColor`, which is default to white. See Other Settings below for more info.
 
 By default all a firework's sparks are the same color, but you can set them all to be random (from the palette), using `randSparkColors`.
 
@@ -18,10 +18,7 @@ If you have a non-zero background color be sure to set `fillBG` to true!! Otherw
 
 Note that the effect is 1D only, so fireworks always treat the strip as a 1D line. It didn't make sense to expand the fireworks along segment lines, while making a fully 2D simulation was a bit more than I wanted to take on. 
 
-Due to the way the effect is programmed, if two sparks meet each other, by default one will overwrite the other. You can adjust this behavior by turning on `blend`, which will add particle colors together as they pass by each other. 
-
-However this does have two draw backs:
-
+Due to the way the effect is programmed, if two sparks meet each other, by default one will overwrite the other. You can adjust this behavior by turning on `blend`, which will add particle colors together as they pass by each other. However this does have two draw backs:
 * 1: Due to the way particle trails are drawn, this forces the background to be re-drawn each update cycle, which may have a performance impact depending on your strip length, update rate, etc.
 
 * 2: For colored backgrounds, the particles colors are added to the background colors. This will, in most cases, significantly change the particle colors. For example, blue particles running on a red background will appear purple (blue +  red = purple). This can be used to create some nice effects, (like ocean-ish of lava-ish looking things), but overall I do not recommend using blend for colored backgrounds.
@@ -37,7 +34,7 @@ These are allocated dynamically, so, to avoid memory fragmentation, when you cre
 
 ## Inputs Guide & Notes:
 
-The fireworks have 7 core inputs:
+### The fireworks have 7 core inputs:
 * `maxNumFireworks` -- The maximum number of fireworks that can exist on the strip simultaneously.
 
 * `maxNumSparks` -- The number of sparks each firework produces.
@@ -48,25 +45,28 @@ The fireworks have 7 core inputs:
 
 * `speedDecay` -- How fast the sparks slow down. This is a percent of their current speed -> `speed = speed - speed * speedDecay`.
 
-* `speed` -- The fastest particle speed (speed is the update time in ms, so lower rate => higher speed).
+* `speed` -- The base spark speed (speed is the update time in ms, so lower rate => higher speed).
 
-* `speedRange` -- The range added to a particle's base speed. A spark's speed is set when it spawns as `speed + random( speedRange )`.
+* `speedRange` -- The range added to a spark's base speed. A spark's speed is set when it spawns as `speed + random( speedRange )`.
 
-There are some other, secondary variables listed in the Other Settings section below, but you probably won't need to tweak these initially.
+### More Settings Details:
 
-More info:
+* `lifeBase` sets the maximum spark life. You want to give the sparks time to move, so `lifeBase` should probably be 2000+ (2 sec). You should also know that the effect adds a random bit of extra life to each spark, set by `lifeRange` (default 500, ie 0.5 sec) to help add variation.
 
-`lifeBase` is used to set a limit on all the sparks life, but you still want to give the sparks time to move. So `lifeBase` should probably be 2000+ (2 sec). You should also know that the effect adds a random bit of extra life to each spark, set by `lifeRange` (default 500, ie 0.5 sec) to help add variation.
+* `speedDecay` is the percent the speed decreases each time the spark is drawn. I recommend starting between 5 - 20, and adjusting as needed. A lower value will let the sparks spread out more. 
 
-`speedDecay` is the percent the speed decreases each time the particle is drawn. I recommend starting between 5 - 10, and adjusting as needed. A lower value will let the sparks spread out more. 
-
-`speed` and `speedRange` do a lot of work in shaping how the firework looks. `speed` sets how fast the average spark moves, while `speedRange` sets how different spark speeds are from one another. So you can have low speeds and low ranges to make a slow, clumped up firework, or have high speeds and high range so that the sparks move quick and spread out more. I recommend starting with a `speed` of 40-60 and a `speedRange` of 300 - 600. For higher speed ranges, increasing the number of sparks will help "fill out" the firework.
+* `speed` and `speedRange` do a lot of work in shaping how the firework looks. `speed` sets how fast the average spark moves, while `speedRange` sets how different spark speeds are from one another. So you can have low speeds and low ranges to make a slow, clumped up firework, or have high speeds and high range so that the sparks move quick and spread out more. I recommend starting with a `speed` of 40-60 and a `speedRange` of 300 - 600. For higher speed ranges, increasing the number of sparks will help "fill out" the firework.
 
 The fade rate of the sparks is proportional to their speed, so faster sparks fade slower. This seems to produce a good look.
 
 Fireworks also have a central "bomb" particle, which doesn't move, and decays quickly. This makes the fireworks look more like an explosion. The settings for this spark all use the "center" in their name. They all have default values, so hopefully you won't need to mess with them (see Other Settings below).
 
-Note that to help avoid fireworks from spawning very close to either end of the strip, their spawn range is reduced by `numLEDs / spawnRangeDiv` from each end of the strip. By default, `spawnRangeDiv` is 5. Higher `spawnRangeDiv` will expand the spawn area.
+Note that to help avoid fireworks from spawning very close to either end of the strip, their spawn range is reduced by `numLEDs / spawnRangeDiv` from each end of the strip. By default, `spawnRangeDiv` is 5. A higher `spawnRangeDiv` will expand the spawn area.
+
+There are some other, secondary variables. You probably won't need to tweak these initially.
+
+### Update Rate:
+Note that unlike other effects, the update rate is preset for you at 5ms, which helps catch each of the spark's updates on time (hopefully!). You see, each spark has its own speed (update rate), but we still want be able to update the effect with a single `update()` call. I could have ignored the "rate" setting, and just updated all the spark whenever you call `update()`. However, the sparks are re-drawn every `update()`, even if they haven't moved, so this becomes problematic, especially when working with multiple effects or segment sets, where you want more control over when you update. Instead I opted to treat the effect as normal, and keep the overall update rate, but default it to a very fast 5ms. Hopefully this default will catch most sparks on time. You are free to change the update rate as needed by setting `rateOrig`.
 
 ## Example Calls: 
 ```PHP
@@ -101,20 +101,23 @@ FireworksPS fireworks(mainSegments, CRGB(CRGB::White), 5, 4, 50, 2000, 10, 80, 8
    The sparks have a maximum life of 2000ms (+ a random(500) from the default life range)
    The spark's speed decays at 10 percent per update
    The fastest particles will update at 80ms, while the slowest will be 80 + 80ms
-   !!If using pre-build FastLED colors you need to pass them as CRGB( *color code* ) -> ex CRGB(CRGB::Blue)*/
+   !!If using a pre-built FastLED color you need to pass them as CRGB( *color code* ) -> ex CRGB(CRGB::Blue)*/
 ```
 
 ## Constructor Definitions:
 ```C++
 //Constructor for fireworks using a palette
-FireworksPS(SegmentSetPS &SegSet, palettePS &Palette, uint8_t MaxNumFireworks, uint8_t MaxNumSparks, uint8_t SpawnChance, uint16_t LifeBase, uint8_t SpeedDecay, uint16_t Speed, uint16_t SpeedRange);
+FireworksPS(SegmentSetPS &SegSet, palettePS &Palette, uint8_t MaxNumFireworks, uint8_t MaxNumSparks, uint8_t SpawnChance, 
+            uint16_t LifeBase, uint8_t SpeedDecay, uint16_t Speed, uint16_t SpeedRange);
 
 //Constructor for fireworks using a palette of random colors
-FireworksPS(SegmentSetPS &SegSet, uint16_t numColors, uint8_t MaxNumFireworks, uint8_t MaxNumSparks, uint8_t SpawnChance, uint16_t LifeBase, uint8_t SpeedDecay, uint16_t Speed, uint16_t SpeedRange);
+FireworksPS(SegmentSetPS &SegSet, uint16_t numColors, uint8_t MaxNumFireworks, uint8_t MaxNumSparks, uint8_t SpawnChance, 
+            uint16_t LifeBase, uint8_t SpeedDecay, uint16_t Speed, uint16_t SpeedRange);
 
 //Constructor for fireworks of a single color
-//!!If using pre-build FastLED colors you need to pass them as CRGB( *color code* ) -> ex CRGB(CRGB::Blue)
-FireworksPS(SegmentSetPS &SegSet, CRGB Color, uint8_t MaxNumFireworks, uint8_t MaxNumSparks, uint8_t SpawnChance, uint16_t LifeBase, uint8_t SpeedDecay, uint16_t Speed, uint16_t SpeedRange);
+//!!If using a pre-built FastLED color you need to pass it as CRGB( *color code* ) -> ex CRGB(CRGB::Blue)
+FireworksPS(SegmentSetPS &SegSet, CRGB Color, uint8_t MaxNumFireworks, uint8_t MaxNumSparks, uint8_t SpawnChance,
+            uint16_t LifeBase, uint8_t SpeedDecay, uint16_t Speed, uint16_t SpeedRange);
 
 ```
 ## Constructor Inputs:
@@ -125,7 +128,7 @@ FireworksPS(SegmentSetPS &SegSet, CRGB Color, uint8_t MaxNumFireworks, uint8_t M
 
 * uint8_t **[numColors]()** -- The number of randomly chosen colors for fireworks. The colors will be placed into the effect's local palette, `paletteTemp` for use.
 
-* CRGB **[color]()** (optional, see constructors) -- A single color for all the fireworks. The color will be placed into the effect's local palette, `paletteTemp` for use.
+* CRGB **[color]()** (optional, see constructors) -- A single color for all the fireworks. The color will be placed into the effect's local palette, `paletteTemp` for use. If using a pre-built FastLED color you need to pass is as CRGB( *color code* ) -> ex `CRGB(CRGB::Blue)`.
 
 * uint8_t **[maxNumFireworks]()** -- The maximum number of simultaneous fireworks that can be active at one time. Can be set later using `setupFireworks()`.
 
@@ -137,7 +140,7 @@ FireworksPS(SegmentSetPS &SegSet, CRGB Color, uint8_t MaxNumFireworks, uint8_t M
 
 * uint8_t **[speedDecay]()** -- The percent a spark's speed is reduced by per update cycle (out of 100).
 
-* uint16_t* **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more.
+* uint16_t **[speed]()** -- The base spark speed (speed is the update time in ms, so lower rate => higher speed).
 
 * uint16_t **[speedRange]()** -- The cap for the slowest speed for the sparks ( speed is rate + random(speedRange) ) (ms).
 
@@ -153,7 +156,7 @@ FireworksPS(SegmentSetPS &SegSet, CRGB Color, uint8_t MaxNumFireworks, uint8_t M
 
 * uint16_t **[lifeRange]()** (default 500 (ms) -- Added to the `lifeBase` as `random(lifeRange)` to set the maximum spark life. Adds a bit of variation so not all the sparks decay at the same time at lower caps.
 
-* uint16_t **[size]()** (default 1) -- size (default 1) -- The size of the sparks, only change this for big fireworks.
+* uint16_t **[size]()** (default 1) -- The size of the sparks, only change this for big fireworks.
 
 * uint16_t **[sizeRange]()** (default 0) -- A random factor for setting the spark sizes. Spark sizes are calculated as `size + random(sizeRange)`.
 
@@ -170,6 +173,8 @@ FireworksPS(SegmentSetPS &SegSet, CRGB Color, uint8_t MaxNumFireworks, uint8_t M
 * CRGB* **[burstColor]()** (default bound to burstColOrig, which is white) -- The color of the initial firework burst. Like `bgColor`, it's a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `burstColOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
    
 * uint8_t **[spawnRangeDiv]()** (default 5) -- Sets what range of the strip fireworks spawn in: from `numLEDs / spawnRangeDiv to ( numLEDs - (numLEDs / spawnRangeDiv) )`.
+
+* uint16_t* **[rate]()** -- Update rate (ms). Defaulted to 5ms (see Update note in Inputs Guide). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more.
 
 * bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
 
