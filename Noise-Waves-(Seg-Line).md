@@ -65,10 +65,12 @@ NoiseWavesSL noiseWaves(mainSegments, cybPnkPal_PS, 0, 10, 2, 9, 80);
 ## Constructor Definitions:
 ```C++
 //Constructor with palette
-NoiseWavesSL(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, uint16_t BlendScale, uint8_t PhaseScale, uint8_t FreqScale, uint16_t Rate);
+NoiseWavesSL(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, uint16_t BlendScale, 
+             uint8_t PhaseScale, uint8_t FreqScale, uint16_t Rate);
 
 //Constructor with randomly generated palette
-NoiseWavesSL(SegmentSetPS &SegSet, uint8_t numColors, CRGB BgColor, uint16_t BlendScale, uint8_t PhaseScale, uint8_t FreqScale, uint16_t Rate);
+NoiseWavesSL(SegmentSetPS &SegSet, uint8_t numColors, CRGB BgColor, uint16_t BlendScale, 
+             uint8_t PhaseScale, uint8_t FreqScale, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
