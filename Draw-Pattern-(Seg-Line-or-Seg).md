@@ -62,18 +62,22 @@ DrawPatternSLSeg drawPat(mainSegments, CRGB::Blue, 2, 2, CRGB::Red, 0, 140);
 ## Constructor Definitions:
 ```C++
 //Constructor for using the passed in pattern and palette
-DrawPatternSLSeg(SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, CRGB BgColor, uint8_t SegMode, uint16_t Rate);
+DrawPatternSLSeg(SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, CRGB BgColor, 
+                uint8_t SegMode, uint16_t Rate);
 
 //Constructor for building the pattern from the passed in pattern and the palette,
 //using the passed in colorLength and spacing
-DrawPatternSLSeg(SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, uint16_t ColorLength, uint16_t Spacing, CRGB BgColor, uint8_t SegMode, uint16_t Rate);
+DrawPatternSLSeg(SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, uint16_t ColorLength, 
+                 uint16_t Spacing, CRGB BgColor, uint8_t SegMode, uint16_t Rate);
 
 //Constructor for building the pattern using all the colors in the passed in palette,
 //using the colorLength and spacing for each color
-DrawPatternSLSeg(SegmentSetPS &SegSet, palettePS &Palette, uint16_t ColorLength, uint16_t Spacing, CRGB BgColor, uint8_t SegMode, uint16_t Rate);
+DrawPatternSLSeg(SegmentSetPS &SegSet, palettePS &Palette, uint16_t ColorLength, uint16_t Spacing, 
+                 CRGB BgColor, uint8_t SegMode, uint16_t Rate);
 
 //Constructor for doing a single colored pattern, using colorLength and spacing
-DrawPatternSLSeg(SegmentSetPS &SegSet, CRGB Color, uint16_t ColorLength, uint16_t Spacing, CRGB BgColor, uint8_t SegMode, uint16_t Rate);
+DrawPatternSLSeg(SegmentSetPS &SegSet, CRGB Color, uint16_t ColorLength, uint16_t Spacing, CRGB BgColor, 
+                 uint8_t SegMode, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
