@@ -59,6 +59,9 @@ I have opted for the following:
 
 * For particles where the body size is larger than one, when a bounce happens, the entire body reverses direction at once. This is not visually noticeable, and makes coding easier. However, it does mean there's no "center" of a particle.
 
+### Update Rate:
+Note that unlike other effects, the update rate is preset for you at 5ms, which helps catch each of the particles updates on time (hopefully!). You see, each particle has its own speed (update rate), but we still want be able to update the effect with a single `update()` call. I could have ignored the "rate" setting, and just updated all the particles whenever you call `update()`. However, the particles are re-drawn every `update()`, even if they haven't moved, so this becomes problematic, especially when working with multiple effects or segment sets, where you want more control over when you update. Instead I opted to treat the effect as normal, and keep the overall update rate, but default it to a very fast 5ms. Usually I set my speeds to multiples of 10, so hopefully this default will catch most particles on time. You are free to change the update rate as needed by setting `rateOrig` (Note, just setting the update rate to the speed of the fastest particle doesn't work, just think of two particles with speeds 40 and 50. The 50 speed particle ends up moving at more like 80 due to the 40ms update rate).
+
 ## Example Calls: 
 ```PHP
 
@@ -99,7 +102,7 @@ Note, I'm only going over the inputs for the constructor that builds a particle 
 
 * uint8_t **[direction]()** -- The particle's direction of motion. Passing "2" will choose a random direction for each particle.
 
-* uint16_t **[baseSpeed]()** -- The speed of the particles.
+* uint16_t **[baseSpeed]()** -- The base speed of the particles.
 
 * uint16_t **[speedRange]()** -- A random factor added to each particle's base speed, ie `speed = baseSpeed + random(speedRange)`. 
 
@@ -119,8 +122,6 @@ Note, I'm only going over the inputs for the constructor that builds a particle 
 
 * uint8_t **[randColor]()** -- If true, each particle will be set to a index, randomized up to the `colorIndex` setting value. In other words, if yuo want to randomize the particle colors, pass your palette's length as the `colorIndex`.
 
-* uint16_t* **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
-
 ## Other Settings:
 
 * uint8_t **[colorMode]()** (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) use for the effect, also see [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `colorMode` entry for more details.
@@ -134,6 +135,8 @@ Note, I'm only going over the inputs for the constructor that builds a particle 
 * bool **[fillBg]()** (default false) -- If true, then all pixels will be re-colored with each update(), rather than just drawing those that have changed. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `fillBg` entry for more details.
 
 * particleSetPS* **[particleSet]()** -- The effect's particle set. Is a pointer, so you can bind it to an external set. If the effect builds a particle set for you, `particleSet`, will be bound to the effect's local set, `particleSetTemp`. 
+
+* uint16_t* **[rate]()** -- Update rate (ms). Defaulted to 5ms (see Update note in Inputs Guide). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
 
 * bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
 
