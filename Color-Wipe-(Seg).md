@@ -89,13 +89,16 @@ ColorWipeSeg colorWipeSeg(mainSegments, CRGB(CRGB::Red), 2, false, false, false,
 ## Constructor Definitions:
 ```C++
 //Constructor using pattern and palette
-ColorWipeSeg(SegmentSetPS &SegSet, palettePS &Palette, patternPS &Pattern, uint8_t Style, bool Alternate, bool WipeDirect, bool SegWipeDir, uint16_t Rate);
+ColorWipeSeg(SegmentSetPS &SegSet, palettePS &Palette, patternPS &Pattern, uint8_t Style, bool Alternate, 
+             bool WipeDirect, bool SegWipeDir, uint16_t Rate);
 
 //Constructor using palette alone
-ColorWipeSeg(SegmentSetPS &SegSet, palettePS &Palette, uint8_t Style, bool Alternate, bool WipeDirect, bool SegWipeDir, uint16_t Rate);
+ColorWipeSeg(SegmentSetPS &SegSet, palettePS &Palette, uint8_t Style, bool Alternate, bool WipeDirect, 
+             bool SegWipeDir, uint16_t Rate);
 
 //Constructor for a single color wipe
-ColorWipeSeg(SegmentSetPS &SegSet, CRGB WipeColor, uint8_t Style, bool Alternate, bool WipeDirect, bool SegWipeDir, uint16_t Rate);
+ColorWipeSeg(SegmentSetPS &SegSet, CRGB WipeColor, uint8_t Style, bool Alternate, bool WipeDirect, 
+             bool SegWipeDir, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
