@@ -45,10 +45,12 @@ GlimmerSL glimmer(mainSegments, 10, CRGB::Blue, CRGB::Red, false, 20, 100, 255, 
 ## Constructor Definitions:
 ```C++
 //Constructor using default fade in and out values
-GlimmerSL(SegmentSetPS &SegSet, uint16_t NumGlims, CRGB GlimmerColor, CRGB BgColor, bool TwoPixelSets, uint8_t FadeSteps, uint16_t Rate);
+GlimmerSL(SegmentSetPS &SegSet, uint16_t NumGlims, CRGB GlimmerColor, CRGB BgColor, bool TwoPixelSets, 
+          uint8_t FadeSteps, uint16_t Rate);
 
 //Constructor for setting maximum fade in and out values
-GlimmerSL(SegmentSetPS &SegSet, uint16_t NumGlims, CRGB GlimmerColor, CRGB BgColor, bool TwoPixelSets, uint8_t FadeSteps, uint8_t FadeMin, uint8_t FadeMax, uint16_t Rate);
+GlimmerSL(SegmentSetPS &SegSet, uint16_t NumGlims, CRGB GlimmerColor, CRGB BgColor, bool TwoPixelSets, 
+          uint8_t FadeSteps, uint8_t FadeMin, uint8_t FadeMax, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
