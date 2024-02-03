@@ -77,16 +77,20 @@ BreathEyeSL breathEye(mainSegments, 0, 25, 5, true, true, 10, 50);
 ## Constructor Definitions:
 ```C++
 //Constructor for using a pattern and palette
-BreathEyeSL(SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, CRGB BgColor, uint16_t EyeHalfSize, bool Wrap, bool RandEyePos, uint8_t BreathFreq, uint16_t Rate);
+BreathEyeSL(SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, CRGB BgColor, uint16_t EyeHalfSize, 
+            bool Wrap, bool RandEyePos, uint8_t BreathFreq, uint16_t Rate);
 
 //Constructor for using palette as pattern
-BreathEyeSL(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, uint16_t EyeHalfSize, bool Wrap, bool RandEyePos, uint8_t BreathFreq, uint16_t Rate);
+BreathEyeSL(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, uint16_t EyeHalfSize, bool Wrap, 
+            bool RandEyePos, uint8_t BreathFreq, uint16_t Rate);
 
 //Constructor for a single color breath (pass in 0 as the color to trigger randMode 2, fully random)
-BreathEyeSL(SegmentSetPS &SegSet, CRGB color, CRGB BgColor, uint8_t MaxBreath, uint16_t EyeHalfSize, bool Wrap, bool RandEyePos, uint8_t BreathFreq, uint16_t Rate); 
+BreathEyeSL(SegmentSetPS &SegSet, CRGB color, CRGB BgColor, uint8_t MaxBreath, uint16_t EyeHalfSize, bool Wrap, 
+            bool RandEyePos, uint8_t BreathFreq, uint16_t Rate); 
 
 //Constructor for rainbow mode
-BreathEyeSL(SegmentSetPS &SegSet, CRGB BgColor, uint8_t HueRate, uint16_t EyeHalfSize, bool Wrap, bool RandEyePos, uint8_t BreathFreq, uint16_t Rate);
+BreathEyeSL(SegmentSetPS &SegSet, CRGB BgColor, uint8_t HueRate, uint16_t EyeHalfSize, bool Wrap, bool RandEyePos,
+            uint8_t BreathFreq, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
