@@ -29,7 +29,8 @@ Fire2012Seg fire2012Seg(mainSegments, firePal_PS, 0, 50, 90, true, 70);
 
 ## Constructor Definitions:
 ```C++
-Fire2012Seg(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, uint8_t Cooling, uint8_t Sparking, bool Blend, uint16_t Rate);
+Fire2012Seg(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, uint8_t Cooling, uint8_t Sparking, 
+            bool Blend, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
