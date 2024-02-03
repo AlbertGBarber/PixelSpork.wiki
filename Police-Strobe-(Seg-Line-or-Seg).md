@@ -79,8 +79,8 @@ PoliceStrobeSLSeg policeStrobe(mainSegments, pattern, cybPnkPal_PS, CRGB:green, 
 ## Constructor Definitions:
 ```C++
 //Constructor for a traditional two color strobe
-PoliceStrobeSLSeg(SegmentSetPS &SegSet, CRGB ColorOne, CRGB ColorTwo, CRGB BgColor, uint8_t NumPulses, uint16_t PauseTime, 
-                  uint8_t PulseMode, bool SegMode, uint16_t Rate);
+PoliceStrobeSLSeg(SegmentSetPS &SegSet, CRGB ColorOne, CRGB ColorTwo, CRGB BgColor, uint8_t NumPulses, 
+                  uint16_t PauseTime, uint8_t PulseMode, bool SegMode, uint16_t Rate);
 
 //Constructor using both pattern and palette
 PoliceStrobeSLSeg(SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, CRGB BgColor, uint8_t NumPulses, 
