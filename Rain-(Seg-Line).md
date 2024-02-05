@@ -110,22 +110,24 @@ RainSeg rainSeg(mainSegments, CRGB::Green, CRGB::Red, false, 10, 4, 1, 3, 2, 4, 
 ## Constructor Definitions:
 ```C++
 //Constructor for palette colors, no range options
-RainSL(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, bool BgPrefill, uint16_t SpawnChance, uint8_t MaxNumDrops, 
-       uint16_t Size, uint8_t TrailMode, uint8_t TrailSize, uint16_t Speed, bool Direct);
+RainSL(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, bool BgPrefill, uint16_t SpawnChance, 
+       uint8_t MaxNumDrops, uint16_t Size, uint8_t TrailMode, uint8_t TrailSize, 
+       uint16_t Speed, bool Direct);
 
 //Constructor for palette colors with range and trail options
-RainSL(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, bool BgPrefill, uint16_t SpawnChance, uint8_t MaxNumDrops, 
-       uint16_t Size, uint16_t SizeRange, uint8_t TrailSize, uint8_t TrailRange, 
+RainSL(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, bool BgPrefill, uint16_t SpawnChance,
+       uint8_t MaxNumDrops, uint16_t Size, uint16_t SizeRange, uint8_t TrailSize, uint8_t TrailRange, 
        bool NoTrails, bool OneTrail, bool TwoTrail, bool RevTrail, bool InfTrail, 
        uint16_t Speed, uint16_t SpeedRange, bool Direct);
 
 //Constructor for single color, no range options
-RainSL(SegmentSetPS &SegSet, CRGB Color, CRGB BgColor, bool BgPrefill, uint16_t SpawnChance, uint8_t MaxNumDrops, 
-       uint16_t Size, uint8_t TrailType, uint8_t TrailSize, uint16_t Speed, bool Direct);
+RainSL(SegmentSetPS &SegSet, CRGB Color, CRGB BgColor, bool BgPrefill, uint16_t SpawnChance, 
+       uint8_t MaxNumDrops, uint16_t Size, uint8_t TrailType, uint8_t TrailSize, 
+       uint16_t Speed, bool Direct);
 
 //Constructor for single colors with range and trail options
-RainSL(SegmentSetPS &SegSet, CRGB Color, CRGB BgColor, bool BgPrefill, uint16_t SpawnChance, uint8_t MaxNumDrops,
-       uint16_t Size, uint16_t SizeRange, uint8_t TrailSize, uint8_t TrailRange, 
+RainSL(SegmentSetPS &SegSet, CRGB Color, CRGB BgColor, bool BgPrefill, uint16_t SpawnChance, 
+       uint8_t MaxNumDrops, uint16_t Size, uint16_t SizeRange, uint8_t TrailSize, uint8_t TrailRange, 
        bool NoTrails, bool OneTrail, bool TwoTrail, bool RevTrail, bool InfTrail, 
        uint16_t Speed, uint16_t SpeedRange, bool Direct);
 ```
