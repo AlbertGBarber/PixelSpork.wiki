@@ -9,8 +9,6 @@ For a similar effect see [Rain (Seg)](https://github.com/AlbertGBarber/PixelSpor
 There are numerous options for customizing the rain drops, such as trail type, speed, size, etc. You can also configure each drop's properties to be chosen at random from set ranges. There are also more general settings for how often drops spawn, how the background is drawn, and if the drops should blend together if they pass over each other. The drop colors can either be a static color or picked randomly from a palette.
 
 Supports [color modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) for both the main and background colors.
-
-Note that update rate of the effect is the base speed of the drops.
    
 You can change the drop variables (speed, size, the ranges) on the fly. As drops spawn they will use the new values. 
 
@@ -50,9 +48,9 @@ Trail Flags:
 For example, if `noTrails`, `twoTrail`, `infTrail` are true then drops can spawn with no trails, two trails or infinite trails.
 
 ### Randomizing Size Settings:
-When a rain drop particle is spawned, it's speed, size, and trail size are set to the effect settings, `rate` (the effect update rate), `size`, and `trailSize`. You can opt to randomize these values for each rain drop by setting the following ranges:
+When a rain drop particle is spawned, it's speed, size, and trail size are set to the effect settings, `speed`, `size`, and `trailSize`. You can opt to randomize these values for each rain drop by setting the following ranges:
 
-* `speedRange` -- The amount the speed may vary up from the Rate ( ie `rate + random(speedRange)` ) (ms).
+* `speedRange` -- The amount the speed may vary up from the base speed ( ie `speed + random(speedRange)` ) (ms).
 
 * `trailRange` -- The amount the `trailSize` can vary from the base size ( ie `trailSize + random(trailRange)` ).
 
@@ -70,6 +68,12 @@ You can adjust this behavior by turning on `blend`, which will add particle colo
 ### Background Pre-filling:
 As the rain drops move, they naturally fill in the background behind them. This allows you to create a neat start to the effect by letting the first rain drops replace whatever was previously on the segment set over time as the spawn in and move. You can also opt to pre-fill the background instead. the `bgPrefill` setting controls this behavior (true will pre-fill the background). The effect also features the more standard `fillBg`, which fills the background every cycle. Finally, note that backgrounds are not drawn by drops with infinite trails (trail mode 4), and that turning on `fillBg` will break their trails.
 
+### Spawning:
+A drop will spawn if `random(spawnBasis) <= spawnChance`. `spawnBasis` is default to 1000, so you can go down to sub 1% percentages. Note that the effect tries to spawn any inactive drops with each `update()`, although only one drop can spawn at a time. This means that how densely your drops spawn depends a lot on the effect update rate and how many drops you can have max. Even with quite low percentages, at the default update rate (see below), drops will probably spawn quite close together. 
+    
+### Update Rate:
+Note that unlike other effects, the update rate is pre-set for you at 5ms, which helps catch each of the rain drop's updates on time (hopefully!). You see, each rain drop has its own speed (update rate), but we still want be able to update the effect with a single `update()` call. I could have ignored the "rate" setting, and just updated all the rain drops whenever you call `update()`. However, the drops are re-drawn every `update()`, even if they haven't moved, so this becomes problematic, especially when working with multiple effects or segment sets, where you want more control over when you update. Instead I opted to treat the effect as normal, and keep the overall update rate, but default it to a very fast 5ms. Usually I set my speeds to multiples of 10, so hopefully this default will catch most particles on time. You are free to change the update rate as needed by setting `rateOrig`.
+
 ## Example Calls: 
 ```PHP
 
@@ -81,7 +85,7 @@ As the rain drops move, they naturally fill in the background behind them. This 
 RainSeg rainSL(mainSegments, cybPnkPal_PS, 0, true, 10, 4, 1, 1, 5, 80, true);
 /*  Will spawn drops on the mainSegments set, picking colors from cybPnkPal_PS
     The background is blank, and it will be pre-filled before the drops spawn
-    The drops have a spawn chance of 10/100 (10% chance of spawning each update cycle)
+    The drops have a spawn chance of 10/1000 (1% chance of spawning each update cycle)
     There is a maximum of 4 drops running concurrently on each segment
     The drops are size 1 and have a single trail trail of length 5 (trail mode 1)
     The drops move with a base speed of 80ms
@@ -93,7 +97,7 @@ RainSeg rainSL(mainSegments, cybPnkPal_PS, 0, true, 10, 4, 1, 1, 5, 80, true);
 RainSeg rainSeg(mainSegments, CRGB::Green, CRGB::Red, false, 10, 4, 1, 3, 2, 4, true, true, false, false, false, 60, 40);
 /*  Will spawn green drops on the mainSegments set
     The background is red, and it will not be pre-filled before the drops spawn
-    The drops have a spawn chance of 10/100 (10% chance of spawning each update cycle)
+    The drops have a spawn chance of 10/1000 (1% chance of spawning each update cycle)
     There is a maximum of 4 drops running concurrently on each segment
     The drops have a minimum size of 1, with a range of 3 (max size 4)
     The drops have minimum trail size (if they have them) of 2 with a range of 4 (max size 6)
@@ -106,24 +110,24 @@ RainSeg rainSeg(mainSegments, CRGB::Green, CRGB::Red, false, 10, 4, 1, 3, 2, 4, 
 ## Constructor Definitions:
 ```C++
 //Constructor for palette colors, no range options
-RainSL(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, bool BgPrefill, uint8_t SpawnChance, uint8_t MaxNumDrops, 
-       uint16_t Size, uint8_t TrailMode, uint8_t TrailSize, uint16_t Rate, bool Direct);
+RainSL(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, bool BgPrefill, uint16_t SpawnChance, uint8_t MaxNumDrops, 
+       uint16_t Size, uint8_t TrailMode, uint8_t TrailSize, uint16_t Speed, bool Direct);
 
 //Constructor for palette colors with range and trail options
-RainSL(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, bool BgPrefill, uint8_t SpawnChance, uint8_t MaxNumDrops, 
+RainSL(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, bool BgPrefill, uint16_t SpawnChance, uint8_t MaxNumDrops, 
        uint16_t Size, uint16_t SizeRange, uint8_t TrailSize, uint8_t TrailRange, 
        bool NoTrails, bool OneTrail, bool TwoTrail, bool RevTrail, bool InfTrail, 
-       uint16_t Rate, uint16_t SpeedRange, bool Direct);
+       uint16_t Speed, uint16_t SpeedRange, bool Direct);
 
 //Constructor for single color, no range options
-RainSL(SegmentSetPS &SegSet, CRGB Color, CRGB BgColor, bool BgPrefill, uint8_t SpawnChance, uint8_t MaxNumDrops, 
-       uint16_t Size, uint8_t TrailType, uint8_t TrailSize, uint16_t Rate, bool Direct);
+RainSL(SegmentSetPS &SegSet, CRGB Color, CRGB BgColor, bool BgPrefill, uint16_t SpawnChance, uint8_t MaxNumDrops, 
+       uint16_t Size, uint8_t TrailType, uint8_t TrailSize, uint16_t Speed, bool Direct);
 
 //Constructor for single colors with range and trail options
-RainSL(SegmentSetPS &SegSet, CRGB Color, CRGB BgColor, bool BgPrefill, uint8_t SpawnChance, uint8_t MaxNumDrops,
+RainSL(SegmentSetPS &SegSet, CRGB Color, CRGB BgColor, bool BgPrefill, uint16_t SpawnChance, uint8_t MaxNumDrops,
        uint16_t Size, uint16_t SizeRange, uint8_t TrailSize, uint8_t TrailRange, 
        bool NoTrails, bool OneTrail, bool TwoTrail, bool RevTrail, bool InfTrail, 
-       uint16_t Rate, uint16_t SpeedRange, bool Direct);
+       uint16_t Speed, uint16_t SpeedRange, bool Direct);
 ```
 ## Constructor Inputs:
 
@@ -161,7 +165,7 @@ RainSL(SegmentSetPS &SegSet, CRGB Color, CRGB BgColor, bool BgPrefill, uint8_t S
 
 * bool **[infTrail]()** (optional, default false) -- Used with `trailType` 6, allows drops with infinite trails (see Randomizing Trail Types above).
 
-* uint16_t* **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
+* uint16_t **[speed]()** -- The base speed of the drops (ms).
 
 * uint16_t **[speedRange]()** -- The amount the speed may vary up from the `rate` (ms) (see Size Settings in Inputs Guide).
 
@@ -178,6 +182,10 @@ RainSL(SegmentSetPS &SegSet, CRGB Color, CRGB BgColor, bool BgPrefill, uint8_t S
 * bool **[blend]()** (default false) -- Causes rain drops to add their colors to the strip's pixels, rather than set them (see Blend notes in Inputs Guide).
 
 * bool **[fillBg]()** (default false) -- If true, then all pixels will be re-colored with each update(), rather than just drawing those that have changed. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `fillBg` entry for more details. Warning!: Not compatible with infinite trails (mode 4). They will be drawn over.
+
+* uint16_t **[spawnBasis]()** (default 1000) -- The default spawn probability threshold. A drop will spawn if `random(spawnBasis) <= spawnChance`.
+
+* uint16_t* **[rate]()**-- Update rate (ms). Defaulted to 5ms (see Update note in Inputs Guide). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
 
 * bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
 
