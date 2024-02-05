@@ -69,7 +69,7 @@ You can adjust this behavior by turning on `blend`, which will add particle colo
 As the rain drops move, they naturally fill in the background behind them. This allows you to create a neat start to the effect by letting the first rain drops replace whatever was previously on the segment set over time as the spawn in and move. You can also opt to pre-fill the background instead. the `bgPrefill` setting controls this behavior (true will pre-fill the background). The effect also features the more standard `fillBg`, which fills the background every cycle. Finally, note that backgrounds are not drawn by drops with infinite trails (trail mode 4), and that turning on `fillBg` will break their trails.
 
 ### Spawning:
-A drop will spawn if `random(spawnBasis) <= spawnChance`. `spawnBasis` is default to 1000, so you can go down to sub 1% percentages. Note that the effect tries to spawn any inactive particles with each `update()`, although only one particle can spawn at a time. This means that how densely your particles spawn depends a lot on the effect update rate and how many particles you have. Even with quite low percentages, at the default update rate (see below), particles will probably spawn quite close together. 
+A drop will spawn if `random(spawnBasis) <= spawnChance`. `spawnBasis` is default to 1000, so you can go down to sub 1% percentages. Note that the effect tries to spawn any inactive drops with each `update()`, although only one drop can spawn at a time. This means that how densely your drops spawn depends a lot on the effect update rate and how many drops you can have max. Even with quite low percentages, at the default update rate (see below), drops will probably spawn quite close together. 
     
 ### Update Rate:
 Note that unlike other effects, the update rate is pre-set for you at 5ms, which helps catch each of the rain drop's updates on time (hopefully!). You see, each rain drop has its own speed (update rate), but we still want be able to update the effect with a single `update()` call. I could have ignored the "rate" setting, and just updated all the rain drops whenever you call `update()`. However, the drops are re-drawn every `update()`, even if they haven't moved, so this becomes problematic, especially when working with multiple effects or segment sets, where you want more control over when you update. Instead I opted to treat the effect as normal, and keep the overall update rate, but default it to a very fast 5ms. Usually I set my speeds to multiples of 10, so hopefully this default will catch most particles on time. You are free to change the update rate as needed by setting `rateOrig`.
@@ -109,12 +109,12 @@ RainSeg rainSeg(mainSegments, CRGB::Green, CRGB::Red, false, 10, 4, 1, 3, 2, 4, 
 ```C++
 //Constructor for palette colors, no range options
 RainSeg(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, bool BgPrefill, uint16_t SpawnChance, uint8_t MaxNumDrops, 
-        uint16_t Size, uint8_t TrailMode, uint8_t TrailSize, uint16_t Rate);
+        uint16_t Size, uint8_t TrailMode, uint8_t TrailSize, uint16_t Speed);
 
 //Constructor for palette colors with range and trail options
 RainSeg(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, bool BgPrefill, uint16_t SpawnChance, uint8_t MaxNumDrops, 
         uint16_t Size, uint16_t SizeRange, uint8_t TrailSize, uint8_t TrailRange, 
-        bool NoTrails, bool OneTrail, bool TwoTrail, bool RevTrail, bool InfTrail, uint16_t Rate, uint16_t SpeedRange);
+        bool NoTrails, bool OneTrail, bool TwoTrail, bool RevTrail, bool InfTrail, uint16_t Speed, uint16_t SpeedRange);
 
 //Constructor for single color, no range options
 RainSeg(SegmentSetPS &SegSet, CRGB Color, CRGB BgColor, bool BgPrefill, uint16_t SpawnChance, uint8_t MaxNumDrops, 
@@ -123,7 +123,7 @@ RainSeg(SegmentSetPS &SegSet, CRGB Color, CRGB BgColor, bool BgPrefill, uint16_t
 //Constructor for single colors with range and trail options
 RainSeg(SegmentSetPS &SegSet, CRGB Color, CRGB BgColor, bool BgPrefill, uint16_t SpawnChance, uint8_t MaxNumDrops, 
         uint16_t Size, uint16_t SizeRange, uint8_t TrailSize, uint8_t TrailRange, 
-        bool NoTrails, bool OneTrail, bool TwoTrail, bool RevTrail, bool InfTrail, uint16_t Rate, uint16_t SpeedRange);
+        bool NoTrails, bool OneTrail, bool TwoTrail, bool RevTrail, bool InfTrail, uint16_t Speed, uint16_t SpeedRange);
 ```
 ## Constructor Inputs:
 
