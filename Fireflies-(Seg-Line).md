@@ -132,7 +132,7 @@ FirefliesSL(SegmentSetPS &SegSet, CRGB Color, uint16_t MaxNumFireflies, uint16_t
 
 * uint8_t **[fadeThresh]()** (default 50) -- The number of steps (out of 255) for the fireflies to fade in and out. The fireflies spend 255 steps in total fading in, staying at a peak color, then fading out. The value of `fadeThresh` sets how many steps they spend fading. Note that setting it to 255 will only do a fade in, and then the fireflies will disappear instantly. 128 will cause them to fade in then out with no pause at the peak. 
 
-* uint16_t **[spawnBasis]()** (default 1000) -- The default spawn probability threshold. A firefly will spawn if `random(spawnBasis) <= spawnChance`.
+* uint16_t **[spawnBasis]()** (default 1000) -- The spawn probability threshold. A firefly will spawn if `random(spawnBasis) <= spawnChance`.
 
 * bool **[fillBg]()** (default false) -- If true, then all pixels will be re-colored with each update(), rather than just drawing those that have changed. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `fillBg` entry for more details.
 
