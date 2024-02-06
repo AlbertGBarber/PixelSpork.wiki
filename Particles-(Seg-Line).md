@@ -124,7 +124,7 @@ Note, I'm only going over the inputs for the constructor that builds a particle 
 
 * uint8_t **[colorIndex]()** -- The color index for the particles (from the palette).
 
-* uint8_t **[randColor]()** -- If true, each particle will be set to a index, randomized up to the `colorIndex` setting value. In other words, if yuo want to randomize the particle colors, pass your palette's length as the `colorIndex`.
+* uint8_t **[randColor]()** -- If true, each particle will be set to a index, randomized up to the `colorIndex` setting value. In other words, if you want to randomize the particle colors, pass your palette's length as the `colorIndex`.
 
 ## Other Settings:
 
