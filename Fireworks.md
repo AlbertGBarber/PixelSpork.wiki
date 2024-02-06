@@ -65,39 +65,42 @@ Note that to help avoid fireworks from spawning very close to either end of the 
 
 There are some other, secondary variables. You probably won't need to tweak these initially.
 
+### Spawning:
+A firework will spawn if `random(spawnBasis) <= spawnChance`. `spawnBasis` is default to 1000, so you can go down to sub 1% percentages. Note that the effect tries to spawn any inactive fireworks with each update(). This means that how densely your fireworks spawn depends a lot on the effect update rate and how many fireworks you have. Even with quite low percentages, at the default update rate (see below), fireworks will probably spawn quite often.
+
 ### Update Rate:
 Note that unlike other effects, the update rate is preset for you at 5ms, which helps catch each of the spark's updates on time (hopefully!). You see, each spark has its own speed (update rate), but we still want be able to update the effect with a single `update()` call. I could have ignored the "rate" setting, and just updated all the spark whenever you call `update()`. However, the sparks are re-drawn every `update()`, even if they haven't moved, so this becomes problematic, especially when working with multiple effects or segment sets, where you want more control over when you update. Instead I opted to treat the effect as normal, and keep the overall update rate, but default it to a very fast 5ms. Hopefully this default will catch most sparks on time. You are free to change the update rate as needed by setting `rateOrig`.
 
 ## Example Calls: 
 ```PHP
 
-FireworksPS fireworks(mainSegments, 5, 3, 10, 10, 2000, 20, 40, 300);
+FireworksPS fireworks(mainSegments, 5, 3, 10, 100, 2000, 20, 40, 300);
 /* Will do a set of fireworks using colors from a randomly generated palette of 5 colors
    There is a maximum of 3 fireworks active at one time.
    Each firework has 10 sparks
-   There is a 10% chance a new firework spawns during an update
+   There is a 10% chance a new firework spawns during an update (100/1000)
    The sparks have a maximum life of 2000ms (+ a random(500) from the default life range)
    The spark's speed decays at 20 percent per update
    The fastest particles will update at 40ms, while the slowest will be 40 + 300ms */
 
-FireworksPS fireworks(mainSegments, cybPnkPal_PS, 3, 20, 10, 4000, 5, 40, 500);
+FireworksPS fireworks(mainSegments, cybPnkPal_PS, 3, 20, 100, 4000, 5, 40, 500);
 // Big fireworks with long lasting sparks
 /* Will do a set of fireworks using colors from a cybPnkPal_PS
    There is a maximum of 3 fireworks active at one time.
    Each firework has 20 sparks
-   There is a 10% chance a new firework spawns during an update
+   There is a 10% chance a new firework spawns during an update (100/1000)
    The sparks have a maximum life of 4000ms (+ a random(500) from the default life range)
    The spark's speed decays at 5 percent per update
    The fastest particles will update at 40ms, while the slowest will be 40 + 500ms */
 
-FireworksPS fireworks(mainSegments, CRGB(CRGB::White), 5, 4, 50, 2000, 10, 80, 80);
+FireworksPS fireworks(mainSegments, CRGB(CRGB::White), 5, 4, 500, 2000, 10, 80, 80);
 /* Small, but fast fireworks on a shifting background
    fireworks.bgColorMode = 6; //Put in Arduino setup()
    fireworks.fillBG = true; //Put in Arduino setup()
    Will do a set of fireworks using white as the color
    There is a maximum of 5 fireworks active at one time.
    Each firework has 4 sparks
-   There is a 50% chance a new firework spawns during an update
+   There is a 50% chance a new firework spawns during an update (500/1000)
    The sparks have a maximum life of 2000ms (+ a random(500) from the default life range)
    The spark's speed decays at 10 percent per update
    The fastest particles will update at 80ms, while the slowest will be 80 + 80ms
@@ -107,16 +110,16 @@ FireworksPS fireworks(mainSegments, CRGB(CRGB::White), 5, 4, 50, 2000, 10, 80, 8
 ## Constructor Definitions:
 ```C++
 //Constructor for fireworks using a palette
-FireworksPS(SegmentSetPS &SegSet, palettePS &Palette, uint8_t MaxNumFireworks, uint8_t MaxNumSparks, uint8_t SpawnChance, 
+FireworksPS(SegmentSetPS &SegSet, palettePS &Palette, uint8_t MaxNumFireworks, uint8_t MaxNumSparks, uint16_t SpawnChance, 
             uint16_t LifeBase, uint8_t SpeedDecay, uint16_t Speed, uint16_t SpeedRange);
 
 //Constructor for fireworks using a palette of random colors
-FireworksPS(SegmentSetPS &SegSet, uint16_t numColors, uint8_t MaxNumFireworks, uint8_t MaxNumSparks, uint8_t SpawnChance, 
+FireworksPS(SegmentSetPS &SegSet, uint16_t numColors, uint8_t MaxNumFireworks, uint8_t MaxNumSparks, uint16_t SpawnChance, 
             uint16_t LifeBase, uint8_t SpeedDecay, uint16_t Speed, uint16_t SpeedRange);
 
 //Constructor for fireworks of a single color
 //!!If using a pre-built FastLED color you need to pass it as CRGB( *color code* ) -> ex CRGB(CRGB::Blue)
-FireworksPS(SegmentSetPS &SegSet, CRGB Color, uint8_t MaxNumFireworks, uint8_t MaxNumSparks, uint8_t SpawnChance,
+FireworksPS(SegmentSetPS &SegSet, CRGB Color, uint8_t MaxNumFireworks, uint8_t MaxNumSparks, uint16_t SpawnChance,
             uint16_t LifeBase, uint8_t SpeedDecay, uint16_t Speed, uint16_t SpeedRange);
 
 ```
@@ -134,7 +137,7 @@ FireworksPS(SegmentSetPS &SegSet, CRGB Color, uint8_t MaxNumFireworks, uint8_t M
 
 * uint8_t **[maxNumSparks]()** -- The number of sparks spawned per firework. Can be set later using `setupFireworks()`.
 
-* uint8_t **[spawnChance]()** -- The likely-hood of a firework spawning (percent out of 100, larger is more likely).
+* uint16_t **[spawnChance]()** -- The likely-hood of a firework spawning (percent out of 100, larger is more likely).
 
 * uint16_t **[lifeBase]()** -- The longest time a spark can exist (in ms).
 
@@ -173,6 +176,8 @@ FireworksPS(SegmentSetPS &SegSet, CRGB Color, uint8_t MaxNumFireworks, uint8_t M
 * CRGB* **[burstColor]()** (default bound to burstColOrig, which is white) -- The color of the initial firework burst. Like `bgColor`, it's a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `burstColOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
    
 * uint8_t **[spawnRangeDiv]()** (default 5) -- Sets what range of the strip fireworks spawn in: from `numLEDs / spawnRangeDiv to ( numLEDs - (numLEDs / spawnRangeDiv) )`.
+
+* uint16_t **[spawnBasis]()** (default 1000) -- The spawn probability threshold. A firework will spawn if `random(spawnBasis) <= spawnChance`.
 
 * uint16_t* **[rate]()** -- Update rate (ms). Defaulted to 5ms (see Update note in Inputs Guide). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more.
 
