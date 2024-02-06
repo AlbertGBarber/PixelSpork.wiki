@@ -28,7 +28,6 @@ For example, with a `gradLength` of 7, the modes will produce:
 * 2: `*------`
 
 ### Wave Dimming:
-
 By default, the waves dim quickly in a non-linear fashion. This makes the wave "heads" brighter and standout more compared to the rest of the wave, which, in my opinion, looks better then just using a linear fade. You can control the linearity of the wave fades using the `dimPow` setting. A default of 120 is used in this effect. `dimPow` is borrowed from the particle based effects; you can read the `dimPow` notes in [Particle Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils#dimpow-int8_t)) for more.
 
 ## Example Calls: 
