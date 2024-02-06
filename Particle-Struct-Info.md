@@ -10,9 +10,9 @@ This page details both particles and particle sets, listing their settings while
 Particles can have a number of different trails. The type of trail is set by the particle's `trailType`. Unless otherwise noted, any effects that use particles should have the trail options below.
 
 `trailType` (uint8_t):
-* 0 -- no trails.
+* 0 -- No trails.
 * 1 -- One trail facing away from the direction of motion (like a comet).
-* 2 -- two trails, coming from both sides of the particle.
+* 2 -- Two trails, coming from both sides of the particle.
 * 3 -- One trail facing towards the direction of motion.
 * 4 -- Infinite trails that persist after the particle, and are not faded. 
 
