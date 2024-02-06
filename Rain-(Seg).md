@@ -176,7 +176,7 @@ RainSeg(SegmentSetPS &SegSet, CRGB Color, CRGB BgColor, bool BgPrefill, uint16_t
 
 * uint8_t **[bgColorMode]()** (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) used for the background pixels, also see [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `colorMode` entry for more details.
 
-* int8_t **[dimPow]()** (default 80, min -127, max 127)  -- Adjusts the rate of dimming for the trails (see `dimPow` notes in [Particle Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils#functions-for-getting-colors-of-particles)).
+* int8_t **[dimPow]()** (default 80, min -127, max 127)  -- Adjusts the rate of dimming for the trails (see Fading notes in Intro).
 
 * bool **[blend]()** (default false) -- Causes rain drops to add their colors to the strip's pixels, rather than set them (see Blend notes in Inputs Guide).
 
