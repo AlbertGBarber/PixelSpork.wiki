@@ -24,7 +24,6 @@ Note that you can change variables freely while the effect is running.
 Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes).
 
 ### Eye Sizing and Position:
-
 The eye is made of a center point and two "arms" sprouting from each side. The two arms fade to the background at their ends, while the center eye is fully bright (up to the current breath value). You can set the center point with `eyePos`, the center point size with `eyeCenterSize` (the actual center size will be double the value), and the arm length with `eyeHalfSize`. The `eyePos` can be set to be chosen randomly after every fade, making the eye jump around. If it's not chosen randomly, the `eyePos` will be defaulted to the center point of the longest segment. The `centerEyeSize` will be defaulted to 1/8 the `eyeHalfSize` (see `init()` in the code), which seemed to look good in my tests.
 
 * Note that the total size of the eye is `eyeHalfSize * 2` (the arms always start from the eye center pos, so they will be overlapped if the `eyeCenterSize` is > 0)
@@ -39,6 +38,9 @@ You can either have the eye wrap or end if it runs off either end of the segment
 * 2: Colors will be chosen randomly from the pattern (not allowing repeats)
 * 3: Colors will be chosen randomly from the pattern (allowing repeats)
 * 4: Colors will be from the rainbow (the hue is offset by `hueRate` each time a color is chosen)
+
+### Eye Arm Fading:
+By default, the eye arms dim quickly in a non-linear fashion. This makes the eye "head / center" brighter and standout more, which, in my opinion, looks better then just using a linear fade. You can control the linearity of the arm fades using the `dimPow` setting. A default of 80 is used in this effect. `dimPow` is borrowed from the particle based effects; you can read the `dimPow` notes in [Particle Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils#dimpow-int8_t)) for more.
 
 ## Example Calls: 
 ```PHP
@@ -127,7 +129,7 @@ BreathEyeSL(SegmentSetPS &SegSet, CRGB BgColor, uint8_t HueRate, uint16_t EyeHal
 
 * uint16_t **[eyeCenterSize]()** (default 1/8 of the `eyeHalfSize`) -- The size of the center eye portion (see description above).
 
-* int8_t **[dimPow]()** (default 80, min -127, max 127) -- Adjusts the rate of dimming for the trails (see `dimPow` [Particle Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils#functions-for-getting-colors-of-particles)).
+* int8_t **[dimPow]()** (default 80, min -127, max 127) -- Adjusts the rate of dimming for the trails (see Fading notes in Intro)..
 
 * bool **[randEyeSize]()** -- If true then the eyeHalfSize will be randomized between `eyeHalfSize` and `eyeHalfSizeMax` for each cycle.
 
