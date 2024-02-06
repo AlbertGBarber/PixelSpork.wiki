@@ -34,6 +34,9 @@ For example, with a trail length of 4, and a body size of 1, the modes will prod
 * 3: `    *----`
 * 4: `*****`
 
+### Trail Fading:
+By default, the trails dim quickly in a non-linear fashion. This makes the particle "heads" brighter and standout more, which, in my opinion, looks better then just using a linear fade. You can control the linearity of the trail fades using the `dimPow` setting. A default of 80 is used in this effect. You can read the `dimPow` notes in [Particle Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils#dimpow-int8_t)) for more.
+
 ### Blending:
 Due to the way the effect is programmed, particles at the end in the particle set will run "in front" of those earlier in the set. This means that when two particles pass each other, the later one will be drawn over the earlier one.
 
@@ -45,7 +48,6 @@ You can adjust this behavior by turning on `blend`, which will add particle colo
 3. Using `blend` on segment sets with lines of unequal length may look weird, because pixels may be added to many times where multiple lines converge/overlap.
 
 ### Bounce Behavior:
-
 For a particle to bounce, it must reverse its direction once it hits either end of the segment set. However, how/when it bounces is a matter of opinion. 
 
 I have opted for the following:
