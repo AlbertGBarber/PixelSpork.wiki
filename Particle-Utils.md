@@ -16,9 +16,10 @@ Note that the mostly functions use the particle settings as inputs. So that an i
 ### Functions for Creating Particle Sets:
 
 * ```C++
-  particleSetPS buildParticleSet( uint16_t numParticles, uint16_t maxPosition, uint8_t direction, uint16_t baseSpeed, //
-                                  uint16_t speedRange, uint16_t size, uint16_t sizeRange, uint8_t trailType, uint8_t trailSize, //
-                                  uint8_t trailRange, uint8_t bounce, uint8_t colorIndex, bool randColor ); //
+  particleSetPS buildParticleSet( uint16_t numParticles, uint16_t maxPosition, uint8_t direction, 
+                                  uint16_t baseSpeed, uint16_t speedRange, uint16_t size, uint16_t sizeRange, 
+                                  uint8_t trailType, uint8_t trailSize, uint8_t trailRange, uint8_t bounce, 
+                                  uint8_t colorIndex, bool randColor );
   ```
   Fills in a given particle set with particles using the passed in options, while randomizing their settings. 
   
@@ -60,16 +61,18 @@ Note that the mostly functions use the particle settings as inputs. So that an i
 ### Functions for Randomizing Particle Sets and Particles:
 
 * ```C++
-  void randomizeParticleSet(particleSetPS &particleSet, uint16_t maxPosition, uint8_t direction, uint16_t baseSpeed, //
-                            uint16_t speedRange, uint16_t size, uint16_t sizeRange, uint8_t trailType, uint8_t trailSize, //
-                            uint8_t trailRange, uint8_t bounce, uint8_t colorIndex, bool randColor); //
+  void randomizeParticleSet(particleSetPS &particleSet, uint16_t maxPosition, uint8_t direction, 
+                            uint16_t baseSpeed, uint16_t speedRange, uint16_t size, uint16_t sizeRange, 
+                            uint8_t trailType, uint8_t trailSize, uint8_t trailRange, uint8_t bounce, 
+                            uint8_t colorIndex, bool randColor); 
   ```
   Randomizes the particles in a particle set according to the passed in settings. The settings are the same as for `buildParticleSet()` above, so I won't relist them here.
 
 * ```C++
-  void randomizeParticle(particleSetPS &particleSet, uint16_t partNum, uint16_t maxPosition, uint8_t direction, uint16_t baseSpeed, //
-                         uint16_t speedRange, uint16_t size, uint16_t sizeRange, uint8_t trailType, uint8_t trailSize, //
-                         uint8_t trailRange, uint8_t bounce, uint8_t colorIndex, bool randColor); //
+  void randomizeParticle(particleSetPS &particleSet, uint16_t partNum, uint16_t maxPosition, uint8_t direction, 
+                         uint16_t baseSpeed, uint16_t speedRange, uint16_t size, uint16_t sizeRange, 
+                         uint8_t trailType, uint8_t trailSize, uint8_t trailRange, uint8_t bounce,
+                         uint8_t colorIndex, bool randColor);
   ```
   Randomizes _a particle_ in a particle set according to the passed in settings. The settings are the same as for `buildParticleSet()` above, so I won't relist them here. `partNum` is the particle's index in the particle set. 
 
