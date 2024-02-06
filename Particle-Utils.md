@@ -162,14 +162,14 @@ Note that the mostly functions use the particle settings as inputs. So that an i
   ```
   Calls the above `setTrailRand()` for all particles in the particle set, randomizing all their trails.
 
-### Functions for getting colors of particles:
+### Functions for Getting Colors of Particles:
 
 * ```C++
   CRGB getTrailColor( CRGB &color, CRGB &targetColor, uint8_t step, uint8_t totalSteps, int8_t dimPow ); 
   ```
   Used in effects to calculate trail colors. Returns a color, blended towards the `targetColor` by the ratio `steps / totalSteps`. `step == totalSteps` is fully blended. Note that the function offset totalSteps by 1, so we never actually reach full blend. This was done to keep trail lengths consistent, because if we allow a full blend, the final trail color will be the `targetColor`, effectively shortening the trail.
   
-  #### `dimPow`:
+  ### `dimPow` (int8_t):
   The blending is made non-linear using the `dimPow` adjustment. This allows you to adjust brightness of the trail vs the body of the particle, making the particles "pop" more. A `dimPow` of 0 will produce a normal linear gradient, but for more shimmery waves we can dial the brightness down. `dimPow` of 80 gives a good effect, and is the default in most effects. `dimPow` has a range of -128 to 128, negative values of `dimPow` decrease the blending (but seems to bug-out below -80). Negative values work well if your effect uses a colored background because it makes your particles standout more.
 
 ### Functions for Deleting or Resetting Particles:
