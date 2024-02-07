@@ -32,12 +32,12 @@ You can also have the `eyeHalfSize` be set randomly for each eye cycle by settin
 
 You can either have the eye wrap or end if it runs off either end of the segment set. 
 
-#### `randMode`'s (uint8_t):
-* 0: Colors will be chosen in order from the pattern (not random)
-* 1: Colors will be chosen completely at random
-* 2: Colors will be chosen randomly from the pattern (not allowing repeats)
-* 3: Colors will be chosen randomly from the pattern (allowing repeats)
-* 4: Colors will be from the rainbow (the hue is offset by `hueRate` each time a color is chosen)
+#### `randMode`'s (uint8_t) (default 0, unless set by a constructor):
+* 0: Colors will be chosen in order from the pattern (not random).
+* 1: Colors will be chosen completely at random.
+* 2: Colors will be chosen randomly from the pattern (not allowing repeats).
+* 3: Colors will be chosen randomly from the pattern (allowing repeats).
+* 4: Colors will be from the rainbow (the hue is offset by `hueRate` each time a color is chosen).
 
 ### Eye Arm Fading:
 By default, the eye arms dim quickly in a non-linear fashion. This makes the eye "head / center" brighter and standout more, which, in my opinion, looks better then just using a linear fade. You can control the linearity of the arm fades using the `dimPow` setting. A default of 80 is used in this effect. `dimPow` is borrowed from the particle based effects; you can read the `dimPow` notes in [Particle Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils#dimpow-int8_t)) for more.
@@ -135,7 +135,7 @@ BreathEyeSL(SegmentSetPS &SegSet, CRGB BgColor, uint8_t HueRate, uint16_t EyeHal
 
 * bool **[fillBg]()** (default false) -- If true, then all pixels will be re-colored with each update(), rather than just drawing those that have changed. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `fillBg` entry for more details.
 
-* uint8_t **[randMode]()** (default 0, unless set by a constructor) -- see mode notes above.
+* uint8_t **[randMode]()** (default 0, unless set by a constructor) -- See `randMode` notes in intro.
 
 * uint8_t **[minBreath]()** (default 60, min 0) -- The minimum breath fade amount. Should be less than `maxBreath` (see constructors above). 60 was taken from the original code by ldirko.
 
