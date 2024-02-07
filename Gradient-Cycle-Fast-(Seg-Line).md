@@ -23,11 +23,9 @@ This effect is the same as Gradient Cycle (Seg Line), but instead of calculating
 However, as a bonus, this effect supports random colored gradients, where the colors for the gradients are chosen at random as the enter the strip. 
 This is controlled by the `randMode` setting:
 
-#### `randMode` (default 0) 
+#### `randMode` (default 0):
 * 0 -- Colors will be chosen in order from the pattern (not random).
-
 * 1 -- Colors will be chosen completely at random.
-
 * 2 -- Colors will be chosen randomly from the pattern (will not repeat the same color in a row).       
 
 ## Example Calls: 
