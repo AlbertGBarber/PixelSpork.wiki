@@ -25,7 +25,7 @@ You can use `lineMode` to control how pixels are filled in:
 
 `lineMode` is set using `setLineMode()`.
 
-#### `randMode`'s (uint8_t) (default 0):
+#### `randMode`'s (uint8_t):
 * 0: Each dissolve is a solid color following the pattern (not random).
 * 1: Each dissolve is a set of randomly chosen colors (dif color for each pixel).
 * 2: Each dissolve is a set of random colors chosen from the pattern (dif color for each pixel).
