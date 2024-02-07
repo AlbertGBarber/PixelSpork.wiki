@@ -8,8 +8,7 @@ The effect is adapted to work on segment lines for 2D use. The wave colors are c
 
 Supports [color modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) for both the main and background colors.
 
-There is an alternate, "fast" version of this effect, 
-It has a few restrictions, but should run faster than this effect.
+There is an alternate, "fast" version of this effect, [Rolling Waves Fast](https://github.com/AlbertGBarber/PixelSpork/wiki/Rolling-Waves-Fast-%28Seg-Line%29/). It has a few extra restrictions, but should run faster than this effect.
 
 ## Inputs Guide & Notes:
 
