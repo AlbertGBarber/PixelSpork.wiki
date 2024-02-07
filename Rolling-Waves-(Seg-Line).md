@@ -107,8 +107,6 @@ RollingWavesSL(SegmentSetPS &SegSet, CRGB Color, CRGB BGColor, uint8_t GradLengt
 
 * bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
 
-* type **[var]()** (default 255) -- desc
-
 ## Class Functions:
 
 * ```C++
