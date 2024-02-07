@@ -4,7 +4,7 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 
 Colors a number of segment lines (or segments) one at a time, turning them off in sequence, depending on the mode chosen. Meant to be similar to some classic fairy light twinkle modes. The color of the lines (twinkles) can be set to a single color, chosen randomly, of picked from a palette.
 
-#### `tMode`'s (uint8_t):
+#### `tMode`'s (uint8_t) (default 0):
 `tMode` sets what order the twinkles will be drawn and turned off.
 * 0: Turns one twinkle on after another and then resets them all at once.
 * 1: Turns on each twinkle one at a time, then off one at a time.
