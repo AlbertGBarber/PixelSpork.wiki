@@ -27,17 +27,54 @@ For example, with a `gradLength` of 7, the modes will produce:
 * 1: `---*---`
 * 2: `*------`
 
-### Wave Dimming:
-By default, the waves dim quickly in a non-linear fashion. This makes the wave "heads" brighter and standout more compared to the rest of the wave, which, in my opinion, looks better then just using a linear fade. You can control the linearity of the wave fades using the `dimPow` setting. A default of 120 is used in this effect. `dimPow` is borrowed from the particle based effects; you can read the `dimPow` notes in [Particle Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils#dimpow-int8_t)) for more.
+### Wave Fading:
+By default, the waves dim quickly in a non-linear fashion. This makes the wave "head / center" brighter and standout more, which, in my opinion, looks better then just using a linear fade. You can control the linearity of the wave fades using the `dimPow` setting. A default of 120 is used in this effect. `dimPow` is borrowed from the particle based effects; you can read the `dimPow` notes in [Particle Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils#dimpow-int8_t)) for more.
 
 ## Example Calls: 
 ```PHP
+uint8_t pattern_arr = {0, 2, 1};
+patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
+   
+RollingWavesSL rollingWaves(mainSegments, pattern, cybPnkPal_PS, 0, 7, 1, 0, 100);
+/*  Will do a set of waves according to the pattern, using cybPnkPal_PS for colors, 
+    with a blank background
+    Each wave will be 7 pixels long, using both leading and trailing trails
+    there will be zero spacing between the waves
+    The effect will update at a 100ms */
 
+RollingWavesSL rollingWaves(mainSegments, cybPnkPal_PS, 0, 9, 0, 2, 80);
+/*  Will do a set of waves matching the input palette with an blank background
+    Each wave will be 9 pixels long, with only a trailing trail
+    There will be two spaces in between each wave,
+    The effect will update at 80ms */
+
+RollingWavesSL rollingWaves(mainSegments, CRGB(CRGB::Blue), CRGB::Red, 12, 1, 3, 80);
+/*  Will do a set of blue waves, with a red background
+    Each wave will a length of 12, with only a leading trail
+    There will be 3 background spaces between each wave
+    The effect will update at 80ms
+    !!If using a pre-built FastLED color for the waves,
+    you need to pass it as CRGB( *color code* ) -> ex CRGB(CRGB::Blue) */
 ```
 
 ## Constructor Definitions:
 ```C++
+//Constructor with pattern
+RollingWavesSL(SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, CRGB BGColor, 
+               uint8_t GradLength, uint8_t TrailMode, uint8_t Spacing, uint16_t Rate);
 
+//Constructor with palette as pattern
+RollingWavesSL(SegmentSetPS &SegSet, palettePS &Palette, CRGB BGColor, uint8_t GradLength, 
+               uint8_t TrailMode, uint8_t Spacing, uint16_t Rate);
+
+//Constructor with random colors
+RollingWavesSL(SegmentSetPS &SegSet, uint8_t NumColors, CRGB BGColor, uint8_t GradLength,
+               uint8_t TrailMode, uint8_t Spacing, uint16_t Rate);
+
+//Constructor with a single color
+//!!If using a pre-built FastLED color for the waves you need to pass it as CRGB( *color code* ) -> ex CRGB(CRGB::Blue)
+RollingWavesSL(SegmentSetPS &SegSet, CRGB Color, CRGB BGColor, uint8_t GradLength, 
+               uint8_t TrailMode, uint8_t Spacing, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
@@ -49,11 +86,15 @@ By default, the waves dim quickly in a non-linear fashion. This makes the wave "
 
 * uint8_t **[numColors]()** (optional, see constructors) -- The number of randomly chosen colors for the effect. The colors will be placed into the effect's local palette, `paletteTemp` for use.
 
-* CRGB **[color]()** (optional, see constructors) -- A single color for the effect. The color will be placed into the effect's local palette, `paletteTemp` for use.
+* CRGB **[color]()** (optional, see constructors) -- A single color for the effect. The color will be placed into the effect's local palette, `paletteTemp` for use. If using a pre-built FastLED color for the waves, you need to pass it as CRGB( *color code* ) -> ex `CRGB(CRGB::Blue)`.
 
 * CRGB* **[bgColor]()** -- The color used for background pixels. Is a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `bgColorOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
 
-* uint16_t **[Var]()** -- Blah.
+* uint8_t **[gradLength]()** -- The length of each wave. Can be changed later using `setGradLength()`.
+
+* uint8_t **[trailMode]()** -- The type of waves used (see "Trail Modes" in intro). Can be changed later using `setTrailMode()`.
+
+* uint8_t **[spacing]()** -- The number of background spaces between each wave.
 
 * uint16_t* **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
 
@@ -63,13 +104,7 @@ By default, the waves dim quickly in a non-linear fashion. This makes the wave "
 
 * uint8_t **[bgColorMode]()** (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) used for the background pixels, also see [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `colorMode` entry for more details.
 
-* CRGB **[bgColorOrig]()** -- The default target of the effect's `bgColor` pointer. Will be set to the passed in `BgColor` from the constructor. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
-
-* CRGB **[rateOrig]()** -- The default target of the effect's `rate` pointer. Will be set to the passed in `Rate` from the constructor. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more details.
-
-* bool **[fillBg]()** (default false) -- If true, then all pixels will be re-colored with each update(), rather than just drawing those that have changed. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `fillBg` entry for more details.
-
-* uint8_t **[sat]()** and **[val]()** (both default 255) -- HSV saturation and "value" values for rainbow mode. See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) "sat and hue" entry for more.
+* int8_t **[dimPow]()** (default 120, min -127, max 127)  -- Adjusts the rate of dimming for the wave trails (see Fading notes in Intro).
 
 * bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
 
@@ -78,24 +113,19 @@ By default, the waves dim quickly in a non-linear fashion. This makes the wave "
 ## Class Functions:
 
 * ```C++
-  void someFunction( uint16_t someArg ); 
-  ```
-  blah
-
-* ```C++
   void setPaletteAsPattern();
   ```
   Sets the effect pattern to match the current effect palette. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
 
 * ```C++
-  void setPatternAsPattern(patternPS &inputPattern, uint8_t colorLength, uint8_t spacing);
+  void setGradLength( uint8_t newGradLength ); 
   ```
-  Takes an input pattern and creates a color pattern from with streamers of `colorLength` and `spacing` background spaces in-between. A short-hand for turning a short pattern into a full pattern for the effect. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
+  Changes the `gradLength`, adjusting the length of the waves.
 
 * ```C++
-  void reset();
+  void setTrailMode( uint8_t newTrailMode ); 
   ```
-  Restarts the effect from its initial state.
+  Changes the trail mode used for the waves. (See Trail Mode notes in intro).
 
 * ```C++
   void update();
@@ -104,8 +134,10 @@ By default, the waves dim quickly in a non-linear fashion. This makes the wave "
 
 ## Reference Vars:
 
-* uint16_t **[numCycles]()** -- Tracks how many full cycles the effect has completed.
+* uint8_t **[gradLength]()** -- The length of the waves, set using `setGradLength()`.
 
-* type **[var]()** -- desc
+* uint8_t **[trailMode]()** -- The type of trails used for the waves, set using `setTrailMode()`.
 
-## Flags:
+* uint16_t **[cycleNum]()** --Tracks what how many update cycles we've gone through, resets every `totalCycleLength` cycles.
+
+* uint16_t **[totalCycleLength]()** -- Total length of all the waves of each color combined, re-calculated each update.
