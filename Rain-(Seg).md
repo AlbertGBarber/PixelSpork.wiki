@@ -35,9 +35,6 @@ For example, with a trail length of 4, and a body size of 1, the modes will prod
 * 3: `    *----`
 * 4: `*****`
 
-### Trail Fading:
-By default, the trails dim quickly in a non-linear fashion. This makes the drop "heads" brighter and standout more, which, in my opinion, looks better then just using a linear fade. You can control the linearity of the trail fades using the `dimPow` setting. A default of 80 is used in this effect. You can read the `dimPow` notes in [Particle Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils#dimpow-int8_t)) for more.
-
 #### Randomizing Trail Types:
 You can have the rain drops chose a random trail type from a customizable selection. To access this feature set `trailType` to 6 (or use one of the trail customization constructors). There is a flag for each type of trail. Each drop's trail will be picked randomly from the flags set true. If no flags are set, drops will spawn with no trails.
 
@@ -49,6 +46,9 @@ Trail Flags:
 * `infTrail` -- Allows drops with infinite trails.
 
 For example, if `noTrails`, `twoTrail`, `infTrail` are true then drops can spawn with no trails, two trails or infinite trails.
+
+### Trail Fading:
+By default, the trails dim quickly in a non-linear fashion. This makes the drop "heads" brighter and standout more, which, in my opinion, looks better then just using a linear fade. You can control the linearity of the trail fades using the `dimPow` setting. A default of 80 is used in this effect. You can read the `dimPow` notes in [Particle Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils#dimpow-int8_t)) for more.
 
 ### Randomizing Size Settings:
 When a rain drop particle is spawned, it's speed, size, and trail size are set to the effect settings, `speed`, `size`, and `trailSize`. You can opt to randomize these values for each rain drop by setting the following ranges:
