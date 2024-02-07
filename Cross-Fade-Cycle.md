@@ -10,10 +10,10 @@ The effect is adapted to work on segment lines for 2D use.
 
 Does not work with [colorModes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes).
 
-#### `randMode`'s (uint8_t) are: (default 0)
-* 0: Colors will be chosen in order from the pattern (not random)
-* 1: Colors will be chosen completely at random
-* 2: Colors will be chosen randomly from the palette (not allowing repeats)
+#### `randMode`'s (uint8_t) (default 0):
+* 0: Colors will be chosen in order from the pattern (not random).
+* 1: Colors will be chosen completely at random.
+* 2: Colors will be chosen randomly from the palette (not allowing repeats).
 
 ## Example Calls: 
 ```PHP
@@ -58,7 +58,7 @@ CrossFadeCyclePS(SegmentSetPS &SegSet, uint8_t Steps, uint16_t Rate);
 
 ## Other Settings:
 
-* uint8_t **[randMode]()** (default 0) -- See rand modes notes in intro.
+* uint8_t **[randMode]()** (default 0) -- See `randMode` notes in intro.
 
 * uint16_t **[pauseTime]()** (default 0) -- The time that the effect will pause for between fades (ms).
 
