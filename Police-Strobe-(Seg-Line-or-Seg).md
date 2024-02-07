@@ -19,9 +19,7 @@ You can change the effect's settings freely on the fly.
 #### Strobe Modes (`pulseMode`):
 
 * 0 -- Pulse half the segment set in each color (alternating halves and colors), then pulse each color on the whole segment set.
-
 * 1 -- Pulse half the segment set in each color (alternating halves and colors).
-
 * 2 -- Pulse the whole segment set in each color (alternating colors).
 
 The strobe of each color will continue for a set number of on/off pulses (creating the strobe effect).
@@ -31,16 +29,14 @@ If using a pattern, all the pattern indexes will be cycled through before resett
 #### `segMode` (bool):
 `segMode` controls if the strobe will pulse using segment lines or whole segments. True does whole segments.
 
-#### `randMode` (uint8_t):
+#### `randMode` (uint8_t) (default 0):
 Sets how colors are chosen from the pattern/palette:
 * 0 -- Colors will be chosen from the palette in order (not random).
-
 * 1 -- Colors will be chosen completely at random (not using the palette).
- 
 * 2 -- Colors will be chosen randomly from the pattern, but the same color will not be chosen in twice.
 
 ### Pausing:
-After a strobe cycle is finished (strob'd all colors) there is a user configurable pause time between cycles, after which, the strobe will restart. The pause can alternatively be configured to occur after every set of pulses, controlled by `pauseEvery`. The length of the pause is controlled by `pauseTime` (ms).
+After a strobe cycle is finished (strobe'd all colors) there is a user configurable pause time between cycles, after which, the strobe will restart. The pause can alternatively be configured to occur after every set of pulses, controlled by `pauseEvery`. The length of the pause is controlled by `pauseTime` (ms).
 
 ### Backgrounds:
 By default the background is filled after every pulse and during a pause. Both these can be disabled with the `fillBg` and `fillBGOnPause` flags respectively. This causes the last pulse color to persist after the pulse set is done.
