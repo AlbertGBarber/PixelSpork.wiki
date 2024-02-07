@@ -12,7 +12,7 @@ This effect is the "Fast" version of [Rolling Waves](https://github.com/AlbertGB
 
 1. Changing the palette on the fly will have a delayed effect on the colors. The existing colors will shift off the strip before new ones shift on. This prevents this effect from playing well with "Palette Blend" functions.
 
-2. The same restrictions as (1) apply to changing the pattern or the wave lengths, `gradLength`.
+2. The same restrictions as (1) apply to changing the pattern, `gradLength`, etc.
 
 3. Changing the direction of the segments or segment set mid-effect may break it temporarily.
 
@@ -25,9 +25,7 @@ This is controlled by the `randMode` setting:
 
 #### `randMode` (default 0):
 * 0 -- Colors will be chosen in order from the pattern (not random).
-
 * 1 -- Colors will be chosen completely at random.
-
 * 2 -- Colors will be chosen randomly from the pattern (will not repeat the same color in a row).       
 
 ## Inputs Guide & Notes:
@@ -54,20 +52,20 @@ By default, the waves dim quickly in a non-linear fashion. This makes the wave "
 uint8_t pattern_arr = {0, 2, 1};
 patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
    
-RollingWavesSL rollingWaves(mainSegments, pattern, cybPnkPal_PS, 0, 7, 1, 0, 100);
+RollingWavesFastSL rollingWavesFast(mainSegments, pattern, cybPnkPal_PS, 0, 7, 1, 0, 100);
 /*  Will do a set of waves according to the pattern, using cybPnkPal_PS for colors, 
     with a blank background
     Each wave will be 7 pixels long, using both leading and trailing trails
     there will be zero spacing between the waves
     The effect will update at a 100ms */
 
-RollingWavesSL rollingWaves(mainSegments, cybPnkPal_PS, 0, 9, 0, 2, 80);
+RollingWavesFastSL rollingWavesFast(mainSegments, cybPnkPal_PS, 0, 9, 0, 2, 80);
 /*  Will do a set of waves matching the input palette with an blank background
     Each wave will be 9 pixels long, with only a trailing trail
     There will be two spaces in between each wave,
     The effect will update at 80ms */
 
-RollingWavesSL rollingWaves(mainSegments, CRGB(CRGB::Blue), CRGB::Red, 12, 1, 3, 80);
+RollingWavesFastSL rollingWavesFast(mainSegments, CRGB(CRGB::Blue), CRGB::Red, 12, 1, 3, 80);
 /*  Will do a set of blue waves, with a red background
     Each wave will a length of 12, with only a leading trail
     There will be 3 background spaces between each wave
@@ -79,21 +77,21 @@ RollingWavesSL rollingWaves(mainSegments, CRGB(CRGB::Blue), CRGB::Red, 12, 1, 3,
 ## Constructor Definitions:
 ```C++
 //Constructor with pattern
-RollingWavesSL(SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, CRGB BGColor, 
-               uint8_t GradLength, uint8_t TrailMode, uint8_t Spacing, uint16_t Rate);
+RollingWavesFastSL(SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, CRGB BGColor, 
+                   uint8_t GradLength, uint8_t TrailMode, uint8_t Spacing, uint16_t Rate);
 
 //Constructor with palette as pattern
-RollingWavesSL(SegmentSetPS &SegSet, palettePS &Palette, CRGB BGColor, uint8_t GradLength, 
-               uint8_t TrailMode, uint8_t Spacing, uint16_t Rate);
+RollingWavesFastSL(SegmentSetPS &SegSet, palettePS &Palette, CRGB BGColor, uint8_t GradLength, 
+                   uint8_t TrailMode, uint8_t Spacing, uint16_t Rate);
 
 //Constructor with random colors
-RollingWavesSL(SegmentSetPS &SegSet, uint8_t NumColors, CRGB BGColor, uint8_t GradLength,
-               uint8_t TrailMode, uint8_t Spacing, uint16_t Rate);
+RollingWavesFastSL(SegmentSetPS &SegSet, uint8_t NumColors, CRGB BGColor, uint8_t GradLength,
+                   uint8_t TrailMode, uint8_t Spacing, uint16_t Rate);
 
 //Constructor with a single color
 //!!If using a pre-built FastLED color for the waves you need to pass it as CRGB( *color code* ) -> ex CRGB(CRGB::Blue)
-RollingWavesSL(SegmentSetPS &SegSet, CRGB Color, CRGB BGColor, uint8_t GradLength, 
-               uint8_t TrailMode, uint8_t Spacing, uint16_t Rate);
+RollingWavesFastSL(SegmentSetPS &SegSet, CRGB Color, CRGB BGColor, uint8_t GradLength, 
+                   uint8_t TrailMode, uint8_t Spacing, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
@@ -119,15 +117,11 @@ RollingWavesSL(SegmentSetPS &SegSet, CRGB Color, CRGB BGColor, uint8_t GradLengt
 
 ## Other Settings:
 
-* uint8_t **[colorMode]()** (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) use for the effect, also see [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `colorMode` entry for more details.
-
-* uint8_t **[bgColorMode]()** (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) used for the background pixels, also see [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `colorMode` entry for more details.
+* uint8_t **[randMode]()** (default 0) -- Sets how wave colors will be chosen. (See `randMode` notes in intro).
 
 * int8_t **[dimPow]()** (default 120, min -127, max 127)  -- Adjusts the rate of dimming for the wave trails (see Fading notes in Intro).
 
 * bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
-
-* type **[var]()** (default 255) -- desc
 
 ## Class Functions:
 
@@ -160,3 +154,6 @@ RollingWavesSL(SegmentSetPS &SegSet, CRGB Color, CRGB BGColor, uint8_t GradLengt
 * uint16_t **[cycleNum]()** --Tracks what how many update cycles we've gone through, resets every `totalCycleLength` cycles.
 
 * uint16_t **[totalCycleLength]()** -- Total length of all the waves of each color combined, re-calculated each update.
+
+Flags:
+    initFillDone -- Flag for doing the initial fill of waves on the strip to pre-fill it for the first update cycle. Set true once the fill is done.
