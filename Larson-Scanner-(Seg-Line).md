@@ -17,6 +17,8 @@ Three scanner types are built in:
 
 * 2 -- Like one of the Kitt Knight Rider scanners: two particles with single trails that move back and forth, intersecting in the center of the strip. (note that this mode uses blend, see [Particles-(Seg-Line)](https://github.com/AlbertGBarber/PixelSpork/wiki/Particles-(Seg-Line)) for details).
 
+* 3 -- A combination of modes 1 and 2; two single trail waves running in opposite directions and one double wave. All the particles are the same size. Uses blend.
+
 Note that because [Particles-(Seg-Line)](https://github.com/AlbertGBarber/PixelSpork/wiki/Particles-(Seg-Line)) works along segment lines, this effect does too, but be aware that for scan mode 2, the colors are added together when particles meet, which may lead to some weird colors for segment sets with multiple length segments.
 
 By default all the scanner particles will bounce back at either strip end. You can change this by calling `setBounce()`.
