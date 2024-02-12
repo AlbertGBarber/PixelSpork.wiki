@@ -32,9 +32,9 @@ These functions return a value from a Pattern.
   Returns a random value from the Pattern.
 
 * ```C++
-  uint8_t getShuffleVal(patternPS &pattern, uint8_t currentPatternVal);
+  uint8_t getShuffleVal(patternPS &pattern, uint8_t currentPatternVal, bool allowSpaces = false);
   ```
-  Returns a random value from the Pattern that is different from the current value you're using, `currentPatternVal`. Ex, your effect is using a Pattern value of 3 (which corresponds to a Palette color or something), it can ask this function for a random Pattern value other than 3. Note that works by looping through the Pattern from a random starting index until if finds a new value. _DO NOT_ use this with a Pattern that has a single value, as it will loop through all of the Pattern and then just spit back out the `currentPatternVal`, wasting time.
+  Returns a random value from the Pattern that is different from the current value you're using, `currentPatternVal`. Ex, your effect is using a Pattern value of 3 (which corresponds to a Palette color or something), it can ask this function for a random Pattern value other than 3. Note that works by looping through the Pattern from a random starting index until if finds a new value. The functions optionally allows spaces (pattern val 255) to be returned if the pattern has them. This is controlled by `allowSpaces`, and is default false (no spaces). _DO NOT_ use this with a Pattern that has a single value, as it will loop through all of the Pattern and then just spit back out the `currentPatternVal`, wasting time.
 
 ## Functions for Changing Patterns:
 
