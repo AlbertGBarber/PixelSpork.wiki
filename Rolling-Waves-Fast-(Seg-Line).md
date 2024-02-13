@@ -16,9 +16,11 @@ This effect is the "Fast" version of [Rolling Waves](https://github.com/AlbertGB
 
 3. Changing the direction of the segments or segment set mid-effect may break it temporarily.
 
-4. The effect should not be run alongside other effects on the same Segment Set due to it copying colors from LEDs.
+4. This effect is not compatible with [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) for either the waves or the background.
 
-5. The effect will not work well with the [Effect Set Fader](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set-Fader) utility.
+5. The effect should not be run alongside other effects on the same Segment Set due to it copying colors from LEDs.
+
+6. The effect will not work well with the [Effect Set Fader](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set-Fader) utility.
 
 However, as a bonus, this effect supports random colored waves, where the colors for the waves are chosen at random as the enter the strip. 
 This is controlled by the `randMode` setting:
