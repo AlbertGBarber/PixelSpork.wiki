@@ -45,32 +45,33 @@ patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
 
 SegWaves segWaves(mainSegments, pattern, cybPnkPal_PS, 0, 30, true, 20);
 /*  Will do a set of waves using pattern above, with colors from cybPnkPal_PS palette.
-    The waves will begin with 1 pixel of color 0, with three spaces after, followed by 2 pixels of color 1, followed by 2 spaces.
     The background is blank (0).
+    The waves will begin with 1 pixel of color 0, with three spaces after, followed by 2 pixels of color 1, followed by 2 spaces.
     The waves will blend, taking 30 steps, with 20ms between each step
     The waves will move from the last segment to the first */
 
 uint8_t pattern_arr = {0, 2, 1};
 patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
 
-SegWaves segWaves(mainSegments, pattern, cybPnkPal_PS, 3, 4, 0, 0, false, 120);
+SegWaves segWaves(mainSegments, pattern, cybPnkPal_PS, 0, 3, 4, 0, false, 120);
 /*  Will do waves using the first three colors of the palette (taken from the pattern above)
-    Each wave will be length 3, followed by 4 spaces.
     The background is blank (0).
+    Each wave will be length 3, followed by 4 spaces.
     The fade steps are set to zero, so there is no blending (fadeOn will be set false)
     The waves will move from the first to last segment.
     The effect updates at a rate of 120ms */
 
-SegWaves segWaves(mainSegments, cybPnkPal_PS, 0, 0, CRGB::Red, 10, true, 40);
+SegWaves segWaves(mainSegments, cybPnkPal_PS, CRGB::Red, 0, 0, 10, true, 40);
 /*  Will do a wave using all the colors in cybPnkPal_PS,
     because the waveThickness is 0, the effect will be configured to create a pattern of single waves
     (wave thickness of 1, with spacing such that there's only one wave on the segment sets at one time)
+    (the 0 spacing input will be ignored)
     The background is red.
     The waves will blend, taking 10 steps, with 40ms between each step.
     The waves will move from the last segment to the first. */
 
-SegWaves segWaves(mainSegments, CRGB::Blue, 2, 2, CRGB::Red, 0, true, 140);
-/*  Will do a blue waves with length 2 and 2 spaces in between
+SegWaves segWaves(mainSegments, CRGB::Blue, CRGB::Red, 2, 3, 0, true, 140);
+/*  Will do a blue waves with length 2 and 3 spaces in between
     The background is red.
     The fade steps are set to zero, so there is no blending (fadeOn will be set false).
     The effect updates at a rate of 140ms
@@ -89,15 +90,15 @@ SegWaves(SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, CRGB BgCo
          bool Direct, uint16_t Rate);
 
 //Constructor for building the wave pattern from the passed in pattern and the palette, with the passed in waveThickness and spacing
-SegWaves(SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, uint16_t WaveThickness, 
-         uint16_t Spacing, CRGB BgColor, uint8_t FadeSteps, bool Direct, uint16_t Rate);
+SegWaves(SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, CRGB BgColor,
+         uint16_t WaveThickness, uint16_t Spacing, uint8_t FadeSteps, bool Direct, uint16_t Rate);
 
 //Constructor for building a wave using all the colors in the passed in palette, using the waveThickness and spacing for each color
-SegWaves(SegmentSetPS &SegSet, palettePS &Palette, uint16_t WaveThickness, uint16_t Spacing, CRGB BgColor,
+SegWaves(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, uint16_t WaveThickness, uint16_t Spacing,
          uint8_t FadeSteps, bool Direct, uint16_t Rate);
 
 //Constructor for doing a single colored wave, using waveThickness and spacing
-SegWaves(SegmentSetPS &SegSet, CRGB Color, uint16_t WaveThickness, uint16_t Spacing, CRGB BgColor, 
+SegWaves(SegmentSetPS &SegSet, CRGB Color, CRGB BgColor, uint16_t WaveThickness, uint16_t Spacing,
          uint8_t FadeSteps, bool Direct, uint16_t Rate);
 
 //Constructor doing a rainbow based on the number of segments
