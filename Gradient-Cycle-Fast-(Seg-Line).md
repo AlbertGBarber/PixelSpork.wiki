@@ -10,14 +10,11 @@ If the total length of the gradients is longer than the segment set, all colors 
 The effect is adapted to work on segment lines for 2D use, each gradient will be repeated down the segment lines (so each segment line is a single color from the gradient).
 
 This effect is the same as Gradient Cycle (Seg Line), but instead of calculating the color of every pixel, it only does so for the lead pixel, while copying the color of each subsequent pixel down along the strip. This leads to a much more lightweight effect, however it does have a few extra restrictions:
+
 1. Changing the palette on the fly will have a delayed effect on the colors. The existing colors will shift off the strip before new ones shift on. This prevents this effect from playing well with Palette Utility classes.
-
 2. The same restrictions as (1) apply to changing the pattern or the gradient lengths, `gradLength`.
-
 3. Changing the direction of the segments or segment set mid-effect may break it temporarily.
-
 4. The effect should not be run alongside other effects on the same Segment Set due to it copying colors from LEDs.
-
 5. The effect will not work well with the [Effect Set Fader](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set-Fader) utility.
 
 However, as a bonus, this effect supports random colored gradients, where the colors for the gradients are chosen at random as the enter the strip. 
