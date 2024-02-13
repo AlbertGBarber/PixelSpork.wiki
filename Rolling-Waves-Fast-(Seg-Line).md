@@ -10,7 +10,7 @@ The effect is adapted to work on segment lines for 2D use. The wave colors are c
 
 This effect is the "Fast" version of [Rolling Waves](https://github.com/AlbertGBarber/PixelSpork/wiki/Rolling-Waves-(Seg-Line)), but instead of calculating the color of every pixel, it only does so for the lead pixel, while copying the color of each subsequent pixel down along the strip. This leads to a much more lightweight effect, however it does have a few extra restrictions:
 
-1. Changing the palette on the fly will have a delayed effect on the colors. The existing colors will shift off the strip before new ones shift on. This prevents this effect from playing well with "Palette Blend" functions.
+1. Changing the palette on the fly will have a delayed effect on the colors. The existing colors will shift off the strip before new ones shift on. This prevents this effect from playing well with most Palette Utility classes.
 
 2. The same restrictions as (1) apply to changing the pattern, `gradLength`, etc.
 
