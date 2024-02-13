@@ -9,9 +9,7 @@ Wipes have a direction, either starting from the first or last segment pixel. Th
 The effect uses a pattern and palette for colors and various styles to display them:
 #### `style`'s (uint8_t):
 * 0 -- The colors alternate with each segment. Ie if you have 4 segments, each will be a different color from the pattern.
-
 * 1 -- The colors alternates with each segment pixel.
-
 * 2 -- The colors alternate with each segment line.
 
 Note that the colors are set based on the number of segments and pixel's wiped, not by using the segment and pixel numbers directly. This prevents wipes from being the same for different wipe directions.
