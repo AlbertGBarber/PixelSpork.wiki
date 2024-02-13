@@ -71,9 +71,9 @@ FairyLightsSLSeg(SegmentSetPS &SegSet, CRGB BgColor, uint16_t NumTwinkles, uint8
 
 * CRGB **[color]()** (optional, see constructors) -- For the single color constructor, sets the color that the twinkles will be. Note that the effect will create a local palette, `paletteTemp` for the color. 
 
-* uint16_t **[numTwinkles]()** -- The number of random twinkles chosen for twinkling. Can be later adjusted by calling `setNumTwinkles()`.
-
 * CRGB* **[bgColor]()** -- The color used for background pixels. Is a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `bgColorOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
+
+* uint16_t **[numTwinkles]()** -- The number of random twinkles chosen for twinkling. Can be later adjusted by calling `setNumTwinkles()`.
 
 * uint8_t **[tMode]()** -- The twinkling mode for the effect (see intro for notes).
 
