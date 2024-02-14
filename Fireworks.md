@@ -24,10 +24,9 @@ Due to the way the effect is programmed, if two sparks meet each other, by defau
 * 2: For colored backgrounds, the particles colors are added to the background colors. This will, in most cases, significantly change the particle colors. For example, blue particles running on a red background will appear purple (blue +  red = purple). This can be used to create some nice effects, (like ocean-ish of lava-ish looking things), but overall I do not recommend using blend for colored backgrounds.
 
 Note that this effect does require three separate arrays: 
-* A bool array of `maxNumFireworks` that stores if a firework is active or not.
 
+* A bool array of `maxNumFireworks` that stores if a firework is active or not.
 * A [`particleSet`](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Struct-Info) with a particle array of size `maxNumFireworks * (maxNumSparks + 1)`.
-   
 * A CRGB array of size `maxNumFireworks * (maxNumSparks + 1)` to store the trail color for each particle.
 
 These are allocated dynamically, so, to avoid memory fragmentation, when you create the effect, you should set `maxNumFireworks` and to `maxNumSparks` the maximum values you expect to use. See [Memory Management](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation) for more details. 
