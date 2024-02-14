@@ -2,7 +2,7 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 
 ## Description:
 
-An effect based on the "noise_16" effects created by Andrew Tuline here: https://github.com/atuline/FastLED-Demos/blob/master/noise16_3/noise16_3.ino
+An effect based on the "noise_16" effects created by Andrew Tuline [here](https://github.com/atuline/FastLED-Demos/blob/master/noise16_3/noise16_3.ino)
 This effect is basically a sort of FastLED noise playground (see more about noise [here](https://github.com/s-marley/FastLED-basics/tree/main/6.%20Noise)) where colors change and blend based on a randomized set of Perlin noise. It tends to produce long stretches of color that shift around the strip. Colors are based on an input palette.
 
 You have a number of different dials you can turn to produce a range of results. The values you use will depend on how long your strip is, but I'll provide some guidance below. You can also try Andrew's inputs (see his noise16_1, noise16_2, and noise16_3 via the links above), but these seemed like they moved to fast for me.
@@ -19,12 +19,10 @@ The overall scale determines how "zoomed-in" the noise is, sort of controlling h
 
 For x, y, and z you are given two options of how each are set:
 These are set by `x_mode`, `y_mode`, and `z_mode`, and `x_val`, `y_val`, and `z_val`:
+
 * 0 -- Set to a constant value. 
-
 * 1 -- Set to a value that varies in time by `millis() / val`. 30 - 100+ works well.
-
 * 2 -- Set to the output of `beatsin8(val)` (a sin function with frequency `val`). 1 - 10 works well.
-
 * 3 -- Set to a value that varies in time by `millis() * val`. Only recommend using this with the `z_val`.
 
 You want at least one input to vary with time, so that we move through the noise field.
