@@ -174,3 +174,7 @@ SegWavesFast(SegmentSetPS &SegSet, CRGB Color, CRGB BgColor, uint16_t WaveThickn
 ## Reference Vars:
 
 * uint16_t **[cycleNum]()** -- Tracks how many patterns we've gone through, resets every pattern length number of cycles (ie once we've gone through the whole pattern).
+
+## Flags:
+
+* bool **[initFillDone]()** -- Indicates if the strip has been pre-filled with the effect's waves, which happens during the first update cycle. Set true once the first update cycle has been finished
