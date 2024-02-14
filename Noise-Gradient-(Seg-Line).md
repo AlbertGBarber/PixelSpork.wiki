@@ -11,8 +11,8 @@ The noise colors will be blended towards a background color. Changing the backgr
 ## Inputs guide:
 
 Overall the effect has two components:
-1.  A gradient of palette colors that shifts along the segment set in random jumps.
 
+1.  A gradient of palette colors that shifts along the segment set in random jumps.
 2.  Spots of brightness that grow and change with time.
 
 Both these factors have their own independent settings, so you can tune the effect to your liking. 
@@ -36,9 +36,7 @@ Both these factors have their own independent settings, so you can tune the effe
 The brightness patches are generated with noise, similar to the [Lava](https://github.com/AlbertGBarber/PixelSpork/wiki/Lava) effect, so they shift and grow/shrink over time. They are controlled with the following settings:
 
 * `briScale` -- Sets how "zoomed-in" the noise is, ie, how large the brightness patches are. Higher value => smaller patches. Recommend between 10 and 50.
-
 * `briFreq` -- Defaulted to 5. Sets how quickly the brightness changes. Smaller value => faster change. Min value of 1. 
-
 * `doBrightness` -- Default true. Turns the brightness spots on/off. 
     
 ## Example Calls: 
