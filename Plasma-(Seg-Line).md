@@ -23,14 +23,13 @@ To produce a more varied effect you can opt to have the wave phases shift with t
 
 * `phase2Base` and `phase2Range` control the shifting of wave 2.
 
-* phase1Base is the minimum phase value, while phase1Base + phase1Range is the maximum. (Same for the wave 2 settings)
+* `phase1Base` is the minimum phase value, while `phase1Base + phase1Range` is the maximum. (Same for the wave 2 settings)
 
 To randomize the phase, a target phase value will be set by adding the "phase base" to a randomly picked value up to the "phase range" ie, `phase1Base + random(phase1Range)`. With a target set, the phase will move towards the target value by one step each update cycle. This avoids color "jumps" by keeping the transition gradual. Once the target is reached, a new target value is picked and the process begins again.
     
 The default is to use the full range of 255 to vary the phases where:
 
 * Both phase bases are set to a default value of 0.
-
 * Both phase ranges are set to a default value of 255.
 
 You can adjust either of these on the fly. If you don't want any shifting, simply set randomize = false. However, note that the to phases will stay at what ever value they currently have.
@@ -45,7 +44,6 @@ If `randomize` is true in the constructor, the frequencies for the waves will be
 
 If you choose not to randomize, the freqs will be set to defaults (matching original values from Andrew Tuline):
 * `freq1` = 23.
-
 * `freq2` = 15.
 
 ## Example Calls: 
