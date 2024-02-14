@@ -116,6 +116,10 @@ SegWaves(SegmentSetPS &SegSet, uint8_t FadeSteps, bool Direct, uint16_t Rate);
 
 * CRGB* **[bgColor]()** -- The color used for background pixels. Is a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `bgColorOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
 
+* uint16_t **[waveThickness]()** (optional, see constructors) -- The length of a wave. Used for automated pattern creation. Passing 0 will create a pattern of single length waves (see Inputs Guide above).
+
+* uint16_t **[spacing]()** (optional, see constructors) -- The number of pixels between each wave (will be set to `bgColor`). Used for automated pattern creation.
+   
 * uint8_t **[fadeSteps]()** -- The number of steps to blend from one wave color to the next. Passing 0 or 1 will set `fadeOn` to false (no fading) (see Other Settings below).
 
 * bool **[direct]()** -- The direction the waves move. If true, the waves will move from the last to first segment, if false, the reverse.
@@ -137,12 +141,12 @@ SegWaves(SegmentSetPS &SegSet, uint8_t FadeSteps, bool Direct, uint16_t Rate);
 ## Class Functions:
 
 * ```C++
-  void setPatternAsPattern( patternPS &inputPattern, uint8_t colorLength, uint8_t spacing );
+  void setPatternAsPattern( patternPS &inputPattern, uint16_t colorLength, uint16_t spacing );
   ```
   Takes an input pattern and creates a color pattern from with waves of `colorLength` and `spacing` background spaces in-between. A short-hand for turning a short pattern into a full pattern for the effect. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
 
 * ```C++
-  void setPaletteAsPattern( uint8_t colorLength, uint8_t spacing );
+  void setPaletteAsPattern( uint16_t colorLength, uint16_t spacing );
   ```
   Like the previous function, but all of the current palette colors will be used for the pattern.                                                    
   
