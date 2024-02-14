@@ -91,9 +91,9 @@ DrawPatternSLSeg(SegmentSetPS &SegSet, CRGB Color, uint16_t ColorLength, uint16_
 
 * CRGB* **[bgColor]()** -- The color used for background pixels. Is a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `bgColorOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
 
-* uint16_t **[colorLength]()** (optional, see constructors, max 255) -- The number pixels a color band is. Used for automated pattern creation.
+* uint16_t **[colorLength]()** (optional, see constructors) -- The number pixels a color band is. Used for automated pattern creation.
 
-* uint16_t **[spacing]()** (optional, see constructors, max 255) -- The number of pixels between each color band (will be set to `bgColor`). Used for automated pattern creation.
+* uint16_t **[spacing]()** (optional, see constructors) -- The number of pixels between each color band (will be set to `bgColor`). Used for automated pattern creation.
 
 * uint8_t **[segMode]()** -- Sets if the pattern will be drawn along segment lines, whole segments, or in 1D (see intro `segMode` notes).
 
