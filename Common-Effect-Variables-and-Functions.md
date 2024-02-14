@@ -73,7 +73,7 @@ While each effect and utility is different, there are some frequently repeated s
   Only featured in effects that use patterns. Sets the effect [pattern](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics) to match the current effect [palette](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). For example, for a palette length 5, the pattern would be {0, 1, 2, 3, 4}, which is each color in the palette in order. The pattern is usually stored in the effect's `patternTemp` pattern variable. Note that `patternTemp` will be allocated dynamically, re-sizing only if the current pattern isn't big enough to match the palette. This is only relevant if you plan to change palettes during runtime, and helps prevent memory fragmentation. You can read more about that [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation).
 
 * ```C++
-  void setPatternAsPattern(patternPS &inputPattern, uint8_t colorLength, uint8_t spacing);
+  void setPatternAsPattern(patternPS &inputPattern, uint16_t colorLength, uint16_t spacing);
   ```
   Featured in some pattern-based effects. It serves as a shorthand for making a longer pattern out of a smaller input pattern. Uses an input pattern to shape the effect's pattern with set color length and usually a spacing. The spacing value is usually 255. An example should make this more clear:
 
