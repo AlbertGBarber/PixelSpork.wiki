@@ -12,14 +12,12 @@ The effect can be set so that one or two sets of pixels are fading in/out at any
 #### `twoPixelSets` (bool):
 
 * true -- Two sets of pixels will be fading at once, with one set fading in while the other is fading out.
-
 * false -- Only one set of pixels will be faded at a time, with the set being fully faded in then out before a new set is picked.
 
 #### `lineMode` (bool):
 The effect is adapted to work on segment lines for 2D use, but has a 1D operating mode controlled by the bool, `lineMode`.
 
 * true (default) -- The effect will use whole segment lines for fading.
-
 * false -- The effect will use individual pixels for fading, which is useful for using multi-segment color modes, while still only glimmering individual pixels.
 
 Both `glimmerColor` and `bgColor` are pointers, so you can bind them to external color vars. See Constructor Inputs below for more.
