@@ -152,5 +152,5 @@ RollingWavesFastSL(SegmentSetPS &SegSet, CRGB Color, CRGB BGColor, uint8_t GradL
 
 * uint16_t **[totalCycleLength]()** -- Total length of all the waves of each color combined, re-calculated each update.
 
-Flags:
-    initFillDone -- Flag for doing the initial fill of waves on the strip to pre-fill it for the first update cycle. Set true once the fill is done.
+## Flags:
+* bool **[initFillDone]()** -- Indicates if the strip has been pre-filled with the effect's waves, which happens during the first update cycle. Set true once the first update cycle has been finished.
