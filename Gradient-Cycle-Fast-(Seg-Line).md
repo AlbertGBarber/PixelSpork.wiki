@@ -97,4 +97,4 @@ GradientCycleFastSL(SegmentSetPS &SegSet, uint8_t NumColors, uint8_t GradLength,
 
 ## Flags:
 
-* bool **[initFillDone]()** -- Flag for doing the initial fill of the gradients on the strip to pre-fill it for the first update cycle. Set true once the fill is done.
+* bool **[initFillDone]()** -- Indicates if the strip has been pre-filled with the effect's gradients, which happens during the first update cycle. Set true once the first update cycle has been finished.
