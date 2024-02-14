@@ -13,7 +13,7 @@ This effect supports [color modes](https://github.com/AlbertGBarber/PixelSpork/w
 ## Inputs Guide & Notes:
 
 ### Patterns:
-Patterns work the same as with other effects; they are a pattern of palette array indexes. ie a pattern of {0, 2, 1} would be the first three colors of a palette. However, in this effect, to indicate a background pixel (set it to the bgColor) we use 255 in the pattern. Make sure your palette doesn't have 255 colors (that would be waaaay to big!).
+Patterns work the same as with other effects; they are a pattern of palette array indexes. ie a pattern of {0, 2, 1} would be the first three colors of a palette. However, in this effect, to indicate a background pixel (set it to the `bgColor`) we use 255 in the pattern. Make sure your palette doesn't have 255 colors (that would be waaaay to big!).
 
 For example, lets say we wanted to do the first two colors of our palette, each as length 4 waves, with 3 background pixels in between each. We would make a pattern as: `{0, 0, 0, 0, 255, 255, 255, 1, 1, 1, 1, 255, 255, 255}`.
 
