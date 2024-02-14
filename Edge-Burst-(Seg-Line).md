@@ -52,7 +52,8 @@ EdgeBurstSL(SegmentSetPS &SegSet, palettePS &Palette, uint8_t BurstFreq, uint16_
 
 //Constructor for all random options
 //(passing 0 for numColors turns on rainbowMode)
-EdgeBurstSL(SegmentSetPS &SegSet, uint8_t numColors, bool RandomizePal, bool RandomizeStart, uint8_t BurstFreq, uint16_t Rate);
+EdgeBurstSL(SegmentSetPS &SegSet, uint8_t numColors, bool RandomizePal, bool RandomizeStart,
+            uint8_t BurstFreq, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
