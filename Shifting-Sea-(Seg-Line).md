@@ -32,6 +32,8 @@ You can change both the shift mode and offsets during runtime using `setShiftMod
 #### Shifting Offsets Over Time:
 By default, once the offsets are set, they do not change. This can make the effect look a bit repetitive, as the same pixels are always in sync. To counter this, you can turn on random shifting using `randomShift`, which will increment the offset of a pixel by up to a configurable `shiftStep` (default 1) if a random threshold is met. You can modify the likelihood of shifting by changing `shiftThreshold` and `shiftBasis` (default 15 and 100). (see Other Settings below).
 
+Note that pixels are shifted individually, so any grouping (see below) will be ignored.
+
 #### Limiting Shifting:
 In `shiftMode` 1, all the offsets are set between 0 and `gradLength` to produce more unified color shifting. However, if random shifting is on, the offsets will drift over time, slowly reducing the unified look. Eventually this leads to the effect looking the same as `shiftMode` 0. 
             
