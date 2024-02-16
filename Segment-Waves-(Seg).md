@@ -34,7 +34,7 @@ Finally, the effect needs to store a CRGB array of size `numSegs + 1` for random
 * 0 -- Colors will be chosen in order from the pattern (not random).
 * 1 -- Colors will be chosen completely at random.
 * 2 -- Colors will be chosen at random from the pattern, but the same color won't be repeated in a row.
-* 3 -- Colors will be chosen randomly from the palette (allowing repeats).
+* 3 -- Colors will be chosen randomly from the pattern (allowing repeats).
 
 Note that switching from random modes to the fixed pattern mode (`randMode` 0) will cause a jump in colors.
 
