@@ -25,11 +25,19 @@ To begin, you have two options for setting the initial offsets of the pixels. Ea
 The looks are selected using `shiftMode` in the constructors: 
 * 0 -- The offsets are chosen randomly from any point of fading between any two consecutive colors of the pattern (so the overall output is a mix of the pattern colors).
 
-* 1 -- The offsets are chosen randomly from the fade between the first and second colors in the pattern, meaning that the pixels will all generally shift from color to color, but some will be ahead of others, creating a varied look.
-
-By default, once the offsets are set, they do not change. This can make the effect look a bit repetitive, as the same pixels are always in sync. To counter this, you can turn on random shifting, which will increment the offset of a pixel by up to a configurable `shiftStep` (default 1) if a random threshold is met. You can modify the likelihood of shifting by changing `shiftThreshold` and `shiftBasis` (default 15 and 100). (see Other Settings below).
+* 1 -- The offsets are chosen randomly from the fade between the first and second colors in the pattern, ie from 0 to `gradLength`. Meaning that the pixels will all generally shift from color to color, but some will be ahead of others, creating a varied look.
 
 You can change both the shift mode and offsets during runtime using `setShiftMode(uint8_t newMode)` and `resetOffsets()`, but doing so will cause a "jump" in the effect.
+
+#### Shifting Offsets Over Time:
+By default, once the offsets are set, they do not change. This can make the effect look a bit repetitive, as the same pixels are always in sync. To counter this, you can turn on random shifting using `randomShift`, which will increment the offset of a pixel by up to a configurable `shiftStep` (default 1) if a random threshold is met. You can modify the likelihood of shifting by changing `shiftThreshold` and `shiftBasis` (default 15 and 100). (see Other Settings below).
+
+#### Limiting Shifting:
+In `shiftMode` 1, all the offsets are set between 0 and `gradLength` to produce more unified color shifting. However, if random shifting is on, the offsets will drift over time, slowly reducing the unified look. Eventually this leads to the effect looking the same as `shiftMode` 0. 
+            
+To keep the original look, but still allow variations via shifting, I've implemented a shift limiting system. The system is toggled on automatically  if `shiftMode` 1 is set a constructor, or can be set using `limitShift`. By default it limits the shift range to one `gradLength`, so colors are not more that one color ahead of the overall color. You can control the range via `shiftMax`. Note that the overall result is not perfect, and the effect will become more chaotic than at baseline, but it is much better than without. Also, you should probably leave the `shiftStep` at it's default of 1.
+
+For `shiftMode` 0, there is no real point in limiting shifting, as the offsets are already completely random.
 
 ### Grouping:
 
@@ -54,7 +62,9 @@ Can be changed during runtime using `setBgMode(uint8_t newMode)`. Changing the `
 
 Setting `rainbowMode` to true switches the effect to use a rainbow gradient for colors. The gradient is the typical 255 range of colors common in other rainbow effects and [color modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes). This mode works with all the other effect settings, but the gradient length is fixed to 255 and the background mode and colors are ignored. However, you can set the rainbow's HSV saturation (`sat`) and value (`val`). Imo it works best in shift mode 1 or with a large grouping value. I also recommend an update rate of 30 - 60 due to the length of the gradient.
     
-`rainbowMode` is automatically set by the rainbow mode constructor (see below), but may also be toggled on at anytime. Note that if using the constructor, a random 3 color palette will be created for safety, so you can switch off rainbow mode without the effect crashing due to a lack of palette.
+`rainbowMode` is automatically set by the rainbow mode constructor (see below), but may also be toggled on at anytime. When using the rainbow constructor, if `shiftMode` is 0, the offset range is automatically set to 255 to cover the whole rainbow, and the `gradLength` is ignored. However, if `shiftMode` is 1, the constructor uses the `gradLength` to bound the initial offsets. Ie if I pass in 25 as the `gradLength`, the offsets will vary from 0 to 25. Once the offsets are setup, the `gradLength` is not used again, because the rainbow has a fixed length of 255.
+        
+Also note that if using the constructor, a random 3 color palette will be created for safety, so you can switch off rainbow mode without the effect crashing due to a lack of palette.
 
 ## Example Calls: 
 ```PHP
@@ -67,8 +77,10 @@ ShiftingSeaSL shiftingSea(mainSegments, pattern, cybPnkPal_PS, 20, 0, 3, 40);
     grouping pixels by 3, at a rate of 40ms */
 
 ShiftingSeaSL shiftingSea(mainSegments, cybPnkPal_PS, 20, 0, 3, 0, 40);
+shiftingSea.randomShift = true; //place in Arduino setup()
 /*  Will shift through the colors of cybPnkPal_PS, with 20 steps between each shift, using shift mode 0.
     grouping pixels by 3, no "blank" spaces are added to the shift pattern (bgMode 0).
+    Because randomShift is turned on (via the extra line), the pixel offsets will vary over time.
     The effect updates at a rate of 40ms. */
 
 ShiftingSeaSL shiftingSea(mainSegments, 4, 15, 1, 1, 2, 60);
@@ -125,7 +137,7 @@ ShiftingSeaSL(SegmentSetPS &SegSet, uint8_t GradLength, uint8_t ShiftMode, uint8
 
 ## Other Settings:
 
-* CRGB* **[bgColor]()** (defualt 0) -- The color used for "blank" spaces. Is a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `bgColorOrig` color, which is default to 0. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
+* CRGB* **[bgColor]()** (default 0) -- The color used for "blank" spaces. Is a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `bgColorOrig` color, which is default to 0. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
 
 * bool **[randomShift]()** (default false) -- Turns on/off the random shift for the pixel offsets (see "Shift Modes" above).
 
@@ -135,6 +147,10 @@ ShiftingSeaSL(SegmentSetPS &SegSet, uint8_t GradLength, uint8_t ShiftMode, uint8
 
 * uint8_t **[shiftStep]()** (default 1, min 1) -- The maximum value (is chosen randomly) of the offset increment if the `shiftThreshold` is met.
 
+* bool **[limitShift]()** (default false, set true if `shiftMode` is 1) -- If `randomShift` is on, this will help keep offsets from shifting too much. (See "Limiting Shifting" above).
+
+* uint16_t **[shiftMax]()** (defaulted to `gradLength`) -- Used when limiting shifting, puts a cap on how far an offset can shift. (See "Limiting Shifting" above).
+    
 * bool **[rainbowMode]()** (default false, but can be set by constructor) -- If true, then the effect will use rainbow colors in place of palette colors. (See "Rainbow Mode" notes above).
 
 * uint8_t **[sat]()** and **[val]()** (both default 255) -- HSV saturation and "value" values for rainbow mode. See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) "sat and hue" entry for more.
