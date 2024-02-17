@@ -78,7 +78,7 @@ ShimmerSL(SegmentSetPS &SegSet, palettePS &Palette, uint8_t ShimmerMin, uint8_t 
 ## Class Functions:
 
 * ```C++
-  void setSingleColor( CRGB color); 
+  void setSingleColor( CRGB color ); 
   ```
   Sets the effect to use a single color for the pixels. The color will be placed into the effect's local palette, `paletteTemp` for use.
 
