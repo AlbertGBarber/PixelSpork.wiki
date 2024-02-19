@@ -57,7 +57,7 @@ This is probably the only segment set setup that is almost identical across mult
 #### The Streamer Effect Running on the Segment Set:
 
 <p align="center">
-   <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%201D%20Segment.gif" alt="Streamer Effect on 1D segment">
+   <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Streamer%20on%201D%20Segment%20Cropped.webm" alt="Streamer Effect on 1D segment">
 </p>
 
 ## Example 2: 2D Disk:
