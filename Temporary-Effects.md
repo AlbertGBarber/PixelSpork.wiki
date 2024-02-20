@@ -132,7 +132,7 @@ Overall, the code is almost identical to the [effect set cycling example](https:
 1. Creating the temporary effect:
   ```C++
   if ( !effectSetup ) {
-     strem = new StreamerSL(mainSegments, PB.blendPalette, 4, 4, 0, 10, 50);
+     strem = new StreamerSL(mainSegments, PB.blendPalette, 0, 4, 4, 10, 50);
      effectSet.runTime = 10000;
      effectSet.setEffect(strem, 1);
   } ... etc
