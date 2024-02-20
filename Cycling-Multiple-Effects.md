@@ -27,7 +27,7 @@ PaletteBlenderPS myPB(palette0, palette1, true, 30, 100);
 
 TwinkleSL myTwinkle(mainSegments, myPB.blendPalette, 0, 1, 6, 6, 70);
 
-StreamerSL myStreamer(mainSegments, myPB.blendPalette, 4, 3, 0, 8, 60);
+StreamerSL myStreamer(mainSegments, myPB.blendPalette, 0, 4, 3, 8, 60);
 ````
 The above code creates two effects ("myStreamer" and "myTwinkle") and one utility class ("myPB"). For this example, the actual settings of the effects don't matter. 
 
