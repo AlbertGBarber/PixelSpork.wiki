@@ -41,7 +41,7 @@ PaletteBlenderPS myPB(palette0, palette1, true, 30, 100);
 
 TwinkleSL myTwinkle(mainSegments, myPB.blendPalette, 0, 1, 6, 6, 70);
 
-StreamerSL myStreamer(mainSegments, myPB.blendPalette, 4, 3, 0, 8, 60);
+StreamerSL myStreamer(mainSegments, myPB.blendPalette, 0, 4, 3, 8, 60);
 ````
 
 Whenever we update the effect set, it will automatically update all the effects in the set. We want to switch between the Twinkle and Streamer effects, so we'll need to swap them in and out of the effect set _later_, during runtime. On the other hand, we always want to be updating the Palette Blender utility, so we _can_ add that to the effect set now (in the Arduino Setup() function):
