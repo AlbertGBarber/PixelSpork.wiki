@@ -1,7 +1,7 @@
 This page lists a number of example segment sets for a commonly available set of Ws2812b rings (pictured below). Each example will include a diagram of the segment set layout, the code for the set, and an example of the [streamer](https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-(Seg-Line)) effect running on the segment set (it may take a while for the gifs to load). The streamer effect will be the same for each segment set (unless otherwise noted):
 
 ```C++
-StreamerSL streamer( <<A segment set>>, cybPnkPal_PS, 4, 4, 0, 10, 50);
+StreamerSL streamer( <<A segment set>>, cybPnkPal_PS, 0, 4, 4, 10, 50);
 ```
 So, the streamer is using colors from the `cybPnkPal_PS` palette (magenta, orange, and teal), with a streamer length of 4 and a spacing of 4. The background is blank. Colors use 10 steps to transition, with 50ms between each step.
 
