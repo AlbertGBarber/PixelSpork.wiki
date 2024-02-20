@@ -3,7 +3,7 @@ This page lists a number of example segment sets for a commonly available set of
 ```C++
 StreamerSL streamer( <<A segment set>>, cybPnkPal_PS, 4, 4, 0, 10, 50);
 ```
-So, the streamer is using colors from the `cybPnkPal_PS` palette, with a streamer length of 4 and a spacing of 4. The background is blank. Colors use 10 steps to transition, with 50ms between each step.
+So, the streamer is using colors from the `cybPnkPal_PS` palette (magenta, orange, and teal), with a streamer length of 4 and a spacing of 4. The background is blank. Colors use 10 steps to transition, with 50ms between each step.
 
 When watching the gifs, I recommend following a color wave as it moves though the segment set.
 
@@ -57,7 +57,7 @@ This is probably the only segment set setup that is almost identical across mult
 #### The Streamer Effect Running on the Segment Set:
 
 <p align="center">
-   <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Streamer%20on%201D%20Segment%20Cropped.webm" alt="Streamer Effect on 1D segment">
+   <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Streamer%20on%201D%20Segment.gif" alt="Streamer effect on 1D Segment">
 </p>
 
 ## Example 2: 2D Disk:
@@ -100,7 +100,7 @@ Each ring is just segment, with one continuous section. The segment set is all t
 #### The Streamer Effect Running on the Segment Set:
 
 <p align="center">
-   <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20on%20Disk%20Segments.gif" alt="Streamer effect on 2D disk">
+   <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Streamer%20on%20Disk%20Segments.gif" alt="Streamer effect on 2D disk">
 </p>
 
 ## Example 3: Each Ring as a "Single" Section:
