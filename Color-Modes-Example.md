@@ -11,7 +11,7 @@ Note that to understand each Color Mode, you'll want to have a good understandin
 Color modes are a special setting included in many effects. They replace the effect's colors with either a rainbow or custom gradient. Allowing you to create rainbow effects without any extra work.
 
 To set an effect's Color Mode you would:
-```C
+```C++
 <yourEffectName>.colorMode = <a Color mode number>;
 ```
 Color modes are designed to interact directly with 2D Segment Sets, with each mode spreading the rainbow across the Segment Set in a different orientation. So how a rainbow looks, will depend on the effect's Segment Set layout and settings. You can also configure the rainbow/gradient to shift over time, adding an extra bit of spice to your effects (more on that later). All of the math for drawing the rainbow/gradient is done automatically whenever the effect draws, so you simply have to set a Color Mode and the library code takes care of the rest. 
@@ -94,7 +94,7 @@ The length of a gradient is how many Segments, Segment Lines, or LEDs the gradie
 
 By default, all the Color Mode rainbow/gradients are static (except modes 4, 9, 5, and 10). We can set a gradient to move over time by setting `runOffset` to true and change gradient's speed using `offsetRateOrig`. We do this in the example code in the Arduino setup():
 
-```C
+```C++
 quarterSegs.runOffset = true;     //tell the segment set to shift the color mode gradients over time
 quarterSegs.offsetRateOrig = 60;  //Set the rate that the gradient shifts at in ms
 ```
@@ -104,7 +104,7 @@ Note that these settings are tied to our quarterSegs Segment Set, and so, will b
 
 By default, Color Mode gradients have 256 color steps, one step for each color in a FastLED CRGB rainbow. The gradient moves by increasing what step each LED is on. Depending on our cycle rate, this can cause the gradient to move very slowly. Rather than forcing you to run your cycles (and effects) very fast, we can adjust how many color steps are taken each cycle using `offsetStep`. In the example code, we set it in the Arduino setup() function:
 
-```C
+```C++
 quarterSegs.offsetStep = 3;
 ```
 
