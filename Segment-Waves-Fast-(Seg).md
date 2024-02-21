@@ -6,7 +6,7 @@ Similar to [Segment Waves (Seg)](https://github.com/AlbertGBarber/PixelSpork/wik
 
 Moves a set of color waves across whole segments over time. The effect uses a pattern for colors. You can either input a custom pattern, or the effect can build one for you with a set color wave lengths and spaces between each wave. There is also a constructor for using a single wave color only.
 
-This effect is adapted for 2D use. The wave colors will be drawn and move along whole segments. For a version of this effect for segment lines, see [Streamer (Seg Line)](https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-(Seg-Line)).
+This effect is adapted for 2D use. The wave colors will be drawn and move along whole segments. For a version of this effect for segment lines, see [Streamer Fast (Seg Line)](https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-Fast-%28Seg-Line%29/).
 
 To make the effect "fast", it only ever calculates the color of the first segment, then for each subsequent segment, it copies the color of the next segment in line. This means it's only doing one color calculation per update, the rest is just copying what's already there.
 
