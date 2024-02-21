@@ -2,11 +2,11 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 
 ## Description:
 
-Moves a set of colored strips along a segment set, similar to [Theater Chase](https://github.com/AlbertGBarber/PixelSpork/wiki/Theater-Chase-(Seg-Line)), but with more options. The colors transition smoothly by blending, like a set of waves. The effect uses a pattern for colors. You can either input a custom pattern, or the effect can build one for you with a set color wave lengths and spaces between each wave. 
+Moves a set of colored "streamers" along a segment set, similar to [Theater Chase](https://github.com/AlbertGBarber/PixelSpork/wiki/Theater-Chase-(Seg-Line)), but with more options. The colors transition smoothly by blending, like a set of waves. The effect uses a pattern for colors. You can either input a custom pattern, or the effect can build one for you with a set color streamer lengths and spaces between each streamer. 
 
-This effect is adapted for 2D use. The streamer colors will be repeated down segment lines. For a version of this effect for whole segments, see [SegWaves](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Waves-(Seg)).
+This effect is adapted for 2D use. The streamer colors will be repeated down segment lines. For a version of this effect for whole segments, see [Segment Waves (Seg)](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Waves-(Seg)).
 
-Because blending can take quite a bit of processing power, especially for longer segment sets, you can disable it using the `fadeOn` setting. If `fadeOn` is false, the waves will transition in one step, greatly simplifying the effect at the cost of some smoothness. There is also a "fast" version of this effect, [Streamer Fast (Seg Line)](https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-Fast-(Seg-Line)), which requires less processing power to run, but has a few extra restrictions. 
+Because blending can take quite a bit of processing power, especially for longer segment sets, you can disable it using the `fadeOn` setting. If `fadeOn` is false, the streamers will transition in one step, greatly simplifying the effect at the cost of some smoothness. There is also a "fast" version of this effect, [Streamer Fast (Seg Line)](https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-Fast-(Seg-Line)), which requires less processing power to run, but has a few extra restrictions. 
 
 This effect supports [color modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) for both the streamer and background colors.
 
@@ -21,9 +21,9 @@ For example, lets say we wanted to do the first two colors of our palette, each 
 
 For simple patterns like the previous example, I have written a few constructors that automate the pattern creation for you, taking the length of the colored streamers, and the length of the background spaces as arguments (see constructor notes below). 
 
-Note that while each entry in the pattern is a uint8_t, if you have a lot of colors, with long waves and spaces, your patterns may be quite large, so watch your memory usage. 
+Note that while each entry in the pattern is a uint8_t, if you have a lot of colors, with long streamers and spaces, your patterns may be quite large, so watch your memory usage. 
 
-Any automatically generated patterns will be allocated dynamically. To avoid memory fragmentation, when you create the effect, you should set your color length and spacing to the maximum values you expect to use, and then call `setPatternAsPattern()` or `setPaletteAsPattern()` to resize your waves and spacing. See [Memory Management](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation) for more details. 
+Any automatically generated patterns will be allocated dynamically. To avoid memory fragmentation, when you create the effect, you should set your color length and spacing to the maximum values you expect to use, and then call `setPatternAsPattern()` or `setPaletteAsPattern()` to resize your streamers and spacing. See [Memory Management](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation) for more details. 
 
 Also, remember that the pattern length is limited to 65,025 (uint16_t max), so make sure your `(colorLength + spacing) * <num palette colors>` is less than the limit. 
 
@@ -88,7 +88,7 @@ StreamerSL(SegmentSetPS &SegSet, CRGB Color, CRGB BgColor, uint16_t ColorLength,
 
 * patternPS* **[pattern]()** (optional, see constructors) -- The color pattern the effect will use (see Pattern notes in Inputs Guide). Also see [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `pattern` entry for more details. If the pattern is created automatically, the effect will use its local pattern variable, `patternTemp`.
 
-* CRGB **[color]()** (optional, see constructors) -- Used for making single color streamers. The color will be placed into the effect's local palette, `paletteTemp` for use. A pattern will be created the wave using the effect's local pattern variable, `patternTemp`.
+* CRGB **[color]()** (optional, see constructors) -- Used for making single color streamers. The color will be placed into the effect's local palette, `paletteTemp` for use. A pattern will be created for the streamer using the effect's local pattern variable, `patternTemp`.
 
 * CRGB* **[bgColor]()** -- The color used for background pixels. Is a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `bgColorOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
 
