@@ -36,8 +36,6 @@ Any automatically generated patterns will be allocated dynamically. To avoid mem
 
 Also, remember that the pattern length is limited to 65,025 (uint16_t max), so make sure your `(waveLength + spacing) * <num palette colors>` is less than the limit. 
 
-Finally, the effect needs to store a CRGB array of size `numSegs + 1` for random modes. This is also allocated dynamically, however, this will only needs to be adjusted if you change the number of segments in your segment set. It is re-sized when calling `reset()`.
-
 ### Random Modes: 
 `randMode` controls how pattern colors are chosen. For `randMode`'s other than 0, colors are chosen at random as they enter the first segment, and are then shifted across the segments. 
 
@@ -46,8 +44,6 @@ Finally, the effect needs to store a CRGB array of size `numSegs + 1` for random
 * 1 -- Colors will be chosen completely at random.
 * 2 -- Colors will be chosen at random from the pattern, but the same color won't be repeated in a row. (won't pick spaces).
 * 3 -- Colors will be chosen randomly from the pattern (allowing repeats). (won't pick spaces).
-
-Note that, `randMode` only effects how the color of the first pixel is chosen, all others just shift the color along the segment set. So any changes to `randMode` will have a delayed response. 
 
 ## Example Calls: 
 ```PHP
