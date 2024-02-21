@@ -4,7 +4,7 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 
 Moves a set of colored strips along a segment set, similar to [Theater Chase](https://github.com/AlbertGBarber/PixelSpork/wiki/Theater-Chase-(Seg-Line)), but with more options. The colors transition smoothly by blending, like a set of waves. The effect uses a pattern for colors. You can either input a custom pattern, or the effect can build one for you with a set color wave lengths and spaces between each wave. 
 
-This effect is adapted for 2D use. The wave colors will be repeated down segment lines. For a version of this effect for whole segments, see [SegWaves](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Waves-(Seg)).
+This effect is adapted for 2D use. The streamer colors will be repeated down segment lines. For a version of this effect for whole segments, see [SegWaves](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Waves-(Seg)).
 
 Because blending can take quite a bit of processing power, especially for longer segment sets, you can disable it using the `fadeOn` setting. If `fadeOn` is false, the waves will transition in one step, greatly simplifying the effect at the cost of some smoothness. There is also a "fast" version of this effect, [Streamer Fast (Seg Line)](https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-Fast-(Seg-Line)), which requires less processing power to run, but has a few extra restrictions. 
 
