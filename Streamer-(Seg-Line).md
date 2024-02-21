@@ -43,20 +43,20 @@ uint8_t pattern_arr = {0, 2, 1};
 patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
 
 StreamerSL streamer(mainSegments, pattern, cybPnkPal_PS, 0, 3, 4, 0, 120);
-/*  Will do a streamer using the first three colors from the cybPnkPal_PS palette, following the pattern above.
+/*  Will do streamers using the first three colors from the cybPnkPal_PS palette, following the pattern above.
     The background is blank (0).
     Each streamer will be length 3, followed by 4 spaces.
     The fade steps are set to zero, so there is no blending (fadeOn will be set false).
     The effect updates at a rate of 120ms. */
 
 StreamerSL streamer(mainSegments, cybPnkPal_PS, CRGB::Red, 3, 4, 10, 40);
-/*  Will do a streamer using all the colors in cybPnkPal_PS.
+/*  Will do streamers using all the colors in cybPnkPal_PS.
     The background is red.
     ach streamer will be length 3, with 4 spaces in between.
     The streamers will blend using 10 steps, with 40ms between each step. */
 
 StreamerSL streamer(mainSegments, CRGB::Blue, CRGB::Red, 2, 2, 0, 140);
-/*  Will do a blue streamers with length 2 and 2 spaces in between
+/*  Will do blue streamers with length 2 and 2 spaces in between
     The background is red
     The fade steps are set to zero, so there is no blending (fadeOn will be set false).
     The effect updates at a rate of 140ms. */
