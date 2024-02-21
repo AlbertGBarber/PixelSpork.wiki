@@ -138,7 +138,7 @@ SegWavesFast(SegmentSetPS &SegSet, CRGB Color, CRGB BgColor, uint16_t WaveThickn
 * ```C++
   void setPatternAsPattern( patternPS &inputPattern, uint16_t colorLength, uint16_t spacing );
   ```
-  Takes an input pattern and creates a color pattern from with waves of `colorLength` length and `spacing` background spaces in-between. A short-hand for turning a short pattern into a full pattern for the effect. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
+  Takes an input pattern and creates a color pattern with waves of `colorLength` length and `spacing` background spaces in-between. A short-hand for turning a short pattern into a full pattern for the effect. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
 
 * ```C++
   void setPaletteAsPattern( uint16_t colorLength, uint16_t spacing );
