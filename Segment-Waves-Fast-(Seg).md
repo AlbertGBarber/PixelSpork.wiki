@@ -115,7 +115,7 @@ SegWavesFast(SegmentSetPS &SegSet, CRGB Color, CRGB BgColor, uint16_t WaveThickn
 
 * patternPS* **[pattern]()** (optional, see constructors) -- The color pattern the effect will use (see Pattern notes in Inputs Guide). Also see [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `pattern` entry for more details. If the pattern is created automatically, the effect will use its local pattern variable, `patternTemp`.
 
-* CRGB **[color]()** (optional, see constructors) -- Used for making a single color wave. The color will be placed into the effect's local palette, `paletteTemp` for use. A pattern will be created the wave using the effect's local pattern variable, `patternTemp`.
+* CRGB **[color]()** (optional, see constructors) -- Used for making a single color wave. The color will be placed into the effect's local palette, `paletteTemp` for use. A pattern will be created for the waves using the effect's local pattern variable, `patternTemp`.
 
 * CRGB* **[bgColor]()** -- The color used for background pixels. Is a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `bgColorOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
 
