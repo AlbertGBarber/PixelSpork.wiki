@@ -47,7 +47,7 @@ Finally, the effect needs to store a CRGB array of size `numSegs + 1` for random
 * 2 -- Colors will be chosen at random from the pattern, but the same color won't be repeated in a row. (won't pick spaces).
 * 3 -- Colors will be chosen randomly from the pattern (allowing repeats). (won't pick spaces).
 
-Note that switching from random modes to the fixed pattern mode (`randMode` 0) will cause a jump in colors.
+Note that, `randMode` only effects how the color of the first pixel is chosen, all others just shift the color along the segment set. So any changes to `randMode` will have a delayed response. 
 
 ## Example Calls: 
 ```PHP
