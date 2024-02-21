@@ -65,7 +65,8 @@ StreamerSL streamer(mainSegments, CRGB::Blue, CRGB::Red, 2, 2, 0, 140);
 ## Constructor Definitions:
 ```C++
 //Constructor for using a passed in pattern and palette for the streamers
-StreamerSL(SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, CRGB BgColor, uint8_t FadeSteps, uint16_t Rate);  
+StreamerSL(SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, CRGB BgColor, 
+           uint8_t FadeSteps, uint16_t Rate);  
 
 //Constructor for building the streamer pattern from the passed in pattern and the palette, using the passed in colorLength and spacing
 StreamerSL(SegmentSetPS &SegSet, patternPS &Pattern, palettePS &Palette, CRGB BgColor, uint16_t ColorLength, 
