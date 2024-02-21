@@ -77,11 +77,11 @@ While each effect and utility is different, there are some frequently repeated s
   ```
   Featured in some pattern-based effects. It serves as a shorthand for making a longer pattern out of a smaller input pattern. Uses an input pattern to shape the effect's pattern with set color length and usually a spacing. The spacing value is usually 255. An example should make this more clear:
 
-  Example using a pattern of {1, 2, 3} in our input pattern:
+  Example using a pattern of {0, 2, 1} in our input pattern:
   ```C++
   void setPatternAsPattern(inputPattern, 2, 3);
   ``` 
-  Results in an effect pattern of { 1, 1, 255, 255, 255, 2, 2, 255, 255, 255, 3, 3 }. This is the values from the pattern, repeated `colorLength` (2) number of times with spaces (marked as 255) of length `spacing` (3) between each pattern value. Spaces are usually set to the effect's background color. 
+  Results in an effect pattern of { 0, 0, 255, 255, 255, 2, 2, 255, 255, 255, 1, 1 }. This is the values from the pattern, repeated `colorLength` (2) number of times with spaces (marked as 255) of length `spacing` (3) between each pattern value. Spaces are usually set to the effect's background color. 
 
   The pattern is usually stored in the effect's `patternTemp` pattern variable. Note that `patternTemp` will be allocated dynamically, re-sizing only if the current pattern isn't big enough to match the output pattern. This is only relevant if you plan to change patterns during runtime, and helps prevent memory fragmentation. You can read more about that [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation).
 
