@@ -112,7 +112,7 @@ DrawPatternSLSeg(SegmentSetPS &SegSet, CRGB Color, uint16_t ColorLength, uint16_
 * ```C++
   void setPatternAsPattern(patternPS &inputPattern, uint16_t colorLength, uint16_t spacing);
   ```
-  Takes an input pattern and creates a color pattern from with streamers of `colorLength` and `spacing` background spaces in-between. A short-hand for turning a short pattern into a full pattern for the effect. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more.                                                            
+  Takes an input pattern and creates a color pattern with streamers of `colorLength` and `spacing` background spaces in-between. A short-hand for turning a short pattern into a full pattern for the effect. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more.                                                            
 
 * ```C++
   void setPaletteAsPattern(uint16_t colorLength, uint16_t spacing);
