@@ -6,6 +6,8 @@ An effect to strobe segment sets in various patterns, while switching between pa
 
 The effect is adapted for 2D use with multiple segments. Different strobe modes will draw the strobes across whole segments or segment lines.
 
+There's quite a lengthy set of notes on effect settings below, but it may be easier to understand just by trying the differed strobe and strobe color modes out.
+
 Supports [color modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) for both the main and background colors.
 
 For a more specific, bu slightly easier to use strobe effect, see [Police Strobe](https://github.com/AlbertGBarber/PixelSpork/wiki/Police-Strobe-(Seg-Line-or-Seg)).
@@ -22,54 +24,55 @@ Strobe modes control how strobes are drawn. You can have multiple modes active a
 
 You can configure any combination of the modes to fire one after another. Each mode is controlled by a specific boolean setting (`segEach`, `segDual`, etc, see Constructor Inputs below). If the mode's boolean is true, the mode will be used. Each active mode will trigger after the previous mode has finished (with a pause in between). The effect will loop, so once the last mode has finished, the effect will start again with the first mode. You can change which modes appear on the fly by changing the mode flags.
 
-### Color Options and Strobe Cycle Behavior (controlled with `newColor` setting):
+### Color Options and Strobe Cycle Behavior:
 
-The strobe of each segment will continue for a set number of on/off cycles (ie making the strobe). A full cycle is complete when each of the segments or segment lines has been strobed _at least one time_. A mode is finished when a full strobe cycle in complete. 
+The strobe of each segment will continue for a set number of on/off cycle/pulses (ie creating the strobe). How the strobe colors are set, and how long each strobe cycle is depends on the `strobeColorMode` setting. **A full cycle is complete when each of the segments or segment lines has been strobed _at least one time_, while an individual strobe is one set of pulses only.** The number of full cycles before a strobe mode is finished depends on the `strobeColorMode`.
 
-How the strobe colors are set, and how long each strobe cycle is depends on the strobeColorMode setting.
+#### `strobeColorMode`:
+I'll describe each of the strobe color modes below, and give an example. For all the examples, suppose we have a pattern of 3 colors with a segment set having 5 segments, and we want to use strobe mode 0. 
 
-For example, for a pattern of 3 colors with a segment set having 5 segments, doing strobe mode 0:
+You can change the `strobeColorMode` during runtime using `setStrobeColorMode()`.
 
-* If `newColor` true, 1 full strobe cycle (5 sets of pulses, one for each segment) will be done with each segment pulsing a new color from the pattern. However if the pattern was length 6, then two full strobe cycles would happen so that all the colors in the pattern showed up.
+* 0 -- Each set of pulses will be a different color, with the strobe mode looping until all colors have been done. For the example above, 1 full strobe cycle (5 sets of pulses, one for each segment) will be done with each segment pulsing a new color from the pattern. Because the pattern is only 3 colors long, each segment is only strob'd once. However if the pattern was length 6, then two full strobe cycles would occur, so that all the colors in the pattern were used.
 
-* If `newColor` is false, then the number of full strobe cycles is the pattern length (number of colors) so that the all the segments are pulsed in each color one time. ie for 5 colors, and mode 0, all the segments will be pulsed in one color before switching to the next. After all the colors have been pulsed, the strobe cycle is over. 
+* 1 -- The strobe goes through a full cycle for each pattern color. In other words the number of full strobe cycles is the pattern length, so that the all the segments are pulsed in each color one time. For the example above, the segments will be go through 3 full cycles, with the segments pulsing one color at a time. 
     
-    If you have a pattern of multiple colors, and want to multiple strobe modes, but go through all the colors before switching colors
-    It's best to have a single color palette and pattern, and switch the colors depending on totalCycles.
+* 2 -- The strobe will do exactly 1 full cycle using 1 color from the pattern. For the example above, the segments will be pulsed in 1 color for only 1 full cycle, like a slice of color mode 1. This mode is most useful when using multiple strobe modes, so each will use a different color from the pattern.
 
-randModes (default 0):
-Sets how colors are chosen from the palette
-    0: Colors will be chosen from the palette in order (not random).
-    1: Colors will be chosen completely at random (not using the palette).
-    2: Colors will be chosen randomly from the pattern, same color will not be chosen in a row.
+#### `randMode`'s (uint8_t) (default 0):
+Sets how colors are chosen from the pattern:
+* 0 -- Colors will be chosen from the pattern in order (not random).
+* 1 -- Colors will be chosen completely at random (not using the pattern or palette).
+* 2 -- Colors will be chosen randomly from the pattern, same color will not be chosen in a row.
+* 3 -- Colors will be chosen randomly from the pattern, allowing repeats.
 
-!!The number of cycles is full dependent on the pattern length, even if colors are chosen at random
+Note that the number of full cycles is dependent on the pattern length, even if colors are chosen at random, see `strobeColorMode` above.
 
-See the code of setCycleCountMax() to work out how many strobe cycles will happen based on your pattern
-cycleCountMax is the value you want.
+You can also check `setCycleCountMax()` in the code to determine how many strobe cycles there will based on your pattern, strobe mode, and strobe color mode.
 
-After a strobe cycle is finished there is a user configurable pause time between cycles
-after which, the next mode will start.
+### Strobe Mode directions and Some Quirks:
 
-Pausing:
-    We pause for a set time (ms) after each full strobe cycle (or after every set of pulses of pauseEvery is set)
+Strobe modes 0 and 2 have a configurable direction (`direct`, default true), and can be set to `alternate` with each full strobe cycle. If `direct` is true, the strobe pulses will move from the first segment or segment line to the last, the opposite if `direct` is false. Note that these two modes share the same settings, so if you use both modes together, with alternate on, they will cancel each other out. Coding to fix this is a bit of a pain (you need separate settings for both modes), but you can circumvent it manually by toggling `direct` whenever the `pulseMode` changes (see Reference Vars below).
 
-Backgrounds:
-    By default the background is filled in after the end of every pulse set and during a pause
-    Both these can be disabled with the fillBg and fillBGOnPause flags respectively
-    This causes the last pulse color to persist after the pulse set is done
-    which can be used for some neat effects, like a sci-fi charging cycle "filling up" segments one at a time
+Strobe modes 1 and 3 use an internal flag, `firstHalf`, to track what half of the segment set is being pulsed. To make coding easier, this flag is toggled whenever a new pulse cycle starts. However, this can cause a flip-flop of the initial half to be pulsed depending on if you are using multiple pulse modes, the number of strobe/full cycles is uneven, etc. In other words, one full cycle may start with pulsing the first half of the segment set, while the next will start with the other half. Overall, I don't think it's that noticeable/important, so I'm not going to fix it.
 
-This effect is fully compatible with color modes, and the bgColor is a pointer, so you can bind it
-to an external color variable (see segDrawUtils::setPixelColor)
+### Pausing:
 
-There are quite a lot of extra configuration options to help make more dynamic strobes
+The effect can be set to pause for a set time (`pauseTime`) between full strobe cycles or individual strobes, controlled by `pauseEvery`.
 
+* If `pauseEvery` is true, the effect will pause after each individual strobe cycle. For example, if our full strobe cycle consists of 3 individual strobes, one for each segment in set, the effect will pause after each strobe. 
 
-These are allocated dynamically, so, to avoid memory fragmentation, when you create the effect, you should set `numTwinkles` to the maximum value you expect to use. See [Memory Management](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation) for more details. 
+* If `pauseEvery` is false (default), the effect will pause after each full strobe cycle. 
 
-Warning, this effect uses dynamic memory allocation related to <<X>>. If you plan changing <<X>> during runtime you should set its length to the maximum expected value when you create the effect. This helps prevent memory fragmentation while ensuring that you have enough memory to run the effect. You can read more about memory management [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation). Also note that if you create this effect without a pattern (ie using your palette as the pattern), a pattern will be created dynamically. This is also true if you call `setPaletteAsPattern()` later.
+### Background Color Setting: 
+By default the background is filled after the end of every strobe cycle, and during a pause, to clear the final strobe pulse. You can control this behavior with the `fillBg` and `fillBGOnPause` flags respectively (both default true). 
 
+* `fillBg` -- If true, the background will be filled after each set of strobe pulses, and at the end of a full strobe cycle.
+* `fillBGOnPause` -- If true, the background will be filled whenever the effect pauses (see Pausing above).
+
+Disabling these causes the last pulse color to persist after a strobe is done, which can be used for some neat effects, like a sci-fi charging cycle "filling up" segments one at a time.
+
+Note that the effect always enters a pause, even if the pause time is 0, so if `pauseEvery` is true, `fillBGOnPause` will control the fill after every strobe cycle. 
 
 ## Example Calls: 
 ```PHP
