@@ -26,9 +26,9 @@ You can configure any combination of the modes to fire one after another. Each m
 
 ### Color Options and Strobe Cycle Behavior:
 
-The strobe of each segment will continue for a set number of on/off cycle/pulses (ie creating the strobe). How the strobe colors are set, and how long each strobe cycle is depends on the `strobeColorMode` setting. **A full cycle is complete when each of the segments or segment lines has been strobed _at least one time_, while an individual strobe is one set of pulses only.** The number of full cycles before a strobe mode is finished depends on the `strobeColorMode`.
+The strobe of each segment will continue for a set number of on/off cycle/pulses (ie creating the strobe). How the strobe colors are set, and how long each strobe cycle is depends on the `strobeColorMode` setting. **A full cycle is complete when each of the segments or segment lines has been strob'd _at least one time_, while an individual strobe is one set of pulses only.** The number of full cycles before a strobe mode is finished depends on the `strobeColorMode`.
 
-#### `strobeColorMode`:
+#### `strobeColorMode` (uint8_t):
 I'll describe each of the strobe color modes below, and give an example. For all the examples, suppose we have a pattern of 3 colors with a segment set having 5 segments, and we want to use strobe mode 0. 
 
 You can change the `strobeColorMode` during runtime using `setStrobeColorMode()`.
@@ -50,7 +50,7 @@ Note that the number of full cycles is dependent on the pattern length, even if 
 
 You can also check `setCycleCountMax()` in the code to determine how many strobe cycles there will based on your pattern, strobe mode, and strobe color mode.
 
-### Strobe Mode directions and Some Quirks:
+### Strobe Mode Directions and Some Quirks:
 
 Strobe modes 0 and 2 have a configurable direction (`direct`, default true), and can be set to `alternate` with each full strobe cycle. If `direct` is true, the strobe pulses will move from the first segment or segment line to the last, the opposite if `direct` is false. Note that these two modes share the same settings, so if you use both modes together, with alternate on, they will cancel each other out. Coding to fix this is a bit of a pain (you need separate settings for both modes), but you can circumvent it manually by toggling `direct` whenever the `pulseMode` changes (see Reference Vars below).
 
@@ -76,12 +76,59 @@ Note that the effect always enters a pause, even if the pause time is 0, so if `
 
 ## Example Calls: 
 ```PHP
+//Note that most of these examples work best with a 2D segment set. The second works well in 1D.
 
+uint8_t pattern_arr = {0, 2, 1};
+patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
+
+StrobeSLSeg strobe(mainSegments, pattern, cybPnkPal_PS, 0, 4, 0, 2, true, true, false, false, false, 50);
+/*  Will do a set of strobes using colors from cybPnkPal_PS palette, following the pattern above.
+    The background is blank, there are 4 pulses per strobe with 50ms between each
+    The pause time is 0ms
+    The effect uses strobe color mode 2, and strobe modes 0 and 1. */
+
+StrobeSLSeg strobe(mainSegments, cybPnkPal_PS, 0, 6, 0, 1, false, false, false, true, true, 30);
+/*  Will do a set of strobes using colors from cybPnkPal_PS palette.
+    The background is blank, there are 6 pulses per strobe with 30ms between each
+    The pause time is 0ms
+    The effect uses strobe color mode 1, and strobe modes 3 and 4. */
+
+StrobeSLSeg strobe(mainSegments, cybPnkPal_PS, CRGB::Red, 2, 500, 0, true, false, false, false, true, 100);
+alternate = true; //put in Arduino Setup()
+fillBg = false; //put in Arduino Setup()
+fillBGOnPause = false; //put in Arduino Setup()
+/*  Will do a set of strobes using colors from cybPnkPal_PS palette.
+    The background is red, there are 2 pulses per strobe with 100ms between each
+    The pause time is 500ms.
+    The effect uses strobe color mode 0, and strobe modes 0 and 4.
+    The effect has been set to alternate segment fill directions after each cycle (this only affects strobe mode 0)
+    The background will not be filled after each pulse cycle. */
+
+StrobeSLSeg strobe(mainSegments, CRGB:Blue, CRGB::Red, 5, 0, 0, false, true, false, true, false, 40);
+/*  Will do a set of strobes in blue.
+    The background is red, there are 5 pulses per strobe with 40ms between each
+    The pause time is 0ms.
+    The strobe modes 1 and 3. 
+    (Note that the strobe color mode is excluded, because the result is the same for each mode. It is default to 0) */
 ```
 
 ## Constructor Definitions:
 ```C++
+//Constructor for pattern and palette ver
+StrobeSLSeg(SegmentSetPS &SegSet, patternPS &pattern, palettePS &Palette, CRGB BgColor, uint8_t NumPulses, uint16_t PauseTime,
+            uint8_t StrobeColorMode, bool SegEach, bool SegDual, bool SegLine, bool SegLineDual, bool SegAll, uint16_t Rate);
 
+//Constructor for palette ver
+StrobeSLSeg(SegmentSetPS &SegSet, palettePS &Palette, CRGB BgColor, uint8_t NumPulses, uint16_t PauseTime,
+            uint8_t StrobeColorMode, bool SegEach, bool SegDual, bool SegLine, bool SegLineDual, bool SegAll, uint16_t Rate);
+
+//Constructor for single color ver
+StrobeSLSeg(SegmentSetPS &SegSet, CRGB Color, CRGB BgColor, uint8_t NumPulses, uint16_t PauseTime,
+            bool SegEach, bool SegDual, bool SegLine, bool SegLineDual, bool SegAll, uint16_t Rate);
+
+//Constructor for randomly generate palette ver
+StrobeSLSeg(SegmentSetPS &SegSet, uint8_t numColors, CRGB BgColor, uint8_t NumPulses, uint16_t PauseTime, 
+            uint8_t StrobeColorMode, bool SegEach, bool SegDual, bool SegLine, bool SegLineDual, bool SegAll, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
@@ -97,7 +144,21 @@ Note that the effect always enters a pause, even if the pause time is 0, so if `
 
 * CRGB* **[bgColor]()** -- The color used for background pixels. Is a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `bgColorOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
 
-* uint16_t **[Var]()** -- Blah.
+* uint8_t **[numPulses]()** -- The number of pulses per strobe cycle.
+
+* uint16_t **[pauseTime]()** -- The pause time between full strobe cycles (or individual strobe cycles if `pauseEvery` is true, see Pausing Notes above).
+
+* uint8_t **[strobeColorMode]()** (optional, see constructors) -- (See Color Options in Inputs Guide above). Can be changed later using `setStrobeColorMode()`. Note that it is excluded from the single color constructor (defaulted to 0) because the result is the same for all modes.
+
+* bool **[segEach]()** -- If true, strobe mode 0 will be run.
+
+* bool **[segDual]()** -- If true, strobe mode 1 will be run.
+
+* bool **[segLine]()** -- If true, strobe mode 2 will be run.
+
+* bool **[segLineDual]()** -- If true, strobe mode 3 will be run.
+
+* bool **[segAll]()** -- If true, strobe mode 4 will be run.
 
 * uint16_t* **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
 
@@ -107,40 +168,50 @@ Note that the effect always enters a pause, even if the pause time is 0, so if `
 
 * uint8_t **[bgColorMode]()** (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) used for the background pixels, also see [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `colorMode` entry for more details.
 
-* CRGB **[bgColorOrig]()** -- The default target of the effect's `bgColor` pointer. Will be set to the passed in `BgColor` from the constructor. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
+* bool **[fillBg]()** (default true) -- When true, the segment set will be filled with the background color after each complete set of strobe pulses. If false, the background will only be filled when strobing (ie to create the strobe effect). (see Background section in Inputs Guide above).
 
-* CRGB **[rateOrig]()** -- The default target of the effect's `rate` pointer. Will be set to the passed in `Rate` from the constructor. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more details.
+* bool **[fillBGOnPause]()** (default true) -- When true, the segment set will be filled with the background color when each pause starts. If false, the background will not be filled when pausing. (see Background section in Inputs Guide above).
 
-* bool **[fillBg]()** (default false) -- If true, then all pixels will be re-colored with each update(), rather than just drawing those that have changed. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `fillBg` entry for more details.
+* bool **[direct]()** (default true) -- The direction of the pulses for strobe modes 0 and 2. When true, the pulses will move from the first to last segment, the opposite when false. (See Directions section in Inputs Guide above).
 
-* uint8_t **[sat]()** and **[val]()** (both default 255) -- HSV saturation and "value" values for rainbow mode. See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) "sat and hue" entry for more.
+* bool **[alternate]()** (default false) -- If true, the direction of pulses for strobe modes 0 and 2 will alternate after each full strobe cycle. (See Directions section in Inputs Guide above).
+
+* uint8_t **[randMode]()** (default 0) -- Sets how strobe colors are chosen. (See `randMode` notes in Inputs Guide above).
 
 * bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
-
-* type **[var]()** (default 255) -- desc
 
 ## Class Functions:
 
 * ```C++
-  void someFunction( uint16_t someArg ); 
+  void reset();
   ```
-  blah
+  Restarts the effect from the first strobe mode.
+
+* ```C++
+  void setStrobeColorMode( uint8_t newMode ); 
+  ```
+  Changes the `strobeColorMode` setting. (See Color Options in Inputs Guide above). Also restarts the current strobe mode.
+
+* ```C++
+  void setPattern( patternPS &newPattern ); 
+  ```
+  Changes the effect's color pattern. Also restarts the current strobe mode.
 
 * ```C++
   void setPaletteAsPattern();
   ```
-  Sets the effect pattern to match the current effect palette. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
+  Sets the effect pattern to match the current effect palette. Also restarts the current strobe mode. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
 
 * ```C++
-  void setPatternAsPattern(patternPS &inputPattern, uint16_t colorLength, uint16_t spacing);
+  void setStrobeMode(); 
   ```
-  Takes an input pattern and creates a color pattern from with streamers of `colorLength` and `spacing` background spaces in-between. A short-hand for turning a short pattern into a full pattern for the effect. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
+  Advances the strobe mode to the next mode (only call this if you manually want to change the mode).
 
 * ```C++
-  void reset();
+  void setCycleCountMax(); 
   ```
-  Restarts the effect from its initial state.
-
+  Re-calculates how many strobe cycles to do based on the pattern length (only need to call manually if you're doing something funky).                                                    
+    
 * ```C++
   void update();
   ```
@@ -148,10 +219,15 @@ Note that the effect always enters a pause, even if the pause time is 0, so if `
 
 ## Reference Vars:
 
-* uint16_t **[numCycles]()** -- Tracks how many full cycles the effect has completed.
+* uint16_t **[totalCycles]()** -- How many full strobe cycles we've been through. Resets only when `reset()` is called.
 
-* type **[var]()** -- desc
+* uint8_t **[strobeColorMode]()** -- (See Color Options in Inputs Guide above). Set using `setStrobeColorMode()`.
+
+* uint16_t **[colorNum]()** -- The pattern index of the color currently being pulsed.
+
+* uint8_t **[strobeMode]()** -- The current strobe mode, automatically advanced using `setStrobeMode()`.
 
 ## Flags:
 
-* bool **[var]()** -- desc
+* bool **[paused]()** -- Set true if a pause is active.
+
