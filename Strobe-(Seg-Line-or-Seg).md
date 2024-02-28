@@ -10,19 +10,26 @@ There's quite a lengthy set of notes on effect settings below, but it may be eas
 
 Supports [color modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) for both the main and background colors.
 
-For a more specific, bu slightly easier to use strobe effect, see [Police Strobe](https://github.com/AlbertGBarber/PixelSpork/wiki/Police-Strobe-(Seg-Line-or-Seg)).
+For a more specific, but slightly easier to use strobe effect, see [Police Strobe](https://github.com/AlbertGBarber/PixelSpork/wiki/Police-Strobe-(Seg-Line-or-Seg)).
 
 ## Inputs Guide & Notes:
 
 ### Strobe Modes:
 Strobe modes control how strobes are drawn. You can have multiple modes active at once, they will be drawn one after another. 
-* 0 -- Strobe each segment in the set one at a time, the direction can be set, and can be set to reverse after each cycle.
-* 1 -- Strobe every other segment, alternating with each cycle.
-* 2 -- Strobe each segment line one at a time, the direction can be set, and can be set to reverse after each cycle.
-* 3 -- Strobe every other segment line, alternating with each cycle.
+* 0 -- Strobe each segment in the set one at a time with a controllable direction (see Strobe Mode Directions below).
+* 1 -- Strobe each segment at a frequency of `sMode1Feq`, alternating over time. (see Frequencies below for more info)
+* 2 -- Strobe each segment line one at a time with a controllable direction (see Strobe Mode Directions below).
+* 3 -- Strobe each segment line at a frequency of `sMode3Feq`, alternating over time. (like mode 1, but for segment lines).
 * 4 -- Strobe all segments at once.
 
 You can configure any combination of the modes to fire one after another. Each mode is controlled by a specific boolean setting (`segEach`, `segDual`, etc, see Constructor Inputs below). If the mode's boolean is true, the mode will be used. Each active mode will trigger after the previous mode has finished (with a pause in between). The effect will loop, so once the last mode has finished, the effect will start again with the first mode. You can change which modes appear on the fly by changing the mode flags.
+
+#### Frequencies:
+For strobe modes 1 and 3, you have an additional frequency setting that controls the spacing of the pulsed lines/segments. For example, if the frequency is 2, every other line/segment will be pulsed, with the strobe'd set swapping after a strobe cycle, so that one half of segment set is strob'd and then the other. On the other hand, if the frequency is 3, then every third line will be pulsed, swapping to the next third, and then the final third to finish the full strobe cycle. It's much easier to understand in person, so just try it out!
+
+By default both `sMode1Feq` and `sMode3Feq` are set to 2, so every other segment/line will be strobe'd.
+
+Note that if you change either frequency mid mode 1 or 3, you must call `reset()`.
 
 ### Color Options and Strobe Cycle Behavior:
 
@@ -52,9 +59,13 @@ You can also check `setCycleCountMax()` in the code to determine how many strobe
 
 ### Strobe Mode Directions and Some Quirks:
 
-Strobe modes 0 and 2 have a configurable direction (`direct`, default true), and can be set to `alternate` with each full strobe cycle. If `direct` is true, the strobe pulses will move from the first segment or segment line to the last, the opposite if `direct` is false. Note that these two modes share the same settings, so if you use both modes together, with alternate on, they will cancel each other out. Coding to fix this is a bit of a pain (you need separate settings for both modes), but you can circumvent it manually by toggling `direct` whenever the `pulseMode` changes (see Reference Vars below).
+All strobe modes, except "4", have a direction, `direct`. For modes 1 and 3 it controls what group of segments/lines is strobe'd first. For modes 0 and 2 it sets the start point of the strobe to either the first/last segment/line. This setting is shared across all modes (I didn't want a direction setting for each mode!). If you want different modes to have different settings, you use the `strobeMode` reference var to track the current mode and set the direction accordingly.
 
-Strobe modes 1 and 3 use an internal flag, `firstHalf`, to track what half of the segment set is being pulsed. To make coding easier, this flag is toggled whenever a new pulse cycle starts. However, this can cause a flip-flop of the initial half to be pulsed depending on if you are using multiple pulse modes, the number of strobe/full cycles is uneven, etc. In other words, one full cycle may start with pulsing the first half of the segment set, while the next will start with the other half. Overall, I don't think it's that noticeable/important, so I'm not going to fix it.
+By default `direct` is set to true. (First segment/line to last).
+
+The direction can also be set to alternate between full strobe cycles using `alternate`. By default, the direction will flip after each full cycle, but this can lead to some quirks when working with multiple strobe modes depending on the strobe color mode. For example, with two modes, and color mode 2, each mode will flip the direction, so overall, their directions will remain static (but reversed from one another). To help combat this, I've allowed you to adjust of often the direction is flipped using `altFreq` (defaulted to 1). The default of 1 means the direction is always flipped, but 2 would flip it every other cycle, 3, every third, etc. 
+
+Note that the direction is only flipped after a full strobe cycle (see note in Color Options above). This can lead to some complex interactions depending on the color mode and how many full cycles your strobe will do. Rather than trying to predict the exact output, it's probably easier just to test the effect with various `altFreq` values. Understand that the system is not perfect, and there are some flipping combinations that are not possible (such as flipping 2 out of 3 modes only), but it's simpler than having separate settings for each mode. (You can always manually track the strobe mode and set the direction manually).
 
 ### Pausing:
 
@@ -95,13 +106,14 @@ StrobeSLSeg strobe(mainSegments, cybPnkPal_PS, 0, 6, 0, 1, false, false, false, 
 
 StrobeSLSeg strobe(mainSegments, cybPnkPal_PS, CRGB::Red, 2, 500, 0, true, false, false, false, true, 100);
 alternate = true; //put in Arduino Setup()
+altFreq = 2: //put in Arduino Setup()
 fillBg = false; //put in Arduino Setup()
 fillBGOnPause = false; //put in Arduino Setup()
 /*  Will do a set of strobes using colors from cybPnkPal_PS palette.
     The background is red, there are 2 pulses per strobe with 100ms between each
     The pause time is 500ms.
     The effect uses strobe color mode 0, and strobe modes 0 and 4.
-    The effect has been set to alternate segment fill directions after each cycle (this only affects strobe mode 0)
+    The effect has been set to alternate segment fill directions after each cycle.
     The background will not be filled after each pulse cycle. */
 
 StrobeSLSeg strobe(mainSegments, CRGB:Blue, CRGB::Red, 5, 0, 0, false, true, false, true, false, 40);
@@ -177,7 +189,13 @@ StrobeSLSeg(SegmentSetPS &SegSet, uint8_t numColors, CRGB BgColor, uint8_t NumPu
 
 * bool **[direct]()** (default true) -- The direction of the pulses for strobe modes 0 and 2. When true, the pulses will move from the first to last segment, the opposite when false. (See Directions section in Inputs Guide above).
 
-* bool **[alternate]()** (default false) -- If true, the direction of pulses for strobe modes 0 and 2 will alternate after each full strobe cycle. (See Directions section in Inputs Guide above).
+* bool **[alternate]()** (default false) -- If true, the direction of pulses for each strobe mode (except 4) will alternate after each full strobe cycle. (See Directions section in Inputs Guide above).
+
+* uint8_t **[altFreq]()** (default 1, min 1) -- Only active if `alternate` is true. Controls the frequency at which the direction is flipped. 1 is after every full cycle, 2 is after every other, etc. (See Directions section in Inputs Guide above).
+    
+* uint8_t **[sMode1Freq]()** (default 2, min 1) -- Sets the segment frequency for strobe mode 1 (defaulted to 2; every other segment). (See Frequencies in intro). If you change this mid mode, you must reset().
+    
+* uint8_t **[sMode3Freq]()** (default 2, min 1) -- Sets the segment frequency for strobe mode 3 (defaulted to 2; every other segment). (See Frequencies in intro). If you change this mid mode, you must reset().
 
 * uint8_t **[randMode]()** (default 0) -- Sets how strobe colors are chosen. (See `randMode` notes in Inputs Guide above).
 
@@ -228,7 +246,7 @@ StrobeSLSeg(SegmentSetPS &SegSet, uint8_t numColors, CRGB BgColor, uint8_t NumPu
 
 * uint16_t **[colorNum]()** -- The pattern index of the color currently being pulsed.
 
-* uint8_t **[strobeMode]()** -- The current strobe mode, automatically advanced using `setStrobeMode()`.
+* int8_t **[strobeMode]()** -- The current strobe mode, automatically advanced using `setStrobeMode()`.
 
 ## Flags:
 
