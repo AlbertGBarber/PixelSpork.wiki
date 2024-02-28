@@ -106,6 +106,7 @@
   * [Twinkle](https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-(Seg-Line)) **_Seg Line_**
   * [Twinkle Fast](https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-Fast-(Seg-Line-or-Seg)) **_Seg Line or Seg_**
   * [Twinkle 2](https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-2-(Seg-Line-or-Seg)) **_Seg Line or Seg_**
+    * [Twinkle Star Struct](https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-Star-Struct-Info)
 
 </details>
 
