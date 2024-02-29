@@ -69,6 +69,7 @@ particlePS myParticle( 0, true, 50, 1, 2, 4, true, 0 );
     It bounces at each end of the segment set, 
     and uses color 0 from whatever palette it's paired with. */  
 ```
+You can also create particles dynamically using malloc: `particlePS *p = (particlePS *)malloc(sizeof(particlePS));`. Be sure to fill in the particle properties before using it (including those that would normally be set automatically), and free() the particle when you are done with it. 
 
 ## Particle Sets: 
 A `particleSetPS` is a struct for holding an array of particles. Effects generally use whole sets, so you will usually manipulate sets rather than individual particles. I have written [Particle Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils), which are a set of helper functions for working with particle sets. That being said, most effects build particle sets for you, so you may not ever need to mess with them directly.
