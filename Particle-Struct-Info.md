@@ -2,7 +2,7 @@
 
 A particle is a struct (`particlePS`) that represents a single moving pixel. A particle has a direction, speed, and can leave a trail that blends cleanly into the background color over the trail length (like waving a flame around, or a comet trail). Particles can be grouped together into a "particle set", which has its own properties. Keep in mind that each particle within a set has its own settings, so you can have sets of particles with varying trails, speeds, colors, etc. 
 
-Particles are used in a number of effects. While the effects usually create a set of particles for you, they often give you the option of supplying your own set, which is handy if you're going for a certain look. 
+Particles are used in a number of effects. While the effects usually create a set of particles for you, they sometimes give you the option of supplying your own set, which is handy if you're going for a certain look. 
 
 This page details both particles and particle sets, listing their settings while also providing working examples. To help manage particles, I have also written a set of helper functions. These can be found on the [Particle Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils) page. 
 
