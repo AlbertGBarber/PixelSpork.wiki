@@ -141,6 +141,10 @@ yourEffect.rateOrig = 80;
 //Binding the rate pointer to newRate, an external var
 uint16_t newRate = 80;
 yourEffect.rate = &newRate; 
+
+//To tie two effect's rates together
+//The below sets the rate of "yourEffect" to always be the same as "yourOtherEffect"'s rate
+yourEffect.rate = yourOtherEffect.rate 
 ```
 
 Note that, if once the rate is bound to `newRate`, any changes to `newRate` will also change the effect's rate. This is great for easily controlling the rates of multiple effects, without having to update each rate individually. Further note, that because `rate` no longer points to `rateOrig`, changing `rateOrig` will not effect the update rate. 
