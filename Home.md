@@ -24,7 +24,7 @@ Features:
 
 * Uses the famous [FastLED](https://github.com/FastLED/FastLED) library as a foundation, ensuring that writing to LEDs is as fast as possible. 
 
-* Fully documented, both in this wiki and in the code itself. I hate wading through incomplete wikis and unexplained code. I pledge that I will do my very best to keep this wiki complete and up-to-date. If you ever find a topic/feature that isn't explained or is incomplete, please let me know (by opening an issue, etc)!
+* Fully documented, both in this wiki and in the code itself. I pledge that I will do my very best to keep this wiki complete and up-to-date. If you ever find a topic/feature that isn't explained or is incomplete, please let me know (by opening an issue, etc)!
 
 ## Installation:
 
