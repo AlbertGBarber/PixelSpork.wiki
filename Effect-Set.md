@@ -17,7 +17,7 @@ PaletteBlenderPS PB(firePalBlue_PS, firePal_PS true, 30, 100);
 //Note that the palette's I've picked don't matter, so I just used some pre-made ones
 ```
 
-While the Streamer is created dynamically with a pointer (`strem`) using `new` (See [Temporary Effects)](https://github.com/AlbertGBarber/PixelSpork/wiki/Temporary-Effects)):
+While the Streamer is created dynamically with a pointer (`strem`) using `new` (See [Temporary Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Temporary-Effects)):
 ```C++
 //<Before Arduino setup()>
 //create a pointer for our streamer effect, we'll create the effect instance dynamically during runtime.
@@ -34,12 +34,11 @@ Before we can add the effect and utility to an effect set, we need to create an 
 EffectBasePS *effArray[2] = {nullptr, nullptr};
 //Note that the array is an array of pointers to effects/utils.
 ```
-All effect sets require an effect array -- this is how the effects are grouped together. In the example above, thearray is length 2; one space for the Palette Blender and the Streamer. 
+All effect sets require an effect array -- this is how the effects are grouped together. In the example above, the array is length 2; one space for the Palette Blender and the Streamer. 
 
 Note that the effect array is an array of [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers) to effects. This mainly changes how you add effects to the array (as I'll show below), but is useful to know. Also note that we initialize the array with `nullptr`'s, which is a safety measure to prevent crashes. The effect set is programmed to automatically skip over any `nullptr` array entries.
 
 Now we need to add the Streamer and Palette Blender to the array:
-
 ```C++
 //<<in the Arduino setup() function>>
 //Because the Palette Blender is a direct variable, we add it to the array via its address (using "&"):
@@ -49,53 +48,40 @@ effArray[0] = &PB;
 effArray[1] = strem;
 ```
 
-
-    For a full example of this in code see <EffectGroup example in the library>
-
-    To manage the effect and util, you'd probably want to put the array into an EffectGroup.
-    Examples of setting one up are shown below:
+Finally, with the array complete, we can create the effect set:
+```C++
+EffectSetPS effectSet(effectArr, SIZE(effectArr), 10000); //run time of 10000ms
+```
+That's it. Now whenever we call `effectSet.update()`, it will update the Streamer and Palette Blender. We can also change their run time by setting `effectSet.runTime`.
 
 ### Updating Effects:
-To update the utility's effects, call the effect set's `update()` function. Effects/utils will be updated in order matching their placement in the utility's effect array (see "Creating an Effect Array" below) so if you have multiple effects on one segment, make sure the order is correct to prevent overwriting the wrong effect. The first time you call the update function, the "started" flag will be set, and a start time (ms) will be recorded.
+To update the utility's effects, call the effect set's `update()` function. Effects/utilities will be updated according to their order in the set's effect array (see "Creating an Effect Array" above). If you have multiple effects on one segment set, make sure the order is correct to prevent overwriting the wrong effect. The first time you call the update function, the "started" flag will be set, and a start time (ms) will be recorded.
 
 ### Setting A Run Time:
-You can set a fixed run time for the utility using `runtime`. After the run time is reached the effects/utils will not be updated and the utility's `done` flag will be set. So you can run effect(s) for a fixed time, and then stop, allowing you to switch in new effects and reset, or do whatever.
+You can set a fixed run time for the utility using `runtime`. After the run time is reached the effects/utilities will not be updated and the set's `done` flag will be set. So you can run effect(s) for a fixed time, and then stop, allowing you to switch in new effects and reset, or do whatever.
 
-You can also set the effects to run continuously either by setting the `infinite` setting to true, or by passing 0 as the `runTime` in the utility constructor.
+You can also set the effects to run continuously either by setting the `infinite` setting to true, or by passing 0 as the `runTime` in the effect set constructor.
 
-Destructing Effects: 
-    I've designed the the general way to operate the library is that you create/destroy effects on the fly.
-    This helps keep memory usage down, since you don't need to every effect's variables all at once.
-    EffectSet is designed with this in mind, and includes functions for destructing the effects in the group
-    and setting new effects. 
+### Destructing Dynamic Effects: 
+Note, if you are not using any [dynamically allocated](https://github.com/AlbertGBarber/PixelSpork/wiki/Temporary-Effects) effects, you can ignore this section. (You are only dynamically allocating effects if you use the `new` keyword when creating them).
 
-    However, you probably don't want to destruct and re-create your utils 
-    (since things like faders, palette blending, etc can be used across multiple effects)
-    So, to make it easy to avoid destructing your utils, I've added a effectDestLimit, which limits
-    the you to only destructing items AT and above the effectDestLimit index in the array.
-    For example:
-    If the effectDestLimit is 2 and the number of effects in the array is 5 -> [0, 1, 2, 3, 4]
-    then effects/utils at indexes 2, 3, and 4 will be destructed, while those at 0 and 1 will not.
+Effect sets include functions for destructing dynamically allocated effects, freeing their memory. However, in many cases, only some of your effects will be dynamic. This is particularly true for utilities, which are often shared between multiple effects. Destructing an pre-allocated effect/utility will usually cause a crash, so it is critical to carefully manage what effects/utilities you are destructing. 
 
-    destructEffsAftLim() is the function to call to destruct the effects using the limit.
-    There are also other destructor functions (see below)
+So, to make it easy to avoid destructing your pre-allocated effect/utilities, I've added a limit to effect sets, `effectDestLimit`, and a helper function, `destructEffsAftLim()`. When calling the function, any effects/utilities **_AT and AFTER_** the limit in the set's effect array will be destructed. Any before the limit will be untouched. So you put all your pre-allocated effects and utilities at the beginning of the array, up to the limit, and use the rest of the array for your dynamically allocated effects. 
 
-Notes:
-    To allow multiple effects to be held in the array, they all inherit from (and have the type of) EffectBasePS.
-    So if you access any effects via the effect array, you'll only be able to access the vars listed in EffectBasePS.h
-    Ie if you effect has a var called "fillBg" you won't be able to access it from here b/c "fillBg" is not in EffectBasePS.
-    Instead you'll need a pointer of the same type as your effect:
-    Ie if your effect is FireworksPS, you'll need a pointer like FireworksPS *yourPointer, which you manage yourself.
+For Example:
+If the `effectDestLimit` is 2 and the number of effects in the array is 5, ie {0, 1, 2, 3, 4}, then effects at indexes 2, 3, and 4 will be destructed, while those at 0 and 1 will not.
 
-    The length of the effectSet array, this is public so you can do shenanigans,
-    like only having a single array for all your effects, but manipulating the "length" 
-    so that you only use part of it at one time
-    Ie if you some times have 5 effects/utils, mostly only have 2, you could make an array
-    of length 5, but change the length in the set to 2 as needed.
+### Extra Notes:
+* To allow multiple effects to be held in the array, they all inherit from (and have the type of) `EffectBasePS`. So if you access any effects via the effect array, you'll only be able to access the variables listed in [Effect Base](https://github.com/AlbertGBarber/PixelSpork/wiki/The-Effect-Base-Class).
 
-    If you want to create an effect array on the fly do:
-    effArray = new EffectBasePS*[<<numEffects>>];
-    You should initialize the array members to nullptr's at first.
+  For example, if you effect has a `fillBg` setting you won't be able to access it through the effect array b/c `fillBg" is not in `EffectBasePS`.
+
+  Instead you'll need a pointer of the same type as your effect. For example, if you have a [Fireworks](https://github.com/AlbertGBarber/PixelSpork/wiki/Fireworks) effect, to access it you'll need a pointer like `FireworksPS *yourPointer`, which you manage yourself.
+
+* The length of the effect array is public so you can do shenanigans, like only having a single array for all your effects, but manipulating the `length` so that you only use part of it at one time. Ie if you sometimes have 5 effects, but mostly only have 2, you could make an array of length 5, but change the `length` in the set to 2 as needed.
+
+* If you want to create an effect array on the fly do: `effArray = new EffectBasePS*[<<numEffects>>];` You should initialize the array members to `nullptr`'s after creation.
 
 ## Example Calls: 
 ```PHP
