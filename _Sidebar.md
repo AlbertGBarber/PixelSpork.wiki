@@ -38,6 +38,7 @@
 
   * [Effect Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics)
   * [Effects Advanced](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced)
+    * [The Effect Base Class](https://github.com/AlbertGBarber/PixelSpork/wiki/The-Effect-Base-Class)
   * [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)
   * [Commonly Used Variables and More](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions)
   * [Pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers)
