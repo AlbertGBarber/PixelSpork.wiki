@@ -58,7 +58,7 @@ That's it. Now whenever we call `effectSet.update()`, it will update the Streame
 To update the utility's effects, call the effect set's `update()` function. Effects/utilities will be updated according to their order in the set's effect array (see "Creating an Effect Array" above). If you have multiple effects on one segment set, make sure the order is correct to prevent overwriting the wrong effect. The first time you call the update function, the "started" flag will be set, and a start time (ms) will be recorded.
 
 ### Setting A Run Time:
-You can set a fixed run time for the utility using `runtime`. After the run time is reached the effects/utilities will not be updated and the set's `done` flag will be set. So you can run effect(s) for a fixed time, and then stop, allowing you to switch in new effects and reset, or do whatever.
+You can set a fixed run time for the utility using `runtime`. After the run time is reached the effects/utilities will not be updated and the set's `done` flag will be set. So you can run effect(s) for a fixed time, and then stop, allowing you to switch in new effects, change the run time, reset, or do whatever.
 
 You can also set the effects to run continuously either by setting the `infinite` setting to true, or by passing 0 as the `runTime` in the effect set constructor.
 
@@ -84,85 +84,106 @@ If the `effectDestLimit` is 2 and the number of effects in the array is 5, ie {0
 * If you want to create an effect array on the fly do: `effArray = new EffectBasePS*[<<numEffects>>];` You should initialize the array members to `nullptr`'s after creation.
 
 ## Example Calls: 
+See "Creating an Effect Set" above for a full example.
 ```PHP
+EffectBasePS *effArray[2] = {nullptr, nullptr};
 
+EffectSetPS effectSet(effectArr, SIZE(effectArr), 10000);
+/*   Creates an effect set using the passed in effect array
+     The run time for the set is 10000ms */
+    
+EffectSetPS effectSet(effectArr, SIZE(effectArr), 2, 0);
+/*  Creates an effect set using the passed in effect array, with a destruct limit of 2
+    The passed in run time is 0, this will tell the set to run indefinitely 
+    (the "infinite" flag is set true if you pass a 0 as the run time) */
 ```
 
 ## Constructor Definitions:
 ```C++
+//Basic Constructor
+EffectSetPS(EffectBasePS **EffectArr, uint8_t NumEffects, uint16_t RunTime);
 
+//Constructor with an effect destruct limit (see "Destructing Dynamic Effects" above)
+EffectSetPS(EffectBasePS **EffectArr, uint8_t NumEffects, uint8_t EffectDestLimit, uint16_t RunTime);
 ```
 ## Constructor Inputs:
 
-* SegmentSetPS* **[segSet]()** -- The Segment Set the effect will draw on. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `segSet` entry for more details.
+* EffectBasePS** **[effectArr]()** -- The array of effect pointers for the set, see "Creating an Effect Set" above.
 
-* palettePS* **[palette]()** (optional, see constructors) -- The set of colors the effect will use. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `palette` entry for more details.
+* uint8_t **[numEffects]()** -- The length of the effect array, ie how many effects/utilities there are.
 
-* patternPS* **[pattern]()** (optional, see constructors) -- The color pattern the effect will use. See [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `pattern` entry for more details.
+* uint8_t **[effectDestLimit]()** (optional, default 0) -- The destruct starting index for the effect array (see "Destructing Effects" above).
 
-* uint8_t **[numColors]()** (optional, see constructors) -- The number of randomly chosen colors for the effect. The colors will be placed into the effect's local palette, `paletteTemp` for use.
-
-* CRGB **[color]()** (optional, see constructors) -- A single color for the effect. The color will be placed into the effect's local palette, `paletteTemp` for use.
-
-* CRGB* **[bgColor]()** -- The color used for background pixels. Is a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `bgColorOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
-
-* uint16_t **[Var]()** -- Blah.
-
-* uint16_t* **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
+* uint16_t **[runTime]()** -- How long (ms) the effect set will run for. If 0 is passed in, the `infinite` flag will be set true.
 
 ## Other Settings:
 
-* uint8_t **[colorMode]()** (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) use for the effect, also see [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `colorMode` entry for more details.
-
-* uint8_t **[bgColorMode]()** (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) used for the background pixels, also see [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `colorMode` entry for more details.
-
-* CRGB **[bgColorOrig]()** -- The default target of the effect's `bgColor` pointer. Will be set to the passed in `BgColor` from the constructor. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
-
-* CRGB **[rateOrig]()** -- The default target of the effect's `rate` pointer. Will be set to the passed in `Rate` from the constructor. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more details.
-
-* bool **[fillBg]()** (default false) -- If true, then all pixels will be re-colored with each update(), rather than just drawing those that have changed. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `fillBg` entry for more details.
-
-* uint8_t **[sat]()** and **[val]()** (both default 255) -- HSV saturation and "value" values for rainbow mode. See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) "sat and hue" entry for more.
-
-* bool **[active]()** (default true) -- If false, the utility/effect will be disabled (updates() will be ignored). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `active` entry for more details.
-
-* bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
-
-* type **[var]()** (default 255) -- desc
+* bool **[infinite]()** (default false, unless set by constuctor) --  If true, the effect set will update forever, regardless of the `runTime` setting.
 
 ## Class Functions:
 
-* ```C++
-  void someFunction( uint16_t someArg ); 
-  ```
-  blah
-
-* ```C++
-  void setPaletteAsPattern();
-  ```
-  Sets the effect pattern to match the current effect palette. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
-
-* ```C++
-  void setPatternAsPattern(patternPS &inputPattern, uint16_t colorLength, uint16_t spacing);
-  ```
-  Takes an input pattern and creates a color pattern from with streamers of `colorLength` and `spacing` background spaces in-between. A short-hand for turning a short pattern into a full pattern for the effect. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
-
+### Effect Set Operational Functions:
 * ```C++
   void reset();
   ```
-  Restarts the effect from its initial state.
+  Resets the time settings of the effect set (`started` and `done`), restarting it.
+
+* ```C++
+  void updateEffect( uint8_t effectNum ) ;
+  ```
+  Updates the effect in the effect array at the passed in index.
 
 * ```C++
   void update();
   ```
   Updates the effect. 
 
+### Functions for Changing Aspects of the Effect Set:
+* ```C++
+  void setNewSet( EffectBasePS **newEffectArr, uint8_t newNumEffects ); 
+  ```
+  Changes the effect array of the effect set to the passed in array.
+
+* ```C++
+  void setEffect( EffectBasePS *newEffect, uint8_t effectNum );
+  ```
+   Changes the effect pointer at the specified index of the set's effect array, essentially replacing the current effect.
+
+* ```C++
+  EffectBasePS* getEffectPtr( uint8_t effectNum );
+  ```
+  Returns the pointer to the effect in the effect array at the passed in index. Note that the return type will be an `EffectBasePS`.
+
+### Functions for Calling Effect Destructors:
+* ```C++
+  void destructEffsAftLim();
+  ```
+  Calls the destructor for all effects in the effect array _**AT AND AFTER**_ the current `effectDestLimit` (see "Destructing Effects" above).
+
+* ```C++
+  void destructEffsAftLim( uint8_t limit );
+  ```
+  Calls the destructor for all effects in the effect array **_AT AND AFTER_** the passed in limit (see "Destructing Effects" above).
+    
+* ```C++
+  void destructEffect( uint8_t effectNum );
+  ```
+  Calls the destructor for the effect in the effect array at the passed in index.
+
+* ```C++
+  void destructAllEffects();
+  ```
+  Calls the destructor for ALL effects and/or utilities, _**IGNORES**_ the destruct limit.
+
 ## Reference Vars:
 
-* uint16_t **[numCycles]()** -- Tracks how many full cycles the effect has completed.
+* unsigned long **[startTime]()** -- The time (ms) the first update() was called.
 
-* type **[var]()** -- desc
+* unsigned long **[timeElapsed]()** -- The time elapsed (ms), since the first update() was called.
 
 ## Flags:
 
-* bool **[var]()** -- desc
+* bool **[started]()** -- Set true if the first update() for the set has been called (the `startTime` will be set).
+
+* bool **[done]()** (default false) -- Set true if the effect set has reached the run time. Prevents updating the set's effects.
+
