@@ -75,6 +75,11 @@ These functions focus on changing a Palette, going from changing a single Palett
   For example, for a palette of 3 colors, if the shuffled palette only swaps the last to colors, the `indexOrder` would be [0, 2, 1]. NOTE that `indexOrder`'s length should be equal to `palette.length`, and it should be pre-filled with the palette indexes (ie for a palette of length 3, it would be [0, 1, 2]).
 
 * ```C++
+  shuffleSet(paletteSetPS &paletteSet, uint8_t *indexOrder = nullptr);
+  ```
+  Randomizes the order of palettes in a _**palette set**_ (an array of palettes). Behaves and has the same quirks as the above `shuffle()` function, but applied to whole palettes instead of palette colors.
+
+* ```C++
   void reverse(palettePS &palette);
   ```
   Reverses the order of colors in a palette.
