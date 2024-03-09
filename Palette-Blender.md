@@ -91,36 +91,40 @@ PaletteBlenderPS(palettePS &StartPalette, palettePS &EndPalette, bool Looped, bo
 ## Class Functions:
 
 * ```C++
-  void someFunction( uint16_t someArg ); 
-  ```
-  blah
-
-* ```C++
-  void setPaletteAsPattern();
-  ```
-  Sets the effect pattern to match the current effect palette. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
-
-* ```C++
-  void setPatternAsPattern(patternPS &inputPattern, uint16_t colorLength, uint16_t spacing);
-  ```
-  Takes an input pattern and creates a color pattern from with streamers of `colorLength` and `spacing` background spaces in-between. A short-hand for turning a short pattern into a full pattern for the effect. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
-
-* ```C++
   void reset();
   ```
-  Restarts the effect from its initial state.
+  Restarts the blend (all settings and palettes stay the same).
+
+* ```C++
+  void reset( palettePS &StartPalette, palettePS &EndPalette ); 
+  ```
+  Restarts the blend with a new start/end palette, with the same steps and update rate.
+
+* ```C++
+  void reset( palettePS &StartPalette, palettePS &EndPalette, uint8_t TotalSteps, uint16_t Rate) ; 
+  ```
+  Restarts the blend with all new settings.
+
+* ```C++
+  void setupBlendPalette( uint8_t blendPaletteLength ); 
+  ```
+  Creates the blend palette. You should not ever need to call this.
 
 * ```C++
   void update();
   ```
-  Updates the effect. 
+  Updates the utility. 
 
 ## Reference Vars:
 
-* uint16_t **[numCycles]()** -- Tracks how many full cycles the effect has completed.
-
-* type **[var]()** -- desc
+* uint8_t **[step]()** -- The current blend step. See "Other Notes" above about using this to track the palette blend.
 
 ## Flags:
 
-* bool **[var]()** -- desc
+* bool **[blendEnd]()** -- Set true when the blend has finished, causes a pause to begin.
+
+* bool **[paused]()** -- Set true when the effect is paused. Is reset to false once the pause is over.
+
+* bool **[pauseDone]()** -- Set true when a pause is finished. If looping, it resets with each loop.
+
+
