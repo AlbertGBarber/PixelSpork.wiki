@@ -12,9 +12,9 @@ The utility's blended output palette is stored locally as 'cyclePalette'. Its le
 ```C++
 //Sets an effect's palette to your palette blender's output palette
 //Note that this assumes that the effect's "palette" var is a pointer (true in most effects)
-yourEffect.palette = yourPaletteBlender.cyclePalette;
+yourEffect.palette = yourPaletteCycle.cyclePalette;
 ```
-You can also pass `*yourPaletteBlender.blendPalette` as part of the effect's constructor.
+You can also pass `*yourPaletteBlender.cyclePalette` as part of the effect's constructor.
 
 ### Feature Notes:
 
