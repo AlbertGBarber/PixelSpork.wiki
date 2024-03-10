@@ -78,6 +78,10 @@ PaletteBlenderPS(palettePS &StartPalette, palettePS &EndPalette, bool Looped, bo
 
 * uint16_t* **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
 
+## Output Vars:
+
+* palettePS blendPalette -- The blended palette created by the utility. See notes in intro on how to use it in effects. 
+
 ## Other Settings:
 
 * uint16_t **[pauseTime]()** (default 0) -- The length of time (ms) the utility will pause for once a palette blend has finished. Only relevant if looping. (See notes in intro).
