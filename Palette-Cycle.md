@@ -3,7 +3,7 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 ## Description:
 A utility that takes an array of palettes and blends from one palette to the next over time. An automated, multi palette version of the [Palette Blender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender) utility. Like Palette Blender, the cycle can be set to loop and also randomize the palette colors as it loops. 
 
-To create a palette array, you'll need to use a `paletteSet`. See [Palette Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics) for info.
+To create a palette array, you'll need to use a `paletteSet`. See [Palette Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics#palette-sets) for info.
 
 The utility's blended output palette is stored locally as 'cyclePalette'. Its length and number of colors will be equal to the longest palette in the cycle palette array.
 
@@ -41,8 +41,8 @@ You can also pass `*yourPaletteBlender.blendPalette` as part of the effect's con
 ## Example Calls: 
 ```PHP
 //To declare palette set, use the paletteSet struct (see Palette Basics wiki page):
-palettePS *paletteArr[] = { &palette1, &palette2, etc};
-paletteSetPS paletteSet = {paletteArr, SIZE(paletteArr), SIZE(paletteArr)};
+palettePS *paletteArr[] = { &palette1, &palette2, etc };
+paletteSetPS paletteSet = { paletteArr, SIZE(paletteArr), SIZE(paletteArr) };
 //Note you'll have to create your own palette1 and palette2
 
 PaletteCyclePS paletteCycle(paletteSet, true, false, false, false, 50, 80);
@@ -51,7 +51,7 @@ PaletteCyclePS paletteCycle(paletteSet, true, false, false, false, 50, 80);
     each blend takes 50 steps, with 80ms between each step. */
 
 PaletteCyclePS paletteCycle(paletteSet, true, false, true, true, 50, 80);
-//Put in arduino setup() function
+//Put in Arduino setup() function
 paletteCycle.setPauseTime(6000); //Sets the pause time between each palette blend in ms.
 /*  Blends between each palette in the array in order, looping back to the first palette at the end
     The palettes are not randomized, but are shuffled.
@@ -69,11 +69,11 @@ PaletteCyclePS(paletteSetPS &PaletteSet, bool Looped, bool Randomize, bool Shuff
 
 * paletteSetPS* **[paletteSet]()** -- The pointer to the Palette Set used for the blends.
 
-* bool **[looped]()** -- looped -- If true, will reset the blend cycle once it has ended, cycling back to the starting palette.
+* bool **[looped]()** -- If true, will reset the blend cycle once it has ended, cycling back to the starting palette.
 
 * bool **[randomize]()** -- If true, will randomize the next palette in the cycle. Note that this will permanently modify palettes, so make sure you aren't using them elsewhere! Combine this with looped, to produce constantly changing palettes.
 
-* bool **[shuffle]()** -- shuffle -- If true, a random palette from the set will be chosen for each blend (will not be the same as the current palette). When not looping, the number of palettes blended will still be the number of palettes in the set. Works, with randomize, but isn't really useful.
+* bool **[shuffle]()** -- If true, a random palette from the set will be chosen for each blend (will not be the same as the current palette). When not looping, the number of palettes blended will still be the number of palettes in the set. Works, with randomize, but isn't really useful.
 
 * bool **[startPaused]()** -- If true, then the blend cycle will start paused, blocking the first palette blend for `pauseTime` time. Can be changed later using `setStartPaused()`. Note that this setting is a member of the Palette Blender instance and not in the cycle utility itself.
 
@@ -94,34 +94,41 @@ PaletteCyclePS(paletteSetPS &PaletteSet, bool Looped, bool Randomize, bool Shuff
 ## Class Functions:
 
 * ```C++
-  void someFunction( uint16_t someArg ); 
-  ```
-  blah
-
-* ```C++
-  void setPaletteAsPattern();
-  ```
-  Sets the effect pattern to match the current effect palette. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
-
-* ```C++
-  void setPatternAsPattern(patternPS &inputPattern, uint16_t colorLength, uint16_t spacing);
-  ```
-  Takes an input pattern and creates a color pattern from with streamers of `colorLength` and `spacing` background spaces in-between. A short-hand for turning a short pattern into a full pattern for the effect. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
-
-* ```C++
   void reset();
   ```
-  Restarts the effect from its initial state.
+  Restarts the blend cycle (all settings and palettes stay the same).
 
+* ```C++
+  void reset( paletteSetPS &newPaletteSet ); 
+  ```
+  Restarts the blend cycle with a new [palette set](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics#palette-sets), but with the same steps and update rate.
+
+* ```C++
+  void setTotalSteps( uint8_t newTotalSteps ); 
+  ```
+  Changes the number of blend steps. This setting is local to the utility's Palette Blender instance, see [Palette Blender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender#constructor-inputs) for info.
+    
+
+* ```C++
+  void setPauseTime( uint16_t newPauseTime );
+  ```
+  Changes the pause time (ms) between blends. This setting is local to the utility's Palette Blender instance, see [Palette Blender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender#other-settings) for info.
+
+* ```C++
+  void setStartPaused( bool newStartPaused ); 
+  ```
+  Changes the `startPaused` setting in the utility's local Palette Blender instance, see [Palette Blender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender#other-settings) for info.
+   
 * ```C++
   void update();
   ```
-  Updates the effect. 
+  Updates the utility. 
 
 ## Reference Vars:
 
-* uint16_t **[numCycles]()** -- Tracks how many full cycles the effect has completed.
-
-* type **[var]()** -- desc
+* uint16_t **[cycleNum]()** -- How many palette blends have been completed. Must be reset manually by calling `reset()`.
 
 ## Flags
+
+* bool **[done]()** -- Set true when the utility has blended through all the palettes in the palette set. Not set when looping.
+
