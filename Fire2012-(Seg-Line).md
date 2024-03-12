@@ -9,7 +9,7 @@ Fires can be configured to start either at the first or last segment for the seg
 
 The fire colors are based on a palette and background color. The palette should be ordered from the coldest to the hottest color, ie, the first color in the palette will be used for the coldest parts of the fire while the last color will be used for the hottest. Palettes can be of any length, although 3 - 4 colors seems to work best for normal fires. There are several built-in palettes that work well: try `firePal_PS` for a traditional fire, `firePalPink_PS` for a pink/purple fire, and `firePalBlue_PS` for a green/blue fire.
 
-The background color will be the coldest color and will be applied to most of the strip. Usually it is left as blank. Note that it is separate from the palette colors, which allows you to use more pre-built palettes while keeping the background constant. 
+The background color is separate from the palette colors and will be treated as the coldest color, filling most of the strip. Usually it is left as blank. Keeping the background color outside of the palette allows you to use multiple pre-built palettes while keeping the background constant. 
 
 To produce a smoother fire, the palette colors can be blended together based on temperature. This does require processing power, and can be turned off using the `blend` setting.
 
@@ -25,7 +25,7 @@ Note that the effect stores a uint8_t heat value for each point in your segment 
 ## Example Calls: 
 ```PHP
 Fire2012SL fire2012SL(mainSegments, firePal_PS, 0, 50, 90, true, true, 70);
-/* Does a fire using the built-in firePal_PS (see paletteList.h) with a blank background
+/* Does a fire using the built-in firePal_PS palette with a blank background
    cooling is set to 50 and sparking is set to 90
    The fire colors will be blended
    Fire will start at the first segment and end at the last segment
