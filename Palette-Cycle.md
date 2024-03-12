@@ -5,16 +5,16 @@ A utility that takes an array of palettes and blends from one palette to the nex
 
 To create a palette array, you'll need to use a `paletteSet`. See [Palette Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics#palette-sets) for info.
 
-The utility's blended output palette is stored locally as 'cyclePalette'. Its length and number of colors will be equal to the longest palette in the cycle palette array.
+The utility's blended output palette is stored locally as `cyclePalette`. Its length and number of colors will be equal to the longest palette in the cycle palette array.
 
-'cyclePalette' is a pointer, so passing it to effects is a little different than a normal palette:
+`cyclePalette` is a pointer, so passing it to effects is a little different than a normal palette:
 
 ```C++
 //Sets an effect's palette to your palette blender's output palette
 //Note that this assumes that the effect's "palette" var is a pointer (true in most effects)
 yourEffect.palette = yourPaletteCycle.cyclePalette;
 ```
-You can also pass `*yourPaletteBlender.cyclePalette` as part of the effect's constructor.
+You can also pass `*yourPaletteCycle.cyclePalette` as part of the effect's constructor.
 
 ### Feature Notes:
 
