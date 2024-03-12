@@ -45,14 +45,13 @@ palettePS *paletteArr[] = { &palette1, &palette2, etc };
 paletteSetPS paletteSet = { paletteArr, SIZE(paletteArr), SIZE(paletteArr) };
 //Note you'll have to create your own palette1 and palette2
 
-PaletteCyclePS paletteCycle(paletteSet, true, false, false, false, 50, 80);
+PaletteCyclePS paletteCycle(paletteSet, true, false, false, false, 0, 50, 80);
 /*  Blends between each palette in the array in order, looping back to the first palette at the end
-    The palettes are not randomized or shuffled, and the blend does not start paused
+    The palettes are not randomized or shuffled, 
+    the blend does not start paused, and the pause time is 0ms.
     each blend takes 50 steps, with 80ms between each step. */
 
-PaletteCyclePS paletteCycle(paletteSet, true, false, true, true, 50, 80);
-//Put in Arduino setup() function
-paletteCycle.setPauseTime(6000); //Sets the pause time between each palette blend in ms.
+PaletteCyclePS paletteCycle(paletteSet, true, false, true, true, 3000, 50, 80);
 /*  Blends between each palette in the array in order, looping back to the first palette at the end
     The palettes are not randomized, but are shuffled.
     The palette blending will start paused, with a pause time of 3000ms,
@@ -63,7 +62,7 @@ paletteCycle.setPauseTime(6000); //Sets the pause time between each palette blen
 ## Constructor Definitions:
 ```C++
 PaletteCyclePS(paletteSetPS &PaletteSet, bool Looped, bool Randomize, bool Shuffle, bool StartPaused, 
-               uint8_t TotalSteps, uint16_t Rate);
+               uint16_t PauseTime, uint8_t TotalSteps, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
@@ -76,6 +75,8 @@ PaletteCyclePS(paletteSetPS &PaletteSet, bool Looped, bool Randomize, bool Shuff
 * bool **[shuffle]()** -- If true, a random palette from the set will be chosen for each blend (will not be the same as the current palette). When not looping, the number of palettes blended will still be the number of palettes in the set. Works, with randomize, but isn't really useful.
 
 * bool **[startPaused]()** -- If true, then the blend cycle will start paused, blocking the first palette blend for `pauseTime` time. Can be changed later using `setStartPaused()`. Note that this setting is a member of the Palette Blender instance and not in the cycle utility itself.
+
+* uin16_t **[pauseTime]()** -- The time (ms) that the utility will pause for between blends. Can be changed later using `setPauseTime()`. Note that this setting is a member of the Palette Blender instance and not in the utility itself.
 
 * uint8_t **[totalSteps]()** -- The total number of steps taken to blend between the palettes. Can be changed later using `setTotalSteps()`. Note that this setting is a member of the Palette Blender instance and not in the cycle utility itself.
 
@@ -90,6 +91,8 @@ PaletteCyclePS(paletteSetPS &PaletteSet, bool Looped, bool Randomize, bool Shuff
 * bool **[compliment]()** (default false) -- Only relevant when randomizing. If true, randomized palettes will only generate complimentary colors, which means they will be equally spaced across the hue spectrum (see the HSV color space). This should generate color sets that are different but "look good" together.
 
 * bool **[active]()** (default true) -- If false, the utility/effect will be disabled (updates() will be ignored). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `active` entry for more details.
+
+* PaletteBlenderPS* **[PB]()** -- The [Palette Blender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender) instance. (See Other Notes above).
 
 ## Class Functions:
 
@@ -108,7 +111,6 @@ PaletteCyclePS(paletteSetPS &PaletteSet, bool Looped, bool Randomize, bool Shuff
   ```
   Changes the number of blend steps. This setting is local to the utility's Palette Blender instance, see [Palette Blender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender#constructor-inputs) for info.
     
-
 * ```C++
   void setPauseTime( uint16_t newPauseTime );
   ```
