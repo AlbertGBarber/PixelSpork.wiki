@@ -54,7 +54,7 @@ For blend modes 0, 1, 2, 3 the output palette length will be the same as the inp
 
 ## Example Calls: 
 ```PHP
-PaletteSingleCyclePS palSingleCycle(cybPnkPal_PS, 0, 50, true, false, 0, 80);
+PaletteSingleCyclePS palSingleCycle(cybPnkPal_PS, 0, true, false, 0, 50, 80);
 /*  Cycles through the cybPnkPal_PS palette using blend mode 0.
     The palette will be blended forward (direct is true),
     and will start blending immediately (startPaused is false)
@@ -65,8 +65,8 @@ PaletteSingleCyclePS palSingleCycle(cybPnkPal_PS, 0, 50, true, false, 0, 80);
 ## Constructor Definitions:
 ```C++
 //Constructor with custom direction setting
-PaletteSingleCyclePS(palettePS &InputPalette, uint8_t BlendMode, uint8_t TotalSteps, bool Direct, 
-                     bool StartPaused, uint16_t PauseTime, uint16_t Rate);
+PaletteSingleCyclePS(palettePS &InputPalette, uint8_t BlendMode,  bool Direct, bool StartPaused, uint16_t PauseTime, 
+                     uint8_t TotalSteps, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
@@ -74,13 +74,13 @@ PaletteSingleCyclePS(palettePS &InputPalette, uint8_t BlendMode, uint8_t TotalSt
 
 * uint8_t **[blendMode]()** -- Sets how the input palette's colors will be shifted (see "Blend Modes" above).
 
-* uint8_t **[totalSteps]()** -- The total number of steps taken to blend between the palettes. Can be changed later using `setTotalSteps()`. Note that this setting is a member of the Palette Blender instance and not in the utility itself.
-
 * bool **[direct]()** -- The direction used for some blend modes, will either cycle the palette backwards or forwards. (true is forwards).
 
 * bool **[startPaused]()** -- If true, then the blend cycle will start paused, blocking the first blend for `pauseTime` time. Can be changed later using `setStartPaused()`. Note that this setting is a member of the Palette Blender instance and not in the utility itself.
 
 * uin16_t **[pauseTime]()** -- The time (ms) that the utility will pause for between blends. Can be changed later using `setPauseTime()`. Note that this setting is a member of the Palette Blender instance and not in the utility itself.
+
+* uint8_t **[totalSteps]()** -- The total number of steps taken to blend between the palettes. Can be changed later using `setTotalSteps()`. Note that this setting is a member of the Palette Blender instance and not in the utility itself.
 
 * uint16_t* **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
 
