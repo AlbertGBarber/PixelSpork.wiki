@@ -4,7 +4,7 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 
 Not a full effect, but could be used as one. Fills in the Segment Set using the specified `colorMode` (see [colorModes ](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)) at the specified rate. Useful for drawing simple rainbow shifting effects on a Segment Set using color modes or filling in a background before drawing an effect. For shifting rainbows, remember to set your Segment Set `runOffset` to true!
 
-For a moving rainbow try out these segment settings with `color mode = 1` for the effect:
+For a moving rainbow try out these segment settings with `colorMode = 1` for the effect:
 ```C++
 //(place these in the Arduino Setup() function)
 mainSegments.runOffset = true; //Tells Pixel Spork to move the segment set's rainbow 
