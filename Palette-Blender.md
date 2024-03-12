@@ -7,7 +7,7 @@ See the [Palettes and Util Classes](https://github.com/AlbertGBarber/PixelSpork/
 
 See [Palette Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics) for info on palettes. Also see the [Palette Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Cycle) utility for blending through a set of palettes.
 
-The utility's blended output palette is stored locally as 'blendPalette'. 
+The utility's blended output palette is stored locally as `blendPalette`. 
 
 You can use it in your effects like:
 
