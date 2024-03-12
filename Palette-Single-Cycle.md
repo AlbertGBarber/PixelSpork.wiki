@@ -5,9 +5,9 @@ A utility class that takes an input palette and produces an output palette that 
 
 See [Palette Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics#palette-sets) for info about palettes.
 
-The utility's blended output palette is stored locally as 'cyclePalette'. Its length and number of colors will be set according to the "blend mode" (see below).
+The utility's blended output palette is stored locally as `cyclePalette`. Its length and number of colors will be set according to the "blend mode" (see below).
 
-'cyclePalette' is a pointer, so passing it to effects is a little different than a normal palette:
+`cyclePalette` is a pointer, so passing it to effects is a little different than a normal palette:
 
 ```C++
 //Sets an effect's palette to your palette blender's output palette
