@@ -10,7 +10,7 @@ You can also turn the twinkling off.
 
 Supports [color modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) for both the main and background colors.
 
-If you have a non-zero background color be sure to set `fillBG` to true, otherwise each pixel will only be filled after a firefly touches it.
+By default the background color is black (0). If you set a non-zero background color be sure to set `fillBG` to true, otherwise each pixel will only be filled after a firefly touches it.
 
 The effect is adapted to work on segment lines for 2D use. Note that the firefly simulation is _1D_, using a 2D segment set will cause each firefly to drawn on a whole segment line (which still looks neat, but is not the same as a full 2D set of fireflies).
 
@@ -65,7 +65,7 @@ FirefliesSL fireflies(mainSegments, CRGB(222, 144, 9), 15, 50, 2000, 3000, 3, 6,
    Otherwise the compiler will get confused and call the random palette constructor */
 
 FirefliesSL fireflies(mainSegments, cybPnkPal_PS, 5, 200, 3000, 4000, 6, 14, 70);
-/* Will do a set of fireflies using colors from cybPnkPal_PS
+/* Will do a set of fireflies using colors from the cybPnkPal_PS palette
    There are a maximum of 5 fireflies active at one time, and each has a 200 percent chance of spawning per cycle (200/1000)
    The fireflies have a base life of 3000ms, with a range of 4000ms (for a max life of 7000ms)
    The fireflies have a base speed of 6, with a range of 14 (for a max speed of 20)
@@ -124,7 +124,7 @@ FirefliesSL(SegmentSetPS &SegSet, CRGB Color, uint16_t MaxNumFireflies, uint16_t
 
 * uint8_t **[bgColorMode]()** (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) used for the background pixels, also see [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `colorMode` entry for more details.
 
-* CRGB* **[bgColor]()** -- The color used for background pixels. Is a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `bgColorOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
+* CRGB* **[bgColor]()** (default 0, off) -- The color used for background pixels. Is a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `bgColorOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
 
 * bool **[blend ]()** (default false) -- Causes sparks to add their colors to the strip, rather than set them. See explanation of this in more detail above in the Intro.
 
