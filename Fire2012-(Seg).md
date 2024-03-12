@@ -2,11 +2,11 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 
 ## Description:
 
-A classic, traditional fire loop, most useful for strips with a diffuser. Code modified from https://www.tweaking4all.com/hardware/arduino/adruino-led-strip-effects/#fire. Draws a a random fire along each _segment_ in the segment set. Each segment has it's own fire, but the settings are shared across the set to keep the fires consistent.
+A classic, traditional fire loop, most useful for strips with a diffuser. Code modified from https://www.tweaking4all.com/hardware/arduino/adruino-led-strip-effects/#fire. Draws a a random fire along each _segment_ in the segment set. Each segment has its own fire, but the settings are shared across the set to keep the fires consistent.
 
 The fire colors are based on a palette and background color. The palette should be ordered from the coldest to the hottest color, ie, the first color in the palette will be used for the coldest parts of the fire while the last color will be used for the hottest. Palettes can be of any length, although 3 - 4 colors seems to work best for normal fires. There are several built-in palettes that work well: try `firePal_PS` for a traditional fire, `firePalPink_PS` for a pink/purple fire, and `firePalBlue_PS` for a green/blue fire.
 
-The background color will be the coldest color and will be applied to most of the strip. Usually it is left as blank. Note that it is separate from the palette colors, which allows you to use more pre-built palettes while keeping the background constant. 
+The background color is separate from the palette colors and will be treated as the coldest color, filling most of the strip. Usually it is left as blank. Keeping the background color outside of the palette allows you to use multiple pre-built palettes while keeping the background constant. 
 
 To produce a smoother fire, the palette colors can be blended together based on temperature. This does require processing power, and can be turned off using the `blend` setting.
 
@@ -22,9 +22,9 @@ Note that the effect stores a uint8_t heat value for each pixel in your segment 
 ## Example Calls: 
 ```PHP
 Fire2012Seg fire2012Seg(mainSegments, firePal_PS, 0, 50, 90, true, 70);
-/* Does a blended fire using the built-in firePal_PS (see paletteList.h) with a blank background
+/* Does a blended fire using the built-in firePal_PS palette with a blank background
    cooling is set to 50 and sparking is set to 90
-   The fire updates at 70ms */
+   The fire updates at 70ms. */
 ```
 
 ## Constructor Definitions:
