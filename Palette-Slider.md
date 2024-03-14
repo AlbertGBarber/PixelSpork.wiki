@@ -17,7 +17,7 @@ yourEffect.palette = &yourPaletteSlider.sliderPalette;
 ```
 You can also pass `&yourPaletteSlider.sliderPalette` as part of the effect's constructor.
 
-### Sliding Modes:
+### Color Shifting Modes:
 There are two modes of shifting through palette colors, using a "single shift", and shifting the whole palette length (controlled by `singleShift`):
 * When single shifting:
   
@@ -67,79 +67,72 @@ PaletteSliderPS paletteSlider(cybPnkPal_PS, pattern, 2, false, true, 3000, 20, 8
 
 ## Constructor Definitions:
 ```C++
+//Constructor with Pattern
+PaletteSliderPS(palettePS &InputPalette, patternPS &Pattern, uint16_t SliderPalLen, bool SingleShift,
+                bool StartPaused, uint16_t PauseTime, uint16_t BlendSteps, uint16_t Rate);
 
+//Constructor with just palette (the pattern will match the palette)
+PaletteSliderPS(palettePS &InputPalette, uint16_t SliderPalLen, bool SingleShift, bool StartPaused,
+                uint16_t PauseTime, uint16_t BlendSteps, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
-* SegmentSetPS* **[segSet]()** -- The Segment Set the effect will draw on. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `segSet` entry for more details.
+* palettePS* **[InputPalette]()** -- The palette that the utility will blend through. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
 
-* palettePS* **[palette]()** (optional, see constructors) -- The set of colors the effect will use. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `palette` entry for more details.
+* patternPS* **[pattern]()** (optional, see constructors) -- The order the utility will use of the input palette's colors (See notes in intro). See [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). 
 
-* patternPS* **[pattern]()** (optional, see constructors) -- The color pattern the effect will use. See [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `pattern` entry for more details.
+* uint16_t **[sliderPalLen]()** -- The length of the output palette, `sliderPalette`. Ie, how many colors will have.
 
-* uint8_t **[numColors]()** (optional, see constructors) -- The number of randomly chosen colors for the effect. The colors will be placed into the effect's local palette, `paletteTemp` for use.
+* bool **[singleShift]()** -- If true, the palette colors will cycle using single shifts, otherwise they will shift by the whole palette (see "Color Shifting Modes" above).
 
-* CRGB **[color]()** (optional, see constructors) -- A single color for the effect. The color will be placed into the effect's local palette, `paletteTemp` for use.
+* bool **[startPaused]()** -- If true, then the blend cycle will start paused, blocking the initial blend for `pauseTime` time. Allows you to use the initial palette colors for a time and then start blending. 
 
-* CRGB* **[bgColor]()** -- The color used for background pixels. Is a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `bgColorOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
+* uint16_t **[pauseTime]()** -- Sets a time (ms) that the palette blending will be pause for after finishing a blend.
 
-* uint16_t **[Var]()** -- Blah.
+* uint8_t **[blendSteps]()** -- The total number of steps taken to blend between the palette colors.
 
 * uint16_t* **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
 
+## Outputs:
+* palettePS **[sliderPalette]()** -- The output palette for the color blend.
+
 ## Other Settings:
 
-* uint8_t **[colorMode]()** (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) use for the effect, also see [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `colorMode` entry for more details.
-
-* uint8_t **[bgColorMode]()** (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) used for the background pixels, also see [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `colorMode` entry for more details.
-
-* CRGB **[bgColorOrig]()** -- The default target of the effect's `bgColor` pointer. Will be set to the passed in `BgColor` from the constructor. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
-
-* CRGB **[rateOrig]()** -- The default target of the effect's `rate` pointer. Will be set to the passed in `Rate` from the constructor. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more details.
-
-* bool **[fillBg]()** (default false) -- If true, then all pixels will be re-colored with each update(), rather than just drawing those that have changed. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `fillBg` entry for more details.
-
-* uint8_t **[sat]()** and **[val]()** (both default 255) -- HSV saturation and "value" values for rainbow mode. See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) "sat and hue" entry for more.
-
 * bool **[active]()** (default true) -- If false, the utility/effect will be disabled (updates() will be ignored). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `active` entry for more details.
-
-* bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
-
-* type **[var]()** (default 255) -- desc
 
 ## Class Functions:
 
 * ```C++
-  void someFunction( uint16_t someArg ); 
-  ```
-  blah
-
-* ```C++
   void setPaletteAsPattern();
   ```
-  Sets the effect pattern to match the current effect palette. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
+  Sets the palette color pattern to match the input palette. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more.
 
 * ```C++
-  void setPatternAsPattern(patternPS &inputPattern, uint16_t colorLength, uint16_t spacing);
+  void makeSliderPalette( uint8_t paletteLength );
   ```
-  Takes an input pattern and creates a color pattern from with streamers of `colorLength` and `spacing` background spaces in-between. A short-hand for turning a short pattern into a full pattern for the effect. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
+  Changes the length of the slider palette, also `reset()`'s the utility. Note that if the new length is longer than the silder palette's maximum length (the longest it has been while the utility is running), the slider palette's memory will be re-allocated. See [Memory Management](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation) for more. (You probably don't need to worry about this!)
 
 * ```C++
   void reset();
   ```
-  Restarts the effect from its initial state.
+  Restarts the utility from its initial state.
 
 * ```C++
   void update();
   ```
-  Updates the effect. 
+  Updates the utility. 
 
 ## Reference Vars:
 
-* uint16_t **[numCycles]()** -- Tracks how many full cycles the effect has completed.
+* uint16_t **[patternIndex]()** -- What index we're at in the pattern, changes by 1 if `singleShift` is true, and by the slider palette length if false.
 
-* type **[var]()** -- desc
+* uint16_t **[cycleLen]()** -- How many blends the slider palette will go through before repeating (not always the same as the pattern length!). It is re-calculated after each blend, so if you change the palette length, `singleShift`, or the pattern length, it will be adjusted.
+
+* uint16_t **[cycleNum]()** -- How many full palette blends we've done, resets every `numCycles` cycles. (ie once all possible blend palettes have been cycled through).
 
 ## Flags:
 
-* bool **[var]()** -- desc
+* bool **[paused]()** -- Set true when the effect is paused. Is reset to false once the pause time has passed.
+
+* bool **[firstPauseDone]()** (starts false) -- Set true when the first pause is finished (probably only useful if `startPaused` is true). Is reset to false whenever `reset()` is called.
+
