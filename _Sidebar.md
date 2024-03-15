@@ -138,7 +138,7 @@
     * [Just Show](https://github.com/AlbertGBarber/PixelSpork/wiki/Just-Show)
   * [Update Rate Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics)
     * [Rate Ctrl](https://github.com/AlbertGBarber/PixelSpork/wiki/Rate-Ctrl)
-    * [Random Rate Ctrl](https://github.com/AlbertGBarber/PixelSpork/wiki/Rand-Rate-Ctrl)
+    * [Random Rate Control](https://github.com/AlbertGBarber/PixelSpork/wiki/Random-Rate-Control)
     * [Rate Randomizer](https://github.com/AlbertGBarber/PixelSpork/wiki/Rate-Randomizer)
 
 <summary><b><u>Utility Function Sets</u></b></summary>
