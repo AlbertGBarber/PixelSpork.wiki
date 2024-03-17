@@ -1,117 +1,94 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
 ## Description:
-
 A utility that combines the effects of [Rate Control](https://github.com/AlbertGBarber/PixelSpork/wiki/Rate-Control) and [Rate Randomizer](https://github.com/AlbertGBarber/PixelSpork/wiki/Rate-Randomizer) to produce an output rate that varies around a base rate +/- a set limit. For example with a base rate of 80 and and range of +/- 20, the output rate could be any number between 60 and 100. The utility smoothly transitions to the current target rate before choosing a new target. You can use the output rate to randomly vary the speed of an effect. 
 
-The randomized rate is stored as `outputRate`. It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers), like the update `rate` of all effects. 
+The randomized rate is stored as `outputRate`. 
 
 You can use the output rate in your effects like:
 
 ```C++
-yourEffect.rate = yourRandRateControl.outputRate;
+yourEffect.rate = &yourRandRateControl.outputRate;
 //The line above binds an effect's "rate" setting to the "outputRate" of the rate control utility
-//Because both "rate" and "outputRate" are pointers, we can just equate them directly
+//Because the effect's update "rate" is a pointer, but the utility's outputRate is not, 
+//we use "&" to bind it by address.
 //Note that this means that both settings point to same place in memory
-//If you want to change the effect's rate to something else, you'll need to bind it to a new variable
+//If you want to change the effect's rate to something else, you'll need to bind it to a new variable.
 ``` 
 
 Note that you cannot use the `outputRate` in an effect's constructor, you must bind it after the effect has been created.
 
-The utility also features a configurable 
+## Notes:
 
-Generally it's useful to use the same base number as the rate of your effect.
+* You can change all of the utility's settings on the fly.
 
-Picking any update rate for the utility that is double or more that the base rate generally looks good.
+* The utility always starts a new transition to an new random rate when it reaches the current target rate. For a one-time transition see [Rate Control](https://github.com/AlbertGBarber/PixelSpork/wiki/Rate-Control).
 
-To produce the rates, the class uses an instance of both RateCtrl and RateRandomizer, called RC and RR respectively
-These are automatically set up when the RandRateCtrl is created
-You can change their settings using the functions listed below
+* The utility will shift towards the target rate by 1 every update, so the utility's update `rate` controls how fast the output rate transitions.
 
-You can also pause the rate after it has transitioned using the pauseTime variable
+* The upper random range limit _**must be**_ greater than the lower limit! ie, `rateRangeMax > rateRangeMin`.
 
-The RandRateCtrlPS update rate is a pointer, and can be bound externally, like in other effects
+* You can have the utility pause for a set time (`pauseTime`) once a transition is complete. Once the pause time is up, the utility will start a new transition. However, because the utility picks the next target rate at random, it's possible (likely even!) that the new target will be quite close to the current rate. This means that the utility will pause again, leaving the output rate relatively the same for an extended period of time. 
+
+  To combat this, and keep the rate varied, the pause time is scaled by the difference between the current and target rate. The larger the rate difference, the closer the pause time will be to the `pauseTime` setting. So, when the rate difference is small, we transition to it quickly and only pause for a moment, but when the difference is large, we spend more time transitioning and pause for longer. Overall, this helps the rate vary more often, while still preserving pausing functionality.
+
+  The scaling is controlled by `usePauseRatio` (bool) and is turned on by default. When turned off, the pause time will always be the `pauseTime` setting. Note that the `pauseTime` setting is _`not`_ modified by the scaling (the utility uses an internal variable for the actual pause time), so you can change if freely.
 
 ## Example Calls: 
 ```PHP
-
+RandRateCtrlPS randRateCtrl(80, -60, 40, 0, 160);
+/*  Produces a rate chosen randomly using base of 80ms, 
+    and upper and lower bounds of -60, +40ms,
+    so the output rate will be vary from 20 to 120.
+    The pause time between rate transitions is 0.
+    The output rate will be adjusted every 160ms. */
 ```
 
 ## Constructor Definitions:
 ```C++
-
+RandRateCtrlPS(uint16_t BaseRate, int32_t RateRangeMin, int32_t RateRangeMax, uint16_t PauseTime, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
-* SegmentSetPS* **[segSet]()** -- The Segment Set the effect will draw on. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `segSet` entry for more details.
+* uint16_t* **[baseRate]()** The base rate for the output rate. The random output rates are calculated as `baseRate + random(rateRangeMin, rateRangeMax)`. Like the utility's update `rate`, this is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `baseRateOrig`.
 
-* palettePS* **[palette]()** (optional, see constructors) -- The set of colors the effect will use. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `palette` entry for more details.
+* int32_t **[rateRangeMin]()** (it can be negative) -- The lowest possible random amount to be added to the `baseRate`. _**Must be**_ less than `rateRangeMax`.
 
-* patternPS* **[pattern]()** (optional, see constructors) -- The color pattern the effect will use. See [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `pattern` entry for more details.
+* int32_t **[rateRangeMax]()** (it can be negative) -- The highest possible random amount to be added to the `baseRate`. _**Must be**_ greater than `rateRangeMax`.
 
-* uint8_t **[numColors]()** (optional, see constructors) -- The number of randomly chosen colors for the effect. The colors will be placed into the effect's local palette, `paletteTemp` for use.
-
-* CRGB **[color]()** (optional, see constructors) -- A single color for the effect. The color will be placed into the effect's local palette, `paletteTemp` for use.
-
-* CRGB* **[bgColor]()** -- The color used for background pixels. Is a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `bgColorOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
-
-* uint16_t **[Var]()** -- Blah.
+* uint16_t **[pauseTime]()** -- The time (ms) the utility will pause for after finishing a transition.
 
 * uint16_t* **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
 
 ## Other Settings:
 
-* uint8_t **[colorMode]()** (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) use for the effect, also see [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `colorMode` entry for more details.
-
-* uint8_t **[bgColorMode]()** (default 0) -- The [colorMode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) used for the background pixels, also see [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `colorMode` entry for more details.
-
-* CRGB **[bgColorOrig]()** -- The default target of the effect's `bgColor` pointer. Will be set to the passed in `BgColor` from the constructor. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
-
-* CRGB **[rateOrig]()** -- The default target of the effect's `rate` pointer. Will be set to the passed in `Rate` from the constructor. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more details.
-
-* bool **[fillBg]()** (default false) -- If true, then all pixels will be re-colored with each update(), rather than just drawing those that have changed. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `fillBg` entry for more details.
-
-* uint8_t **[sat]()** and **[val]()** (both default 255) -- HSV saturation and "value" values for rainbow mode. See [Common Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) "sat and hue" entry for more.
+* bool **[usePauseRatio]()** (default true) -- If true, then the utility will adjust the pause time after each transition in proportion to the difference between the current output rate and the new target rate (see notes in intro).
 
 * bool **[active]()** (default true) -- If false, the utility/effect will be disabled (updates() will be ignored). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `active` entry for more details.
-
-* bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
-
-* type **[var]()** (default 255) -- desc
 
 ## Class Functions:
 
 * ```C++
-  void someFunction( uint16_t someArg ); 
-  ```
-  blah
-
-* ```C++
-  void setPaletteAsPattern();
-  ```
-  Sets the effect pattern to match the current effect palette. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
-
-* ```C++
-  void setPatternAsPattern(patternPS &inputPattern, uint16_t colorLength, uint16_t spacing);
-  ```
-  Takes an input pattern and creates a color pattern from with streamers of `colorLength` and `spacing` background spaces in-between. A short-hand for turning a short pattern into a full pattern for the effect. See [Common Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) for more. 
-
-* ```C++
   void reset();
   ```
-  Restarts the effect from its initial state.
+  Picks a new random update rate and removes any pauses.
+
+* ```C++
+  void resetToBaseRate(); 
+  ```
+  Resets the `outputRate` to the `baseRate`. Also turns the utility off by setting `active` to false.
+
+* ```C++
+  void pickNewRate(); 
+  ```
+  Picks a new end rate to transition to (you shouldn't need to call this).
 
 * ```C++
   void update();
   ```
   Updates the effect. 
 
-## Reference Vars:
-
-* uint16_t **[numCycles]()** -- Tracks how many full cycles the effect has completed.
-
-* type **[var]()** -- desc
-
 ## Flags:
 
-* bool **[var]()** -- desc
+* bool **[paused]()** -- Set true when the utility is paused. Is reset to false once the pause time has passed.
+
