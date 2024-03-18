@@ -10,7 +10,7 @@ palettePS rgbPalette = { rgbPal_arr, SIZE(rgbPal_arr) }; //Create the palette us
 ```
 The first line above defines an array of CRGB colors, storing red, green, blue. The second line creates our palette, named `rgbPalette`, using the CRGB array and the array's length, 3. 
 
-The palette's length is stored in its `length` (uint8_t) variable, ie `rgbPalette.length` is 3.
+The palette's length is stored in its `length` (uint8_t) variable, ie `rgbPalette.length` is 3. The color array is stored in the `paletteArr` variable. Note that it is a pointer (see "Advanced Stuff" below).
 
 > Note that we are using the [SIZE()](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions) macro to automatically set the array length.
 
@@ -78,9 +78,9 @@ Note that because effects point to a palette, changing the original palette will
 
 ## Palette Sets
 
-A `paletteSetPS` is a struct for storing an array of palette pointers. A set contains a pointer to an array of palette addresses and the length of the array (number of palettes). The struct's structure is very similar to a palette itself, having both an array and a `length`, but instead of storing colors, the array stores whole palettes (in address form). This struct is mainly used for the [palette cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Cycle) utility class.
+A `paletteSetPS` is a struct for storing an array of palette pointers. A set contains a pointer to an array of palette addresses and the length of the array (number of palettes). The struct's structure is very similar to a palette itself, having both an array, `paletteArr`, and a `length`, but instead of storing colors, the array stores whole palettes (via pointers). This struct is mainly used for the [palette cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Cycle) utility class.
 
-Having a pointer to an array of addresses may sound complicated, but in practice, defining a paletteSet is fairly straight-forward, as shown in the example below:
+Having a pointer to an array of addresses may sound complicated, but in practice, defining a palette set is fairly straight-forward, as shown in the example below:
 
 Example declaration:
 ```PHP
@@ -92,26 +92,36 @@ paletteSetPS paletteSet = {paletteArr, SIZE(paletteArr), SIZE(paletteArr)}; //Cr
 ```
 > Note that the above definition includes a second `SIZE(paletteArr)` argument. This sets the maximum length of the palette set (`maxLength`), and is used for memory management. You should always use the same value as you use for the palette length. The palette array's memory is handled internally. **You should never touch `maxLength` unless you are certain you know what you are doing**. You can read more about memory management [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-memory-fragmentation). 
 
-The struct has two functions, `getPalette(uint8_t index)` and `setPalette(palettePS &palette, uint8_t index)`.
+### Set Functions:
 
-`getPalette(uint8_t index)` returns a pointer to the palette at the `index` in the set's palette array. Most effects use palette pointers, so returning a pointer is more useful than returning the palette itself.
+> Note, the Palette Utils namespace contains some additional palette set helper functions (currently only the `shuffleSet()` function). 
 
-Example:
+* ```C++
+  palettePS *getPalette(uint8_t index);
+  ```
+  Returns a pointer to the palette at the `index` in the set's palette array. Most effects use palette pointers, so returning a pointer is more useful than returning the palette itself.
 
-```C
-palettePS *palettePtr = yourPaletteSet.getPalette(0);
-```
-The line above sets `palettePtr`'s address to the first (0th index) palette in the set. You could then use the palette in an effect (assuming the effect uses a palette) via:
+  Example:
+  ```C
+  palettePS *palettePtr = yourPaletteSet.getPalette(0);
+  ```
+  The line above sets `palettePtr`'s address to the first (0th index) palette in the set. You could then use the palette in an effect (assuming the effect uses a palette) via:
+  ```C
+  yourEffect.palette = palettePtr;
+  ```
 
-```C
-yourEffect.palette = palettePtr;
-```
-`setPalette(palettePS &palette, uint8_t index)` replaces the palette in the array at index with the new palette.
+* ```C++
+  void setPalette(palettePS &palette, uint8_t index);
+  ```
+  Replaces the palette at the `index` by changing the array's palette pointer (wraps so you always add the palette somewhere). In other words, it replaces the pointer in the set's palette array with the new palette pointer.
 
-Example: 
-```C
-yourPaletteSet.setPalette(yourPalette, 0);
-```
-The line above sets the first (0th) palette in the set to be `yourPalette`.
+  Example: 
+  ```C
+  yourPaletteSet.setPalette(yourPalette, 0);
+  ```
+  The line above sets the first (0th) palette in the set to be `yourPalette`.
 
-At this time, there are no additional helper functions for managing palette sets. It's assumed that you'll use the [palette cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Cycle) utility class to cycle between palettes.
+* ```C++
+  void setPaletteByCopy(palettePS &palette, uint8_t index);
+  ```
+  Replaces the palette at the `index` by copying from the input palette (wraps so you always add the palette somewhere). Unlike the `setPalette()` function, this replaces the `index` palette's palette color array and length with that of the input palette's. This is handy if you have a temporary palette you want to place in the set.
