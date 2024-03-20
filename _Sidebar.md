@@ -139,6 +139,7 @@
   * [Update Rate Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics)
     * [Rate Control](https://github.com/AlbertGBarber/PixelSpork/wiki/Rate-Control)
     * [Random Rate Control](https://github.com/AlbertGBarber/PixelSpork/wiki/Random-Rate-Control)
+    * [Rate Noise](https://github.com/AlbertGBarber/PixelSpork/wiki/Rate-Noise)
     * [Rate Randomizer](https://github.com/AlbertGBarber/PixelSpork/wiki/Rate-Randomizer)
 
 <summary><b><u>Utility Function Sets</u></b></summary>
