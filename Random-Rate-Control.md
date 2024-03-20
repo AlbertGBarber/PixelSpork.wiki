@@ -60,6 +60,10 @@ RandRateCtrlPS(uint16_t BaseRate, int32_t RateRangeMin, int32_t RateRangeMax, ui
 
 * uint16_t* **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
 
+## Outputs:
+
+* uint16_t **[outputRate]()** -- The output rate of the utility (see intro).
+
 ## Other Settings:
 
 * bool **[usePauseRatio]()** (default true) -- If true, then the utility will adjust the pause time after each transition in proportion to the difference between the current output rate and the new target rate (see notes in intro).
