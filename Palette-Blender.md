@@ -46,10 +46,12 @@ PaletteBlenderPS PaletteBlender(startPalette, endPalette, false, 50, 100);
     using 50 steps, with 100ms between each step
     Note, you'll have to create your own start and end palettes. */
 
-PaletteBlenderPS PaletteBlender(startPalette, endPalette, true, true, 50, 100);
+PaletteBlenderPS PaletteBlender(startPalette, endPalette, true, true, false, 0, 50, 100);
 /*  Blends from the start palette to the end palette once, 
     looping and randomizing the palettes with each loop cycle
     (looping and randomize are true).
+    The utility will pause for 0ms after every cycle 
+    (startPaused is false, and pauseTime is 0)
     Uses 50 steps, with 100ms between each step.
     Will produce a palette of ever-changing colors.
     Note, you'll have to create your own start and end palettes. */
@@ -72,7 +74,11 @@ PaletteBlenderPS(palettePS &StartPalette, palettePS &EndPalette, bool Looped, bo
 
 * bool **[looped]()** -- If set true, the utility will reset and restart once a blend has ended, switching the start and end palettes (see note on looping in intro).
 
-* bool **[randomize]()** (optional, default false) -- If true, will randomize the colors of the end palette. Combine this with looped to produce constantly changing palettes. Note that this will permanently modify the end palette so make sure you aren't using it elsewhere!    
+* bool **[randomize]()** (optional, default false) -- If true, will randomize the colors of the end palette. Combine this with looped to produce constantly changing palettes. Note that this will permanently modify the end palette so make sure you aren't using it elsewhere!  
+
+* uint16_t **[pauseTime]()** (optional, default 0) -- The length of time (ms) the utility will pause for once a palette blend has finished. Only relevant if looping. (See notes in intro).
+
+* bool **[startPaused]()** (optional, default false) -- If true, the utility will pause before the blend starts instead of after it is over. Allows you to use the starting palette for a time before it is blended to the final palette. Mainly used when looping. The initial pause will be triggered on the first update().  
 
 * uint8_t **[totalSteps]()** (max 255) -- The total number of steps taken to blend between the palettes.
 
@@ -83,10 +89,6 @@ PaletteBlenderPS(palettePS &StartPalette, palettePS &EndPalette, bool Looped, bo
 * palettePS blendPalette -- The blended palette created by the utility. See notes in intro on how to use it in effects. 
 
 ## Other Settings:
-
-* uint16_t **[pauseTime]()** (default 0) -- The length of time (ms) the utility will pause for once a palette blend has finished. Only relevant if looping. (See notes in intro).
-
-* bool **[startPaused]()** (default false) -- If true, the utility will pause before the blend starts instead of after it is over. Allows you to use the starting palette for a time before it is blended to the final palette. Mainly used when looping. The initial pause will be triggered on the first update().
 
 * bool **[compliment]()** (default false) -- Only relevant when randomizing. If true, randomized palettes will only generate complimentary colors, which means they will be equally spaced across the hue spectrum (see the HSV color space). This should generate color sets that are different but "look good" together.
 
