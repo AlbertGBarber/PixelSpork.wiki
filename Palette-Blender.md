@@ -62,9 +62,9 @@ PaletteBlenderPS PaletteBlender(startPalette, endPalette, true, true, false, 0, 
 //Base constructor
 PaletteBlenderPS(palettePS &StartPalette, palettePS &EndPalette, bool Looped, uint8_t TotalSteps, uint16_t Rate);
 
-//Constructor including a randomize option
-PaletteBlenderPS(palettePS &StartPalette, palettePS &EndPalette, bool Looped, bool Randomize, 
-                 uint8_t TotalSteps, uint16_t Rate);
+//Constructor including randomize and pausing options
+PaletteBlenderPS(palettePS &StartPalette, palettePS &EndPalette, bool Looped, bool Randomize, bool StartPaused, 
+                 uint16_t PauseTime, uint8_t TotalSteps, uint16_t Rate);
 ```
 ## Constructor Inputs:
 
