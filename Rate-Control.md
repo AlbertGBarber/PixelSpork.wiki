@@ -19,15 +19,19 @@ Note that you cannot use the `outputRate` in an effect's constructor, you must b
 
 ### Feature Notes:
 
+* The direction of the transition is automatically determined by the utility; no need to order the start and end values. 
+
 * The utility is designed to transition once from the start to end values, setting its `rateReached` flag to true when finished. However it can be set to loop (using `looped`), which will cause the utility to constantly transition back and forth between the start/end rates.
 
-Easing set to produce a nonlinear transition to the output rate
-this uses FastLED's ease8InOutApprox function
+* When looping, you can configure the utility to pause for a set time (by setting a non-zero `pauseTime` value) once the end value is reached. Note that the `rateReached` flag is set true before the pause begins.
 
-The utility can be set to looped continuously between the start and end rates
-ie it will constantly transition back and forth between them
+* You can set the utility to use easing (via `easing`) for the transition curve. This will make the transition non-linear by using FastLED's `ease8InOutApprox`, slowing the rate of transition as it approaches the end value. 
 
-You can also pause the rate after it has transitioned using the pauseTime variable
+### Other Notes:
+
+* You may change the utility's settings on the fly, including the start and end values. However, be sure the changing the start or end value wouldn't change the direction of the transition. ie if the original start value was less than the end, any new start value must still be less than any new end value, and visa versa. There is also a `reset()` function for totally changing the values. 
+
+* To perform easing, the utility actually adjusts its own update rate, so you should avoid changing the rate while the utility is transitioning. 
 
 ## Example Calls: 
 ```PHP
