@@ -58,7 +58,7 @@ Usually any omitted variables will have some default value, or be set automatica
 
 This section lists all the possible constructor arguments along with a description of what the argument does. An argument tagged with (optional) means that it isn't needed in at least one constructor. 
 
-Most constructor args are also variables within the effect, which you are usually free to adjust after the effect is created.
+Most constructor args are also variables within the effect, which you are usually free to adjust after the effect is created. While I don't explicitly state what args are effect variables, it is usually fairly obvious; there will probably be functions for adjusting anything that isn't an effect variable.
 
 For example, using the `rainbowCycle` instance from the **Example Calls** above, you could add `rainbowCycle.direct = false;` to your Arduino setup() or loop() to reverse the rainbow's movement direction.
 
