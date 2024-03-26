@@ -150,7 +150,7 @@
 
 <summary><b><u>Contributing</u></b></summary>
 
-  * [Creating Your Own Effects
+  * [Creating New Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Creating-New-Effects)
 
 
 
