@@ -12,7 +12,7 @@ This section is used in more complex effects to explain how a set of effect vari
 
 ## Example Calls:
 
-This section will list a declaration(s) of the effect class in real, usable code. The intent is that you can copy-and-paste this code to test the effect without having to read/understand all the inputs. I usually include an example for each unique constructor, as well as a brief description of the arguments, and how they will influence the final effect. 
+This section will list a declaration(s) of the effect class(es) in real, usable code. The intent is that you can copy-and-paste this code to test the effect without having to read/understand all the inputs. I usually include an example for each unique constructor, as well as a brief description of the arguments, and how they will influence the final effect. 
 
 For example, with [Rainbow Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle/), an example call is: 
 
@@ -35,13 +35,13 @@ SegmentPS *main_arr[] = { &mainSegment }; //Create the segment array for the sin
 SegmentSetPS mainSegments( leds, NUM_LEDs, main_arr, SIZE(main_arr) ); //Final segment set definition, leds is your FastLED led array.
 ```
 
-Also note that if the effect requires a [palette](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics), the built-in `cybPnkPal_PS` palette will be used (see [built-in palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Built-in-Palettes)), but you are free to substitute your own. The same is true for any [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics), with a default pattern of `{0, 2, 1}` being used. 
+Also note that if the effect requires a [palette](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics), the built-in `cybPnkPal_PS` palette will be used (see [built-in palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Built-in-Palettes)), but you are free to substitute your own. The same is true for any [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics), with a default example pattern of `{0, 2, 1}` being used. 
 
 ## Constructor Definitions: 
 
 This section lists all the possible class constructors for the effect. 
 
-Effects can have a lot of variables that influence how the effect looks, but sometimes you just want to fire something up quickly, without going though all the inputs, or not all the inputs are required for a certain effect mode. So I try to provide a few constructors with a range of complexities. Each constructor will have a note describing it. 
+Effects can have a lot of variables that influence how the effect looks, but sometimes you just want to fire up something quickly, without going though all the inputs, or not all the inputs are required for a certain effect mode. So, I try to provide a few constructors with a range of complexities. Each constructor will have a note describing it. 
 
 Using [Rainbow Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle/) as an example again, I include two constructors, one omitting the length argument (defaulting it to 255):
 
@@ -64,7 +64,7 @@ For example, using the `rainbowCycle` instance from the **Example Calls** above,
 
 ## Other Settings:
 
-This section lists any other effect variables that are not included in the constructors. They will have a default value listed, along with a short description of what their purpose. Usually these are lower priority variables, that you may only need to change in specific circumstances. These variables can usually be changed freely while the effect is running unless otherwise noted. 
+This section lists any other effect variables that are not included in the constructors. They will have a default value listed, along with a short description of their purpose. Usually these are lower priority variables, that you may only need to change in specific circumstances. They can usually be changed freely while the effect is running unless otherwise noted. 
 
 ## Class Functions:
 
@@ -76,7 +76,7 @@ Using the `rainbowCycle` instance from the **Example Calls** above, you could ad
 
 ## Reference Vars (read-only):
 
-This section lists public **read-only** variables that may be useful for monitoring the effect.
+This section lists public **read-only** variables that may be useful for monitoring the effect. Some of these variables may be repeated from the Constructor Inputs, they are the same variable.
 
 **<u>DO NOT</u> change these variables directly. Doing so may cause your program to crash.** 
 
@@ -84,7 +84,7 @@ If a variable is adjustable, it will have an accompanying function to change it.
 
 ## Flags (read-only):
 
-This section lists public variables that are set by the effect after certain actions have been done. These are more common for Effect Utils. For example, an `EffectFaderPS` will set its `done` to true once it has finished a fade.
+This section lists public variables that are set by the effect after certain actions have been done. These are more common for Effect Utility Classes. For example, an `EffectFaderPS` will set its `done` flag to true once it has finished a fade.
 
 These **should not** be set manually unless you know what you're doing. 
 
