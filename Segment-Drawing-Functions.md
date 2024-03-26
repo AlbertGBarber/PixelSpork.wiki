@@ -136,7 +136,7 @@ These functions are used to set a pixel's color, including handling Color Modes.
   ```
   Sets the color of a pixel, knowing what Segment it's in (`segNum`), its address (`pixelNum`), and its line number (`lineNum`). `segNum` and `lineNum` are used for handling Color Modes. **Note that `pixelNum` is the physical address of the LED, not it's location local to the Segment Set!**
 
-## Functions for Determining the Color of Pixel Based on the Color Mode:
+## Functions for Determining the Color of Pixel Based on the [Color Mode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes):
 
 The output color of a pixel can be changed by different Color Modes, replacing what color the effect sets it to. Sometimes you need to know what color a pixel is going to be as part of an effect (like if you're blending colors for example). Note that a `color` is required as an input for all these functions, this is the pixel's color before being replaced by a Color Mode. Ie if an effect wants to set the pixel to CRGB::Red, you'd pass in CRGB::Red as the color. If the Color Mode is 0, the original pixel color, `color`, will be returned as is. 
 
@@ -150,6 +150,20 @@ The output color of a pixel can be changed by different Color Modes, replacing w
   ```
   Returns the color a pixel will be when drawn using its _physical address_, `pixelNum`, what Segment it's in, and its Line Number. `segNum` and `lineNum` are only used if the Color Mode is non-zero. 
 
+## Functions for Getting/Setting Pixel Colors, Treating the Segment Set as a Matrix:
+
+These functions set/get pixel colors, treating the segment set as matrix with dimensions `numLines` X `numSegs`. So your "x" input is a line number (`lineNum`), and your "y" input is a segment number (`segNum`). They should be particularly handy in adapting existing matrix-based effects to Pixel Spork.
+
+* ```C++
+  setPixelColor_XY(SegmentSetPS &SegSet, uint16_t lineNum, uint16_t segNum, const CRGB &color, uint8_t colorMode);
+  ```
+  Sets the pixel color at (`lineNum`, `segNum`), treating the segment set as matrix. Your "x" is `lineNum` and "y" is `segNum`.
+
+* ```C++
+  getPixelColor_XY(SegmentSetPS &SegSet, uint16_t lineNum, uint16_t segNum, const CRGB &color, uint8_t colorMode);
+  ```
+  Returns the pixel color at (`lineNum`, `segNum`) (accounting for [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)), treating the segment set as matrix. Your "x" is `lineNum` and "y" is `segNum`. The input color will be returned unchanged if the Color Mode is 0.
+ 
 ## Functions Used When "Showing" Pixels:
 
 These functions deal directly with drawing pixels.
