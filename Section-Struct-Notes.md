@@ -32,9 +32,9 @@ Continuous section lengths can be negative to cover cases where a length of LEDs
 
 ## Mixed Sections:
 
-Mixed sections are used to store length of non-continuous pixels. For example, if you wanted to group LEDs 1, 5, 8, and 9 into a section, you would use a mixed section. 
+Mixed sections are used to store a length of non-continuous pixels. For example, if you wanted to group LEDs 1, 5, 8, and 9 into a section, you would use a mixed section. 
 
-Continuous sections are a struct containing an pointer to an array of LED locations (uint16_t `*pixArr`), a length (uint6_t `length`), and a bool for "single" sections (see [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage)).
+Mixed sections are a struct containing an pointer to an array of LED locations (uint16_t* `pixArr`), a length (uint16_t `length`), and a bool for "single" sections (see [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage)).
 
 The array of LED locations contains the physical positions of the LEDs arranged in whatever order you want. The section's `length` is the length of the LED array. 
 
