@@ -2,7 +2,10 @@
 
 In most of my programs I have a set of effects that I cycle through, only using one or two effects at a time. However, in the library's example code, I always create effects statically at the start of the program. Since I don't need all of the effects at all times, creating them all at once is technically a waste of memory. Instead, I could create effects on the fly, use them, and then de-allocate them as temporary effects.
 
-If this method saves memory, why don't I always do it? 
+Think of your micro-controller's memory as a stage. As I add more acts (effects), the stage gets more and more crowded -- there's only so much space!
+Meanwhile, lets say I only have one act active at one time. There's no point in having everyone else up there all the time. Instead it would be better to have people wait back stage (where there's more room) and only come on as needed, making them "temporary". This is the idea behind temporary effects. 
+
+In practice it is more complicated that this metaphor, but if this method saves memory, why don't I always do it? 
 
 Because:
 
@@ -18,7 +21,7 @@ Because:
 
 * **Creating and de-allocating effects takes time.** The micro-controller has to do work to create and de-allocate an effect. If you need to rapidly swap between effects, temporary effects may slow your program down. 
 
-**Overall, you should avoid using temporary effects unless you absolutely need them.**
+**_Overall, you should avoid using temporary effects unless you absolutely need them._**
 
 ### Creating Temporary Effects:
 
