@@ -1,5 +1,7 @@
 ## Under Construction! 
 
+Needs links!
+
 <p align="center">
    <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Logo/Logo%20Rainbow.png" alt="Pixel Spork Logo">
 </p>
