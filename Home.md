@@ -12,13 +12,13 @@ Features:
 
 * Over 40 class-based, deeply customizable effects. 
 
-* Virtually re-arrange your LEDs into 1D or 2D shapes using Segment Sets.
+* Virtually re-arrange your LEDs into 1D or 2D shapes using [Segment Sets](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics).
 
-* Use a suite of utility classes to manage and enhance your effects.
+* Use a suite of [utility classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics) to manage and enhance your effects.
 
-* Add rainbows (or a custom gradients) to most effects using Color Modes.
+* Add rainbows (or a custom gradients) to most effects using [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes).
 
-* Create color palettes to unify colors across you code. 
+* Create color [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics) to unify colors across you code. 
 
 * Compartmentalized design. Most features are optional, meaning that you only need to interact with them if you want to, allowing you to explore and code at your own pace. 
 
@@ -42,7 +42,7 @@ I always love seeing LED creations, so if you do happen to use Pixel Spork and w
 
 What about the name? 
 
-Pixel Spork originally started life as my now obsolete [Pixel Strip](https://github.com/AlbertGBarber/PixelStrip) library, but was re-written from the ground up. I wanted to re-name the library to something more memorable, but a bunch of the early code was already using "PS" as a naming convention. I didn't want to go back and edit a bunch of code, so I had to re-use "PS". I kept "Pixel" for obvious reasons, and eventually settled on "Spork" for the "S". Why? Well, sporks are a sort of multi-tool, which I thought fit the library well enough, and I guess I just like the word, I think it's kind-of funny :). 
+Pixel Spork originally started life as my now obsolete [Pixel Strip](https://github.com/AlbertGBarber/PixelStrip) library, but was re-written from the ground up. I wanted to re-name the library to something more memorable, but a bunch of the early code was already using "PS" as a naming convention. I didn't want to go back and edit a bunch of code, so I had to adapt. I kept "Pixel" for obvious reasons, and eventually settled on "Spork" for the "S". Why? Well, sporks are a sort of multi-tool, which I thought fit the library well enough, and I guess I just like the word, I think it's kind-of funny :). 
 
 
 
