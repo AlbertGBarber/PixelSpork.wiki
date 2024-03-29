@@ -1,6 +1,8 @@
+!!!Needs links in effect section
+
 ## Welcome to Pixel Spork!
 
-Pixel Spork is an Arduino library for controlling addressable LEDs, such as the popular WS2812/WS2811/Neopixel chips. On this page I'll go over the core aspects of Pixel Spork and what you'll need to get yourself going. This page also serves as the starting point to the Starting Guide, which you can follow using the right-hand wiki navigation sidebar. The guide is intended to help introduce you to Pixel Spork's features, and includes runnable code examples with explanations. It should give you what you need to start writing your own code, or point you in the right direction at least. 
+Pixel Spork is an Arduino library for controlling addressable LEDs, such as the popular WS2812/WS2811/Neopixel chips. It features a robust 2D mapping system, over 40 deeply customizable effects, multiple extra utilities, and more! On this page I'll go over the core aspects of Pixel Spork and what you'll need to get yourself going. This page also serves as the starting point to the Starting Guide, which you can follow using the right-hand wiki navigation sidebar. The guide is intended to help introduce you to Pixel Spork's features and includes run-able code examples with explanations. It should give you what you need to start writing your own code, or point you in the right direction at least. 
 
 If you're new to Pixel Spork, I recommend going through the whole Starting Guide before jumping off into individual topics or trying to write your own code.
 
@@ -10,21 +12,21 @@ Before we get started, it's important to discuss what I will and won't cover in 
 
 Pixel Spork is a _big_ library, featuring over 40 deeply customizable effects, numerous utilities, a segment system for virtually arranging your LEDs, and much more. It is overwhelming for me at times, so I expect the same will be true for you. Thankfully, most of Pixel Spork's features are compartmentalized, so you only need to interact with them if you want to use them. This lets you can build up your code and knowledge at your own pace. I try to provide numerous examples and code snippets, so hopefully, even if you don't completely understand something, you'll be able to copy-and-paste your way to victory!
 
-At the same time, this guide, and wiki in general, expects you to already be familiar with Arduino programming. I _won't_ be discussing basic things like variables, loops, pins, how to upload programs, etc. Due to its complexity, I don't recommend Pixel Spork as your first foray into embedded programming -- it will probably be a bit overwhelming! If you are totally new, you should probably look up some basic tutorials/guides to get a feel for working with embedded systems. 
+At the same time, this guide, and wiki in general, expects you to already be familiar with Arduino/C++ programming. I _won't_ be discussing basic things like variables, loops, pins, how to upload programs, etc. Due to its complexity, I don't recommend Pixel Spork as your first foray into embedded programming -- it will probably be a bit overwhelming! If you are totally new, you should probably look up some basic tutorials/guides to get a feel for working with Arduino's and embedded systems in general. 
 
-Much of the library is class-based, so some knowledge of object-oriented programming will be helpful. One topic that I have written a guide for is pointers, which you can find [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers). Pointers can be a tricky subject, and while I try to minimize your interactions with them, you'll occasionally have to use them -- usually as arguments when creating effects. The pointers guide gives you both a general overview of pointers, and examples of how you might need to use them in Pixel Spork. 
+Much of the library is class-based, so some knowledge of object-oriented programming will be helpful. One topic that I have written a guide for is pointers, which you can find [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers). Pointers can be a tricky subject, and while I try to minimize your interactions with them, you'll occasionally have to use them -- usually as arguments when creating effects. The pointers guide gives you both a general overview of pointers, and examples of how you might need to use them in Pixel Spork specifically. 
 
 Finally, to run the code examples in this guide, you'll need some hardware. This is detailed in the next section: [Wiring and Prerequisites](https://github.com/AlbertGBarber/PixelSpork/wiki/Wiring-LEDs-and-Prerequisites).
 
 ## Pixel Spork's Core Features:
 
-The sections below give you a brief intro into Pixel Spork's core aspects. We'll go over these aspects in more detail in the code examples later. 
+The sections below gives you a brief intro into Pixel Spork's core aspects. We'll go over these aspects in more detail in the code examples later. 
 
 ### Segment Sets, Segments, and Sections:
 
-Segment Sets allow you to virtually re-arrange your LEDs into 1 or 2D shapes in code. For example, lets say I had several equal rows of LEDs arranged into a matrix. Because addressable LEDs can only be connected to form a line, without any external intervention, my matrix is really just zig-zagging line. I need to use a Segment Set to form it into a fully 2D matrix. 
+Segment Sets allow you to virtually re-arrange your LEDs into 1 or 2D shapes. For example, lets say I had several equal rows of LEDs arranged into a matrix. However, because addressable LEDs can only be connected one-by-one, without any external intervention, my matrix is just zig-zagging line. I need to use a Segment Set to form it into a fully 2D matrix. 
 
-Segment Sets are _the_ core of Pixel Spork; they are very much the reason for this library's existence. Every effect requires a Segment Set to draw on, so any Pixel Spork code will have at least one Segment Set. Needless to say, **understanding the basics of Segment Sets is critical to using Pixel Spork. Combined with effects, they are probably the only two parts of this library that you really should understand.**
+Segment Sets are _the_ core of Pixel Spork; they are very much the reason for this library's existence. Every effect requires a Segment Set to draw on, so any Pixel Spork code will have at least one Segment Set. **Understanding the basics of Segment Sets is critical to using Pixel Spork. Combined with effects, they are probably the only two parts of this library that you must understand.**
 
 To read about Segment Sets, see the wiki pages under "Segments" in the right-hand sidebar, starting with [Segment Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics). For code examples that examine Segment Sets, see [Basic Setup](https://github.com/AlbertGBarber/PixelSpork/wiki/Basic-Setup) and [2D Segment Sets for 2D Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/2D-Segment-Sets-for-2D-Effects).
 
@@ -46,23 +48,23 @@ Utility classes are like modifiers or helpers for your effects. For example, the
 
 Utility classes are state-based just like effects, and update in the same way. 
 
-There a bunch of different utility classes in Pixel Spork; like effects, they each have their own wiki page. They a split by their use, so you can find utility classes under the "Effects", "Palettes", and "Other Utility Classes" sections in the right-hand wiki navigation sidebar. For a general overview of utility classes, see [Utility Classes Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics).
+There a bunch of different utility classes in Pixel Spork; like effects, they each have their own wiki page. The pages are separated by their use case, so you can find utility classes under the "Effects", "Palettes", and "Other Utility Classes" sections in the right-hand wiki navigation sidebar. For a general overview of utility classes, see [Utility Classes Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics).
 
 For a code example of a utility class, see [Palettes and Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palettes-and-Util-Classes).
 
 ### Palettes and Patterns:
 
-In Pixel Spork, a Palette is a group of colors. Usually, you use a Palette in an effect to set the colors of the effect. Note that Pixel Spork Palettes are not the same as FastLED Palettes and the two are not compatible, although it is fairly easy to translate a FastLED Palette to Pixel Spork. Palettes are intended to be quick and easy to create, so while Pixel Spork does feature a set of built-in Palettes, you'll probably make them yourself most of the time.
+In Pixel Spork, a Palette is a group of colors. Usually, you use a Palette in an effect to set the colors of the effect. Note that Pixel Spork Palettes _**are not**_ the same as FastLED Palettes and the two **_are not_** compatible, although it is fairly easy to translate a FastLED Palette to Pixel Spork. Palettes are intended to be quick and easy to create, so while Pixel Spork does feature a set of built-in Palettes, you'll probably make them yourself most of the time.
 
 To read more about Palettes, see the wiki pages under "Palettes" in the right-hand sidebar, starting with [Palette Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). For a code example of Palettes, see [Palettes and Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palettes-and-Util-Classes).
 
-Patterns used to order palette colors in certain effects. For example, lets say I have an effect the draws lengths of colors. Lets also say that I already have a palette, but the colors are in the wrong order, or it has colors that I don't want to use in my effect. Instead of creating a whole new palette just for the effect, I could use a pattern to set the color order (or omit colors) instead. Usually, unless you want a very specific pattern, patterns are automatically created in effect, so you probably won't interact with them very often.
+Patterns are used to order palette colors for certain effects. For example, lets say I have an effect the draws lengths of colors. Lets also say that I already have a palette, but the colors are in the wrong order, or it has colors that I don't want to use in my effect. Instead of creating a whole new palette just for the effect, I could use a pattern to set the color order (or omit colors) instead. Usually, unless you want a very specific pattern, patterns are automatically created in effect, so you probably won't interact with them very often.
 
 To read more about Patterns, see the wiki pages under "Patterns" in the right-hand sidebar, [Pattern Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics).
 
 ### Color Modes:
 
-Color Modes are a very special Pixel Spork feature -- they allow you to replace the colors of most effects (pretty much any effect where it make sense) with a 1 or 2D rainbow or custom gradient. This means that you can instantly flip an effect to "rainbow mode" by only changing a single effect setting! You can even configure the rainbow to shift over time! All the math is taken care of in the background by the library, making the whole system simple to operate. 
+Color Modes are a very special Pixel Spork feature -- they allow you to replace the colors of most effects (pretty much any effect where it make sense) with a 1 or 2D rainbow or custom gradient. This means that you can instantly flip an effect to "rainbow mode" by only changing a single setting! You can even configure the rainbow to shift over time! All the math is taken care of in the background by the library, making the whole system simple to operate. 
 
 To read more about Color Modes, see [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes). For a code example, see [Color Modes Example](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes-Example).
 
