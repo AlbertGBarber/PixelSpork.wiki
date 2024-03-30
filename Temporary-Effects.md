@@ -1,5 +1,7 @@
 ## Temporary Effects:
 
+> For a working example of temporary effects, see the "Temporary Effects" example in the library code.
+
 In most of my programs I have a set of effects that I cycle through, only using one or two effects at a time. However, in the library's example code, I always create effects statically at the start of the program. Since I don't need all of the effects at all times, creating them all at once is technically a waste of memory. Instead, I could create effects on the fly, use them, and then de-allocate them as temporary effects.
 
 Think of your micro-controller's memory as a stage. As I add more acts (effects), the stage gets more and more crowded -- there's only so much space!
