@@ -1,6 +1,6 @@
 ## Creating Effects:
 
-In PixelSpork, every effect is contained in it's own class. To create an instance of an effect, you call it's constructor.
+In Pixel Spork, every effect is contained in its own class. To create an instance of an effect, you call its constructor.
 
 For example, to create an instance of the [Rainbow Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle) effect you would write:
 
@@ -8,7 +8,9 @@ For example, to create an instance of the [Rainbow Cycle](https://github.com/Alb
 RainbowCyclePS rainbowCycle(mainSegments, 30, true, 80); 
 ```
 
-The first part of this statement, `RainbowCyclePS`, is the effect name, while the second, `rainbowCycle`, is the name of the instance of the effect. The instance name can be anything you like. The arguments in brackets, `(mainSegments, 30, true, 80)`, specify the options for the effect, including what `segmentSet` it will be drawn on (more on that below), how quickly the effect updates, and many others. The number and types of arguments correspond to one of the effect's constructors (effects can have multiple constructors with different sets of options for different situations).
+The first part of this statement, `RainbowCyclePS`, is the effect class name/type, while the second, `rainbowCycle`, is the name of your instance of the effect. The instance name can be anything you like. The arguments in brackets, `(mainSegments, 30, true, 80)`, specify the constructor settings for the effect, including what Segment Set it will be drawn on (more on that below), how quickly the effect updates, and many others. The number and types of arguments correspond to one of the effect's constructors (effects can have multiple constructors with different sets of options for different situations).
+
+Note that effects often have additional settings that are not included in the constructors, generally because they are not super important for creating the effect. These settings will always have default values (you don't need to set them for the effect to run!), but if you want to change them you'll have to do it after construction (see "Changing Effect Settings" below).
 
 You can have as many instances of an effect as you like (as long as you have enough memory). They would all be unique from one another, having their own settings, and being updated and drawn independently. For example, you could have two `RainbowCyclePS` effects, called `rainbow1` and `rainbow2`, that draw on different segment sets. Both effects operate independently, having no attachment to one another.
 
@@ -20,7 +22,7 @@ RainbowCyclePS(SegmentSetPS &SegSet, uint16_t Length, bool Direct, uint16_t Rate
 
 You can match up the arguments with those in the example above, so our `rainbowCycle` will be drawn on `mainSegments`, the rainbows will be `length` 30, move in the "true" (positive) direction (`direct`), with an update `rate` of 80ms.
 
-Each effect has it's own dedicated wiki page that explains in detail what the effect does, its constructors, settings, etc. They also include pre-filled constructor examples to help get you started. 
+Each effect has its own dedicated wiki page that explains the effect and its settings in detail. It also include pre-filled constructor examples to help get you started. 
 
 Note that there is an alternative way to create effects involving pointers, which is handy when managing multiple or temporary effects. This method is best explained in the [Effects Advanced](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced).
 
@@ -32,11 +34,11 @@ The effect's segment set will be bound to the effect's `segSet` pointer. Should 
 
 ```C
 //Set a hypothetical variable "aVar" equal to a property of you effect's Segment Set 
-aVar =  yourEffectName.segSet->someSegmentSetProperty;
+aVar =  yourEffect.segSet->someSegmentSetProperty;
 
 //Change the Segment Set your effect is using
 //(note that you may need to reset() an effect if you change its segment set, check the effect's wiki page!)
-yourEffectName.segSet = &newSegmentSet;
+yourEffect.segSet = &newSegmentSet;
 ```
 
 ## Updating and Drawing Effects:
@@ -72,25 +74,25 @@ Finally, some settings are stored as pointers. This is a more advanced subject, 
 
 ## Common Variables:
 
-While each effect's wiki page specifies all its settings, there are some variables that are common to most effects. Rather than explain them on every wiki page, I have grouped them together [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions).
+While each effect's wiki page specifies all its settings, there are some variables that are common to most effects. Rather than explain them on every wiki page, I have grouped them together [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions). Familiarizing yourself with these variables may help you understand effects more quickly.
 
 ## Effect Naming Conventions:
 
-Effects will be tagged with either **Seg Line**, **Seg**, or nothing at all in the wiki right-sidebar. These let you know at a glance how if the effect is "2D" and how it will be drawn:
+Effects will be tagged with either **Seg Line**, **Seg**, or nothing at all in the wiki right-sidebar. These tags tell you a glance how if the effect is "2D" and how it will be drawn:
 
 * **No Tag** -- Means the effect is 1D only, operating on each pixel individually. In code, these effects will have a "PS" at the end of their name, ie [FireworksPS](https://github.com/AlbertGBarber/PixelSpork/wiki/Fireworks).
 
-* **Seg Line** -- Means that the effect is "2D" and will be drawn on whole segment lines, treating each line as an individual pixel or independent line (for effects like [Fire2012 (Seg Line)](https://github.com/AlbertGBarber/PixelSpork/wiki/Fire2012-(Seg-Line)). In code, effects using seg lines will have "SL" at the end of their name, ie [TwinkleSL](https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-(Seg-Line)).
+* **Seg Line** -- Means that the effect is "2D" and will be drawn on whole segment lines, treating each line as an individual pixel or independent line (for effects like [Fire2012 (Seg Line)](https://github.com/AlbertGBarber/PixelSpork/wiki/Fire2012-(Seg-Line)). In code, effects using segment lines will have "SL" at the end of their name, ie [TwinkleSL](https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-(Seg-Line)).
 
 * **Seg** -- Like Seg Line, but treating each entire segment as a single pixel or independent line (for effects like [Rain (Seg)](https://github.com/AlbertGBarber/PixelSpork/wiki/Rain-(Seg)) or [Fire2012 (Seg)](https://github.com/AlbertGBarber/PixelSpork/wiki/Fire2012-(Seg))). In code, effects using segments will have "Seg" at the end, ie `RainSeg`.
 
-* **Multiple Tags** -- Means the effect can be configured to use Segs, Seg Lines, or (possibly) be 1D, usually via a `segMode` setting, depending on the effect. In code, these effects will have multiple tags at the end, ie [RainbowCycleSLSeg](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle-(Seg-Line-or-Seg)).
+* **Multiple Tags** -- Means the effect can be configured to use Segments, Segment Lines, or (possibly) be 1D, usually via a `segMode` setting. In code, these effects will have multiple tags at the end, ie [RainbowCycleSLSeg](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle-(Seg-Line-or-Seg)).
 
 See [Segment Sets](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics) of info on segment lines, etc.
 
-Note that it's possible to have a Seg Line based effect draw on whole segments by creating "single" segments, as explained in [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage).
+Note that it's possible to have a segment line based effect draw on whole segments by creating "single" segments, as explained in [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#single-segment-sections).
 
-For most effects, it's safe to change the segment set after the effect has been created, although in a few cases it may require calling one of the effect's functions (this is specified in the effect's wiki documentation). 
+For most effects, it's safe to change the segment set after the effect has been created, although in a few cases it may require calling one of the effect's functions (this will be noted on the effect's wiki page). 
 
 ## "Fast" Effects:
 
