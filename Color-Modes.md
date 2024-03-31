@@ -82,7 +82,7 @@ You can also change the rainbow's [HSV](https://github.com/FastLED/FastLED/wiki/
 yourSegmentSet.gradLineVal = 50;    //Changes the gradLenVal (the gradient length for the linear gradient) to 50
 yourSegmentSet.offsetRateOrig = 60; //Changes the offsetRate for the time-based gradient to 60ms
 ```
-For a full list of gradient settings, see the [Segment Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#other-settings) class wiki page.
+For a full list of gradient settings, see the [Segment Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#color-mode-settings) class wiki page.
 
 ## The Color Modes:
 
@@ -159,4 +159,4 @@ To increase gradient speed you can:
 
 * Use the [Segment Offset Cycler](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Offset-Cycler) utility class -- A [utility class](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics) whose sole purpose is to update the `gradOffset` of either a single or group of segment sets at a set rate. This is more heavy-handed than just changing the `offsetStep`, but gives you finer control, and allows you to control multiple segment sets together. 
 
-For a full list of gradient settings, see [segment set notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes).
+For a full list of gradient settings, see the [Segment Set Class](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#color-mode-settings) wiki page.
