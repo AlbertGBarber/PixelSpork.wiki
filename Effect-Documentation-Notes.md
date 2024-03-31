@@ -1,6 +1,6 @@
 ## Intro:
 
-This is a guide to understanding the wiki's documentation for effects, utilities, and other classes. Whenever you go to an effect/utility/etc's wiki page you'll be presented with the sections below. Each section explains a different part of the class, combining to give you all the information you need to use it.
+This is a guide to understanding the wiki's documentation for effects, utilities, and other classes. Whenever you go to an effect/utility/etc's wiki page you'll be presented with the sections below. Each section explains a different part of the class, giving you all the information you need to use it.
 
 ## Class Description:
 
@@ -8,11 +8,11 @@ This is a general description of the effect/utility/etc, and will usually includ
 
 ## Inputs Guide:
 
-This section is used in more complex effects to explain how a set of effect variables influences how the effect looks. I generally include this section if I feel that understanding the variables is critical to adjusting how the effect looks.
+This section is used in more complex effects to explain how the effect settings influence the effect's output. I generally include this section if I feel that understanding the settings is critical to controlling the effect.
 
 ## Example Calls:
 
-This section will list a declaration(s) of the effect class(es) in real, usable code. The intent is that you can copy-and-paste this code to test the effect without having to read/understand all the inputs. I usually include an example for each unique constructor, as well as a brief description of the arguments, and how they will influence the final effect. 
+This section will list a declaration(s) of the effect class in real, usable code. The intent is that you can copy-and-paste this code to test the effect without having to read/understand all the inputs. I usually include an example for each unique constructor, as well as a brief description of the arguments, and how they will influence the final effect. 
 
 For example, with [Rainbow Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle/), an example call is: 
 
@@ -58,7 +58,7 @@ Usually any omitted variables will have some default value, or be set automatica
 
 This section lists all the possible constructor arguments along with a description of what the argument does. An argument tagged with (optional) means that it isn't needed in at least one constructor. 
 
-Most constructor args are also variables within the effect, which you are usually free to adjust after the effect is created. While I don't explicitly state what args are effect variables, it is usually fairly obvious; there will probably be functions for adjusting anything that isn't an effect variable.
+Most constructor arguments are also variables within the effect, which you are usually free to adjust after the effect is created. While I don't explicitly state what arguments are effect variables, it is usually fairly obvious; there will probably be functions for adjusting anything that isn't an effect variable.
 
 For example, using the `rainbowCycle` instance from the **Example Calls** above, you could add `rainbowCycle.direct = false;` to your Arduino setup() or loop() to reverse the rainbow's movement direction.
 
