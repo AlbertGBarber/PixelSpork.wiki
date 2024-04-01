@@ -9,7 +9,7 @@ Pointers can be one of the more intimidating aspects of C/C++, especially for ne
 ### What are Pointers?:
 
 <p align="center">
-<img align="right" width="25%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/1708325823080427.jpg" alt="Pointers Visualized">
+<img align="right" width="30%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/1708325823080427.jpg" alt="Pointers Visualized">
 </p>
 
 When you upload a program to a micro-controller, you are storing the program in the micro-controller's memory. This includes all the program's variables. These variables all have an address that tells the program where in memory the variable is physically stored. When the program asks for the value of a variable, it's actually asking to read the value of memory at the variable's address. Pointers are variables that store the memory address of _another_ variable. When you read from a pointer, you're actually reading from another variable's memory!
