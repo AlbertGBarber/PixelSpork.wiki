@@ -15,6 +15,26 @@ Note that the built-in palettes are stored in `paletteList.h` in the library cod
 </tr>
 
 <tr>
+  <td align="center">Segment Set Default Gradient Palette</td>
+  <td align="center">segDefaultPal_PS</td>
+  <td align="center">
+    <table>
+     <tr>
+       <td><img src = "https://placehold.co/40x40/1e0fe6/1e0fe6.png"></td>
+       <td><img src = "https://placehold.co/40x40/00c800/00c800.png"></td>
+     </tr>
+     <tr>
+       <td>1e0fe6</td> 
+       <td>00c800</td> 
+     </tr>
+    </table>
+  </td>
+  <td align="center">
+   The default palette for Segment Set custom gradient <a href = "https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes"> Color Modes</a> (modes 6+).
+  </td>
+</tr>
+
+<tr>
   <td align="center">Classic Fire</td>
   <td align="center">firePal_PS</td>
   <td align="center">
