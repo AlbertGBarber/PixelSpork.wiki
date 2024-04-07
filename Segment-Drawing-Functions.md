@@ -1,3 +1,5 @@
+> Jump to the the namespace functions [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#the-namespace-functions).
+
 ## Intro:
 
 Pixel Spork uses Segment Sets to virtually arrange LEDs, which creates a layer of abstraction between what LED you're writing to, and what the physical address of the LED actually is. For example, I may want to write to the 5th LED in a Segment Set, but due the arrangement of the Segment Set, the 5th LED is actually the 10th physical LED. To translate between the virtual Segment LEDs and their physical counterparts, I've written a suite of helper functions listed below. These functions are stored under the `segDrawUtils` namespace. 
@@ -13,6 +15,7 @@ In general, you probably won't need to use these functions unless you're writing
 
 _You can also find these functions in "segDrawUtils.h" and "segDrawUtils.cpp"._
 
+### Common Arguments:
 Function inputs distinguish between pixel locations local to the _segment_, _segment set_, and the pixel's _physical address_ by using `segSetPixelNum`, `segPixelNum`, or `pixelNum` as argument names. Note that counting starts from 0 for all cases!!
 
 * **[segSetPixelNum]()** (uint16_t) is the location local to the _segment set_. ex: The 25th pixel in the _segment set_, its `segSetPixelNum` is 25.
@@ -23,7 +26,7 @@ Function inputs distinguish between pixel locations local to the _segment_, _seg
 
 For an overall example, consider a Segment Set with 10 LEDs split into two segments, laid out like ( { 0, 1, 2, 3, 4 } , { 9, 8, 7, 6, 5 } ) where the each {} pair represents a segment with the LEDs addresses within. Lets say we want the address of LED #6 in the overall Segment Set, so the `segSetPixelNum` is 6. This LED is the first LED in the second segment, so its `segPixelNum` is 0, while its address, `pixelNum`, is 9.
 
-Some other common argument names:
+Some other common arguments:
 
 * SegmentSetPS **[SegSet]()**  -- The address of the Segment Set you're using. 
 
@@ -39,7 +42,7 @@ Some other common argument names:
 
 * uint16_t **[locData[2]]()** -- An array containing `{ segment number, pixel number in segment }`. It is used for passing around a pixel's location data. Usually passed to a function that then fills in the array.
 
-## Correctly Calculating Color Modes:
+### Correctly Calculating Color Modes:
 The end goal of any effect is to call `setPixelColor( SegSet, pixelNum, color, colorMode, segNum, lineNum )`, which is the main function for setting the color of a pixel. Note that the function includes a `color`, but also a [Color Mode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes). If the color mode is non-zero, the function will over-write the `color`, replacing it with a color mode output calculated using the extra vars, `segNum`, and `lineNum`. All the namespace's drawing functions take color modes into account. There are various functions for finding the `pixelNum`, `segNum` and `lineNum` for any given Segment Set pixel. 
 
 While most of the color mode calculation variables are input arguments, there are some that are more easily calculated along-side various drawing effects. These values are stored in the namespace using _static_ variables (listed below), so they are preserved between function calls. The idea is that you call a drawing function for finding a pixel's location (or some other aspect), which in turn sets the static values, allowing you to call `setPixelColor()` above with all the correct color mode settings calculated. However, since almost all the drawing functions set theses static values (with exceptions listed below), they will overwrite any values for any previously set pixels. **Therefore, it's _critical_ that once you have found a pixel's address or local location, you set its color _before_ calling any other drawing functions.** Note that any drawing functions that set or return pixel colors (except the "final" `setPixelColor()` above) automatically do the color mode calculations while setting/getting colors, so you don't need to worry about them. 
@@ -48,12 +51,25 @@ Overall, this may sound complicated, but in practice it's not really something y
 
 #### Static variables used for Color Mode calculations:
 
-* uint16_t **[pixelCount]** -- A pixel's location, local to the whole segment set, ie the same as `segSetPixleNum` above. Used for calculating color modes 1 & 6.
+* uint16_t **[pixelCount]()** -- A pixel's location, local to the whole segment set, ie the same as `segSetPixleNum` above. Used for calculating color modes 1 & 6.
 
 Functions that don't set the static Color Mode vars (safe to call whenever):
 
-* `setPixelColor( SegSet, pixelNum, color, colorMode, segNum, lineNum )` -- The "final" pixel drawing function, uses the color mode variables, and assumes they have already been calculated. 
+* `setPixelColor(SegSet, pixelNum, color, colorMode, segNum, lineNum)` -- The "final" pixel drawing function, uses the color mode variables, and assumes they have already been calculated. 
 
+* `turnSegSetOff(SegSet)` -- Doesn't interact with color modes.
+
+* `getLineNumFromPixelNum(SegSet, segPixelNum, segNum)` -- Returns a line number, but doesn't need to fetch a pixel number to do so, so it doesn't set  any color mode vars.
+
+* `handleBri(SegSet, pixelNum)` -- Doesn't interact with color modes.
+
+* `show(SegSet, showNow)` -- Doesn't interact with color modes.
+
+* `setGradOffset(SegSet, offsetMax)` -- Doesn't interact with color modes.
+
+* All the "fade to black by" functions. 
+
+# The Namespace Functions:
 
 ## Functions for Filling Some or all of a Segment Set:
 
@@ -62,7 +78,7 @@ These functions fill different parts of the Segment Set with solid colors. There
 * ```C++
   void turnSegSetOff( SegmentSeg &SegSet ); 
   ```
-  Sets a Segment Set's color to black (turns off the LEDs).
+  Sets a Segment Set's color to black (turns off the LEDs). Doesn't interact with static color mode vars, see [Calculating Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#correctly-calculating-color-modes) above.
 
 * ```C++
   void fillSegSetColor( SegmentSetPS &SegSet, const CRGB &color, uint8_t colorMode );
@@ -91,7 +107,7 @@ These functions fill different parts of the Segment Set with solid colors. There
       lengthSoFar += SegSet.getSecLength(segNum, i);
   } 
   ```
-  where `secNum` is the section you want to color.
+  Where `secNum` is the section you want to color.
 
 * ```C++
   uint16_t fillSegLengthColor( SegmentSetPS &SegSet, uint16_t segNum, uint16_t startSegPixel, uint16_t endPixel, const CRGB &color, uint8_t colorMode );
@@ -131,7 +147,7 @@ Because Pixel Spork uses Segment Sets to virtually arrange LEDs, we need transla
   ```
   Returns the address of an LED based on its line number and what segment it's in. Remember that Segment Lines are "straight" lines between Segments. Then number of lines is always equal to the length of the longest Segment. This function maps a Segment's LED into the closest line. This means that, for shorter Segments, their LEDs will be in multiple lines. See [Segment Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics#what-is-a-segment-line) for more.
 
-## Functions for Finding What Segment or Line Number you Pixel is on:
+## Functions for Finding What Segment or Line Number a Pixel is on:
 
 Often when trying to color an LED, you'll know some info about where it is, but may need a more complete picture to properly draw it. Say you know where the pixel is in the overall Segment Set, but need to know what Segment it's in. These functions help fill in the missing bits of info. 
 
@@ -148,7 +164,7 @@ Often when trying to color an LED, you'll know some info about where it is, but 
 * ```C++
   uint16_t getLineNumFromPixelNum(SegmentSetPS &SegSet, uint16_t segPixelNum, uint16_t segNum);
   ```
-  Returns the Segment Line number a pixel is on based on what Segment it's in and its _position local to the Segment_. Should execute faster than the previous function.
+  Returns the Segment Line number a pixel is on based on what Segment it's in and its _position local to the Segment_. Should execute faster than the previous function. Doesn't interact with static color mode vars, see [Calculating Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#correctly-calculating-color-modes) above.
  
 ## Functions for Setting the Color of a Pixel (for differing levels of knowledge about its local location):
 
@@ -167,16 +183,26 @@ These functions are used to set a pixel's color, including handling Color Modes.
 * ```C++
   void setPixelColor(SegmentSetPS &SegSet, uint16_t pixelNum, const CRGB &color, uint8_t colorMode, uint16_t segNum, uint16_t lineNum); 
   ```
-  Sets the color of a pixel, knowing what Segment it's in (`segNum`), its address (`pixelNum`), and its line number (`lineNum`). `segNum` and `lineNum` are used for handling Color Modes. **Note that `pixelNum` is the physical address of the LED, not it's location local to the Segment Set!**
+  Sets the color of a pixel, knowing what Segment it's in (`segNum`), its address (`pixelNum`), and its line number (`lineNum`). `segNum` and `lineNum` are used for handling Color Modes. **Note that `pixelNum` is the physical address of the LED, not it's location local to the Segment Set!** 
 
-## Functions for Determining the Color of Pixel Based on the [Color Mode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes):
+  This is the "final" color setting function that you'll probably use most often, and is used by most other drawing functions. Note that it assumes you have correctly set any static color mode vars, see [Calculating Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#correctly-calculating-color-modes) above.
+
+## Functions for Determining the Color of Pixel, Accounting for [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes):
 
 The output color of a pixel can be changed by different Color Modes, replacing what color the effect sets it to. Sometimes you need to know what color a pixel is going to be as part of an effect (like if you're blending colors for example). Note that a `color` is required as an input for all these functions, this is the pixel's color before being replaced by a Color Mode. Ie if an effect wants to set the pixel to CRGB::Red, you'd pass in CRGB::Red as the color. If the Color Mode is 0, the original pixel color, `color`, will be returned as is. 
 
 * ```C++
   void getPixelColor(SegmentSetPS &SegSet, uint16_t segSetPixelNum, pixelInfoPS *pixelInfo, const CRGB &color, uint8_t colorMode);
   ```
-  Gets the color a pixel will be when drawn and its location data using the pixel's location local to the whole Segment Set. The data is stored in `pixelInfo`, which is a struct you provide to the function. Generally, when getting a pixel's color, you also want to know its address, Segment number etc. This function servers as a shortcut to get all the data using `pixelInfo`. See pixelInfo.h in code for the struct details. 
+  Gets the color a pixel will be when drawn and its location data using the pixel's location local to the whole Segment Set. The data is stored in `pixelInfo`, which is a struct you provide to the function. Generally, when getting a pixel's color, you also want to know its address, Segment number etc. This function servers as a shortcut to get all the data using `pixelInfo`. 
+
+  `pixelInfo`'s data members are:
+   * CRGB **[color]()** -- The color the pixel should be, accounting for Color Modes.
+   * CRGB **[pixelLoc]()** -- The pixel's _physical address_ on the strip.
+   * CRGB **[segNum]()** -- The number of the segment the pixel is in.
+   * CRGB **[lineNum]()** -- The line number the pixel is a member of in the segment set.
+
+   See pixelInfo.h in code for the struct details. 
 
 * ```C++
   CRGB getPixelColor(SegmentSetPS &SegSet, uint16_t pixelNum, const CRGB &color, uint8_t colorMode, uint16_t segNum, uint16_t lineNum);
@@ -199,17 +225,17 @@ These functions set/get pixel colors, treating the segment set as matrix with di
  
 ## Functions Used When "Showing" Pixels:
 
-These functions deal directly with drawing pixels.
+These functions deal directly with drawing pixels. None of these functions interact with static color mode vars, see [Calculating Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#correctly-calculating-color-modes) above.
 
 * ```C++
   void show(SegmentSetPS &SegSet, bool showNow);
   ```
-  Writes out the pixel color data to your strip. It is the Pixel Strip equivalent of FastLED's `show()`. It also handles coloring [Single Sections](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#single-segment-sections), hence the Segment Set argument. If `showNow` is false, the function will _not_ write data to the strip. It is used to help handle multiple simultaneous effects, as explained [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#multiple-effects-at-the-same-time).
+  Writes out the pixel color data to your strip. It is the Pixel Strip equivalent of FastLED's `show()`. It also handles coloring [Single Sections](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#single-segment-sections), hence the Segment Set argument. If `showNow` is false, the function will _not_ write data to the strip. It is used to help handle multiple simultaneous effects, as explained [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#multiple-effects-at-the-same-time). 
 
 * ```C++
   void handleBri(SegmentSetPS &SegSet, uint16_t pixelNum)
   ```
-  Fades an individual pixel to match the brightness of the segment set. This is automatically called by the other color setting functions in `segDrawUtils`, but you _**must**_ call it manually if you ever set a pixel's color manually. EX, you do `SegSet.leds[5] = CRGB::Red`. You must then call `handleBri( SegSet, 5 )` to dim the LED. Note that FastLED doesn't track each pixel's brightness directly, so calling this twice on the same pixel will fade it twice. Therefore make sure you only call this once after you set a pixel's color. For more on brightness, see [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#brightness).
+  Fades an individual pixel to match the brightness of the segment set. This is automatically called by the other color setting functions in `segDrawUtils`, but you _**must**_ call it manually if you ever set a pixel's color manually. EX, you do `SegSet.leds[5] = CRGB::Red`. You must then call `handleBri( SegSet, 5 )` to dim the LED. Note that FastLED doesn't track each pixel's brightness directly, so calling this twice on the same pixel will fade it twice. Therefore make sure you only call this once after you set a pixel's color. For more on brightness, see [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#brightness). 
 
 ## Misc Functions:
 
@@ -217,11 +243,15 @@ These functions deal directly with drawing pixels.
   void setGradOffset(SegmentSetPS &SegSet, uint16_t offsetMax);
   ```
   Increments/decrements a Segment Set's `gradOffset` to shift a Color Mode over time (if configured to do so). `gradOffset` wraps at `offsetMax`. 
-This is automatically called by the `setPixelColor()` functions above, so you shouldn't ever need to touch it. For more on shifting Color Modes, see [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#shifting-gradients-over-time).
+This is automatically called by the `setPixelColor()` functions above, so you shouldn't ever need to touch it. For more on shifting Color Modes, see [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#shifting-gradients-over-time). 
+
+  Doesn't interact with static color mode vars, see [Calculating Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#correctly-calculating-color-modes) above.
 
 ## Functions for Dimming the Segment Set, or Parts of it:
 
 These functions all fade various parts of a Segment Set towards black by a certain percentage. The percentage is out of 255, with 255 being fully black; so 127 is ~50% faded. Note that these functions use FastLED's `fadeSegToBlackBy` functions, and only fade the LED colors once. They do not set a general brightness. To do so you can either set a Segment Set's brightness directly, see [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#brightness), or set a global brightness using `FastLED.setBrightness(uint8_t brightness)`.
+
+Note that none of these functions interact with static color mode vars, see [Calculating Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#correctly-calculating-color-modes) above.
 
 * ```C++
   void fadeSegSetToBlackBy(SegmentSetPS &SegSet, uint8_t val)
