@@ -57,6 +57,8 @@ Functions that don't set the static Color Mode vars (safe to call whenever):
 
 * `setPixelColor(SegSet, pixelNum, color, colorMode, segNum, lineNum)` -- The "final" pixel drawing function, uses the color mode variables, and assumes they have already been calculated. 
 
+* `getPixelColor(SegSet, pixelNum, color, colorMode, segNum, lineNum)` -- Like setPixelColor above, but returns the color of the pixel based on the pixel's physical address, accounting for color modes. Assumes that all color mode vars have already been calculated.
+
 * `turnSegSetOff(SegSet)` -- Doesn't interact with color modes.
 
 * `getLineNumFromPixelNum(SegSet, segPixelNum, segNum)` -- Returns a line number, but doesn't need to fetch a pixel number to do so, so it doesn't set  any color mode vars.
@@ -215,7 +217,9 @@ The output color of a pixel can be changed by different Color Modes, replacing w
   CRGB getPixelColor(SegmentSetPS &SegSet, uint16_t pixelNum, const CRGB &color, uint8_t colorMode, 
                      uint16_t segNum, uint16_t lineNum);
   ```
-  Returns the color a pixel will be when drawn using its _physical address_, `pixelNum`, what Segment it's in, and its Line Number. `segNum` and `lineNum` are only used if the Color Mode is non-zero. 
+  Returns the color a pixel will be when drawn using its _physical address_, `pixelNum`, what Segment it's in, and its Line Number. Note that when not using a color mode, you can set `colorMode`, `segNum`, and `lineNum` to 0, as they are not used.
+
+  This is a "final" color getting function that you'll probably use most often, particularly when blending colors. Note that it assumes you have correctly set any static color mode vars, see [Calculating Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#correctly-calculating-color-modes) above.
 
 ## Functions for Getting/Setting Pixel Colors, Treating the Segment Set as a Matrix:
 
