@@ -92,14 +92,13 @@ These functions fill different parts of the Segment Set with solid colors. There
   Sets part of a Segment Set to a single color. `startSegPixel` and `endPixel` mark the _local_ starting and ending pixel numbers.  
 
 * ```C++
-  uint16_t fillSegColor( SegmentSetPS &SegSet, uint16_t segNum, const CRGB &color, 
-                         uint8_t colorMode );
+  uint16_t fillSegColor( SegmentSetPS &SegSet, uint16_t segNum, const CRGB &color, uint8_t colorMode );
   ``` 
   Sets a single Segment in a Set to a single color.
 
 * ```C++
-  uint16_t fillSegSecColor( SegmentSetPS &SegSet, uint16_t segNum, uint8_t secNum, 
-                            uint16_t lengthSoFar, const CRGB &color, uint8_t colorMode );
+  uint16_t fillSegSecColor( SegmentSetPS &SegSet, uint16_t segNum, uint8_t secNum, uint16_t lengthSoFar, 
+                            const CRGB &color, uint8_t colorMode );
   ```
   Sets a single Section of a Segment to a single color. Note that `lengthSoFar` is the number of pixels in the segment up to the section we want to fill (`secNum`). We need this to get the correct address of the section's pixels. 
 
@@ -113,8 +112,8 @@ These functions fill different parts of the Segment Set with solid colors. There
   Where `secNum` is the section you want to color.
 
 * ```C++
-  uint16_t fillSegLengthColor( SegmentSetPS &SegSet, uint16_t segNum, uint16_t startSegPixel, 
-                               uint16_t endPixel, const CRGB &color, uint8_t colorMode );
+  uint16_t fillSegLengthColor( SegmentSetPS &SegSet, uint16_t segNum, uint16_t startSegPixel, uint16_t endPixel, 
+                               const CRGB &color, uint8_t colorMode );
   ```
   Sets part of a Segment in a Set to be a single color. `startSegPixel` and `endPixel` mark the _local_ starting and ending pixel numbers to that Segment.
 
@@ -128,7 +127,8 @@ These functions draw Segment Lines on the Segment Set, taking into account Color
   Draws a single color segment line.
 
 * ```C++
-  void drawSegLineSection(SegmentSetPS &SegSet, uint16_t startSeg, uint16_t endSeg, uint16_t lineNum, const CRGB &color, uint8_t colorMode);
+  void drawSegLineSection(SegmentSetPS &SegSet, uint16_t startSeg, uint16_t endSeg, uint16_t lineNum, 
+                          const CRGB &color, uint8_t colorMode);
   ```
   Draws a section of a segment line between the `startSeg` and `endSeg` segment numbers (includes the `endSeg`). 
 
@@ -180,12 +180,14 @@ These functions are used to set a pixel's color, including handling Color Modes.
   Sets the color of a pixel, `segPixelNum` is the pixel's location _relative to the entire Segment Set_. ex, "the 5th pixel in the Segment Set".
 
 * ```C++
-  void setPixelColor(SegmentSetPS &SegSet, uint16_t segPixelNum, const CRGB &color, uint8_t colorMode, uint16_t segNum);
+  void setPixelColor(SegmentSetPS &SegSet, uint16_t segPixelNum, const CRGB &color, 
+                     uint8_t colorMode, uint16_t segNum);
   ```
   Sets the color of a pixel, knowing both what Segment it's in (`segNum`), and its location in the Segment (`segPixelNum`). ex, "the 5th pixel in the 2nd Segment."
 
 * ```C++
-  void setPixelColor(SegmentSetPS &SegSet, uint16_t pixelNum, const CRGB &color, uint8_t colorMode, uint16_t segNum, uint16_t lineNum); 
+  void setPixelColor(SegmentSetPS &SegSet, uint16_t pixelNum, const CRGB &color, 
+                     uint8_t colorMode, uint16_t segNum, uint16_t lineNum); 
   ```
   Sets the color of a pixel, knowing what Segment it's in (`segNum`), its address (`pixelNum`), and its line number (`lineNum`). `segNum` and `lineNum` are used for handling Color Modes. **Note that `pixelNum` is the physical address of the LED, not it's location local to the Segment Set!** 
 
@@ -196,7 +198,8 @@ These functions are used to set a pixel's color, including handling Color Modes.
 The output color of a pixel can be changed by different Color Modes, replacing what color the effect sets it to. Sometimes you need to know what color a pixel is going to be as part of an effect (like if you're blending colors for example). Note that a `color` is required as an input for all these functions, this is the pixel's color before being replaced by a Color Mode. Ie if an effect wants to set the pixel to CRGB::Red, you'd pass in CRGB::Red as the color. If the Color Mode is 0, the original pixel color, `color`, will be returned as is. 
 
 * ```C++
-  void getPixelColor(SegmentSetPS &SegSet, uint16_t segSetPixelNum, pixelInfoPS *pixelInfo, const CRGB &color, uint8_t colorMode);
+  void getPixelColor(SegmentSetPS &SegSet, uint16_t segSetPixelNum, pixelInfoPS *pixelInfo, 
+                     const CRGB &color, uint8_t colorMode);
   ```
   Gets the color a pixel will be when drawn and its location data using the pixel's location local to the whole Segment Set. The data is stored in `pixelInfo`, which is a struct you provide to the function. Generally, when getting a pixel's color, you also want to know its address, Segment number etc. This function servers as a shortcut to get all the data using `pixelInfo`. 
 
@@ -209,7 +212,8 @@ The output color of a pixel can be changed by different Color Modes, replacing w
    See pixelInfo.h in code for the struct details. 
 
 * ```C++
-  CRGB getPixelColor(SegmentSetPS &SegSet, uint16_t pixelNum, const CRGB &color, uint8_t colorMode, uint16_t segNum, uint16_t lineNum);
+  CRGB getPixelColor(SegmentSetPS &SegSet, uint16_t pixelNum, const CRGB &color, uint8_t colorMode, 
+                     uint16_t segNum, uint16_t lineNum);
   ```
   Returns the color a pixel will be when drawn using its _physical address_, `pixelNum`, what Segment it's in, and its Line Number. `segNum` and `lineNum` are only used if the Color Mode is non-zero. 
 
@@ -218,12 +222,14 @@ The output color of a pixel can be changed by different Color Modes, replacing w
 These functions set/get pixel colors, treating the segment set as matrix with dimensions `numLines` X `numSegs`. So your "x" input is a line number (`lineNum`), and your "y" input is a segment number (`segNum`). They should be particularly handy in adapting existing matrix-based effects to Pixel Spork.
 
 * ```C++
-  void setPixelColor_XY(SegmentSetPS &SegSet, uint16_t lineNum, uint16_t segNum, const CRGB &color, uint8_t colorMode);
+  void setPixelColor_XY(SegmentSetPS &SegSet, uint16_t lineNum, uint16_t segNum, 
+                        const CRGB &color, uint8_t colorMode);
   ```
   Sets the pixel color at (`lineNum`, `segNum`), treating the segment set as matrix. Your "x" is `lineNum` and "y" is `segNum`.
 
 * ```C++
-  CRGB getPixelColor_XY(SegmentSetPS &SegSet, uint16_t lineNum, uint16_t segNum, const CRGB &color, uint8_t colorMode);
+  CRGB getPixelColor_XY(SegmentSetPS &SegSet, uint16_t lineNum, uint16_t segNum, 
+                        const CRGB &color, uint8_t colorMode);
   ```
   Returns the pixel color at (`lineNum`, `segNum`) (accounting for [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)), treating the segment set as matrix. Your "x" is `lineNum` and "y" is `segNum`. The input color will be returned unchanged if the Color Mode is 0.
  
