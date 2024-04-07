@@ -29,7 +29,7 @@ Some other common argument names:
 
 * uint16_t **[segNum]()** -- The number of a Segment in your Segment Set, ie the "1st" Segment. 
 
-* uint16_t **[secNum]()** -- The number of a section in a Segment in your Segment Set.
+* uint8_t **[secNum]()** -- The number of a section in a Segment in your Segment Set.
 
 * uint16_t **[lineNum]()** -- A line number in a Segment Set, ie the "5th" line in a set.
 
