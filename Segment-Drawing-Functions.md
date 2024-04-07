@@ -86,17 +86,20 @@ These functions fill different parts of the Segment Set with solid colors. There
   Sets a whole Segment Set to a single color.
 
 * ```C++
-  uint16_t fillSegSetLengthColor( SegmentSetPS &SegSet, uint16_t startSegPixel, uint16_t endPixel, const CRGB &color, uint8_t colorMode ); 
+  uint16_t fillSegSetLengthColor( SegmentSetPS &SegSet, uint16_t startSegPixel, uint16_t endPixel, 
+                                  const CRGB &color, uint8_t colorMode ); 
   ```  
   Sets part of a Segment Set to a single color. `startSegPixel` and `endPixel` mark the _local_ starting and ending pixel numbers.  
 
 * ```C++
-  uint16_t fillSegColor( SegmentSetPS &SegSet, uint16_t segNum, const CRGB &color, uint8_t colorMode );
+  uint16_t fillSegColor( SegmentSetPS &SegSet, uint16_t segNum, const CRGB &color, 
+                         uint8_t colorMode );
   ``` 
   Sets a single Segment in a Set to a single color.
 
 * ```C++
-  uint16_t fillSegSecColor( SegmentSetPS &SegSet, uint16_t segNum, uint8_t secNum, uint16_t lengthSoFar, const CRGB &color, uint8_t colorMode );
+  uint16_t fillSegSecColor( SegmentSetPS &SegSet, uint16_t segNum, uint8_t secNum, 
+                            uint16_t lengthSoFar, const CRGB &color, uint8_t colorMode );
   ```
   Sets a single Section of a Segment to a single color. Note that `lengthSoFar` is the number of pixels in the segment up to the section we want to fill (`secNum`). We need this to get the correct address of the section's pixels. 
 
@@ -110,7 +113,8 @@ These functions fill different parts of the Segment Set with solid colors. There
   Where `secNum` is the section you want to color.
 
 * ```C++
-  uint16_t fillSegLengthColor( SegmentSetPS &SegSet, uint16_t segNum, uint16_t startSegPixel, uint16_t endPixel, const CRGB &color, uint8_t colorMode );
+  uint16_t fillSegLengthColor( SegmentSetPS &SegSet, uint16_t segNum, uint16_t startSegPixel, 
+                               uint16_t endPixel, const CRGB &color, uint8_t colorMode );
   ```
   Sets part of a Segment in a Set to be a single color. `startSegPixel` and `endPixel` mark the _local_ starting and ending pixel numbers to that Segment.
 
