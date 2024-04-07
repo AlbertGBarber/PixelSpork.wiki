@@ -10,7 +10,7 @@ For the full, raw code specs of segment sets, segments, and sections, see [Segme
 
 * You can use the [Segment Set Check](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Check) utility effect to check your segment set layout.
 
-* Segment Sets can have 256 segments.
+* Segment Sets can have 65535 segments.
 
 * Segments can have 256 sections, but they must be all one type, continuous or mixed.
 
