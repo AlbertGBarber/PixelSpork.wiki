@@ -58,13 +58,21 @@ SegmentPS(const segmentSecMix *segSecMixArr, uint8_t NumSec, bool Direct = true)
   bool getSecIsSingle( uint8_t secNum );
   ```
   Returns true if the specified section is "single".
+
+### Functions for Setting Reference Vars:
+You only need to call these if you change the sections in the segment.
+
+* ```C++
+  void getSegTotLen();
+  ```
+  Calculates the `totalLength` of the segment. Treats "single" segments as length 1.
   
 ## Reference Vars:
 
 * bool **[hasSingle]()** -- Is true if the segment has any "single" sections.
 
-* uint16_t **[totalLength]()** --Returns the total length of all sections, treating "single" sections as length 1.
+* uint16_t **[totalLength]()** --Returns the total length of all sections, treating "single" sections as length 1. Set using `getSegTotLen()`.
 
-* segmentSecCont **[secContPtr]()** -- Pointer the segment's continupus type section array. If the segment has mixed sections this will be null.
+* segmentSecCont **[secContPtr]()** -- Pointer the segment's continuous type section array. If the segment has mixed sections this will be null.
 
 * segmentSecMix **[secMixPtr]()** -- Pointer the segment's mixed type section array. If the segment has continuous sections this will be null.
