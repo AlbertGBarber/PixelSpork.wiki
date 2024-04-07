@@ -85,19 +85,39 @@ SegmentSetPS(CRGB *Leds, uint16_t LedArrSize, SegmentPS **SegArr, uint16_t NumSe
   Returns the total number of sections in the specified segment.
 
 * ```C++
-  Segment **[getSegPtr( uint16_t segNum );
+  Segment getSegPtr( uint16_t segNum );
   ```
   Returns a pointer to the specified segment object. Return type is a Segment.
 
+### Functions for Setting Reference Vars:
+These functions set the core segment set reference values. They are called automatically when the segment set is created or when a segment is changed via `setSegment()`. If you ever change any of a segment's properties that are calculated by the functions below (mainly changing the segment's length by swapping around sections), you should call the relevant functions to re-calculate them. Also see the [Changing Segments](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage/#changing-segments) section on the "Advanced Segment Usage" page.
+
 * ```C++
-  void setNumLines( void );
+  void calcSetVars(); 
+  ```
+  Re-calculates all the the Segment Set's reference vars by calling the functions below ( `setNumLines()`, `setNumLeds()`, and `setProgLengthArr()` ).
+
+* ```C++
+  void setNumLines();
   ```	
   Re-calculates the number of lines in the segment set. You only need to call this if you change what segments or segment sections are in the segment set.
 
 * ```C++
-  void setNumLeds( void );
+  void setNumLeds();
   ```
-  Re-calculates the number of leds in the segment set (taking account of any "single" sections). You only need to call this if you change what segments or segment sections are in the segment set.
+  Re-calculates the number of LEDs in the segment set (taking account of any "single" sections). You only need to call this if you change what segments or segment sections are in the segment set.
+
+* ```C++
+  void setProgLengthArr(); 
+  ```
+  Fills in the `segProgLengths` array, see Reference Vars below.
+
+### Functions for Changing Segments:
+
+* ```C++
+  void setSegment(SegmentPS &newSegment, uint16_t segNum);
+  ```	
+  Sets the segment in the set at `segNum` to the passed in `newSegment`. Also re-calculates the core segment set reference vars. See [Changing Segments](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage/#changing-segments) section on the "Advanced Segment Usage" page for more.
 
 ### Functions for Getting Pixel Locations: 
 
@@ -171,7 +191,7 @@ SegmentSetPS(CRGB *Leds, uint16_t LedArrSize, SegmentPS **SegArr, uint16_t NumSe
 	
 * uint16_t **[gradLineVal]()** (defaults to `numLines`) -- The gradient length for linear segment line color mode gradients.
 
-* palettePS **[gradPalette]()** (defaults to a green and purple palette) -- The palette used for custom color mode gradients. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
+* palettePS **[gradPalette]()** (defaults to the pre-built purple/green `segDefaultPal_PS` palette) -- The palette used for custom color mode gradients. See [palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect).
 
 ### Brightness:
 
@@ -179,10 +199,12 @@ SegmentSetPS(CRGB *Leds, uint16_t LedArrSize, SegmentPS **SegArr, uint16_t NumSe
 
 ## Reference Vars:
 
-* uint16_t **[numLines]()** -- The length of the longest segment in the set. Set using `setNumLines()`.
-
 * uint16_t **[segNumMaxNumLines]()** -- The segment array index of the longest segment in the set. (ie the 0th segment in the array).
 
-* uint16_t **[numLeds]()** -- The total number of pixels in the segment set (treating "single" sections as one pixel). Set using `setNumLeds()`.
+* uint16_t **[numLines]()** -- The length of the longest segment in the set. Set using `setNumLines()` or `calcSetVars()`.
+
+* uint16_t **[numLeds]()** -- The total number of pixels in the segment set (treating "single" sections as one pixel). Set using `setNumLeds()` or `calcSetVars()`.
+
+* uint16_t **[segProgLengths]()** -- Any array containing the combined lengths of all previous segments up to the current segment, arranged in segment order. For example, if we have 4 segments in the set, each with length 10, then the `segProgLengths` array would be {0, 10, 20, 30}. This is useful for calculating a pixel's location is relative to the whole segment set. Note that the array is allocated dynamically, and must be re-calc'd if you change any of the segments using `setProgLengthArr()` or `calcSetVars()`.
 
 * uint16_t **[offsetUpdateTime]()** -- The last time (in ms) the gradOffset value was automatically updated.
