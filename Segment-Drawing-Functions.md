@@ -15,29 +15,45 @@ _You can also find these functions in "segDrawUtils.h" and "segDrawUtils.cpp"._
 
 Function inputs distinguish between pixel locations local to the _segment_, _segment set_, and the pixel's _physical address_ by using `segSetPixelNum`, `segPixelNum`, or `pixelNum` as argument names. Note that counting starts from 0 for all cases!!
 
-* `segSetPixelNum` is the location local to the _segment set_. ex: The 25th pixel in the _segment set_, its `segSetPixelNum` is 25.
+* **[segSetPixelNum]()** (uint16_t) is the location local to the _segment set_. ex: The 25th pixel in the _segment set_, its `segSetPixelNum` is 25.
 
-* `segPixelNum` is the location local to the _segment_. ex: Its the 5th pixel in the _segment_, its `segPixelNum` is 5.
+* **[segPixelNum]()** (uint16_t) is the location local to the _segment_. ex: Its the 5th pixel in the _segment_, its `segPixelNum` is 5.
 
-* `pixelNum` is the physical address of the led. ex: The 25th pixel in the segment set has a _physical address_ of 10 so its `pixelNum` is 10.
+* **[pixelNum]()** (uint16_t) is the physical address of the led. ex: The 25th pixel in the segment set has a _physical address_ of 10 so its `pixelNum` is 10.
 
 For an overall example, consider a Segment Set with 10 LEDs split into two segments, laid out like ( { 0, 1, 2, 3, 4 } , { 9, 8, 7, 6, 5 } ) where the each {} pair represents a segment with the LEDs addresses within. Lets say we want the address of LED #6 in the overall Segment Set, so the `segSetPixelNum` is 6. This LED is the first LED in the second segment, so its `segPixelNum` is 0, while its address, `pixelNum`, is 9.
 
 Some other common argument names:
 
-* `&SegSet` -- The address of the Segment Set you're using. 
+* SegmentSetPS **[SegSet]()**  -- The address of the Segment Set you're using. 
 
-* `segNum` -- The number of a Segment in your Segment Set, ie the "1st" Segment. 
+* uint16_t **[segNum]()** -- The number of a Segment in your Segment Set, ie the "1st" Segment. 
 
-* `secNum` -- The number of a section in a Segment in your Segment Set.
+* uint16_t **[secNum]()** -- The number of a section in a Segment in your Segment Set.
 
-* `lineNum` -- A line number in a Segment Set, ie the "5th" line in a set.
+* uint16_t **[lineNum]()** -- A line number in a Segment Set, ie the "5th" line in a set.
 
-* `colorMode` -- The [Color Mode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) you're using (leave as 0 if not using a Color Mode).
+* uint8_t **[colorMode]()** -- The [Color Mode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) you're using (leave as 0 if not using a Color Mode).
 
-* `color` -- A CRGB color.
+* CRGB **[color]()** -- Usually the intended color of a pixel (may be overwritten by a Color Mode).
 
-* `locData[2]` -- An array containing `{ segment number, pixel number in segment (local) }`. Usually passed to a function that then fills in the array.
+* uint16_t **[locData[2]` -- An array containing `{ segment number, pixel number in segment }`. It is used for passing around a pixel's location data. Usually passed to a function that then fills in the array.
+
+## Correctly Calculating Color Modes:
+The end goal of any effect is to call `setPixelColor( SegSet, pixelNum, color, colorMode, segNum, lineNum )`, which is the main function for setting the color of a pixel. Note that the function includes a `color`, but also a [Color Mode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes). If the color mode is non-zero, the function will over-write the `color`, replacing it with a color mode output calculated using the extra vars, `segNum`, and `lineNum`. All the namespace's drawing functions take color modes into account. There are various functions for finding the `pixelNum`, `segNum` and `lineNum` for any given Segment Set pixel. 
+
+While most of the color mode calculation variables are input arguments, there are some that are more easily calculated along-side various drawing effects. These values are stored in the namespace using _static_ variables (listed below), so they are preserved between function calls. The idea is that you call a drawing function for finding a pixel's location (or some other aspect), which in turn sets the static values, allowing you to call `setPixelColor()` above with all the correct color mode settings calculated. However, since almost all the drawing functions set theses static values (with exceptions listed below), they will overwrite any values for any previously set pixels. **Therefore, it's _critical_ that once you have found a pixel's address or local location, you set its color _before_ calling any other drawing functions.** Note that any drawing functions that set or return pixel colors (except the "final" `setPixelColor()` above) automatically do the color mode calculations while setting/getting colors, so you don't need to worry about them. 
+
+Overall, this may sound complicated, but in practice it's not really something you need to think about. Ultimately it only prevents you from storing a bunch of pixel addresses; you have to get and set a pixel in one motion. When writing effects you'll probably do this naturally, and if you need any examples, you can always study the existing effects.
+
+#### Static variables used for Color Mode calculations:
+
+* uint16_t **[pixelCount]** -- A pixel's location, local to the whole segment set, ie the same as `segSetPixleNum` above. Used for calculating color modes 1 & 6.
+
+Functions that don't set the static Color Mode vars (safe to call whenever):
+
+* `setPixelColor( SegSet, pixelNum, color, colorMode, segNum, lineNum )` -- The "final" pixel drawing function, uses the color mode variables, and assumes they have already been calculated. 
+
 
 ## Functions for Filling Some or all of a Segment Set:
 
@@ -64,7 +80,7 @@ These functions fill different parts of the Segment Set with solid colors. There
   Sets a single Segment in a Set to a single color.
 
 * ```C++
-  uint16_t fillSegSecColor( SegmentSetPS &SegSet, uint16_t segNum, uint16_t secNum, uint16_t lengthSoFar, const CRGB &color, uint8_t colorMode );
+  uint16_t fillSegSecColor( SegmentSetPS &SegSet, uint16_t segNum, uint8_t secNum, uint16_t lengthSoFar, const CRGB &color, uint8_t colorMode );
   ```
   Sets a single Section of a Segment to a single color. Note that `lengthSoFar` is the number of pixels in the segment up to the section we want to fill (`secNum`). We need this to get the correct address of the section's pixels. 
 
@@ -99,12 +115,6 @@ These functions draw Segment Lines on the Segment Set, taking into account Color
 ## Functions for Finding the _Physical_ Address of an LED (differing levels of knowledge about its local location):
 
 Because Pixel Spork uses Segment Sets to virtually arrange LEDs, we need translation functions to go from an LED's virtual position to its physical address. The functions below handle these translations for different levels of knowledge about where your LED is in the Segment Set. In general, more knowledge means faster execution. **Note that these functions all return the LEDs _physical address_, not local to the Segment Set!**
-
-Correctly Calculating Color Modes:
-In order to correctly calculate certain Color Modes, the namespace uses _static_ variables, whose values are preserved between function calls. These values are set whenever you call any of the namespace's drawing functions, with any exceptions listed below. So, when calling the address finding functions below, it's _critical_ that you call the long `setPixelColor()` or `getPixelColor()` _before_ calling any other drawing function. 
-
-Functions that don't set the static Color Mode vars (safe to call whenever):
-* 
 
 * ```C++
   uint16_t getSegmentPixel( SegmentSetPS &SegSet, uint16_t segSetPixelNum );
@@ -224,7 +234,7 @@ These functions all fade various parts of a Segment Set towards black by a certa
   Fades a single segment towards black by a certain percentage.
 
 * ```C++
-  void fadeSegSecToBlackBy(SegmentSetPS &SegSet, uint16_t segNum, uint16_t secNum, uint8_t val);
+  void fadeSegSecToBlackBy(SegmentSetPS &SegSet, uint16_t segNum, uint8_t secNum, uint8_t val);
   ```
   Fades a single Section of a Segment towards black by a certain percentage.
 
