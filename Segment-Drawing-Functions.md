@@ -189,7 +189,7 @@ These functions are used to set a pixel's color, including handling Color Modes.
   void setPixelColor(SegmentSetPS &SegSet, uint16_t pixelNum, const CRGB &color, 
                      uint8_t colorMode, uint16_t segNum, uint16_t lineNum); 
   ```
-  Sets the color of a pixel, knowing what Segment it's in (`segNum`), its address (`pixelNum`), and its line number (`lineNum`). `segNum` and `lineNum` are used for handling Color Modes. **Note that `pixelNum` is the physical address of the LED, not it's location local to the Segment Set!** 
+  Sets the color of a pixel, knowing what Segment it's in (`segNum`), its address (`pixelNum`), and its line number (`lineNum`). `segNum` and `lineNum` are used for handling Color Modes. **Note that `pixelNum` is the physical address of the LED, not it's location local to the Segment Set!** Note that when not using a color mode, you can set `colorMode`, `segNum`, and `lineNum` to 0, as they are not used.
 
   This is the "final" color setting function that you'll probably use most often, and is used by most other drawing functions. Note that it assumes you have correctly set any static color mode vars, see [Calculating Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#correctly-calculating-color-modes) above.
 
