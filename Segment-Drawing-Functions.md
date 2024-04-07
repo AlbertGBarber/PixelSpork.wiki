@@ -37,7 +37,7 @@ Some other common argument names:
 
 * CRGB **[color]()** -- Usually the intended color of a pixel (may be overwritten by a Color Mode).
 
-* uint16_t **[locData[2]` -- An array containing `{ segment number, pixel number in segment }`. It is used for passing around a pixel's location data. Usually passed to a function that then fills in the array.
+* uint16_t **[locData[2]]()** -- An array containing `{ segment number, pixel number in segment }`. It is used for passing around a pixel's location data. Usually passed to a function that then fills in the array.
 
 ## Correctly Calculating Color Modes:
 The end goal of any effect is to call `setPixelColor( SegSet, pixelNum, color, colorMode, segNum, lineNum )`, which is the main function for setting the color of a pixel. Note that the function includes a `color`, but also a [Color Mode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes). If the color mode is non-zero, the function will over-write the `color`, replacing it with a color mode output calculated using the extra vars, `segNum`, and `lineNum`. All the namespace's drawing functions take color modes into account. There are various functions for finding the `pixelNum`, `segNum` and `lineNum` for any given Segment Set pixel. 
