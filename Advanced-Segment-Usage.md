@@ -1,6 +1,27 @@
 This page covers aspects of segment sets that are not essential for understanding or using segment sets, but may be useful when tackling certain LED configurations. 
 
-Jump to: [Dummy LEDs](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#dummy-leds), [Buffer LED](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#buffer-led), [Brightness](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#brightness), [Multiple Effects on One Segment Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#multiple-effects-on-one-segment-set), [Single Segment Sections](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#single-segment-sections), [Segment Sets are Secretly a Matrix](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#segments-sets-are-secretly-a-matrix-and-can-you-transpose-them)
+Jump to: 
+* [Changing Segments](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#changing-segments).
+* [Reversed Sections](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage/#reversed-sections).
+* [Dummy LEDs](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#dummy-leds).
+* [Buffer LED](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#buffer-led).
+* [Brightness](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#brightness).
+* [Multiple Effects on One Segment Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#multiple-effects-on-one-segment-set).
+* [Single Segment Sections](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#single-segment-sections).
+* [Segment Sets are Secretly a Matrix](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#segments-sets-are-secretly-a-matrix-and-can-you-transpose-them).
+
+## Changing Segments:
+Segments and Segment Sets are not stored in program memory, so it's possible to change a set's segments during runtime, either by swapping in/out different segments, or by swapping in/out the sections in a segment. While most effects should be flexible enough to keep working after a swap, overall I recommend _you avoid doing so_ because such actions are not well tested. It is generally safer to have multiple whole segment sets, and swap them into and out of effects (although you must still check if the effect needs to be reset()). 
+
+If you must swap segments around you should:
+
+* Use the segment set's `setSegment()` function to change segments. This automatically re-calculates various segment dependent vars for the segment set.
+
+* If you change the number of segments in the set, you must call `calcSetVars()` to re-calc various segment set vars.
+
+* If you change the length of a segment (by swapping a section), you must call the segment's `getSegTotLen()` function AND the segment set's `calcSetVars()` function to re-calc various settings. Remember that sections are read only, so you cannot change their properties.
+
+Also note, that calling `setSegment()` or `calcSetVars()` will re-size the `segProgLengths` array, see [Segment Set Reference Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#reference-vars). The array is allocated dynamically and follows typical Pixel Spork dynamic allocation rules. See [Managing Dynamic Memory and Fragmentation](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation ) for more.
 
 ## Reversed Sections:
 
