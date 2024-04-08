@@ -1,4 +1,14 @@
-> Jump to the the namespace functions [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#the-namespace-functions).
+> Jump to the the namespace functions: 
+* [Functions for Filling Some or All of a Segment Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#functions-for-filling-some-or-all-of-a-segment-set).
+* [Functions for Drawing Segment Lines](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#functions-for-drawing-segment-lines).
+* [Functions for Finding the Physical Address of a Pixel](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#functions-for-finding-the-physical-address-of-an-led-differing-levels-of-knowledge-about-its-local-location).
+* [Functions for finding what Segment or Line Number a Pixel is on](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#functions-for-finding-what-segment-or-line-number-a-pixel-is-on).
+* [Functions for Setting the Color of a Pixel](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#functions-for-setting-the-color-of-a-pixel-for-differing-levels-of-knowledge-about-its-local-location).
+* [Functions for Getting the Color of a Pixel (Accounting for Color Modes)](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#functions-for-determining-the-color-of-pixel-accounting-for-color-modes).
+* [Functions Used for Getting/Setting Colors, Treating the Segment Set as a Matrix](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#functions-for-gettingsetting-pixel-colors-treating-the-segment-set-as-a-matrix)
+* [Functions Used When "Showing" Pixels](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#functions-used-when-showing-pixels).
+* [Functions Used for Dimming Parts of a Segment Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#functions-for-dimming-the-segment-set-or-parts-of-it).
+* [Misc Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#misc-functions).
 
 ## Intro:
 
@@ -251,16 +261,6 @@ These functions deal directly with drawing pixels. None of these functions inter
   ```
   Fades an individual pixel to match the brightness of the segment set. This is automatically called by the other color setting functions in `segDrawUtils`, but you _**must**_ call it manually if you ever set a pixel's color manually. EX, you do `SegSet.leds[5] = CRGB::Red`. You must then call `handleBri( SegSet, 5 )` to dim the LED. Note that FastLED doesn't track each pixel's brightness directly, so calling this twice on the same pixel will fade it twice. Therefore make sure you only call this once after you set a pixel's color. For more on brightness, see [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#brightness). 
 
-## Misc Functions:
-
-* ```C++
-  void setGradOffset(SegmentSetPS &SegSet, uint16_t offsetMax);
-  ```
-  Increments/decrements a Segment Set's `gradOffset` to shift a Color Mode over time (if configured to do so). `gradOffset` wraps at `offsetMax`. 
-This is automatically called by the `setPixelColor()` functions above, so you shouldn't ever need to touch it. For more on shifting Color Modes, see [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#shifting-gradients-over-time). 
-
-  Doesn't interact with static color mode vars, see [Calculating Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#correctly-calculating-color-modes) above.
-
 ## Functions for Dimming the Segment Set, or Parts of it:
 
 These functions all fade various parts of a Segment Set towards black by a certain percentage. The percentage is out of 255, with 255 being fully black; so 127 is ~50% faded. Note that these functions use FastLED's `fadeSegToBlackBy` functions, and only fade the LED colors once. They do not set a general brightness. To do so you can either set a Segment Set's brightness directly, see [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#brightness), or set a global brightness using `FastLED.setBrightness(uint8_t brightness)`.
@@ -281,6 +281,17 @@ Note that none of these functions interact with static color mode vars, see [Cal
   void fadeSegSecToBlackBy(SegmentSetPS &SegSet, uint16_t segNum, uint8_t secNum, uint8_t val);
   ```
   Fades a single Section of a Segment towards black by a certain percentage.
+
+## Misc Functions:
+
+* ```C++
+  void setGradOffset(SegmentSetPS &SegSet, uint16_t offsetMax);
+  ```
+  Increments/decrements a Segment Set's `gradOffset` to shift a Color Mode over time (if configured to do so). `gradOffset` wraps at `offsetMax`. 
+This is automatically called by the `setPixelColor()` functions above, so you shouldn't ever need to touch it. For more on shifting Color Modes, see [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#shifting-gradients-over-time). 
+
+  Doesn't interact with static color mode vars, see [Calculating Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#correctly-calculating-color-modes) above.
+
 
 
 
