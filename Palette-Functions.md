@@ -1,3 +1,8 @@
+> Jump to the Functions:
+  * [Functions for Getting Colors from Palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions/#functions-for-getting-colors-from-palettes).
+  * [Functions for Changing Palette Aspects (Colors, Order, etc)](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions/#functions-for-changing-palettes).
+  * [Functions for Creating Quick Palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions/#functions-for-quickly-creating-palettes).
+
 ## Intro:
 
 This page lists a series of utility functions for working with Palettes. While Palettes are fairly simple, I recommend using these functions for manipulating them, rather than doing it manually. These functions are stored under the namespace, `paletteUtilsPS`. 
