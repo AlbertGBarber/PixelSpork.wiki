@@ -1,3 +1,4 @@
+## Intro:
 This page lists various functions for manipulating CRGB colors. They mostly deal with blending multiple colors together or fetching colors from a rainbow. These functions are stored under the namespace, `colorUtilsPS`.
 
 An example of using the namespace to call `randColor()`:
