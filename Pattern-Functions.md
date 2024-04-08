@@ -1,3 +1,8 @@
+> Jump to the functions:
+  * [Functions for Getting Pattern Values](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Functions/#functions-for-getting-pattern-values).
+  * [Functions for Changing Patterns  (Values, Order, etc)](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Functions/#functions-for-changing-patterns).
+
+## Intro:
 This page lists a series of utility functions for working with Patterns. While Patterns are fairly simple, I recommend using these functions for manipulating them, rather than doing it manually. These functions are stored under the namespace, `patternUtilsPS`. 
 
 An example of using the namespace to call the `getPatternVal()` function:
