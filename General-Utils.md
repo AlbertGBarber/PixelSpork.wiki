@@ -1,3 +1,8 @@
+> Jump to:
+  * [Functions for Matching Patterns to Palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/General-Utils/#functions-for-matching-patterns-to-palettes). 
+  * [Other Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/General-Utils/#other-functions).
+
+## Intro:
 This page lists various functions for that don't fit into another category. It mainly consists of functions that work with both Palettes and Patterns at the same time. These functions are stored under the namespace, `generalUtilsPS`. You may find the functions useful for automated Pattern creation, but most effects are already capable of creating the Patterns they need so........
 
 An example of using the namespace to call `setPaletteAsPattern()`:
@@ -39,7 +44,8 @@ If your Pattern has been re-sized, once you are done with the Pattern, you must 
   This function re-sizes Patterns. It checks that the length of the passed-in Pattern's is greater or equal to `sizeNeeded`, if so, then the Pattern's `length` is set to `sizeNeeded`, hiding the extra length rather than re-sizing the whole Pattern (this helps prevent [memory fragmentation](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#fragmentation)).  If the Pattern is not large enough, then the function creates a new pattern array of the appropriate size while also setting the Pattern's `length` and `maxLength` variables. Note that the new array is created dynamically, while freeing the old array's memory, essentially deleting the old array. Also note that if `alwaysResizeObj_PS` is true ( a global setting), then the Pattern will always be re-sized, see the previous link for more. Finally, if your Pattern has been re-sized, once you are done with the Pattern, you must free the Pattern's `patternArr` memory by calling `free(pattern.patternArr)`. Otherwise you may end up with a memory leak!
 
 * ```C++
-  void setPatternAsPattern(patternPS &outputPattern, patternPS &inputPattern, uint16_t colorLength, uint16_t spacing);
+  void setPatternAsPattern(patternPS &outputPattern, patternPS &inputPattern, uint16_t colorLength, 
+                           uint16_t spacing);
   ```
   Serves as a shorthand for making a longer pattern out of a smaller input pattern. Takes an input and blank output Pattern, and shapes the output Pattern to match the input with a set `colorLength` and `spacing`. Note that the space values are set to 255, which lets them be recognized as background pixels by various effects (should be noted on the effect's wiki page if so). For example, consider an input Pattern `{1, 2, 4}`, using a `colorLength` of 2, and a `spacing` of 1. The output Pattern would be `{1, 1, 255, 2, 2, 255, 4, 4, 255}`. Note, if the pattern is not large enough to store the palette pattern, it will be re-sized dynamically, see `resizePattern()` above. Also, remember that the pattern length is limited to 65,025 (uint16_t max), so make sure your `(colorLength + spacing) * <num palette colors>` is less than the limit.
 
