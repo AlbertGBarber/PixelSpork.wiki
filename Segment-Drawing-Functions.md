@@ -1,14 +1,14 @@
 > Jump to the the namespace functions: 
-* [Functions for Filling Some or All of a Segment Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#functions-for-filling-some-or-all-of-a-segment-set).
-* [Functions for Drawing Segment Lines](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#functions-for-drawing-segment-lines).
-* [Functions for Finding the Physical Address of a Pixel](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#functions-for-finding-the-physical-address-of-an-led-differing-levels-of-knowledge-about-its-local-location).
-* [Functions for finding what Segment or Line Number a Pixel is on](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#functions-for-finding-what-segment-or-line-number-a-pixel-is-on).
-* [Functions for Setting the Color of a Pixel](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#functions-for-setting-the-color-of-a-pixel-for-differing-levels-of-knowledge-about-its-local-location).
-* [Functions for Getting the Color of a Pixel (Accounting for Color Modes)](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#functions-for-determining-the-color-of-pixel-accounting-for-color-modes).
-* [Functions Used for Getting/Setting Colors, Treating the Segment Set as a Matrix](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#functions-for-gettingsetting-pixel-colors-treating-the-segment-set-as-a-matrix)
-* [Functions Used When "Showing" Pixels](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#functions-used-when-showing-pixels).
-* [Functions Used for Dimming Parts of a Segment Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#functions-for-dimming-the-segment-set-or-parts-of-it).
-* [Misc Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#misc-functions).
+* [Functions for Filling Some or All of a Segment Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions#functions-for-filling-some-or-all-of-a-segment-set).
+* [Functions for Drawing Segment Lines](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions#functions-for-drawing-segment-lines).
+* [Functions for Finding the Physical Address of a Pixel](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions#functions-for-finding-the-physical-address-of-an-led-differing-levels-of-knowledge-about-its-local-location).
+* [Functions for finding what Segment or Line Number a Pixel is on](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions#functions-for-finding-what-segment-or-line-number-a-pixel-is-on).
+* [Functions for Setting the Color of a Pixel](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions#functions-for-setting-the-color-of-a-pixel-for-differing-levels-of-knowledge-about-its-local-location).
+* [Functions for Getting the Color of a Pixel (Accounting for Color Modes)](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions#functions-for-determining-the-color-of-pixel-accounting-for-color-modes).
+* [Functions Used for Getting/Setting Colors, Treating the Segment Set as a Matrix](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions#functions-for-gettingsetting-pixel-colors-treating-the-segment-set-as-a-matrix)
+* [Functions Used When "Showing" Pixels](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions#functions-used-when-showing-pixels).
+* [Functions Used for Dimming Parts of a Segment Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions#functions-for-dimming-the-segment-set-or-parts-of-it).
+* [Misc Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions#misc-functions).
 
 ## Intro:
 
