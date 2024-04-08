@@ -2,7 +2,7 @@ This page covers aspects of segment sets that are not essential for understandin
 
 Jump to: 
 * [Changing Segments](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#changing-segments).
-* [Reversed Sections](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage/#reversed-sections).
+* [Reversed Sections](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#reversed-sections).
 * [Dummy LEDs](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#dummy-leds).
 * [Buffer LED](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#buffer-led).
 * [Brightness](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#brightness).
