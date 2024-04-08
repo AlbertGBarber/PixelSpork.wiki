@@ -1,3 +1,13 @@
+> Jump to:
+  * [Functions for Creating Particle Sets](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils/#functions-for-creating-particle-sets).
+  * [Functions for Randomizing Particle Sets and Particles](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils/#functions-for-randomizing-particle-sets-and-particles).
+  * [Functions for Changing Particles in Sets and Their Settings](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils/#functions-for-changing-particle-settings-in-sets).
+  * [Functions for Extra Trail Control](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils/_edit#functions-for-more-trail-mode-control).
+  * [Functions for Getting Particle Colors](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils/#functions-for-getting-particle-colors).
+  * [Functions for Deleting or Resetting Particles](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils/#functions-for-deleting-or-resetting-particles).
+  * [Other Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils/#other-functions).
+
+## Intro:
 Particle Utils are a set of helper functions for working with [particles and particle sets](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Struct-Info). They are contained under the namespace, "particleUtilsPS".
 
 The helper functions are intended to simplify creating sets of particles and adjusting them. It also includes various functions for randomizing aspects of a set.
@@ -162,7 +172,7 @@ Note that the mostly functions use the particle settings as inputs. So that an i
   ```
   Calls the above `setTrailRand()` for all particles in the particle set, randomizing all their trails.
 
-### Functions for Getting Colors of Particles:
+### Functions for Getting Particle Colors:
 
 * ```C++
   CRGB getTrailColor( CRGB &color, CRGB &targetColor, uint8_t step, uint8_t totalSteps, int8_t dimPow ); 
