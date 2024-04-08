@@ -122,7 +122,7 @@ Each effect's wiki page will state if it supports color modes.
 
 ## Custom Gradients:
 
-You also have the option of using a palette to create a custom gradient. Like with the gradient lengths, the gradient palette, `gradPalette`, is part of the segment set. Similar to other effect palettes, `gradPalette` is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#2-object-pointers-within-effect-such-as-palettes-patterns-etc), by default, it is bound to `paletteTemp` within the segment set. 
+You also have the option of using a palette to create a custom gradient. Like with the gradient lengths, the gradient palette, `gradPalette`, is part of the segment set. Similar to other effect palettes, `gradPalette` is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#2-object-pointers-within-effect-such-as-palettes-patterns-etc), by default, it is bound to the pre-built green/purple [`segDefaultPal_PS`](https://github.com/AlbertGBarber/PixelSpork/wiki/Built-in-Palettes) palette.
 
 Gradient lengths (`gradLenVal`, `gradLineVal`, `gradSegVal`) apply just as they do for rainbow gradients, with gradient transitioning through the whole palette across the gradient length. 
 
