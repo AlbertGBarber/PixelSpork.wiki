@@ -1,6 +1,12 @@
-## Overview:
+> Jump to:
+  * [Color Modes List](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#the-color-modes).
+  * [Segment Set Gradient Length Settings](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes/#the-segment-set-length-settings-are).
+  * [Setting an Effect's Color Mode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes/#setting-an-effects-color-mode).
+  * [Custom Gradients](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes/#custom-gradients).
+  * [Gradient Length Limits](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes/#gradient-length-limits).
+  * [Shifting Gradients Over Time](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes/#shifting-gradients-over-time).
 
-> Jump to the [color mode list](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#the-color-modes).
+## Overview:
 
 Color modes are a special setting included in many effects. They replace the effect's colors with either a rainbow or custom gradient. See the images and gifs below for an example of the different color modes. You can also try out the modes yourself in the [Color Modes code example](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes-Example).
 
@@ -122,7 +128,7 @@ Gradient lengths (`gradLenVal`, `gradLineVal`, `gradSegVal`) apply just as they 
 
 Note that using custom gradients is slightly more computationally heavy than using rainbow gradients. 
 
-## Gradient Limits:
+## Gradient Length Limits:
 
 In Pixel Spork and FastLED, a rainbow contains a maximum of 256 unique colors, so extending the gradient lengths past 255 will start to "stretch out" the rainbow into areas where its colors don't change. For example, setting `gradLenVal` to 510 (double 255) will stretch each rainbow color to occupy two pixels. 
 
