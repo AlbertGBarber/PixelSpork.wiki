@@ -205,6 +205,6 @@ These functions set the core segment set reference values. They are called autom
 
 * uint16_t **[numLeds]()** -- The total number of pixels in the segment set (treating "single" sections as one pixel). Set using `setNumLeds()` or `calcSetVars()`.
 
-* uint16_t **[segProgLengths]()** -- Any array containing the combined lengths of all previous segments up to the current segment, arranged in segment order. For example, if we have 4 segments in the set, each with length 10, then the `segProgLengths` array would be {0, 10, 20, 30}. This is useful for calculating a pixel's location is relative to the whole segment set. Note that the array is allocated dynamically, and must be re-calc'd if you change any of the segments using `setProgLengthArr()` or `calcSetVars()`.
+* uint16_t **[segProgLengths]()** -- Any array containing the combined lengths of all previous segments up to the current segment, arranged in segment order. For example, if we have 4 segments in the set, each with length 10, then the `segProgLengths` array would be {0, 10, 20, 30}. This is useful for calculating a pixel's location is relative to the whole segment set. Note that the array is allocated dynamically, and must be re-calc'd if you change any of the segments using `setProgLengthArr()` or `calcSetVars()`. It will be re-sized if the number of segment increases.
 
 * uint16_t **[offsetUpdateTime]()** -- The last time (in ms) the gradOffset value was automatically updated.
