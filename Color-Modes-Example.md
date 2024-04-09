@@ -2,7 +2,7 @@
 
 In this example we'll go over [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes), a special setting in many effects that allows you to substitute a rainbow or custom gradient in place of an effect's normal colors. This page is intended to be paired with the "Color_Modes" library example code. Note that this example builds on the previous examples in the "Starter Guide" at the top of the right-hand wiki sidebar, so I won't be going over anything that's already been covered in a previous example.
 
-In the example, we'll cycle through the rainbow "Color Modes" (1-4), using a [Color Mode Fill](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Mode-Fill-(Seg-Line-or-Seg)) effect to draw the Color Mode on the whole strip. Once we've cycled through each Color Mode, we'll switch to a [Theater Chase](https://github.com/AlbertGBarber/PixelSpork/wiki/Theater-Chase-(Seg-Line)) effect to show how Color Modes interact with effects. To properly show all the Color Modes, we need a 2D Segment Set. To many sure the example works with any strip, we'll create a Segment Set with 4 "rows" by splitting the strip into 4 equal Segments. Note that if you already have a 2D layout and Segment Set for your LEDs, I encourage you to use it in place of the 4 row Set because it will probably look better. 
+In the example, we'll cycle through the rainbow "Color Modes" (1-4), using a [Color Mode Fill](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Mode-Fill-(Seg-Line-or-Seg)) effect to draw the Color Mode on the whole strip. Once we've cycled through each Color Mode, we'll switch to a [Theater Chase](https://github.com/AlbertGBarber/PixelSpork/wiki/Theater-Chase-(Seg-Line)) effect to show how Color Modes interact with effects. To properly show all the Color Modes, we need a 2D Segment Set. To many sure the example works with any strip, we'll create a Segment Set with 4 "rows" by splitting the strip into 4 equal Segments. To get the best effect, arrange your strip into a matrix with 4 equal rows in a serpentine layout. However, if you already have a 2D layout and Segment Set for your LEDs, I encourage you to use it, as that will probably help you understand more.
 
 Note that to understand each Color Mode, you'll want to have a good understanding of [Segment Sets](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics), specifically the difference between Segments and Segment Lines.
 
@@ -31,7 +31,7 @@ To read about all the details of Color Modes, including a list of the mode numbe
 
 ## The Example's Segment Set:
 
-To view most of the Color Modes, we need a 2D Segment Set, ideally with more than 2 Segments. For this example, we'll create a generic Segment Set with 4 "rows" by splitting the strip into 4 equal Segments. If possible, you should arrange your strip into 4 rows to match the Segment Set. Alternatively, if you already have a 2D layout and Segment Set for your LEDs, I encourage you to use it over the generic setup. Not only will the Color Modes look better, but you'll probably get a better understanding of what each Color Mode is doing. 
+To view most of the Color Modes, we need a 2D Segment Set, ideally with more than 2 Segments. For this example, we'll create a generic Segment Set "matrix" with 4 "rows" by splitting the strip into 4 equal Segments, arranging them in a serpentine layout. If possible, you should arrange your strip into 4 rows to match the Segment Set. Alternatively, if you already have a 2D layout and Segment Set for your LEDs, I encourage you to use it over the generic setup. Not only will the Color Modes look better, but you'll probably get a better understanding of what each Color Mode is doing. 
 
 To Create the Segment Set we do:
 ```PHP
@@ -41,7 +41,7 @@ SegmentPS segment0 = { sec0, SIZE(sec0), true };
 
 //Segment 1, starting at LED (NUM_LEDS * 1/4) with length for NUM_LEDS/4
 const PROGMEM segmentSecCont sec1[] = { {(NUM_LEDS * 1 / 4), NUM_LEDS / 4} };
-SegmentPS segment1 = { sec1, SIZE(sec1), true };
+SegmentPS segment1 = { sec1, SIZE(sec1), false }; //reversed direction for serpentine layout
 
 //Segment 2, starting at LED (NUM_LEDS * 2/4) with length for NUM_LEDS/4
 const PROGMEM segmentSecCont sec2[] = { {(NUM_LEDS * 2 / 4), NUM_LEDS / 4} };
@@ -49,7 +49,7 @@ SegmentPS segment2 = { sec2, SIZE(sec2), true };
 
 //Segment 3, starting at LED (NUM_LEDS * 3/4) with length for NUM_LEDS/4
 const PROGMEM segmentSecCont sec3[] = { {(NUM_LEDS * 3 / 4), NUM_LEDS / 4} };
-SegmentPS segment3 = { sec3, SIZE(sec3), true };
+SegmentPS segment3 = { sec3, SIZE(sec3), false }; //reversed direction for serpentine layout
 
 //Create the segment set using the quarter segments above
 SegmentPS *quatSegs_arr[] = { &segment0, &segment1, &segment2, &segment3 };
