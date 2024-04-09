@@ -6,6 +6,17 @@ In the example, we'll create a [Twinkle](https://github.com/AlbertGBarber/PixelS
 
 We'll use a basic Segment Set, which just replicates the strip as a 1D line matching how it is physically wired. However, both the effects are configured for 2D, so if you have your own Segment Set, I encourage you to use it. 
 
+<table align="center">
+<tr align="center"> 
+   <td> Example Output Using a 1D Segment Set with 60 LEDs</td>
+</tr>
+
+<tr>
+  <td align="center" ><img src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Examples%20Gifs/Effect%20Cycling%20Example.gif" alt="Streamer effect on 2D disk">
+  </td>
+</tr>
+</table>
+
 ## The Core Code:
 
 To begin, we need to create our effects and utility class:
