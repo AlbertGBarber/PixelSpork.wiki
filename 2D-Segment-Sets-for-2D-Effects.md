@@ -6,7 +6,7 @@ In the example, we'll create two different 2D Segment Sets by virtually splittin
 
 <table align="center">
 <tr align="center"> 
-   <td> Example Output for a Strip of 60 LEDs (Split into Segments, see below) </td>
+   <td> Example Output for a Strip of 60 LEDs, Split Into Two Equal "Rows" Using Segments </td>
 </tr>
 
 <tr>
