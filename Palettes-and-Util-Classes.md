@@ -11,7 +11,7 @@ We'll re-use the same Segment Set as in the "Basic Setup" example, replicating t
 
 <table align="center">
 <tr align="center"> 
-   <td> Example Output for a Strip of 60 LEDs </td>
+   <td> Example Output Using a 1D Segment Set with 60 LEDs </td>
 </tr>
 
 <tr>
