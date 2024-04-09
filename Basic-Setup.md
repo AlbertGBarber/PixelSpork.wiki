@@ -9,6 +9,17 @@ For the code we need:
 2. A Segment Set.
 3. An effect to draw. 
 
+<table align="center">
+<tr align="center"> 
+   <td> Example Output for a Strip of 60 LEDs </td>
+</tr>
+
+<tr>
+  <td><img align="center" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Examples%20Gifs/Basic%20Example.gif" alt="Streamer effect on 2D disk">
+  </td>
+</tr>
+</table>
+
 ## 1. A Basic FastLED Setup:
 
 Pixel Spork uses the FastLED library to handle writing color data to the LEDs and various other behind-the-scenes interfacing tasks. So, to use Pixel Spork, we have to configure our LEDs using FastLED. Note that while an understanding of FastLED is useful, it is not required to use Pixel Spork; the basic FastLED setup shown below should be sufficient for almost all Pixel Spork programs.
