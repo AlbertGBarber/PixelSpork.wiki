@@ -6,6 +6,26 @@ In the example, we'll cycle through the rainbow "Color Modes" (1-4), using a [Co
 
 Note that to understand each Color Mode, you'll want to have a good understanding of [Segment Sets](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics), specifically the difference between Segments and Segment Lines.
 
+<table align="center">
+<tr align="center"> 
+   <td> Example Cycling through Color Modes for a Strip of 60 LEDs, Split into 4 "Rows" </td>
+</tr>
+
+<tr>
+  <td align="center" ><img width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Examples%20Gifs/Color%20Modes%20Example%201.gif" alt="Streamer effect on 2D disk">
+  </td>
+</tr>
+
+<tr align="center"> 
+   <td> Example Cycling through Color Modes Using the Theater Chase Effect </td>
+</tr>
+
+<tr>
+  <td align="center" ><img width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Examples%20Gifs/Color%20Modes%20Example%202.gif" alt="Streamer effect on 2D disk">
+  </td>
+</tr>
+</table>
+
 ## Color Modes:
 
 Color modes are a special setting included in many effects. They replace the effect's colors with either a rainbow or custom gradient. Allowing you to create rainbow effects with very little extra work.
