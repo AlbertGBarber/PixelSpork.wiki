@@ -57,7 +57,7 @@ This is probably the only segment set setup that is almost identical across mult
 #### The Streamer Effect Running on the Segment Set:
 
 <p align="center">
-   <img align="center" width="35%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Disk%20Example%20Gifs/Streamer%20on%201D%20Segment.gif" alt="Streamer effect on 1D Segment">
+   <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Disk%20Example%20Gifs/Streamer%20on%201D%20Segment.gif" alt="Streamer effect on 1D Segment">
 </p>
 
 ## Example 2: 2D Disk:
@@ -100,7 +100,7 @@ Each ring is just segment, with one continuous section. The segment set is all t
 #### The Streamer Effect Running on the Segment Set:
 
 <p align="center">
-   <img align="center" width="35%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Disk%20Example%20Gifs/Streamer%20on%20Disk%20Segments.gif" alt="Streamer effect on 2D disk">
+   <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Disk%20Example%20Gifs/Streamer%20on%20Disk%20Segments.gif" alt="Streamer effect on 2D disk">
 </p>
 
 ## Example 3: Each Ring as a "Single" Section:
@@ -136,7 +136,7 @@ When effects draw on the segment set, it is treated as a 1D line because it only
 Note that for this example, I have changed the streamer length to 1, and the spacing to 3.
 
 <p align="center">
-   <img align="center" width="35%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Disk%20Example%20Gifs/Streamer%20on%20'single'%20ring%20sections.gif" alt="Streamer effect on a set of 'single' sections">
+   <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Disk%20Example%20Gifs/Streamer%20on%20'single'%20ring%20sections.gif" alt="Streamer effect on a set of 'single' sections">
 </p>
 
 ## Example 4: Rings Split Into Halves, Each Half is One Segment:
@@ -167,7 +167,7 @@ The segment set setup is fairly straight forward, we're just splitting the rings
 #### The Streamer Effect Running on the Segment Set:
 
 <p align="center">
-   <img align="center" width="35%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Disk%20Example%20Gifs/Streamer%20on%20Half%20Rings.gif" alt="Streamer effect on half rings">
+   <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Disk%20Example%20Gifs/Streamer%20on%20Half%20Rings.gif" alt="Streamer effect on half rings">
 </p>
 
 ## Example 5: Rings Split Into Halves, Each Half is One Segment in a Single Connected Line:
@@ -208,7 +208,7 @@ The code above creates the two mirrored segments. Like example 4, the effects tr
 #### The Streamer Effect Running on the Segment Set:
 
 <p align="center">
-   <img align="center" width="35%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Disk%20Example%20Gifs/Streamer%20on%20Half%20Centered%20Rings.gif" alt="Streamer effect on rings split into halves, each half is a single connected line">
+   <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Disk%20Example%20Gifs/Streamer%20on%20Half%20Centered%20Rings.gif" alt="Streamer effect on rings split into halves, each half is a single connected line">
 </p>
 
 
