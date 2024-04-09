@@ -8,7 +8,11 @@ Note that to understand each Color Mode, you'll want to have a good understandin
 
 <table align="center">
 <tr align="center"> 
-   <td> Example Cycling through Color Modes for a Strip of 60 LEDs, Split into 4 "Rows" </td>
+   <td> Example Cycling through Color Modes for a Strip of 60 LEDs, Split into 4 "Rows"</td>
+</tr>
+
+<tr align="center"> 
+   <td>(Ignore the first LED color's glitching, this is a visual artifact)</td>
 </tr>
 
 <tr>
