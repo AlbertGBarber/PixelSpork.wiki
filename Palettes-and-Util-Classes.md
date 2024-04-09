@@ -8,6 +8,18 @@ The Twinkle effect fades random LEDs in and out using a palette for colors. We'l
 
 We'll re-use the same Segment Set as in the "Basic Setup" example, replicating the strip as a 1D line, like how it is physically connected.
 
+
+<table align="center">
+<tr align="center"> 
+   <td> Example Output for a Strip of 60 LEDs </td>
+</tr>
+
+<tr>
+  <td align="center"><img src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Examples%20Gifs/Palettes%20Example.gif">
+  </td>
+</tr>
+</table>
+
 ## Palettes:
 
 In Pixel Spork, a palette is a set of FastLED [CRGB](https://github.com/FastLED/FastLED/wiki/Pixel-reference#crgb-reference) colors. Typically, an effect will use a palette as the source of its colors. For example, if we had a palette containing red, green, and blue, any effects using the palette would use red, green, and blue for their colors. 
