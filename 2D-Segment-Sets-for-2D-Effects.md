@@ -4,6 +4,17 @@ In this example we'll go over how to create 2D Segment Sets and how they work wi
 
 In the example, we'll create two different 2D Segment Sets by virtually splitting the strip into multiple sections. We'll use the 2D version of the "Rainbow Cycle" effect from the previous "Basic Setup" example, but we'll swap between the two segment sets periodically, which will change how the effect is drawn on the strip.
 
+<table align="center">
+<tr align="center"> 
+   <td> Example Output for a Strip of 60 LEDs (Split into Segments, see below) </td>
+</tr>
+
+<tr>
+  <td align="center"><img width="75%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Examples%20Gifs/2D%20Segments%20Example.gif" alt="Streamer effect on 2D disk">
+  </td>
+</tr>
+</table>
+
 ## What are 2D Segment Sets?
 
 Simply put, any Segment Set with more that one Segment will be treated as a sudo 2D matrix, with the Segments acting as the matrix rows. For instance, in this example, we will split your LED strip in half, creating a Segment for each half. When we form the two Segments into a Segment Set, we are actually forming matrix with dimensions "2 x (NUM_LEDs/2)" (rows x columns, `NUM_LEDs` is your strip length). However, unlike a strict matrix, Segment Sets don't need to have equal length Segments. In other words, we could create a Segment Set where we have one Segment that is 1/2 the strip length, and two Segments that are 1/4 the strip length. The code automatically maps from the longer Segments into the shorter ones so that effects line up. Overall, this allows you to easily create virtual 2D shapes by simply organizing sets of LEDs as you see them IRL, without having to squeeze them into a perfectly even matrix.
