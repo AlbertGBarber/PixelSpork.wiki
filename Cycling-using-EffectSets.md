@@ -4,6 +4,17 @@ In this example, we'll go over [Effect Sets](https://github.com/AlbertGBarber/Pi
 
 For this example, we'll re-do the previous [Cycling Multiple Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Cycling-Multiple-Effects) example, but using an Effect Set to manage the effects. Just as in the previous example, we'll create a [Twinkle](https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-(Seg-Line)) effect, a [Streamer](https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-(Seg-Line)) effect, and a [Palette Blender](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Blender) utility. We'll setup our code to periodically switch between updating each effect.
 
+<table align="center">
+<tr align="center"> 
+   <td> Example Output Using a 1D Segment Set with 60 LEDs</td>
+</tr>
+
+<tr>
+  <td align="center" ><img src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Examples%20Gifs/Effect%20Cycling%20Example.gif" alt="Streamer effect on 2D disk">
+  </td>
+</tr>
+</table>
+
 ## Effect Sets:
 
 Effect Sets group multiple effects and utilities together in a single array. The Effect Set then uses the effect array to control the effects and utilities all at once, allowing you to update them all with a single function call. Effect Sets also track how much time has passed, and can automatically stop updating once a time threshold has been reached. 
