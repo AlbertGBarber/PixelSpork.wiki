@@ -15,7 +15,7 @@ For the code we need:
 </tr>
 
 <tr>
-  <td><img align="center" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Examples%20Gifs/Basic%20Example.gif" alt="Streamer effect on 2D disk">
+  <td align="center" ><img src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Examples%20Gifs/Basic%20Example.gif" alt="Streamer effect on 2D disk">
   </td>
 </tr>
 </table>
