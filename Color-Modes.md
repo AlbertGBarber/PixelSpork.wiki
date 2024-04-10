@@ -30,7 +30,7 @@ Also note that the gradients in these images look _a lot_ better in real life, t
 
 <table>
 <tr>
-<td align="center" colspan="4">Color Modes 1 to 4 on a <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example#example-2-2d-disk">2D Disk</a> Segment Set<td>
+<td align="center" colspan="4">Color Modes 1 to 4 on a <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example#example-2-2d-disk">2D Disk</a> Segment Set</td>
 </tr>
 <tr>
 <td align="center">Linearly Across all LEDs (Rings Spiral Inward Clockwise)</td>
@@ -146,7 +146,7 @@ Check out the gif below to see the color modes 1-4 in motion as applied to the 2
 
 <table align="center">
 <tr>
-<td align="center" colspan="4">Color Modes 1 to 4 in Motion on a <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example#example-2-2d-disk">2D Disk</a> Segment Set<td>
+<td align="center" colspan="4">Color Modes 1 to 4 in Motion on a <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example#example-2-2d-disk">2D Disk</a> Segment Set</td>
 </tr>
 <tr>
 <td align="center">Color Mode 1</td>
@@ -156,16 +156,16 @@ Check out the gif below to see the color modes 1-4 in motion as applied to the 2
 </tr>
 <tr>
 <td align="center">
-   <img align="center" width="60%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Color%20Modes/Color%20Mode%201%20Motion.gif" alt="Color Mode 1 Motion">
+   <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Color%20Modes/Color%20Mode%201%20Motion.gif" alt="Color Mode 1 Motion">
 </td>
 <td align="center">
-   <img align="center" width="60%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Color%20Modes/Color%20Mode%202%20Motion.gif" alt="Color Mode 2 Motion">
+   <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Color%20Modes/Color%20Mode%202%20Motion.gif" alt="Color Mode 2 Motion">
 </td>
 <td align="center">
-   <img align="center" width="60%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Color%20Modes/Color%20Mode%203%20Motion.gif" alt="Color Mode 3 Motion">
+   <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Color%20Modes/Color%20Mode%203%20Motion.gif" alt="Color Mode 3 Motion">
 </td>
 <td align="center">
-   <img align="center" width="60%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Color%20Modes/Color%20Modes%204%20%26%205.gif" alt="Color Mode 4">
+   <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Color%20Modes/Color%20Modes%204%20%26%205.gif" alt="Color Mode 4">
 </td>
 </tr>
 </table>
