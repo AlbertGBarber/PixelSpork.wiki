@@ -1,10 +1,10 @@
 > Jump to:
   * [Color Modes List](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#the-color-modes).
-  * [Segment Set Gradient Length Settings](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes/#the-segment-set-length-settings-are).
-  * [Setting an Effect's Color Mode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes/#setting-an-effects-color-mode).
-  * [Custom Gradients](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes/#custom-gradients).
-  * [Gradient Length Limits](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes/#gradient-length-limits).
-  * [Shifting Gradients Over Time](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes/#shifting-gradients-over-time).
+  * [Segment Set Gradient Length Settings](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#the-segment-set-length-settings-are).
+  * [Setting an Effect's Color Mode](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#setting-an-effects-color-mode).
+  * [Custom Gradients](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#custom-gradients).
+  * [Gradient Length Limits](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#gradient-length-limits).
+  * [Shifting Gradients Over Time](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#shifting-gradients-over-time).
 
 ## Overview:
 
@@ -26,36 +26,32 @@ The rainbow/custom gradient can be set to extend across the effect's segment set
 
 The images and gifs below show the four gradient types above, as applied to the 2D Disk segment set from the [rings segment example](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example). Please note that these show the whole gradient. When you use a color mode with an effect, the gradient is used for the effect's colors. In other words, whenever the effect colors an LED, it will use the color from the gradient in place the normal color.
 
-Also note that the gradients in these images look _a lot_ better in real life, capturing glowing LEDs on camera is hard :(.
+Also note that the gradients in these images look _a lot_ better in real life, the simulation cannot capture their transitions smoothly.
 
 <table>
+<tr>
+<td align="center" colspan="4">Color Modes 1 to 4 on a <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example#example-2-2d-disk">2D Disk</a> Segment Set<td>
+</tr>
 <tr>
 <td align="center">Linearly Across all LEDs (Rings Spiral Inward Clockwise)</td>
 <td align="center">Radial Gradient</td>
 <td align="center">Linearly Across Segment Lines</td>
-</tr>
-<tr>
-<td align="center">
-   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Color%20Mode%201.jpg" alt="Linearly Across all LEDs">
-</td>
-<td align="center">
-   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Color%20Mode%202.jpg" alt="Radial Gradient">
-</td>
-<td align="center">
-   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Color%20Mode%203.jpg" alt="Radial Gradient">
-</table>
-
-<table align="center">
-<tr>
 <td align="center">Gradient Varying with Time (gif)</td>
 </tr>
 <tr>
+<td align="center">
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Color%20Mode%201.PNG" alt="Linearly Across all LEDs">
 </td>
 <td align="center">
-   <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Color%20Mode%204%20%26%205.gif" alt="Changing with Time">
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Color%20mode%202.PNG" alt="Radial Gradient">
 </td>
-</tr>
+<td align="center">
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Color%20Mode%203.PNG" alt="Radial Gradient">
+<td align="center">
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Color%20Modes/Color%20Modes%204%20%26%205.gif" alt="Changing with Time">
+</td>
 </table>
+
 
 >Note that color modes work best for segment sets with multiple segments because you have more options for 2D gradients. For segment sets with a single segment, you can really only use a linear or time-based gradient (radial and gradients along segment lines will look the same as time based or linear gradients). 
 
@@ -146,15 +142,30 @@ Setting `runOffset` in your segment set to `true` will set your gradient to move
 
 The gradients are updated whenever an effect is updated (if it's using a color mode other than 0). This is great because you get cool shifting rainbows for very little extra code, but you can only shift gradients at the same rate as your effect updates. Most of the time that's fine, but occasionally you might want to speed up your gradients using the [Segment Offset Cycler](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Offset-Cycler) utility.
 
-Check out the gif below to see the color modes 1-4 in motion as applied to the 2D Disk segment set from the [rings segment example](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example). Note that the gradients in these images look _a lot_ better in real life, capturing glowing LEDs on camera is hard :(.
+Check out the gif below to see the color modes 1-4 in motion as applied to the 2D Disk segment set from the [rings segment example](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example). Note that the gradients in these images look _a lot_ better in real life, the simulation cannot capture their transitions smoothly.
 
-<table align ="center">
+<table align="center">
 <tr>
-<td align="center">2D Disk Cycling Through Color Modes 1-4 While in Motion</td>
+<td align="center" colspan="4">Color Modes 1 to 4 in Motion on a <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example#example-2-2d-disk">2D Disk</a> Segment Set<td>
+</tr>
+<tr>
+<td align="center">Color Mode 1</td>
+<td align="center">Color Mode 2</td>
+<td align="center">Color Mode 3</td>
+<td align="center">Color Mode 4</td>
 </tr>
 <tr>
 <td align="center">
-   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Color%20Modes%201%20-%204.gif" alt="Linearly Across all LEDs">
+   <img align="center" width="60%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Color%20Modes/Color%20Mode%201%20Motion.gif" alt="Color Mode 1 Motion">
+</td>
+<td align="center">
+   <img align="center" width="60%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Color%20Modes/Color%20Mode%202%20Motion.gif" alt="Color Mode 2 Motion">
+</td>
+<td align="center">
+   <img align="center" width="60%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Color%20Modes/Color%20Mode%203%20Motion.gif" alt="Color Mode 3 Motion">
+</td>
+<td align="center">
+   <img align="center" width="60%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Color%20Modes/Color%20Modes%204%20%26%205.gif" alt="Color Mode 4">
 </td>
 </tr>
 </table>
