@@ -267,7 +267,7 @@ In the image, we have an typical 8x8 matrix of addressable LEDs. In code, the ma
 But what if our segment set isn't square? What if each segment is a different length? The code still tries to draw the straightest line, but some pixels will be members of multiple lines. Take a look at the gif below. It shows the LED rings, formed into a 2D disk (each ring is one segment), as discussed in previous examples. The [Segment Set Check](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Check) utility is being run on the disk, which highlights the first and last segment lines in red and blue, while pulsing each other segment line in green one at a time. 
 
 <p align="center">
-   <img align="left" width="35%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/pxl-20230629-174648622_ZHZypUIF.gif" alt="LED Disk Showing Segment Lines">
+   <img align="left" width="25%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Disk%20Segment%20Check/Disk%20Seg%20Check%20(Lines).gif" alt="LED Disk Showing Segment Lines">
 </p>
 
 As you can see, because the each ring is a different length, the segment lines overlap across multiple pixels. This is especially noticeable for the inner most "ring", which is just a single pixel. This pixel is a part of **every** segment line because it is the only pixel available in the segment (if the segment had two pixels, each would be in half the segment lines). In the gif, the pixel is always colored blue, because the blue segment line is always drawn last, overwriting the green/red from the other lines. 
@@ -285,10 +285,10 @@ The two gifs below show the same effect running on the LED rings using two diffe
 </tr>
 <tr>
 <td align="center">
-   <img align="center" width="60%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Streamer%20on%201D%20Segment.gif" alt="Effect on 1D Segment Set">
+   <img align="center" width="60%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Disk%20Example%20Gifs/Streamer%20on%201D%20Segment.gif" alt="Effect on 1D Segment Set">
 </td>
 <td align="center">
-   <img align="center" width="60%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Streamer%20on%20Disk%20Segments.gif" alt="Effect on Disk Segment Set">
+   <img align="center" width="60%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Disk%20Example%20Gifs/Streamer%20on%20Disk%20Segments.gif" alt="Effect on Disk Segment Set">
 </td>
 </tr>
 </table>
