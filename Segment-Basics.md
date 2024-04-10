@@ -278,7 +278,7 @@ Hopefully that all makes some sense, but maybe it would be helpful to see segmen
 
 The two gifs below show the same effect running on the LED rings using two different segment sets (I've put a bit of paper over the rings to help diffuse the LEDs). The first is just a single, 1D line, so the effect is just 1D, running from the first to last pixel. The second gif shows the effect running on the disk segment set using segment lines. As if by magic, the effect is adapted to the disk shape, with the color bands shrinking proportionally to the center of the disk. I have done no extra configuration work here (although you could change the effect's spacing, speed, etc), I simply changed what segment set the effect is running on and the code handles the rest!
 
-<table>
+<table align="center">
 <tr>
 <td align="center">The effect on a 1D segment set</td>
 <td align="center">The effect on the 2D disk segment set</td>
