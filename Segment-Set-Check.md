@@ -15,6 +15,21 @@ What modes are run is based on the `testMode` value:
 
 By default the effect's update rate is 500ms, or you can configure it as part of the constructor.
 
+<table align="center">
+<tr>
+<td align="center">Test Mode 0 on <a href ="https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example#example-2-2d-disk">2D Disk Segment Set</a></td>
+<td align="center">Test Mode 1 on <a href ="https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example#example-2-2d-disk">2D Disk Segment Set</a></td>
+</tr>
+<tr>
+<td align="center">
+   <img align="center" width="55%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Disk%20Segment%20Check/Disk%20Seg%20Check%20(Segments).gif" alt="Effect on 1D Segment Set">
+</td>
+<td align="center">
+   <img align="center" width="55%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Disk%20Segment%20Check/Disk%20Seg%20Check%20(Lines).gif" alt="Effect on Disk Segment Set">
+</td>
+</tr>
+</table>
+
 ## Example Calls: 
 ```PHP
 SegmentSetCheckPS segmentSetCheck(mainSegments, 2);
