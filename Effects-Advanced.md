@@ -1,4 +1,7 @@
-> Jump to [Multiple Effects at the Same Time](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#multiple-effects-at-the-same-time), [Parallel Output](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced/#parallel-output), [Managing Dynamic Memory and Fragmentation](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced/#managing-dynamic-memory-and-fragmentation).
+> Jump to 
+* [Multiple Effects at the Same Time](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#multiple-effects-at-the-same-time).
+* [Parallel Output](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#parallel-output).
+* [Managing Dynamic Memory and Fragmentation](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced#managing-dynamic-memory-and-fragmentation).
 
 ## Multiple Effects at the Same Time:
 
