@@ -73,14 +73,14 @@ These functions focus on changing a Palette, going from changing a single Palett
   Sets all the colors in a Palette to random colors. Can be used with the `comp` argument omitted. If `comp` is true, then the function will try to pick complimentary colors for the Palette, starting with a random hue, using a limited random saturation value. This allows you to make random triad, tetrad, and complimentary Palettes. ie a Palette of length 3, would make a triad complimentary Palette. 
 
 * ```C++
-  shuffle(palettePS &palette, uint8_t *indexOrder = nullptr);
+  void shuffle(palettePS &palette, uint8_t *indexOrder = nullptr);
   ```
   Randomizes the order of colors in a palette. Note that it does not check against the current order, so it's possible to get the same palette order back. The likely-hood of this is 1/(palette.length!), ie 1/3! => 1/6 for a palette length of 3. The function also includes an optional `indexOrder` array input. It is set to match the shuffled index order, allowing you to track the palette changes over time without checking colors. 
 
   For example, for a palette of 3 colors, if the shuffled palette only swaps the last to colors, the `indexOrder` would be [0, 2, 1]. NOTE that `indexOrder`'s length should be equal to `palette.length`, and it should be pre-filled with the palette indexes (ie for a palette of length 3, it would be [0, 1, 2]).
 
 * ```C++
-  shuffleSet(paletteSetPS &paletteSet, uint8_t *indexOrder = nullptr);
+  void shuffleSet(paletteSetPS &paletteSet, uint8_t *indexOrder = nullptr);
   ```
   Randomizes the order of palettes in a _**palette set**_ (an array of palettes). Behaves and has the same quirks as the above `shuffle()` function, but applied to whole palettes instead of palette colors.
 
@@ -119,7 +119,7 @@ myPal = paletteUtilsPS::makeSingleColorPalette(CRGB::Red); //Makes a single colo
   Returns a Palette with a set of complimentary colors using `baseHue` as the starting hue. `length` sets the number of colors in the Palette, allowing you to quickly generate triad, tetrad, and complimentary Palettes. Note that the colors are [HSV](https://github.com/FastLED/FastLED/wiki/Pixel-reference#setting-hsv-colors-) based. `sat` and `val` adjust the saturation and value of the resulting Palette colors.
 
 * ```C++
-  splitPalettePtr(palettePS &inputPalette, uint8_t startIndex, uint8_t splitLength);
+  palettePS splitPalettePtr(palettePS &inputPalette, uint8_t startIndex, uint8_t splitLength);
   ```
   Returns a palette that is a subsection of an input palette. The subsection starts at the `startIndex` of the input palette, and is `splitLength` colors long. So the ending color index is `startIndex + (splitLength - 1)` (because we include the start index color). Note that the output palette re-uses the pointer to the input palette's color array, but offset by the `startIndex`. This means that any changes to the original palette will be reflected in the split palette automatically. This is great for blending palettes, but if you ever change the original palette's color array pointer, you must update the split palette (most easily by calling the split function again)!
 
