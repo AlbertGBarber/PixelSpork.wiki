@@ -4,7 +4,7 @@ On this page I'll go over the hardware you need to start running the code in the
 
 To setup a strip of addressable LEDs, you'll generally need four things:
 
-1. **_Some addressable LEDs_**. These can be any of the types supported by [FastLED](https://github.com/FastLED/FastLED/wiki/Overview#supported-chipsets). For all the examples in the wiki/library, I'll assume that you're using WS21811/12 series of LEDs. 
+1. **_Some addressable LEDs_**. These can be any of the types supported by [FastLED](https://github.com/FastLED/FastLED/wiki/Overview#supported-chipsets). For all the examples in the wiki/library, I'll assume that you're using WS21811/12 series of LEDs. The examples are all built around a strip of 60 LEDs, although you can use whatever number you like, with a minimum of 12 (below which, it's hard to see what's happening in some of the examples).
 
 2. **_A micro-controller_** that is supported by [FastLED](https://github.com/FastLED/FastLED/wiki/Overview#supported-platforms) (except ATtiny's). Pixel Spork uses Fast LED to write data to your addressable LEDs, so it will only work with FastLED compatible micro-controllers. Keep in mind that Pixel Spork is a large, performance intensive library, so while it can run on your classic 8-bit Arduino Uno, I recommend using a more robust 32-bit controller such as an Teensy 3.0+, ESP8266, or ESP32. I personally use a [Wemos D1 Mini](https://www.wemos.cc/en/latest/d1/d1_mini.html), an ESP8266 based micro-controller, for most of my testing. 
  
