@@ -36,6 +36,14 @@ SegmentSetPS halfSegsSet( leds, NUM_LEDS, halfSegs_arr, SIZE(halfSegs_arr) );
 
 ```
 
-Unless otherwise noted, the effects will use the segment set above as is, drawing in 2D if able. Some effects come in pairs, with one version configured to draw along segment lines and one on whole segments, such as [Fire2012 (Seg)](https://github.com/AlbertGBarber/PixelSpork/wiki/Fire2012-(Seg)) and [Fire2012 (Seg Line)](https://github.com/AlbertGBarber/PixelSpork/wiki/Fire2012-(Seg-Line)). For such effects, I'll show the segment line version only. 
+The effects will use the segment set above as is, drawing in 2D if able, with the following exceptions:
+
+* Some effects come in pairs, with one version configured to draw along segment lines and one on whole segments, such as [Fire2012 (Seg)](https://github.com/AlbertGBarber/PixelSpork/wiki/Fire2012-(Seg)) and [Fire2012 (Seg Line)](https://github.com/AlbertGBarber/PixelSpork/wiki/Fire2012-(Seg-Line)). For such effects, I'll show the segment line version only. 
+
+* Some effects have "fast" and "non-fast" versions. As their outputs are meant to be the same, I'll only show the non-fast variant.
+
+* Some 2D capable effects are easier to understand in 1D. For these I will treat the strip as a 1D line, and include a note. 
+
+Any effects that use can use a palette will use the built-in [cybPnkPal_PS](https://github.com/AlbertGBarber/PixelSpork/wiki/Built-in-Palettes#palette-list) palette (magenta-orange-teal), unless otherwise noted.
 
 ## Effect Samples:
