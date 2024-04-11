@@ -49,9 +49,6 @@
     * [Effect Fader](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Fader)
 
 <summary><b><u>Effect List</u></b></summary>
-
-  * [Documentation Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes)
-  * [Effect Samples](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples)
 <details><summary>Show/Hide List</summary>
 
   * [Breath](https://github.com/AlbertGBarber/PixelSpork/wiki/Breath)
@@ -114,6 +111,9 @@
   * [Xmas Lights](https://github.com/AlbertGBarber/PixelSpork/wiki/XmasLights-(Seg-Line-or-Seg)) **_Seg Line or Seg_**
 
 </details>
+
+* [Documentation Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes)
+* [Effect Samples](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples)
 
 <summary><b><u>Palettes</u></b></summary>
 
