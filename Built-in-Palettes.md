@@ -34,6 +34,51 @@ Note that the built-in palettes are stored in `paletteList.h` in the library cod
   </td>
 </tr>
 
+
+<tr>
+  <td align="center">Cyberpunk / Vaporwave</td>
+  <td align="center">cybPnkPal_PS</td>
+  <td align="center">
+    <table>
+     <tr>
+       <td><img src = "https://placehold.co/40x40/f000db/f000db.png"></td>
+       <td><img src = "https://placehold.co/40x40/ff9900/ff9900.png"></td>
+       <td><img src = "https://placehold.co/40x40/0bc4cf/0bc4cf.png"></td>
+     </tr>
+     <tr>
+       <td>f000db</td> 
+       <td>ff9900</td> 
+       <td>0bc4cf</td> 
+     </tr>
+    </table>
+  </td>
+  <td align="center">
+     Classic neon magenta-orange-teal cyberpunk/vaporwave palette.
+  </td>
+</tr>
+
+<tr>
+  <td align="center">Alt Cyberpunk</td>
+  <td align="center">cybPnkPalAlt_PS</td>
+  <td align="center">
+    <table>
+     <tr>
+       <td><img src = "https://placehold.co/40x40/f000db/f000db.png"></td>
+       <td><img src = "https://placehold.co/40x40/0bc4cf/0bc4cf.png"></td>
+       <td><img src = "https://placehold.co/40x40/133dc9/133dc9.png"></td>
+     </tr>
+     <tr>
+       <td>f000db</td> 
+       <td>0bc4cf</td> 
+       <td>133dc9</td> 
+     </tr>
+    </table>
+  </td>
+  <td align="center">
+     Alternate cyber punk palette, uses bright magenta, bright teal, and medium blue.
+  </td>
+</tr>
+
 <tr>
   <td align="center">Classic Fire</td>
   <td align="center">firePal_PS</td>
@@ -123,50 +168,6 @@ Note that the built-in palettes are stored in `paletteList.h` in the library cod
   </td>
   <td align="center">
       Lava palette used in the Lava effect, basically a blend from dark red to yellow.
-  </td>
-</tr>
-
-<tr>
-  <td align="center">Cyberpunk / Vaporwave</td>
-  <td align="center">cybPnkPal_PS</td>
-  <td align="center">
-    <table>
-     <tr>
-       <td><img src = "https://placehold.co/40x40/f000db/f000db.png"></td>
-       <td><img src = "https://placehold.co/40x40/ff9900/ff9900.png"></td>
-       <td><img src = "https://placehold.co/40x40/0bc4cf/0bc4cf.png"></td>
-     </tr>
-     <tr>
-       <td>f000db</td> 
-       <td>ff9900</td> 
-       <td>0bc4cf</td> 
-     </tr>
-    </table>
-  </td>
-  <td align="center">
-     Classic neon magenta-orange-teal cyberpunk/vaporwave palette.
-  </td>
-</tr>
-
-<tr>
-  <td align="center">Alt Cyberpunk</td>
-  <td align="center">cybPnkPalAlt_PS</td>
-  <td align="center">
-    <table>
-     <tr>
-       <td><img src = "https://placehold.co/40x40/f000db/f000db.png"></td>
-       <td><img src = "https://placehold.co/40x40/0bc4cf/0bc4cf.png"></td>
-       <td><img src = "https://placehold.co/40x40/133dc9/133dc9.png"></td>
-     </tr>
-     <tr>
-       <td>f000db</td> 
-       <td>0bc4cf</td> 
-       <td>133dc9</td> 
-     </tr>
-    </table>
-  </td>
-  <td align="center">
-     Alternate cyber punk palette, uses bright magenta, bright teal, and medium blue.
   </td>
 </tr>
 
