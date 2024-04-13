@@ -27,7 +27,7 @@ You can adjust most of the effect variables on the fly, but changing the `segWip
 ### Looping:
 To keep wiping continuously, you can set the wipes to loop, which will automatically reset the effect repeatedly. The number of full wipes completed is stored in `loopCount`. 
 
-There are a various of options for configuring how the wipe loops, allowing you to change the wipe direction, wipe a background color, etc when looping. You can configure these options all at once using setUpLoop(). Or you can set them individually.
+There are a various of options for configuring how the wipe loops, allowing you to change the wipe direction, wipe a background color, etc when looping. You can configure these options all at once using `setUpLoop()`, or you can set them individually.
 
 The loop options give you a lot of flexibility in creating different effects, I encourage you to play with them! If you can't setup exactly what you want, you can always create multiple ColorWipes, and invoke them manually, swapping/resetting them out as they are "done".
 
