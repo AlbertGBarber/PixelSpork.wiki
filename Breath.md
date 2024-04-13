@@ -7,7 +7,7 @@ Based on code by found [ldirko](https://www.reddit.com/user/ldirko/) code found 
 
 The speed of the breathing is set by `breathFreq`. I've set this to be a pointer like the effect update rate. So you can bind it externally. By default the `breathFreq` will be bound to `breathFreqOrig`, so change that if you want to change the speed directly. See [pointers](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect) for more info.
 
-I recommend a `breathFreq` between 5 and 20, otherwise it gets quite slow.
+I recommend a `breathFreq` between 5 and 20, otherwise it gets quite slow (higher is slower).
 
 Your update rate should not be too much more than your breathing freq, or the effect will look choppy.
 
@@ -84,7 +84,7 @@ BreathPS( SegmentSetPS &SegSet, CRGB BgColor, uint8_t HueRate, uint8_t BreathFre
 
 * CRGB* **[bgColor]()** -- The color that the breaths will fade to (usually blank). Is a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `bgColorOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
 
-* uint8_t* **[breathFreq]()** -- The speed of the breathing, between 5 and 20 works well. It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect), by default it's bound to `breathFreqOrig`.
+* uint8_t* **[breathFreq]()** -- The speed of the breathing, between 5 and 20 works well (higher is slower). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect), by default it's bound to `breathFreqOrig`.
 
 * uint16_t* **[rate]()** -- Update rate (ms). Is a pointer, allowing you to bind it to an external variable. By default it's bound the effect's local variable, `rateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
 
