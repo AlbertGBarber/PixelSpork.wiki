@@ -49,7 +49,10 @@
     * [Effect Fader](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Fader)
 
 <summary><b><u>Effect List</u></b></summary>
-<details><summary>Show/Hide List</summary>
+<ul>
+<li><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples">Effect Samples</a></li>
+<li><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes">Documentation Notes</a></li>
+<li><details><summary>Show/Hide Effects</summary>
 
   * [Breath](https://github.com/AlbertGBarber/PixelSpork/wiki/Breath)
   * [Breath Eye](https://github.com/AlbertGBarber/PixelSpork/wiki/Breath-Eye-(Seg-Line)) **_Seg Line_**
@@ -110,10 +113,8 @@
     * [Twinkle Star Struct](https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-Star-Struct-Info)
   * [Xmas Lights](https://github.com/AlbertGBarber/PixelSpork/wiki/XmasLights-(Seg-Line-or-Seg)) **_Seg Line or Seg_**
 
-</details>
-
-* [Documentation Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes)
-* [Effect Samples](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples)
+</details></li>
+</ul>
 
 <summary><b><u>Palettes</u></b></summary>
 
