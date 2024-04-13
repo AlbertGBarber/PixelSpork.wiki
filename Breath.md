@@ -5,7 +5,7 @@ Classic breathing/heartbeat effect. The segment set slowly fades between a main 
 
 The breathing is based on code by [ldirko](https://www.reddit.com/user/ldirko/), found [here](https://pastebin.com/gqxUnmMa).
 
-The effect is not compatible with [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes).
+The effect is _not_ compatible with [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes).
 
 The speed of the breathing is set by `breathFreq`. Like the effect update `rate`, it is [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect) so you can bind it externally. By default the `breathFreq` will be bound to the effect's local `breathFreqOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more.
 
@@ -13,7 +13,7 @@ I recommend a `breathFreq` between 5 and 20 (higher is slower).
 
 Your update rate should not be too much more than your breathing freq, or the effect will look choppy.
 
-You can also control how far the breath fades using `maxBreath` (default 255) Lower values will mimic more of a pulse kind of look by preventing the breath from fading all the way to the background. Note that this works best when using a single color, otherwise the effect will look "jumpy" as colors will change without fully fading.
+You can also control how far the breath fades using `maxBreath` (default 255). Lower values will mimic more of a pulse kind of look by preventing the breath from fading all the way to the background. Note that this works best when using a single color, otherwise the effect will look "jumpy" as colors will change without fully fading.
 
 In rainbow mode (`randMode` 4), the effect cycles through colors following the rainbow. `hueRate` (default 20) sets how many steps the rainbow hue is incremented by with each breath, controlling how fast the effect cycles through the rainbow.
 
@@ -76,7 +76,7 @@ BreathPS( SegmentSetPS &SegSet, CRGB BgColor, uint8_t HueRate, uint8_t BreathFre
 
 * patternPS* **[pattern]()** (optional, see constructors) -- The color pattern the effect will use. See [patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics). It is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect). See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `pattern` entry for more details.
 
-* CRGB **[color]()** (optional, see constructors) -- Sets a single color for the breathing. Note that the color will be placed in a palette called `paletteTemp`. If you pass in 0 as the color then the effect will switch to `randMode` 1 (full random).
+* CRGB **[color]()** (optional, see constructors) -- Sets a single color for the breathing. Note that the color will be placed in the effect's local palette,`paletteTemp`. If you pass in 0 as the color then the effect will switch to `randMode` 1 (full random).
 
 * CRGB* **[bgColor]()** -- The color that the breaths will fade to (usually blank). Is a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `bgColorOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
 
