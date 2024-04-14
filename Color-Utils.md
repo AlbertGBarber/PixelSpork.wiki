@@ -1,3 +1,5 @@
+> Jump to [the functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Utils#the-functions).
+
 ## Intro:
 This page lists various functions for manipulating CRGB colors. They mostly deal with blending multiple colors together or fetching colors from a rainbow. These functions are stored under the namespace, `colorUtilsPS`.
 
@@ -9,12 +11,38 @@ CRGB myColor = colorUtilsPS::randColor(); //sets myColor to a random color
 
 _You can also find these functions in "colorUtilsPS.h" and "colorUtilsPS.cpp"._
 
+### Random Color Ranges:
+
+Pixel Spork has a simple random color function, `randColor()`. The function returns a CRGB color using [HSV](https://github.com/FastLED/FastLED/wiki/Pixel-reference#setting-hsv-colors-) color values, randomizing the hue completely, while randomizing the saturation between a limited range.
+
+The range settings are:
+* uint8_t **[randSatMin]()** (default 100) -- The minimum possible saturation. **Must be less than `randSatMax`.**
+
+* uint8_t **[randSatMax]()** (default 255) -- The maximum possible saturation. 
+
+These variables are **_static_** within the namespace, so you can change their values to control how random colors are chosen for your whole program. Their defaults seem to produce a good mix of colors, trending towards the pastel side. Note that their ranges are 0 to 255 (in place of the typical HSV 0 to 360), with 255 being fully saturated. 
+
+The `randColor()` function is the standard color generating function for effects and utilities, so changes to the ranges will affect color generation across the library. 
+
+To change a range value you would:
+```C++
+colorUtilsPS::randSatMin = 150;
+//changes the minimum saturation to 150.
+```
+
+Note that I do not give you a HSV "value" range (it is maxed at 255) because tweaking the value only seems to dim colors without changing them significantly. However, Pixel Spork also provides an alternate random color function, with fully customizable ranges for both saturation and value (see below).
+
 ## The Functions:
 
 * ```C++
   CRGB randColor();
   ```
-  Returns a random color using a random hue and a limited random saturation (from 100 to 255) using [HSV](https://github.com/FastLED/FastLED/wiki/Pixel-reference#setting-hsv-colors-) colors. Seems to produce a good set of random colors, tending towards more pastel type colors. Note that it doesn't randomize the HSV "value" because doing so mostly just dims the output colors without significantly changing them.
+  Returns a random color using a random hue and a limited random saturation (from 100 to 255 by default, see "Random Color Ranges" in intro) using [HSV](https://github.com/FastLED/FastLED/wiki/Pixel-reference#setting-hsv-colors-) colors. Seems to produce a good set of random colors, tending towards more pastel type colors. Note that it doesn't randomize the HSV "value" because doing so mostly just dims the output colors without significantly changing them.
+
+* ```C++
+  CRGB randColor(uint8_t satMin, uint8_t satMax, uint8_t valMin, uint8_t valMax);
+  ```
+  Returns a random color from the [HSV](https://github.com/FastLED/FastLED/wiki/Pixel-reference#setting-hsv-colors-) spectrum. The ranges `satMin` to `satMax` and `valMin` to `valMax` set the random ranges for the HSV "saturation" and "value". For example, if `satMin` is 50 and `satMax` is 255, the random color's saturation will be between 50 and 255. The ranges run from 0 to 255, with 255 being full saturation/value. 
 
 * ```C++
   CRGB getCompColor(uint8_t baseHue, uint8_t numColors, uint8_t num, uint8_t sat, uint8_t val);
