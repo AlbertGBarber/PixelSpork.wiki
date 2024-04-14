@@ -5,7 +5,7 @@ This page lists various functions for manipulating CRGB colors. They mostly deal
 
 An example of using the namespace to call `randColor()`:
 
-```C
+```PHP
 CRGB myColor = colorUtilsPS::randColor(); //sets myColor to a random color
 ```
 
