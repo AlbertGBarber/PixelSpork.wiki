@@ -35,6 +35,7 @@ Requires an uint16_t array and CRGB array of length `numTwinkles` to work, make 
 ## Example Calls: 
 ```PHP
 FairyLightsSLSeg fairyLights(mainSegments, cybPnkPal_PS, 0, 20, 2, 2, 80);
+fairyLights.prefill = true; //place in Arduino setup() function
 /*  Will choose 20 pixels (segMode 2) each cycle to set to colors 
     from the cybPnkPal_PS palette,
     with a black background.
