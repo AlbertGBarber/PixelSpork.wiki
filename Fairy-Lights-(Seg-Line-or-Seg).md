@@ -34,22 +34,25 @@ Requires an uint16_t array and CRGB array of length `numTwinkles` to work, make 
 
 ## Example Calls: 
 ```PHP
-FairyLightsSLSeg fairyLights(mainSegments, palette, 0, 5, 0, 1, 150);
-/* Will choose 5 segments (segMode 1) to cycle to/from colors 
-   chosen from the cybPnkPal_PS palette, using a blank background, 
-   Each segment will be turned on one at a time, 
-   before resetting them all at once (mode 0), with 150ms between each cycle
-   (segments are used over segment lines because segMode is true) */
+FairyLightsSLSeg fairyLights(mainSegments, cybPnkPal_PS, 0, 20, 2, 2, 80);
+/*  Will choose 20 pixels (segMode 2) each cycle to set to colors 
+    from the cybPnkPal_PS palette,
+    with a black background.
+    Each cycle, a new pixel will be turned on, while an old is turned off (tMode 2), 
+    with 80ms in between each cycle. */
 
 FairyLightsSLSeg fairyLights(mainSegments, CRGB::Red, CRGB::Blue, 10, 1, 0, 100);
-/* Will choose 10 lines (segMode 0) to set to red before resetting, using a blue background, 
-   The lines will be turned on one at a time, and then off one at a time (mode 1), 
-   with 100ms between each cycle */
+/*  Will choose 10 lines (segMode 0) to set to red before resetting, using a blue background, 
+    The lines will be turned on one at a time, and then off one at a time (tMode 1),
+    with 100ms between each cycle. */
 
-FairyLightsSLSeg fairyLights(mainSegments, 0, 20, 2, 3, 80);
-/* Will choose 20 pixels (segMode 2) each cycle to set to random colors, using a blank background, 
-   (note this sets randMode = 1)
-   Each cycle, a new line will be turned on, while an old is turned off (mode 2), with 80ms in between each cycle */
+FairyLightsSLSeg fairyLights(mainSegments, 5, 0, 0, 1, 150);
+/*  Will choose 5 segments (segMode 1) to cycle to/from to random colors 
+    (no input color/palette, so randMode = 1).
+    The background is black. 
+    Each segment will be turned on one at a time, before resetting them all at once (tMode 0), 
+    with 150ms between each cycle.
+    (for this effect, make sure your segment set has multiple segments) */
 ```
 
 ## Constructor Definitions:
