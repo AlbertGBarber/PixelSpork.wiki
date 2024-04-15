@@ -6,11 +6,9 @@ A 1D simulation of fireflies: a set of twinkling particles moving in random patt
 
 In general you can change most variables on the fly except for `maxNumFireflies`.
 
-You can also turn the twinkling off.
-
 Supports [color modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) for both the main and background colors.
 
-By default the background color is black (0). If you set a non-zero background color be sure to set `fillBG` to true, otherwise each pixel will only be filled after a firefly touches it.
+By default the background color is black (0). If you set a non-zero background color be sure to set `fillBg` to true, otherwise each pixel will only be filled after a firefly touches it.
 
 The effect is adapted to work on segment lines for 2D use. Note that the firefly simulation is _1D_, using a 2D segment set will cause each firefly to drawn on a whole segment line (which still looks neat, but is not the same as a full 2D set of fireflies).
 
@@ -45,12 +43,18 @@ To get a good variety of fireflies you want to add a good amount of range for ea
 
 `lifeBase`is used to set minimum limit on all the fireflies life, but you still want to give them time to move. So `lifeBase`should probably be 2000+ (2 sec), while the range should be a bit larger than the base, ie 3000ish. A larger life range will help give your fireflies more variation.
 
-`speedBase`" and `speedRange` do most of the work in separating fireflies. They work by multiplying the noise input, placing the fireflies on different noise paths. So the "speed" isn't a time, but more like a scale of motion. A "good" speed and range vary a lot depending on how large your segment set is. I recommend starting with a speed of 10 and a range of 8. Make sure your range is at a good portion of your base speed, if you set it too low, fireflies will tend to move together.
+`speedBase` and `speedRange` do most of the work in separating fireflies. They work by multiplying the noise input, placing the fireflies on different noise paths. So the "speed" isn't a time, but more like a scale of motion. A "good" speed and range vary a lot depending on how large your segment set is. I recommend starting with a speed of 10 and a range of 8. Make sure your range is at a good portion of your base speed, if you set it too low, fireflies will tend to move together.
 
 There are some other, secondary variables listed in the Other Settings section below, but you probably won't need to tweak these initially.
 
 ### Spawning:
-A firefly will spawn if `random(spawnBasis) <= spawnChance`. `spawnBasis` is default to 1000, so you can go down to sub 1% percentages. Note that the effect tries to spawn any inactive firefly with each update(). This means that how densely your fireflies spawn depends a lot on the effect update rate and how many fireflies you have. Even with quite low percentages, fireflies will probably spawn quite often.
+A firefly will spawn if `random(spawnBasis) <= spawnChance`. `spawnBasis` is default to 1000, so you can go down to sub 1% percentages. Note that the effect tries to spawn any inactive firefly with each update(). This means that how densely your fireflies spawn depends a lot on the effect update rate and how many fireflies you have. Even with quite low percentages, fireflies will probably spawn quite often. 
+
+Fireflies fade in and out as they spawn and de-spawn. The percentage of their life that they spend fading is controlled by `fadeThresh`, defaulted to 50 out of 255. See the "Other Settings" entry below for more details.
+
+### Flickering:
+
+By default, the fireflies vary their brightness randomly to "flicker". You can disable this by setting `flicker` to false.
 
 ## Example Calls: 
 ```PHP
@@ -126,7 +130,7 @@ FirefliesSL(SegmentSetPS &SegSet, CRGB Color, uint16_t MaxNumFireflies, uint16_t
 
 * CRGB* **[bgColor]()** (default 0, off) -- The color used for background pixels. Is a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `bgColorOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
 
-* bool **[blend ]()** (default false) -- Causes sparks to add their colors to the strip, rather than set them. See explanation of this in more detail above in the Intro.
+* bool **[blend]()** (default false) -- Causes sparks to add their colors to the strip, rather than set them. See explanation of this in more detail above in the Intro.
 
 * bool **[flicker]()** (default true) -- Turns the firefly brightness flicker on or off.
 
