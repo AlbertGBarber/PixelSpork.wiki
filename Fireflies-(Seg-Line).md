@@ -45,7 +45,7 @@ To get a good variety of fireflies you want to add a good amount of range for ea
 
 `lifeBase`is used to set minimum limit on all the fireflies life, but you still want to give them time to move. So `lifeBase`should probably be 2000+ (2 sec), while the range should be a bit larger than the base, ie 3000ish. A larger life range will help give your fireflies more variation.
 
-`speedBase`and `speedRange` do most of the work in separating fireflies. They work by multiplying the noise input, placing the fireflies on different noise paths. Unfortunately, the workable speed range is fairly small before the fireflies start to move too fast. I recommend starting with a combined `(speedBase + speedRange)` of (1 - 15). I'd set my range to at least 5 to get a good variation. If you set it too low fireflies will tend to move together.
+`speedBase`" and `speedRange` do most of the work in separating fireflies. They work by multiplying the noise input, placing the fireflies on different noise paths. So the "speed" isn't a time, but more like a scale of motion. A "good" speed and range vary a lot depending on how large your segment set is. I recommend starting with a speed of 10 and a range of 8. Make sure your range is at a good portion of your base speed, if you set it too low, fireflies will tend to move together.
 
 There are some other, secondary variables listed in the Other Settings section below, but you probably won't need to tweak these initially.
 
@@ -54,11 +54,11 @@ A firefly will spawn if `random(spawnBasis) <= spawnChance`. `spawnBasis` is def
 
 ## Example Calls: 
 ```PHP
-FirefliesSL fireflies(mainSegments, CRGB(222, 144, 9), 15, 50, 2000, 3000, 3, 6, 80);
+FirefliesSL fireflies(mainSegments, CRGB(222, 144, 9), 15, 50, 2000, 3000, 8, 6, 80);
 /* Will do a set of fireflies using a yellow-orange color
    There are a maximum of 15 fireflies active at one time, and each has a 5 percent chance of spawning per cycle (50/1000)
    The fireflies have a base life of 2000ms, with a range of 3000ms (for a max life of 5000ms)
-   The fireflies have a base speed of 3, with a range of 6 (for a max speed of 9)
+   The fireflies have a base speed of 8, with a range of 6 (for a max speed of 14)
    The effect updates at 80ms
    !!When using a single color constructor, if you use a pre-build FastLED color make sure you pass in as
    CRGB(*colorCode*), ex CRGB(CRGB::Red)
@@ -66,16 +66,16 @@ FirefliesSL fireflies(mainSegments, CRGB(222, 144, 9), 15, 50, 2000, 3000, 3, 6,
 
 FirefliesSL fireflies(mainSegments, cybPnkPal_PS, 5, 200, 3000, 4000, 6, 14, 70);
 /* Will do a set of fireflies using colors from the cybPnkPal_PS palette
-   There are a maximum of 5 fireflies active at one time, and each has a 200 percent chance of spawning per cycle (200/1000)
+   There are a maximum of 5 fireflies active at one time, and each has a 20 percent chance of spawning per cycle (200/1000)
    The fireflies have a base life of 3000ms, with a range of 4000ms (for a max life of 7000ms)
    The fireflies have a base speed of 6, with a range of 14 (for a max speed of 20)
    The effect updates at 70ms */
 
-FirefliesSL fireflies(mainSegments, 2, 20, 50, 3000, 3000, 2, 5, 80);
+FirefliesSL fireflies(mainSegments, 2, 20, 50, 3000, 3000, 4, 5, 80);
 /* Will do a set of fireflies using a random palette of 2 colors
    There are a maximum of 20 fireflies active at one time, and each has a 5 percent chance of spawning per cycle (50/1000)
    The fireflies have a base life of 3000ms, with a range of 3000ms (for a max life of 6000ms)
-   The fireflies have a base speed of 2, with a range of 5 (for a max speed of 7)
+   The fireflies have a base speed of 4, with a range of 5 (for a max speed of 9)
    The effect updates at 80ms */
 ```
 
