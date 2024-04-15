@@ -60,12 +60,12 @@ The fade rate of the sparks is proportional to their speed, so faster sparks fad
 
 Fireworks also have a central "bomb" particle, which doesn't move, and decays quickly. This makes the fireworks look more like an explosion. The settings for this spark all use the "center" in their name. They all have default values, so hopefully you won't need to mess with them (see Other Settings below).
 
-Note that to help avoid fireworks from spawning very close to either end of the strip, their spawn range is reduced by `numLEDs / spawnRangeDiv` from each end of the strip. By default, `spawnRangeDiv` is 5. A higher `spawnRangeDiv` will expand the spawn area.
-
 There are some other, secondary variables. You probably won't need to tweak these initially.
 
 ### Spawning:
 A firework will spawn if `random(spawnBasis) <= spawnChance`. `spawnBasis` is default to 1000, so you can go down to sub 1% percentages. Note that the effect tries to spawn any inactive fireworks with each update(). This means that how densely your fireworks spawn depends a lot on the effect update rate and how many fireworks you have. Even with quite low percentages, at the default update rate (see below), fireworks will probably spawn quite often.
+
+Note that to help avoid fireworks from spawning very close to either end of the strip, their spawn range is reduced by `numLEDs / spawnRangeDiv` from each end of the strip. By default, `spawnRangeDiv` is 10. A higher `spawnRangeDiv` will expand the spawn area.
 
 ### Update Rate:
 Note that unlike other effects, the update rate is preset for you at 5ms, which helps catch each of the spark's updates on time (hopefully!). You see, each spark has its own speed (update rate), but we still want be able to update the effect with a single `update()` call. I could have ignored the "rate" setting, and just updated all the spark whenever you call `update()`. However, the sparks are re-drawn every `update()`, even if they haven't moved, so this becomes problematic, especially when working with multiple effects or segment sets, where you want more control over when you update. Instead I opted to treat the effect as normal, and keep the overall update rate, but default it to a very fast 5ms. Hopefully this default will catch most sparks on time. You are free to change the update rate as needed by setting `rateOrig`.
@@ -174,7 +174,7 @@ FireworksPS(SegmentSetPS &SegSet, CRGB Color, uint8_t MaxNumFireworks, uint8_t M
 
 * CRGB* **[burstColor]()** (default bound to burstColOrig, which is white) -- The color of the initial firework burst. Like `bgColor`, it's a pointer, allowing you to bind it to an external color. By default it's bound the effect's local, `burstColOrig` color. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `bgColor` entry for more details.
    
-* uint8_t **[spawnRangeDiv]()** (default 5) -- Sets what range of the strip fireworks spawn in: from `numLEDs / spawnRangeDiv to ( numLEDs - (numLEDs / spawnRangeDiv) )`.
+* uint8_t **[spawnRangeDiv]()** (default 10) -- Sets what range of the strip fireworks spawn in: from `numLEDs / spawnRangeDiv to ( numLEDs - (numLEDs / spawnRangeDiv) )`.
 
 * uint16_t **[spawnBasis]()** (default 1000) -- The spawn probability threshold. A firework will spawn if `random(spawnBasis) <= spawnChance`.
 
