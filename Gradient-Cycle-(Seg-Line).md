@@ -13,11 +13,12 @@ The effect is adapted to work on segment lines for 2D use, each gradient will be
 uint8_t pattern_arr = {0, 2, 1};
 patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
 GradientCycleSL gradientCycle(mainSegments, pattern, cybPnkPal_PS, 10, 100);
-/* Will do a gradient cycle of the palette, following the pattern (color 0 to color 2 to color 1)
+/* Will do a gradient cycle of the cybPnkPal_PS palette, 
+   following the pattern (color 0 to color 2 to color 1)
    with 10 steps to each gradient, and a 100ms update rate */
 
 GradientCycleSL gradientCycle(mainSegments, cybPnkPal_PS, 10, 100);
-/* Will do a gradient cycle using the colors in the palette in order, 
+/* Will do a gradient cycle using the colors in the cybPnkPal_PS palette in order, 
    with 10 steps to each gradient, and a 100ms update rate */
 
 GradientCycleSL gradientCycle(mainSegments, 3, 15, 80);
