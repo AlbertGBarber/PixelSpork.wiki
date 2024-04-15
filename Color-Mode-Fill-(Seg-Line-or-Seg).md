@@ -11,14 +11,23 @@ mainSegments.runOffset = true; //Tells Pixel Spork to move the segment set's rai
 mainSegments.gradLenVal = 30; //Sets the length of the rainbow for color mode 3
 mainSegments.offsetRateOrig = 80; //Sets the speed of the rainbow movement
 mainSegments.offsetDirect = true; //Sets the direction of the rainbow's motion 
-//                                  (start of the segment set to the end)
+                                  //(start of the segment set to the end)
 ```
+
+Note that when working with shifting rainbows, you should set the segment set's `offsetRate` and the effect's update `rate` to be the same, so that the rainbow moves when the effect updates. 
+
+You can do this manually, or by tying their rate pointers together: `yourColorModeFill.rate = yourSegmentSet.offsetRate;`. (Changing the segment set's `offsetRateOrig` will now set both the effect and segment set's rates, see [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more info. )
 
 ## Example Calls: 
 ```PHP
 mainSegments.runOffset = true; //Set the Segment Set to shift its color mode offset over time
-ColorModeFillPS colorModeFill(mainSegments, 1, 70);
-//Will fill the segment using color mode 1 every 70ms
+
+//Tie the rates together (see notes in intro)
+//Place in the Arduino Setup function
+colorModeFill.rate = mainSegments.offsetRate;
+
+ColorModeFillPS colorModeFill(mainSegments, 1, 80);
+//Will fill the segment using color mode 1 every 80ms
 ```
 
 ## Constructor Definitions:
