@@ -10,21 +10,21 @@ Like the original, the effect is a bit computationally heavy.
 
 ## Inputs Guide & Notes:
 
-The main input for the effect is the `hue`, which sets where our base color is in the rainbow. The effect's palettes then form their colors around that base color. While this produces a nice gentle wave effect like the original effect, but tinted in a specific color, it does mean that you cannot have colors from opposite ends of the spectrum together (like green and purple for example). If you want that, you may have luck with the [Lava](https://github.com/AlbertGBarber/PixelSpork/wiki/Lava) effect or one of the noise effects. 
+The main input for the effect is the `hue`, which sets a base color using the HSV rainbow. The effect's palettes then form their colors around that base color. This produces a nice gentle wave effect like the original effect, but tinted in a specific color. However, it does mean that you cannot have colors from opposite ends of the spectrum together (like green and purple for example) (try the [Lava](https://github.com/AlbertGBarber/PixelSpork/wiki/Lava) or noise effects for instead). 
 
-Some hue ranges are:
-* Red/Orange: 240 to ~10 
-* Orange/Yellow: 10 to ~40
-* Yellow/Green: 40 to ~90
-* Green/Blue: 90 to ~150
-* Blue/Purple: 150 to ~180
-* Purple/Red: 180 to 240
+Some `hue` ranges are:
+* Red/Orange: 240 to ~10. 
+* Orange/Yellow: 10 to ~40.
+* Yellow/Green: 40 to ~90.
+* Green/Blue: 90 to ~150.
+* Blue/Purple: 150 to ~180.
+* Purple/Red: 180 to 240.
         
 By default the hue is set to 130, which closely matches the colors from the original effect.
 
 You can also set the hue to cycle through colors over time at `hueRate` (ms) (see constructors below). A hue rate of 0 will stop the hue cycle. The hue is updated as part of the effect, so the `hueRate` should be slower than the effect's update rate. Note that the `hueRate` is a pointer (like the overall effect `rate`), so you can bind it to an external variable if wanted. By default `hueRate` is bound the effect's local variable, `hueRateOrig`. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `rate` entry for more. 
 
-Note, to get the effect to work with multiple colors, the Pacifica palettes needed to be heavily modified. You can find the palettes in "PacificaHuePal.h" in the code, however I will not be going over them here because you don't need specific knowledge of them for the effect. 
+Note, to get the effect to work with multiple colors, the original Pacifica palettes needed to be heavily modified. You can find the palettes in "PacificaHuePal.h" in the code, however I will not be going over them here because you don't need specific knowledge of them for the effect. 
 
 In the original code, waves are shifted towards white where they meet using the function `addWhiteCaps()`. I've made this function optional (default off) for a few reasons:
 1. In the code, pixel colors are added to one another. For a 1D line or a rectangular matrix this is fine, because each pixel is part of a single Segment Line, so the `addWhiteCaps()` is needed to form the wave peaks. However for an uneven segment set with different length segments, a single pixel may exist in multiple lines at once. In this case, the code is already forming the wave peaks by adding the colors of the overlapping pixels multiple times, making `addWhiteCaps()` overkill. 
@@ -55,7 +55,7 @@ PacificaHueSL(SegmentSetPS &SegSet, uint16_t Rate);
 //Constructor with addWhiteCaps setting
 PacificaHueSL(SegmentSetPS &SegSet, bool AddWhiteCaps, uint8_t Hue, uint16_t Rate);
 
-//constructor with addWhiteCaps and hue rate settings
+//Constructor with addWhiteCaps and hue rate settings
 //The hue will be the initial hue of the palette
 PacificaHueSL(SegmentSetPS &SegSet, bool AddWhiteCaps, uint8_t Hue, uint16_t HueRate, uint16_t Rate);
 ```
@@ -75,9 +75,9 @@ PacificaHueSL(SegmentSetPS &SegSet, bool AddWhiteCaps, uint8_t Hue, uint16_t Hue
 
 ## Other Settings:
 
-* uint8_t **[thresholdMax]()** (default 230)  -- Caps the white cap light level to prevent pixels from getting too white as part of the addWhiteCaps() function. Lower -> lower light cap.
+* uint8_t **[thresholdMax]()** (default 230) -- Caps the white cap light level to prevent pixels from getting too white as part of the `addWhiteCaps()` function. Lower -> lower light cap.
 
-* PacificaHuePalPS **[PacificaPalette]()** -- The PacificaHuePal object. You shouldn't need to access this.
+* PacificaHuePalPS **[PacificaPalette]()** -- The Pacifica Hue Palette instance. You shouldn't need to access this.
 
 * bool **[showNow]()** (default true) -- Controls if the effect "draws" during each update cycle by calling `FastLED.show()`. Common to all effects. See [common vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions) `showNow` entry for more details.
 
@@ -97,4 +97,4 @@ PacificaHueSL(SegmentSetPS &SegSet, bool AddWhiteCaps, uint8_t Hue, uint16_t Hue
 
 * uint8_t **[hue]()** -- The current hue setting, use `setHue()` to change.
 
-* uint8_t **[numSteps]()** -- How many steps there are per color gradient. You shouldn't need to change this.
+* uint8_t **[numSteps]()** -- How many steps there are per color gradient. Is set automatically, so you shouldn't need to change this.
