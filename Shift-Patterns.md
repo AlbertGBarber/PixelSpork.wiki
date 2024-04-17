@@ -117,6 +117,8 @@ With the pattern being called "arrowPattern".
 
 * Make sure you use the correct array lengths!
 
+* The direction the pattern moves is set by the segment set's segment directions. Changing the direction reverses the segments, and will in-turn reverse your pattern.
+
 * Patterns require a segment set as a input. This is tied to the pattern's `segSet` pointer, like in effects. You can change the `segSet` just as you would in effects, this will also change the `segSet` for any effects using the pattern. 
 
 ## shiftPatternPS Struct Info:
