@@ -2,14 +2,14 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 
 ## Description:
 
-An effect that moves a [shift pattern](https://github.com/AlbertGBarber/PixelSpork/wiki/Shift-Patterns) along _segment lines_. Shift patterns are manually created, and are used to draw more complex patterns like arrows, text?, flags, etc. Also see [Pattern Shifter (Seg)](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Shifter-(Seg)) for an alternate, orthogonal, version of this effect. 
+An effect that moves a [shift pattern](https://github.com/AlbertGBarber/PixelSpork/wiki/Shift-Patterns) along _segment lines_, from one _segment line_ to another. Shift patterns are manually created, and are used to draw more complex patterns like arrows, text?, flags, etc. Also see [Pattern Shifter (Seg)](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Shifter-(Seg)) for an alternate, orthogonal, version of this effect. 
 
 This effect moves a shift pattern from one _segment line_ to another, wrapping at the last segment line. Ie if you had a pattern where and single segment line was lit up, it would be shifted from one segment line to the next as the effect runs. (This doesn't change the pattern, all the movement is local to the effect). For this effect, patterns can be longer (have more segment lines) than the segment set. The pattern will cycle across the segments lines as the effect runs. However, your pattern "rows" must be the same length as the number of segments in the segment set, ie for a set with 5 segments, your pattern "rows" should be length 5, anything extra will not be drawn.
 
 For example, if I have an 4x4 matrix, arranged into 4 segment rows, and use the following pattern:
 
 ```C
-uint16_t basicPattern_arr[(6 + 2) * 3] = { <--(<<how long each "row"is>>) * <<number of rows>>
+uint16_t basicPattern_arr[(6 + 2) * 3] = { //<--(<<how long each "row"is>>) * <<number of rows>>
     0, 2,    0, 255, 0, 255, 0, 0
     2, 5,   255, 0, 255, 0,  0, 0
     5, 6,    0,  0,  0,  0,  0, 0 // <-- This row will be drawn even though we only have 4 segment lines, 
