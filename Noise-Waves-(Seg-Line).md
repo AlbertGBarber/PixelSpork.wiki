@@ -22,7 +22,7 @@ The brightness wave is generated using a cos() where the frequency and phase are
 
 The scale settings determine how fast the waves move and how large they are:
 
-* `phaseScale` -- Changes how fast the waves move. Must be greater than 0. Recommend between 3 - 15. Note that because the waves a noise based, their speed varies over time. `phaseScale` sets a cap on how fast they move: Higher is slower. The effect has diminishing returns at higher values.
+* `phaseScale` -- Changes how fast the waves move. Must be greater than 0. Recommend between 3 - 15. Note that because the waves are noise based, their speed varies over time. `phaseScale` sets a cap on how fast they move: Higher is slower. The effect has diminishing returns at higher values.
 
 * `freqScale` -- Sets how long the waves are. Must be greater than 0. Recommend between 3 - 10. The waves will vary in size over time, but this sets a minimum they will reach. Higher means longer waves.
         
@@ -32,7 +32,7 @@ The scale settings determine how fast the waves move and how large they are:
 
 * `blendSpeed` -- How fast the colors blend with time. Must be greater than 0. This is not a constructor setting, and is defaulted to 10. Lower values will make faster blends.
 
- * `blendSteps` -- How many steps there are between colors. This is not a constructor setting because the change to the effect isn't very noticeable unless below a certain value, which causes the colors to become coarse. Defaulted to 30.
+ * `blendSteps` -- How many steps there are between colors. Defaulted to 30. This is not a constructor setting because the change to the effect isn't very noticeable unless below a certain value, which causes the colors to become coarse.
 
 ### Cycling Colors:
                    
@@ -42,7 +42,7 @@ The offset cycling is controlled by the settings below. Note that the cycling is
 
 * `hue` -- Offsets the center of the FastLED noise, allowing you to shift the "center" color of the palette. By default it is incremented during every update cycle, but can also be set to a fixed value with cycling turned off. 
 
-* `hueCycle` (default true) -- Controls the `hue` offset cycling. When off (false) the `hue` offset will be fixed to its current value.
+* `hueCycle` (default true) -- Controls the `hue` offset cycling. When off (false) the hue offset will be fixed to its current value.
 
 ## Example Calls: 
 ```PHP
