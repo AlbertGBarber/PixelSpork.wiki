@@ -76,7 +76,7 @@ ParticlesSL particles(mainSegments, cybPnkPal_PS, 0, 3, 2, 60, 50, 1, 3, 2, 3, 0
     The will have a minimum size of 1, and a size range of 3 for up to 4 (1 + 3)
     They will have type 2 trails of length 3 and no variations in length (trail range is 0)
     Their bounce properties will be chosen at random (bounce is 2)
-    Their colors will be chosen at random from cybPnkPal_PS */
+    Their colors will be chosen at random from the cybPnkPal_PS palette.*/
 
     //Using a predefined particle set:
 ParticlesSL particles(mainSegments, particleSet, cybPnkPal_PS, CRGB::Red);
