@@ -8,23 +8,33 @@ Draws a repeated rainbow of a set length along segment lines, or whole segments,
 
 This is the 2D version of [Rainbow Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle-(Seg-Line-or-Seg)). It draws rainbows on segment lines or whole segments. For most effects I would combine the two effects, but since this is a very basic effect I wanted to keep it more user friendly, so I kept the 1D version.
 
-You can also achieve the same effect by using Pixel Spork's built-in [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes), with the [Color Mode Fill](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Mode-Fill-(Seg-Line-or-Seg)) effect. (also allows you to switch to different color modes)
+### `segMode`:
+`segMode` controls if the rainbow is drawn along segment lines or whole segments:
+* true -- The rainbow will be drawn across whole segments (each segment is a single shifting color).
+* false -- The rainbow will be drawn across segment lines (each line is a single shifting color).
+
+### Other Notes:
+* You can change all the effect's settings on the fly, but muse use `setLengh()` to change the rainbow's length.
+
+* You can also achieve the same effect by using Pixel Spork's built-in [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes), with the [Color Mode Fill](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Mode-Fill-(Seg-Line-or-Seg)) effect (also allows you to switch to different color modes).
 
 ## Example Calls: 
 ```PHP
 RainbowCycleSLSeg rainbowCycleSLSeg(mainSegments, 30, true, false, 80); 
-/*  Will draw rainbows of length 30, moving towards the end of the segment lines, at 80ms
-    The rainbows will be drawn along segment lines */
+/*  Will draw rainbows of length 30, 
+    moving towards the end of the segment lines (direct is true), at 80ms.
+    The rainbows will be drawn along segment lines (segMode is false). */
 
 RainbowCycleSLSeg rainbowCycleSLSeg(mainSegments, 50, false, true, 80); 
-/*  Will draw rainbows of length 50, moving from the last to first segment, at 80ms
-    The rainbow colors will be drawn on each segment */
+/*  Will draw rainbows of length 50, 
+     moving from the last to first segment (direct is false), at 80ms.
+    The rainbow colors will be drawn on each segment (segMode is true). */
 
 RainbowCycleSLSeg rainbowCycleSLSeg(mainSegments, false, true, 80); 
 /*  Will draw rainbows of length 255 
     (the length is set to 255 by default b/c it is omitted from the constructor), 
-    moving from the last to first segment, at 80ms
-    The rainbow colors will be drawn on each segment */
+    moving from the last to first segment (direct is false), at 80ms.
+    The rainbow colors will be drawn on each segment  (segMode is true).*/
 ```
 
 ## Constructor Definitions:
