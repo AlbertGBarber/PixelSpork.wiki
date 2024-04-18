@@ -49,16 +49,16 @@ Note that the effect has a `segSet` pointer like other effects, but the effect d
     The pattern has two dots which will blink on and off (they are cycling on and off the segment).
     This isn't a great display of the effect, since it really doesn't work with just a single segment. */
 
-    uint16_t patternSegs = mainSegments.numSegs;
+uint16_t patternSegs = mainSegments.numSegs;
 
-    uint16_t basicPattern_arr[(2 + 2) * 2] = { <--(<<how long each "row"is>>) * <<number of rows>>
-        0, 1,   0, 255,  //segment line 0, dot 1, then space
-        1, 2,   255, 0, //segment line 1, space, then dot 2
-    };
-    shiftPatternPS basicPattern(mainSegments, patternSegs, basicPattern_arr, SIZE(basicPattern_arr));
+uint16_t basicPattern_arr[(2 + 2) * 2] = { <--(<<how long each "row"is>>) * <<number of rows>>
+    0, 1,   0, 255,  //segment line 0, dot 1, then space
+    1, 2,   255, 0, //segment line 1, space, then dot 2
+};
+shiftPatternPS basicPattern(mainSegments, patternSegs, basicPattern_arr, SIZE(basicPattern_arr));
 
-    PatternShifterSeg patternShifterSeg(basicPattern, cybPnkPal_PS, 0, false, false, true, 100);
-/*  Will shift the "basicPattern" across its segment set using colors from cybPnkPal_PS
+PatternShifterSeg patternShifterSeg(basicPattern, cybPnkPal_PS, 0, false, false, true, 100);
+/*  Will shift the "basicPattern" across its segment set using colors from the cybPnkPal_PS palette
     The background is blank
     The pattern is not repeated across segment lines or segments (try turning segment lines repeats on)
     The segment shift direction is true (from first to last segment)
