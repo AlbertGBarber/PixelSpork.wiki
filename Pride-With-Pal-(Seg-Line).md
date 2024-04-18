@@ -54,14 +54,14 @@ PrideWPalSL prideWPal(mainSegments, 4, false, true, 80);
     The effect updates at 80ms */
 
 PrideWPalSL prideWPal(mainSegments, cybPnkPal_PS, true, true, 80);
-/*  Will do the effect using colors from cybPnkPal_PS
+/*  Will do the effect using colors from the cybPnkPal_PS palette
     The brightness waves will move with the colors
     The brightness wave values will be randomized, see init() for the ranges
     The effect updates at 80ms */
 
 //Big constructor with all the wave settings, for if you really want to experiment!
 PrideWPalSL prideWPal(mainSegments, cybPnkPal_PS, true, 20, 120, 250, 350, 20, 40, 3, 7, 60);
-/*  Will do the effect using colors from cybPnkPal_PS
+/*  Will do the effect using colors from the cybPnkPal_PS palette
     The brightness waves will move with the colors
     Colors will shift using 20 steps to blend the colors
     The brightnessThetaInc16 will vary from 120 to 250
