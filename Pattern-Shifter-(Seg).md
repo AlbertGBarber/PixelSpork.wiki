@@ -25,7 +25,7 @@ Patterns will be colored using the effect's palette. The background color will b
 
 Supports [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) for both the main and background colors.
 
-## Repeating Patterns:
+### Repeating Patterns:
 The shift pattern can be set to repeat, segment lines, segments, or both, which will draw the pattern as many times as possible along the segment set, so that the pattern seamlessly loops.
 
 EX: for a segment set with 10 lines and 8 segments:
@@ -37,7 +37,7 @@ You can change the repeating using the `setRepeat( bool newRepeatSeg, bool newRe
 
 Note that when repeating across segment lines, the pattern must fill evenly into the lines, otherwise part of the final repeat will be partially cut-off. For example, if we have a segment set with 10 lines, but our pattern is 3 lines long, the pattern will be repeated 4 times (10 / 3, rounding up), so that the entire segment set is filled. However, the total number of lines taken up by our repeated pattern is 12 (3 * 4), so the last 2 lines of the final repeat will be cut-off (12 -10). For the pattern to fit evenly, it would have to be either 2 or 5 lines long. This is not a problem when repeating across segments, because the pattern is shifted across them, so any cut-off parts will be cycled on/off.
 
-## The Effect's `segSet` pointer:
+### The Effect's `segSet` pointer:
 Note that the effect has a `segSet` pointer like other effects, but the effect doesn't take a segment set as an input. Instead it gets its `segSet` from the shift pattern (see [shift patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Shift-Patterns) for more detail). In other words, the effect's `segSet` pointer is bound to the shift pattern's `segSet` pointer. (Usually a shift pattern is intended to work with a specific segment set, so it made sense to include the segment set in the pattern itself). This info is only relevant if you plan on changing the segment set. If you do so, you should change the shift pattern's `segSet` rather than the effect's.
 
 ## Example Calls: 
