@@ -1,7 +1,8 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section. 
 
-## Description:
+You must understand [shift patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Shift-Patterns) to use this effect! This effect is really only useful for segment set with multiple segments (2D).
 
+## Description:
 An effect used to move [shift patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Shift-Patterns) along _segments_. Shift patterns are manually created, and are used to draw more complex patterns like arrows, text?, flags, etc. Also see [Pattern Shifter (Seg Line)](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Shifter-%28Seg-Line%29/) for an alternate, orthogonal, version of this effect. 
 
 This effect moves a shift pattern from one _segment_ to another, wrapping at the segment set end. Ie if you had a pattern where a single segment was lit up, it would be shifted from one segment to the next as the effect runs. (This doesn't change the pattern, all the movement is local to the effect). You can set the direction of the motion (first to last segment) or visa versa. For this effect, patterns can have more segments than the segment set (ie the shift pattern rows can be longer than `numSegs`). The pattern will cycle across the segments as the effect runs. However, because the pattern is not shifted across segment lines, the pattern cannot be longer than `numLines`, anything extra won't be drawn.
@@ -18,22 +19,26 @@ uint16_t basicPattern_arr[(6 + 2) * 3] = { <--(<<how long each "row"is>>) * <<nu
 ```
 The line number of the final row is line 5, but our segment set only has 4 lines (4 matrix columns). The extra 5th line will never be draw because the effect doesn't shift the pattern across segment lines. However, note that the pattern in each row (excluding the first 2 line markers) is length 6, with an alternating pattern. Although this is longer than our 4 matrix segments, the full row will be drawn eventually because the effect shifts the pattern across segments. So the final two columns will be cycled on/off as the pattern moves. 
 
-This effect is really only useful for segment set with multiple segments (2D).
+Patterns will be colored using the effect's palette. The background color will be draw on any pattern indexes with the value 255.
 
-The shift pattern can be set to repeat both along segment lines and segments, which will draw the pattern as many times as possible along the segment set. Repeating works best if you can fit an even number of patterns onto the segment set
+**Warning**, while you can change the color values of a pattern during runtime, you should avoid changing the row/column dimensions. You can change the pattern using the `setShiftPattern()` function.
+
+Supports [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) for both the main and background colors.
+
+## Repeating Patterns:
+The shift pattern can be set to repeat, segment lines, segments, or both, which will draw the pattern as many times as possible along the segment set, so that the pattern seamlessly loops.
 
 EX: for a segment set with 10 lines and 8 segments:
 * If you repeat along segment lines, a pattern that is 5 lines (number of "rows") long will be draw twice (10/5) (offset so the patterns don't overlap).
  
 * If you repeat along segments, a pattern that draws on 2 segments (number of pattern "columns") will be drawn four times (8/2).
 
-Patterns will be colored using the effect's palette. The background color will be draw on any pattern indexes with the value 255.
+You can change the repeating using the `setRepeat( bool newRepeatSeg, bool newRepeatLine )` function.
 
-Supports [color modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) for both the main and background colors.
+Note that when repeating across segment lines, the pattern must fill evenly into the lines, otherwise part of the final repeat will be partially cut-off. For example, if we have a segment set with 10 lines, but our pattern is 3 lines long, the pattern will be repeated 4 times (10 / 3, rounding up), so that the entire segment set is filled. However, the total number of lines taken up by our repeated pattern is 12 (3 * 4), so the last 2 lines of the final repeat will be cut-off (12 -10). For the pattern to fit evenly, it would have to be either 2 or 5 lines long. This is not a problem when repeating across segments, because the pattern is shifted across them, so any cut-off parts will be cycled on/off.
 
+## The Effect's `segSet` pointer:
 Note that the effect has a `segSet` pointer like other effects, but the effect doesn't take a segment set as an input. Instead it gets its `segSet` from the shift pattern (see [shift patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Shift-Patterns) for more detail). In other words, the effect's `segSet` pointer is bound to the shift pattern's `segSet` pointer. (Usually a shift pattern is intended to work with a specific segment set, so it made sense to include the segment set in the pattern itself). This info is only relevant if you plan on changing the segment set. If you do so, you should change the shift pattern's `segSet` rather than the effect's.
-
-**Warning**, while you can change the values of a pattern during runtime, you should avoid changing the row/column dimensions. 
 
 ## Example Calls: 
 ```PHP
@@ -97,7 +102,7 @@ PatternShifterSeg(shiftPatternPS &ShiftPattern, palettePS &Palette, CRGB BgColor
   Sets the effect's shift pattern.
 
 * ```C++
-  void setRepeat( bool newRepeatSeg, bool newRepeatLine); 
+  void setRepeat( bool newRepeatSeg, bool newRepeatLine ); 
   ```
   Sets if the shift pattern will be repeated along the segment set lines or/and segments.
     
