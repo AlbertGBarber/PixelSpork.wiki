@@ -5,7 +5,7 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 An effect based on the "RainbowFonts" pattern in [PixelBlaze](https://electromage.com/patterns). Features rainbow waves that grow and shrink. 
 The effect is largely the same as the original, but I've added the ability to change the frequency of the waves.
 
-The effect is adapted to work on segment lines for 2D use.
+The effect is adapted to work on segment lines for 2D use. Each line will be a single color.
 
 ## Example Calls: 
 ```PHP
