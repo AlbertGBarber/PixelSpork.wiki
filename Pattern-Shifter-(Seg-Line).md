@@ -21,7 +21,7 @@ The above pattern uses 5 segment lines (note the line start/end points for each 
 
 This effect is really only useful for segment set with multiple segments (2D).
 
-The shift pattern can be set to repeat, which will draw the pattern as many times as possible along the segment set. EX, for a segment set with 10 lines: if you repeat along segment lines, a pattern that is 5 lines long will be draw twice (10/5) (offset so the patterns don't overlap). Repeating works best if you can fit an even number of patterns onto the segment set.
+The shift pattern can be set to repeat, which will draw the pattern as many times as possible along the segment set, so that the pattern seamlessly loops. EX, for a segment set with 10 lines: if you repeat along segment lines, a pattern that is 5 lines long will be draw twice (10/5) (offset so the patterns don't overlap).
 
 Patterns will be colored using the effect's palette. The background color will be draw on any pattern indexes with the value 255.
 
