@@ -56,7 +56,7 @@ Note that the effect has a `segSet` pointer like other effects, but the effect d
     shiftPatternPS basicPattern(mainSegments, patternSegs, basicPattern_arr, SIZE(basicPattern_arr));
 
     PatternShifterSL patternShifterSL(basicPattern, cybPnkPal_PS, 0, false, 100);
-/*  Will shift the "basicPattern" across its segment set using colors from cybPnkPal_PS
+/*  Will shift the "basicPattern" across its segment set using colors from the cybPnkPal_PS palette
     The background is blank
     The pattern is not repeated
     The effect updates at 100ms */
