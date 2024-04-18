@@ -46,16 +46,16 @@ Note that the effect has a `segSet` pointer like other effects, but the effect d
     A super basic pattern for a segment set with a single segment (one strip)
     This pattern is just two dots separated by a space. */
 
-    uint16_t patternSegs = mainSegments.numSegs;
+uint16_t patternSegs = mainSegments.numSegs;
 
-    uint16_t basicPattern_arr[(1 + 2) * 3] = { <--(<<how long each "row" is>>) * <<number of rows>>
-        0, 1,   0,   //segment line 0, dot 1
-        1, 2,   255, //segment line 1, space
-        2, 3,   0,   //segment line 2, dot 2
-    };
-    shiftPatternPS basicPattern(mainSegments, patternSegs, basicPattern_arr, SIZE(basicPattern_arr));
+uint16_t basicPattern_arr[(1 + 2) * 3] = { <--(<<how long each "row" is>>) * <<number of rows>>
+    0, 1,   0,   //segment line 0, dot 1
+    1, 2,   255, //segment line 1, space
+    2, 3,   0,   //segment line 2, dot 2
+};
+shiftPatternPS basicPattern(mainSegments, patternSegs, basicPattern_arr, SIZE(basicPattern_arr));
 
-    PatternShifterSL patternShifterSL(basicPattern, cybPnkPal_PS, 0, false, 100);
+PatternShifterSL patternShifterSL(basicPattern, cybPnkPal_PS, 0, false, 100);
 /*  Will shift the "basicPattern" across its segment set using colors from the cybPnkPal_PS palette
     The background is blank
     The pattern is not repeated
