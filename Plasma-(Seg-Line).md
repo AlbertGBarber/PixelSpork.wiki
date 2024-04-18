@@ -55,7 +55,7 @@ PlasmaSL plasma(mainSegments, 3, 50, true, 80);
     The effect updates every 80ms */
 
 PlasmaSL plasma(mainSegments, cybPnkPal_PS, 80, false, 40);
-/*  Will do a the effect using colors from cybPnkPal_PS
+/*  Will do a the effect using colors from the cybPnkPal_PS palette
     with 80 blend steps between each color
     and the freqs and phases are not randomized 
     (set to defaults, and will not shift over time)
