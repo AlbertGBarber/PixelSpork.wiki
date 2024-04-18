@@ -4,11 +4,11 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 
 An effect to strobe a strip to mimic police lights, with some additional options. A strobe is a rapid blinking of light. An alternative to the general [Strobe (Seg Line)](https://github.com/AlbertGBarber/PixelSpork/wiki/Strobe-(Seg-Line-or-Seg)) effect.
 
-The base constructor takes two colors, but you can optionally pass in a pattern and palette, or just a palette instead. 
+The base constructor takes two colors, but you can optionally pass in a pattern and palette, or just a palette alone. 
 
 There are a few options for randomly choosing what pattern of strobes is used, how the strobe colors are chosen, when/if the strobing pauses, and more.
 
-The effect is adapted to work on segment lines or segments for 2D use, each segment line or segment will be a solid color when pulsing.
+The effect is adapted to work on segment lines or whole segments for 2D use (see `segMode`), each segment/segment line will be a solid color when pulsing.
 
 Supports [color modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) for both the main and background colors.
 
@@ -18,7 +18,7 @@ You can change the effect's settings freely on the fly.
 
 #### Strobe Modes (`pulseMode`):
 
-* 0 -- Pulse half the segment set in each color (alternating halves and colors), then pulse each color on the whole segment set.
+* 0 -- Pulse half the segment set in each color (alternating halves and colors), then pulse each color on the whole segment set (modes 1 and 2 combined).
 * 1 -- Pulse half the segment set in each color (alternating halves and colors).
 * 2 -- Pulse the whole segment set in each color (alternating colors).
 
@@ -55,7 +55,7 @@ PoliceStrobeSLSeg policeStrobe(mainSegments, CRGB::Red, CRGB::Blue, 0, 1, 0, 1, 
 
 PoliceStrobeSLSeg policeStrobe(mainSegments, cybPnkPal_PS, CRGB:Purple, 4, 500, 0, true, 50);
 /*  A more dynamic strobe
-    Will strobe all the colors in the cybPnkPal_PS, with 4 pulses at 50ms each.
+    Will strobe all the colors in the cybPnkPal_PS palette, with 4 pulses at 50ms each.
     The background color is purple
     Strobe mode 0 is used, so the strobe will alternate between strobing halves of the strip and the whole strip
     There is a 500ms pause between cycles 
