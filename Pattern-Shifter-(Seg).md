@@ -13,8 +13,11 @@ For example, if I have an 4x4 matrix, arranged into 4 segment rows, and use the 
 uint16_t basicPattern_arr[(6 + 2) * 3] = { <--(<<how long each "row"is>>) * <<number of rows>>
     0, 2,    0, 255, 0, 255, 0, 0
     2, 5,   255, 0, 255, 0,  0, 0
-    5, 6,    0,  0,  0,  0,  0, 0 // <-- This row WON'T be drawn b/c we only have 4 segment lines, but it wants to be drawn on the 5th line.
-//                          [-^^-]   <-- These columns will be drawn despite our matrix only having 4 segments because the effect shifts the pattern across segments.                                    
+    5, 6,    0,  0,  0,  0,  0, 0 // <-- This row WON'T be drawn b/c we only have 4 segment lines, 
+//                                       but it wants to be drawn on the 5th line.
+//                          [-^^-]   <-- These columns will be drawn despite our 
+//                                       matrix only having 4 segments because the effect 
+//                                       shifts the pattern across segments.                                    
 };
 ```
 The line number of the final row is line 5, but our segment set only has 4 lines (4 matrix columns). The extra 5th line will never be draw because the effect doesn't shift the pattern across segment lines. However, note that the pattern in each row (excluding the first 2 line markers) is length 6, with an alternating pattern. Although this is longer than our 4 matrix segments, the full row will be drawn eventually because the effect shifts the pattern across segments. So the final two columns will be cycled on/off as the pattern moves. 
