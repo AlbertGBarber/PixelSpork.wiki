@@ -73,13 +73,13 @@ Also note that if using the constructor, a random 3 color palette will be create
 uint8_t pattern_arr = {0, 2, 1};
 patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
 
-ShiftingSeaSL shiftingSea(mainSegments, pattern, cybPnkPal_PS, 20, 0, 3, 40);
+ShiftingSeaSL shiftingSea(mainSegments, pattern, cybPnkPal_PS, 20, 0, 3, 60);
 /*  Will shift through the colors from the cybPnkPal_PS palette,
     following the pattern above (color 0, then 2, then 1),
     with 20 steps between each shift, using shift mode 0
     grouping pixels by 3, at a rate of 40ms */
 
-ShiftingSeaSL shiftingSea(mainSegments, cybPnkPal_PS, 20, 0, 3, 0, 40);
+ShiftingSeaSL shiftingSea(mainSegments, cybPnkPal_PS, 20, 0, 3, 0, 60);
 shiftingSea.randomShift = true; //place in Arduino setup()
 /*  Will shift through the colors of the cybPnkPal_PS palette, 
     with 20 steps between each shift, using shift mode 0.
