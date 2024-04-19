@@ -75,7 +75,7 @@ patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
 
 ShiftingSeaSL shiftingSea(mainSegments, pattern, cybPnkPal_PS, 20, 0, 3, 40);
 /*  Will shift through the colors from the cybPnkPal_PS palette,
-    following to the pattern above (color 0, then 2, then 1),
+    following the pattern above (color 0, then 2, then 1),
     with 20 steps between each shift, using shift mode 0
     grouping pixels by 3, at a rate of 40ms */
 
