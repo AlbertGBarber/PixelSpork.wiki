@@ -9,8 +9,8 @@ The effect is adapted to work on segment lines for 2D use. Each line will be a s
 
 ## Example Calls: 
 ```PHP
-RainbowFontsSL rainbowFonts(mainSegments, 15, 80);
-//Will do the effect with a wave frequency of 15
+RainbowFontsSL rainbowFonts(mainSegments, 8, 80);
+//Will do the effect with a wave frequency of 8
 //The effect updates at 80ms
 ```
 
