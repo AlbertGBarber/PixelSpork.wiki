@@ -74,13 +74,15 @@ uint8_t pattern_arr = {0, 2, 1};
 patternPS pattern = {pattern_arr, SIZE(pattern_arr), SIZE(pattern_arr)};
 
 ShiftingSeaSL shiftingSea(mainSegments, pattern, cybPnkPal_PS, 20, 0, 3, 40);
-/*  Will shift through the colors of cybPnkPal_PS according to the pattern above (color 0, then 2, then 1),
+/*  Will shift through the colors from the cybPnkPal_PS palette,
+    following to the pattern above (color 0, then 2, then 1),
     with 20 steps between each shift, using shift mode 0
     grouping pixels by 3, at a rate of 40ms */
 
 ShiftingSeaSL shiftingSea(mainSegments, cybPnkPal_PS, 20, 0, 3, 0, 40);
 shiftingSea.randomShift = true; //place in Arduino setup()
-/*  Will shift through the colors of cybPnkPal_PS, with 20 steps between each shift, using shift mode 0.
+/*  Will shift through the colors of the cybPnkPal_PS palette, 
+    with 20 steps between each shift, using shift mode 0.
     grouping pixels by 3, no "blank" spaces are added to the shift pattern (bgMode 0).
     Because randomShift is turned on (via the extra line), the pixel offsets will vary over time.
     The effect updates at a rate of 40ms. */
