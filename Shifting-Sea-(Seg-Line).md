@@ -37,7 +37,7 @@ Note that pixels are shifted individually, so any grouping (see below) will be i
 #### Limiting Shifting:
 In `shiftMode` 1, all the offsets are set between 0 and `gradLength` to produce more unified color shifting. However, if random shifting is on, the offsets will drift over time, slowly reducing the unified look. Eventually this leads to the effect looking the same as `shiftMode` 0. 
             
-To keep the original look, but still allow variations via shifting, I've implemented a shift limiting system. The system is toggled on automatically  if `shiftMode` 1 is set a constructor, or can be set using `limitShift`. By default it limits the shift range to one `gradLength`, so colors are not more that one color ahead of the overall color. You can control the range via `shiftMax`. Note that the overall result is not perfect, and the effect will become more chaotic than at baseline, but it is much better than without. Also, you should probably leave the `shiftStep` at it's default of 1.
+To keep the original look, but still allow variations via shifting, I've implemented a shift limiting system. The system is controlled by the `limitShift` setting, and turned off by default (false). It is toggled on automatically if `shiftMode` 1 is set in a constructor. By default it limits the shift range to one `gradLength`, so colors are not more that one color ahead of the overall color. You can control the range via `shiftMax`. Note that the overall result is not perfect, and the effect will become more chaotic than at baseline, but it is much better than without. Also, you should probably leave the `shiftStep` at it's default of 1.
 
 For `shiftMode` 0, there is no real point in limiting shifting, as the offsets are already completely random.
 
@@ -51,14 +51,17 @@ In some cases, the effect looks better if there is a "blank" inserted into the g
 However, most palettes don't include a blank color, so I've build the effect to automatically add "blanks" to the shift pattern. This is controlled by the `bgMode` setting, which is included in the constructors.
 
 #### `bgMode`'s (uint8_t):
-Note that 255 is used to mark the "blank" spaces in the pattern. You can also add spaces to your own input patterns.
 * 0 -- No spaces (ex: {0, 1, 2, 3, 4}, where the values are palette indexes).
 * 1 -- One space added to the end of the pattern (ex: {0, 1, 2, 3, 4, 255}).
-* 2 -- A space is added after each color (ex: {0, 255, 1, 255, 2, 255, 3, 255, 4, 255})
+* 2 -- A space is added after each color (ex: {0, 255, 1, 255, 2, 255, 3, 255, 4, 255}).
+
+Note that 255 is used to mark the "blank" spaces in the pattern. You can also add spaces to your own input patterns.
 
 By default, the blank color is set to 0, but you can change it using the `*bgColor` setting (see Other Settings below).
 
 Can be changed during runtime using `setBgMode(uint8_t newMode)`. Changing the `bgMode` also re-creates the shift pattern, storing it in the local `patternTemp` variable.
+
+The new pattern will be set to follow all the palette colors in order. If you have a unique pattern you want to follow, you'll have to set it up manually.
 
 ### Rainbow Mode:
 
