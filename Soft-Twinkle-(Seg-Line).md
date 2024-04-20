@@ -21,7 +21,7 @@ I've mostly kept the effect the same as the original, only tweaking it to be abl
 
 ## Example Calls: 
 ```PHP
-SoftTwinklePS softTwinkle(mainSegments, 150, 20);
+SoftTwinkleSL softTwinkle(mainSegments, 150, 20);
 //Soft twinkles with density of 150, updating at a rate of 20ms
 ```
 
