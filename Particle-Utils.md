@@ -120,9 +120,9 @@ Note that the mostly functions use the particle settings as inputs. So that an i
     Another example: `setParticleSetProp(particleSet, 4, 1, 5, 2)`. Calls `setParticleSetTrails()` using 1 (`opt1`) as the `trailType`, 5 (`opt2`) as the `trailSize`, and 2 (`opt3`) as the range.
 
 * ```C++
-  void setParticleSetPosition( particleSetPS &particleSet, uint16_t partNum, uint16_t position, bool rand );
+  void setParticleSetStartPos( particleSetPS &particleSet, uint16_t partNum, uint16_t position, bool rand );
   ```
-  Sets a particle's (`partNum`) `startPosition` to the passed in value. If `rand` is true, the start position will be chosen randomly up to the passed in `position`. (generally use the segment set length as the position for `rand`).
+  Sets a particle's (`partNum`) `startPosition` to the passed in value. If `rand` is true, the start position will be chosen randomly up to the passed in `position`. (generally use the segment set length as the position for `rand`). Note that to reset the particle's position to the new start position, you'll need to call `resetParticle()`.
 
 * ```C++
   void setParticleSetDirection( particleSetPS &particleSet, uint16_t partNum, uint8_t direction );
