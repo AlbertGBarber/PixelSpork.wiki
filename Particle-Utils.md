@@ -36,12 +36,14 @@ Note that the mostly functions use the particle settings as inputs. So that an i
   Example usage:
   To build a particle set, you'll need a variable to store the set, and then use the `buildParticleSet()` function to fill it in. The function must be called during runtime, either in the setup() or loop() functions, however, if you create your set variable there, it will be local to the functions (so you wouldn't be able to use it outside of the loop or setup). To make the set easy to use, you'll need to create it globally (above the Arduino setup() function) and then fill it in later. Since the set is a struct, it's a little more complicated to create than a typical variable, follow the example code below to create it.
   ```C++
+  uint16_t numParticles = 3; //The number of particles in your set
+
   //create a global particle set variable, make sure to set the size to the number of particles you'll use when you build it
   //(don't ask about the double numParticles, just do it.....)
   particleSetPS mySet = {nullptr, numParticles, numParticles}; //above the Arduino setup function
   
   //Build the particle set using the build function
-  mySet = particleSetPS::buildParticleSet( ...settings here...); //in the Arduino setup/loop functions
+  mySet = particleSetPS::buildParticleSet( numParticles, etc... ); //in the Arduino setup/loop functions
   ```
 
   Function inputs:
