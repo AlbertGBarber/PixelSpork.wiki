@@ -34,7 +34,7 @@ For example, with a trail length of 4, and a body size of 1, the modes will prod
 * 3: `    *----`
 * 4: `*****`
 
-During effect creation you can only have one type of trail for your particles. However, after creation, you can use the [Particle Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils) `setAllTrailRand( <<options >>)` to add multiple trail types. You can also directly edit a particle's trail type within the particle set. 
+During effect creation you can only have one type of trail for your particles. However, after creation, you can use the [Particle Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils) `setAllTrailRand( *yourParticlesInstance.particleSet, options... )` to add multiple trail types. You can also directly edit a particle's trail type within the particle set. 
 
 ### Trail Fading:
 By default, the trails dim quickly in a non-linear fashion. This makes the particle "heads" brighter and standout more, which, in my opinion, looks better then just using a linear fade. You can control the linearity of the trail fades using the `dimPow` setting. A default of 80 is used in this effect. You can read the `dimPow` notes in [Particle Utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils#dimpow-int8_t)) for more.
@@ -84,7 +84,7 @@ ParticlesSL particles(mainSegments, cybPnkPal_PS, 0, 3, 2, 60, 50, 1, 3, 2, 3, 0
 ParticlesSL particles(mainSegments, particleSet, cybPnkPal_PS, CRGB::Red);
     //Will animate the particle set, placing it on a red background.
 
-    /* Tip: you can use particleUtilsPS::setAllTrailRand( <<options>> );
+    /* Tip: you can use particleUtilsPS::setAllTrailRand( *particles.particleSet, options... );
     to add multiple trail types to your particle set after creation.
     See the Particle Utils page for more! */
 ```
