@@ -38,7 +38,8 @@ Note that the mostly functions use the particle settings as inputs. So that an i
   ```C++
   uint16_t numParticles = 3; //The number of particles in your set
 
-  //create a global particle set variable, make sure to set the size to the number of particles you'll use when you build it
+  //create a global particle set variable, make sure set the size to numParticles
+  //(so you can pass it to a ParticleSL effect, and have it size its internal arrays correctly)
   //(don't ask about the double numParticles, just do it.....)
   particleSetPS mySet = {nullptr, numParticles, numParticles}; //above the Arduino setup function
   
