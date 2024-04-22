@@ -34,8 +34,14 @@ Note that the mostly functions use the particle settings as inputs. So that an i
   Fills in a given particle set with particles using the passed in options, while randomizing their settings. 
   
   Example usage:
+  To build a particle set, you'll need a variable to store the set, and then use the `buildParticleSet()` function to fill it in. The function must be called during runtime, either in the setup() or loop() functions, however, if you create your set variable there, it will be local to the functions (so you wouldn't be able to use it outside of the loop or setup). To make the set easy to use, you'll need to create it globally (above the Arduino setup() function) and then fill it in later. Follow the example code below when creating your set variable:
   ```C++
-  particleSetPS mySet = particleSetPS::buildParticleSet( ...settings here...);
+  //create a global particle set variable, make sure to set the size to the number of particles you'll use when you build it
+  //(don't ask about the double numParticles, just do it.....)
+  particleSetPS mySet = {nullptr, numParticles, numParticles}; //above the Arduino setup function
+  
+  //Build the particle set using the build function
+  mySet = particleSetPS::buildParticleSet( ...settings here...); //in the Arduino setup/loop functions
   ```
 
   Function inputs:
