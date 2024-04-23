@@ -73,7 +73,7 @@ SegmentSetPS halfSegsSet( leds, NUM_LEDS, halfSegs_arr, SIZE(halfSegs_arr) );
 
 <tr align="center">
 <td>
-   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/BreathEyeSL.gif" alt="Breath">
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/BreathEyeSL.gif" alt="Breath Eye">
 </td>
 <td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Breath-Eye-(Seg-Line)">Breath Eye (Seg Line)</a></h4></td>
 <td>Options for setting or randomizing the "eye" location, size, etc. Multiple modes for cycling colors, including a rainbow mode.</td>
@@ -82,11 +82,27 @@ SegmentSetPS halfSegsSet( leds, NUM_LEDS, halfSegs_arr, SIZE(halfSegs_arr) );
 
 <tr align="center">
 <td>
-   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/BreathEyeSL.gif" alt="Breath">
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ColorMeltSL.gif" alt="Color Melt">
 </td>
-<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Breath-Eye-(Seg-Line)">Breath Eye (Seg Line) Long Ass Name</a></h4></td>
-<td>Options for setting or randomizing the "eye" location, size, etc. Multiple modes for cycling colors, including a rainbow mode.</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Melt-(Seg-Line)">Color Melt (Seg Line)</a></h4></td>
+<td>Based on the <a href="https://electromage.com/patterns">Pixel Blaze</a> pattern of the same name. Shown in rainbow mode, but supports palettes as well. Looks much more fluid IRL.</td>
 <td>No</td>
+</tr>
+
+<tr align="center">
+<td>
+<div>1</div>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ColorModeFill_1.gif" alt="Color Mode Fill 1">
+<div>2</div>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ColorModeFill_2.gif" alt="Color Mode Fill 2">
+<div>3</div>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ColorModeFill_3.gif" alt="Color Mode Fill 3">
+<div>4</div>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ColorModeFill_4.gif" alt="Color Mode Fill 4">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Mode-Fill-(Seg-Line-or-Seg)">Color Mode Fill</a></h4></td>
+<td>Shown using <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes">color modes</a> 1 to 4. Ignore the slight glitches in the gifs, all segment lines/segments transition as solid colors. For mode 2, a "gradSegVal" of 5 was used.</td>
+<td>Yes</td>
 </tr>
 
 </table>
