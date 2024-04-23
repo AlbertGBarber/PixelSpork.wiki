@@ -78,4 +78,13 @@ Notes:
 <td>No</td>
 </tr>
 
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/BreathEyeSL.gif" alt="Breath">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Breath-Eye-(Seg-Line)">Breath Eye (Seg Line) Long Ass Name</a></h4></td>
+<td>Options for setting or randomizing the "eye" location, size, etc. Multiple modes for cycling colors, including a rainbow mode.</td>
+<td>No</td>
+</tr>
+
 </table>
