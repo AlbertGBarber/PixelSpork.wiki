@@ -56,10 +56,10 @@ SegmentSetPS halfSegsSet( leds, NUM_LEDS, halfSegs_arr, SIZE(halfSegs_arr) );
 
 <table align="center">
 <tr align="center">
-<td><h3>Effect Sample</h3></td>
-<td><h3>Effect Name</h3></td>
-<td><h3>Notes</h3></td>
-<td><h3>Supports <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)">Color Modes</a>?</h3></td>
+<td><b><u>Effect Sample</u></b></td>
+<td><b><u>Effect Name</u></b></td>
+<td><b><u>Notes</u></b></td>
+<td><b><u>Supports </u><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)">Color Modes</a>?</b></td>
 </tr>
 
 <tr align="center">
