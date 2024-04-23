@@ -1,3 +1,5 @@
+> Jump to the [Effect Sample Gifs](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#effect-samples).
+
 ## Overview
 This page shows an example of each effect in action and some quick reference info for each. 
 
@@ -36,7 +38,7 @@ SegmentSetPS halfSegsSet( leds, NUM_LEDS, halfSegs_arr, SIZE(halfSegs_arr) );
 
 ```
 
-Notes:
+### Notes:
 
 * The effect samples were captured using live pixel data with the aid of [Screen To Gif](https://www.screentogif.com/) and my fork of [NeoPill](https://github.com/AlbertGBarber/NeoPill_Expanded) (originally by [Randy Elwin](https://github.com/relwin)). While the software does a good job of representing the effects, it cannot replicate the "glow" of the pixels and looses a lot of color depth, so _**effects will look substantially better in real life**_, particularly those that have fading or transitioning colors.
 
