@@ -1,12 +1,12 @@
 ## Overview
 This page shows an example of each effect in action and some quick reference info for each. 
 
-All the effects will be run on the same 2D segment set, consisting of 60 LEDs split into two equal rows, formed into a serpentine matrix:
+All the effects will be run on the same 2D segment set, consisting of 60 LEDs split into two equal segments (rows), formed into a 2x30 matrix. While the LEDs are physically connected in serpentine order, matching the images below, the segments will be oriented in the same direction, so that they mirror one another. 
 
 <table align="center">
 <tr>
-<td align="center">Segment Set Layout (LEDs are in white)</td>
-<td align="center">Segment Set Layout with Numbers</td>
+<td align="center"><h3>Segment Set Layout (LEDs are in white)</h3></td>
+<td align="center"><h3>Segment Set Layout with Numbers</h3></td>
 </tr>
 <tr>
 <td align="center">
@@ -36,14 +36,46 @@ SegmentSetPS halfSegsSet( leds, NUM_LEDS, halfSegs_arr, SIZE(halfSegs_arr) );
 
 ```
 
-The effects will use the segment set above as is, drawing in 2D if able, with the following exceptions:
+Notes:
+
+* The effect samples were captured using live pixel data with the aid of [Screen To Gif](https://www.screentogif.com/) and my fork of [NeoPill](https://github.com/AlbertGBarber/NeoPill_Expanded) (originally by [Randy Elwin](https://github.com/relwin)). While the software does a good job of representing the effects, it cannot replicate the "glow" of the pixels and looses a lot of color depth, so _**effects will look substantially better in real life**_, particularly those that have fading or transitioning colors.
+
+* Unless otherwise noted, any 2D capable effects will use the segment set above as is. Any 1D effects, or samples treating the segment set as 1D will be called out. 
+
+* Unless otherwise noted, if possible, effects will use the built-in [cybPnkPal_PS](https://github.com/AlbertGBarber/PixelSpork/wiki/Built-in-Palettes#palette-list) palette (magenta-yellow-teal).
 
 * Some effects come in pairs, with one version configured to draw along segment lines and one on whole segments, such as [Fire2012 (Seg)](https://github.com/AlbertGBarber/PixelSpork/wiki/Fire2012-(Seg)) and [Fire2012 (Seg Line)](https://github.com/AlbertGBarber/PixelSpork/wiki/Fire2012-(Seg-Line)). For such effects, I'll show the segment line version only. 
 
-* Some effects have "fast" and "non-fast" versions. As their outputs are meant to be the same, I'll only show the non-fast variant.
+* Some effects have "fast" and "non-fast" versions. As their outputs are equivalent, I'll only show the non-fast variant.
 
-* Some 2D capable effects are easier to understand in 1D. For these I will treat the strip as a 1D line, and include a note. 
-
-Any effects that use can use a palette will use the built-in [cybPnkPal_PS](https://github.com/AlbertGBarber/PixelSpork/wiki/Built-in-Palettes#palette-list) palette (magenta-orange-teal), unless otherwise noted.
+* Many effects are highly customizable. In some cases I may include multiple samples of an effect to help better demonstrate its capabilities. 
 
 ## Effect Samples:
+
+<table align="center">
+<tr align="center">
+<td><h3>Effect Sample</h3></td>
+<td><h3>Effect Name</h3></td>
+<td><h3>Notes</h3></td>
+<td><h3>Supports <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)">Color Modes</a>?</h3></td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/Breath.gif" alt="Breath">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Breath">Breath</a></h4></td>
+<td>Multiple modes for cycling colors, including a rainbow mode.</td>
+<td>No</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/BreathEyeSL.gif" alt="Breath">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Breath-Eye-(Seg-Line)">Breath Eye (Seg Line)</a></h4></td>
+<td>Options for setting or randomizing the "eye" location, size, etc. Multiple modes for cycling colors, including a rainbow mode.</td>
+<td>No</td>
+</tr>
+
+</table>
