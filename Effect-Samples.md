@@ -230,6 +230,33 @@ SegmentSetPS halfSegsSet( leds, NUM_LEDS, halfSegs_arr, SIZE(halfSegs_arr) );
 <td>Yes<a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#larson-scanner-color-mode-support">*</a></td>
 </tr>
 
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/Lava.gif" alt="Lava">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Lava">Lava</a></h4></td>
+<td>1D only (but still looks 2D). Looks great IRL! Shown using default lava palette, but supports general palettes and has a rainbow mode. Quite customizable.</td>
+<td>No</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/Noise16.gif" alt="Noise16">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Noise16">Noise16</a></h4></td>
+<td>General noise playground based on the noise effects by <a href="https://github.com/atuline/FastLED-Demos/blob/master/noise16_3/noise16_3.ino">Andrew Tuline.</a> 1D only. Very customizable, but can be tricky to get a specific look.</td>
+<td>No</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/NoiseGradSL.gif" alt="Noise Gradient (Seg Line)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Noise-Gradient-(Seg-Line)">Noise Gradient (Seg Line)</a></h4></td>
+<td>Draws palette color gradients using noise. Lots of options.</td>
+<td>For BG</td>
+</tr>
+
 </table>
 
 ## Effect Sample Notes:
