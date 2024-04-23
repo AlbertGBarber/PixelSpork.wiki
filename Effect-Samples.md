@@ -105,4 +105,144 @@ SegmentSetPS halfSegsSet( leds, NUM_LEDS, halfSegs_arr, SIZE(halfSegs_arr) );
 <td>Yes</td>
 </tr>
 
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ColorWipeSeg.gif" alt="Color Wipe Seg">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Wipe-(Seg)">Color Wipe (Seg)</a></h4></td>
+<td>Color wipes segments pixel by pixel. Many options for looping in different ways. <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#color-wipe-seg-1">Loop Settings.</a></td>
+<td>Yes</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ColorWipeSLSeg.gif" alt="Color Wipe Seg Line or Seg">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Wipe-(Seg-Line-or-Seg)">Color Wipe (Seg Line or Seg)</a></h4></td>
+<td>Color wipes whole segment lines or segments. Many options for looping in different ways. <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#color-wipe-seg-line-or-seg-1">Loop Settings.</a></td>
+<td>Yes</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/CrossFadeCycle.gif" alt="Cross-fade Cycle">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Cross-Fade-Cycle">Cross-fade Cycle</a></h4></td>
+<td>Fades whole segment set through colors. Looks much better IRL. Options for choosing colors at random.</td>
+<td>No</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/DissolveSL.gif" alt="Dissolve (Seg Line)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Dissolve-(Seg-Line)">Dissolve (Seg Line)</a></h4></td>
+<td>Lots of options for how the next colors are chosen.</td>
+<td>Yes</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/Draw%20PatternSLSeg.PNG" alt="Draw Pattern (Seg Line)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Draw-Pattern-(Seg-Line-or-Seg)">Draw Pattern (Seg Line)</a></h4></td>
+<td>Draws a static pattern. Can be drawn across whole segments, segment lines, or individual pixels. Color length and spacing are customizable. May work well with a blending palette.</td>
+<td>Yes</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/EdgeBurstSL.gif" alt="Edge Burst (Seg Line)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Edge-Burst-(Seg-Line)">Edge Burst (Seg Line)</a></h4></td>
+<td>Based on the <a href="https://electromage.com/patterns">Pixel Blaze</a> pattern of the same name. Shown in rainbow mode, but supports palettes as well. Options for setting or randomizing the wave start point.</td>
+<td>No</td>
+</tr>
+
+<tr align="center">
+<td>
+<div>Twinkle Mode 0</div>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/FairyLightsSLSeg_0.gif" alt="Fairy Lights (Seg Line or Seg) Mode 0">
+<div>Twinkle Mode 1</div>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/FairyLightsSLSeg_1.gif" alt="Fairy Lights (Seg Line or Seg) Mode 1">
+<div>Twinkle Mode 2</div>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/FairyLightsSLSeg_2.gif" alt="Fairy Lights (Seg Line or Seg) Mode 2">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Fairy-Lights-(Seg-Line-or-Seg)">Fairy Lights (Seg Line or Seg)</a></h4></td>
+<td>Shown in 1D, but supports 2D along whole segments or segment lines. Multiple twinkling modes (all displayed).</td>
+<td>Yes</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/Fire2012Seg.gif" alt="Fire (Seg)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Fire2012-(Seg)">Fire2012 (Seg)</a> and <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Fire2012-(Seg-Line)">Fire2012 (Seg Line)</a></h4></td>
+<td>Segment version show, line version draws fires along each segment line. Supports custom palettes, shown using the firePal_PS built-in palette.</td>
+<td>No</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/FirefliesSL.gif" alt="Fireflies (Seg Line)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Fireflies-(Seg-Line)">Fireflies (Seg Line)</a></h4></td>
+<td>Randomly moving particles that fade in and out. Shown in 1D, but supports 2D. Supports palettes, but shown using a single color, CRGB(222, 144, 9).</td>
+<td>Yes</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/Fireworks.gif" alt="Fireworks (Seg Line)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Fireworks">Fireworks (Seg Line)</a></h4></td>
+<td>1D only. Lots of options for controlling size, speed, etc of the "fireworks".</td>
+<td>Yes</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/GlimmerSL.gif" alt="Glimmer (Seg Line)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Glimmer-(Seg-Line)">Glimmer (Seg Line)</a></h4></td>
+<td>Random groups of pixels that fade in and out. Looks better IRL.</td>
+<td>Yes</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/GradientCycleSL.gif" alt="Gradient Cycle (Seg Line)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Gradient-Cycle-(Seg-Line)">Gradient Cycle (Seg Line)</a> and <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Gradient-Cycle-Fast-(Seg-Line)">Fast version</a></h4></td>
+<td>Cycles gradients across the segment set. Looks MUCH better IRL. Fast version is less CPU intensive, but has restrictions.</td>
+<td>Yes</td>
+</tr>
+
+<tr align="center">
+<td>
+<div>Scan Mode 0</div>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/LarsonScannerSL.gif" alt="Larson Scanner Mode 0">
+<div>Scan Mode 2</div>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/LarsonScannerSL_2.gif" alt="Larson Scanner Mode 2">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Larson-Scanner-(Seg-Line)">Larson Scanner (Seg Line)</a></h4></td>
+<td>Replicates various classic "scanners", like Cylon, Kitt, etc. Modes 0 and 1 shown in CRGB::Red. Supports only a single color. Fading trails are MUCH nicer IRL.</td>
+<td>Yes<a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#larson-scanner-color-mode-support">*</a></td>
+</tr>
+
 </table>
+
+## Effect Sample Notes:
+
+### Color Wipe (Seg):
+
+`colorWipeSeg.setUpLoop(true, false, true, false, false, false, false);` was used to create the loop.
+
+### Color Wipe (Seg Line or Seg):
+
+`colorWipeSL.setUpLoop(true, 2, false, 1, true, false, false, false, false);` was used to create the loop.
+
+### Larson Scanner Color Mode Support:
+
+The Larson Scanner effect uses an instance of the [Particles](https://github.com/AlbertGBarber/PixelSpork/wiki/Particles-(Seg-Line)) effect. Particles supports color modes, but they are not set directly in the Larson Scanner effect. 
+
