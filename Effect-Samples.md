@@ -341,6 +341,7 @@ SegmentSetPS halfSegsSet( leds, NUM_LEDS, halfSegs_arr, SIZE(halfSegs_arr) );
 <td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Pride-With-Pal-(Seg-Line)">Pride With Pal (Seg Line)</a> and <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Wipe-(Seg)">Pride With Pal 2 (Seg Line)</a></h4></td>
 <td>Ported versions of <a href="https://github.com/FastLED/FastLED/blob/master/examples/Pride2015/Pride2015.ino">Pride2015</a> adapted for 2D and palettes (shown in rainbow mode). 
 
+
 In Pride With Pal 2 the colors move orthogonal to the original effect. This cannot be well represented on the two segment sample, but looks like <a href="https://imgur.com/pBlXfo7">this effect</a> (credit to Jason Coon for the inspiration!)</td>
 <td>No</td>
 </tr>
@@ -398,7 +399,11 @@ In Pride With Pal 2 the colors move orthogonal to the original effect. This cann
    <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ShiftingSeaSL_Mode1.gif" alt="Shifting Sea (Seg Line) Mode 1">
 </td>
 <td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Shifting-Sea-(Seg-Line)">Shifting Sea (Seg Line)</a></h4></td>
-<td>Creates a sea of changing colors by blending each segment line through the palette colors. The lines can be given a random offset (mode 0), or a limit range (mode 1). Also has a rainbow mode and options for inserting a backgound color in the cycle. Looks MUCH better IRL.</td>
+<td>Creates a sea of changing colors by blending each segment line through the palette colors. 
+
+The lines can be given a random offset (mode 0), or a limit range (mode 1). Also has a rainbow mode.
+
+Looks MUCH better IRL.</td>
 <td>No</td>
 </tr>
 
