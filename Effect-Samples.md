@@ -330,7 +330,9 @@ SegmentSetPS halfSegsSet( leds, NUM_LEDS, halfSegs_arr, SIZE(halfSegs_arr) );
    <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/PrideWPalSL.gif" alt="Pride With Pal (Seg Line)">
 </td>
 <td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Pride-With-Pal-(Seg-Line)">Pride With Pal (Seg Line)</a> and <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Wipe-(Seg)">Pride With Pal 2 (Seg Line)</a></h4></td>
-<td>Ported versions of <a href="https://github.com/FastLED/FastLED/blob/master/examples/Pride2015/Pride2015.ino">Pride2015</a> adapted for 2D and palettes (shown in rainbow mode). A fantastic effect! Note that in Pride With Pal 2 the colors move orthogonal to the original effect. This cannot be well represented on the two segment sample, but looks like <a href="https://imgur.com/pBlXfo7">this effect</a> (credit to Jason Coon for the inspiration!)</td>
+<td>Ported versions of <a href="https://github.com/FastLED/FastLED/blob/master/examples/Pride2015/Pride2015.ino">Pride2015</a> adapted for 2D and palettes (shown in rainbow mode). 
+
+In Pride With Pal 2 the colors move orthogonal to the original effect. This cannot be well represented on the two segment sample, but looks like <a href="https://imgur.com/pBlXfo7">this effect</a> (credit to Jason Coon for the inspiration!)</td>
 <td>No</td>
 </tr>
 
