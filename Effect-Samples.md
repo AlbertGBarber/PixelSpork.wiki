@@ -145,7 +145,7 @@ SegmentSetPS halfSegsSet( leds, NUM_LEDS, halfSegs_arr, SIZE(halfSegs_arr) );
 <td>
    <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/Draw%20PatternSLSeg.PNG" alt="Draw Pattern (Seg Line or Seg)">
 </td>
-<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Draw-Pattern-(Seg-Line-or-Seg)">Draw Pattern (Seg Line)</a></h4></td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Draw-Pattern-(Seg-Line-or-Seg)">Draw Pattern (Seg Line or Seg)</a></h4></td>
 <td>Draws a static pattern. Can be drawn across whole segments, segment lines, or individual pixels. 
 
 Color length and spacing are customizable. May work well with a blending palette.</td>
