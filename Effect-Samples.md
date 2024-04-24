@@ -143,10 +143,12 @@ SegmentSetPS halfSegsSet( leds, NUM_LEDS, halfSegs_arr, SIZE(halfSegs_arr) );
 
 <tr align="center">
 <td>
-   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/Draw%20PatternSLSeg.PNG" alt="Draw Pattern (Seg Line)">
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/Draw%20PatternSLSeg.PNG" alt="Draw Pattern (Seg Line or Seg)">
 </td>
 <td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Draw-Pattern-(Seg-Line-or-Seg)">Draw Pattern (Seg Line)</a></h4></td>
-<td>Draws a static pattern. Can be drawn across whole segments, segment lines, or individual pixels. Color length and spacing are customizable. May work well with a blending palette.</td>
+<td>Draws a static pattern. Can be drawn across whole segments, segment lines, or individual pixels. 
+
+Color length and spacing are customizable. May work well with a blending palette.</td>
 <td>Yes</td>
 </tr>
 
@@ -411,7 +413,11 @@ Looks MUCH better IRL.</td>
 <td>
    <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/StreamerSL.gif" alt="Streamer (Seg Line)">
 </td>
-<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-(Seg-Line)">Streamer (Seg Line)</a> and <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-Fast-(Seg-Line)">its fast version</a>, AND <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Waves-(Seg)">Segment Waves</a> and <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Waves-Fast-(Seg)">its fast version</a></h4></td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-(Seg-Line)">Streamer (Seg Line)</a> and <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-Fast-(Seg-Line)">its fast version</a>, 
+
+AND
+
+<a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Waves-(Seg)">Segment Waves</a> and <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Waves-Fast-(Seg)">its fast version</a></h4></td>
 <td>Lengths of color that smoothly move across segment lines (Streamer effect, shown), or whole segments (Segment Waves).</td>
 <td>Yes</td>
 </tr>
