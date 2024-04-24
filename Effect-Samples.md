@@ -101,7 +101,7 @@ SegmentSetPS halfSegsSet( leds, NUM_LEDS, halfSegs_arr, SIZE(halfSegs_arr) );
    <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ColorModeFill_4.gif" alt="Color Mode Fill 4">
 </td>
 <td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Mode-Fill-(Seg-Line-or-Seg)">Color Mode Fill</a></h4></td>
-<td>Shown using <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes">color modes</a> 1 to 4. Ignore the slight glitches in the gifs, all segment lines/segments transition as solid colors. For mode 2, a "gradSegVal" of 5 was used.</td>
+<td>Shown using <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes">color modes</a> 1 to 4. Ignore the slight glitches in the gifs, all segment lines/segments transition as solid colors. <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#color-mode-fill-notes">Config notes.</a></td>
 <td>Yes</td>
 </tr>
 
@@ -250,16 +250,102 @@ SegmentSetPS halfSegsSet( leds, NUM_LEDS, halfSegs_arr, SIZE(halfSegs_arr) );
 
 <tr align="center">
 <td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/NoiseSL.gif" alt="Noise (Seg Line)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Noise-(Seg-Line)">Noise (Seg Line)</a></h4></td>
+<td>A 2D noise playground, producing spots of color that shift and morph across the segment set. Lots of options, including a rainbow mode. Looks MUCH better in IRL, and works well in 1D.</td>
+<td>For BG</td>
+</tr>
+
+<tr align="center">
+<td>
    <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/NoiseGradSL.gif" alt="Noise Gradient (Seg Line)">
 </td>
 <td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Noise-Gradient-(Seg-Line)">Noise Gradient (Seg Line)</a></h4></td>
-<td>Draws palette color gradients using noise. Lots of options.</td>
+<td>Draws palette color gradients using noise. Lots of options. Looks MUCH better in IRL.</td>
 <td>For BG</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/NoiseWavesSL.gif" alt="Noise Waves (Seg Line)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Noise-Waves-(Seg-Line)">Noise Waves (Seg Line)</a></h4></td>
+<td>Waves of palette colors and brightness that grow and shrink using noise. Looks MUCH better in IRL.</td>
+<td>For BG</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/Pacifica.gif" alt="Pacifica">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Pacifica">Pacifica</a></h4></td>
+<td>Port of FastLED's <a href="https://github.com/FastLED/FastLED/blob/master/examples/Pacifica/Pacifica.ino">Pacifica</a> effect. 1D only. Has a much nicer teal-blue mix IRL.</td>
+<td>No</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/PacificaHueSL.gif" alt="Pacifica Hue (Seg Line)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Pacifica-Hue-(Seg-Line)">Pacifica Hue (Seg Line)</a></h4></td>
+<td>2D and multi-hue version of the Pacifica effect. Shown cycling through hues, but can be locked to a specific color.</td>
+<td>No</td>
+</tr>
+
+<tr align="center">
+<td>
+<div>Using Rear Trails</div>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ParticlesSL.gif" alt="Particles 0">
+<div>No Trails</div>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ParticlesSL_2.gif" alt="Particles 1">
+<div>Both Infinite and No Trails</div>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ParticlesSL_3.gif" alt="Particles 2">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Particles-(Seg-Line)">Particles</a></h4></td>
+<td>General particle drawing effect. Shown in 1D. Multiple trail options. Particles can be individually configured or randomized. Trail fading looks MUCH better IRL.</td>
+<td>Yes</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/PatternShifterSL.gif" alt="Pattern Shifter (Seg Line)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Shifter-(Seg-Line)">Pattern Shifter (Seg Line)</a> and <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Shifter-(Seg)">Pattern Shifter (Seg)</a></h4></td>
+<td>Moves custom patterns either along segments or segment lines (segment line version shown). Patterns are 2D and fully user defined. See <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#pattern-shifter-pattern">here</a> for the shift pattern used.</td>
+<td>Yes</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/PlasmaSL.gif" alt="Plasma (Seg Line)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Plasma-(Seg-Line)">Plasma (Seg Line)</a></h4></td>
+<td>Blended palette color waves that shift over time. Based on the code by <a href="https://github.com/atuline/FastLED-Demos/blob/master/PlasmaSL/PlasmaSL.ino">Andrew Tuline</a></td>
+<td>No</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/PrideWPalSL.gif" alt="Pride With Pal (Seg Line)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Pride-With-Pal-(Seg-Line)">Pride With Pal (Seg Line)</a> and <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Wipe-(Seg)">Pride With Pal 2 (Seg Line)</a></h4></td>
+<td>Ported versions of <a href="https://github.com/FastLED/FastLED/blob/master/examples/Pride2015/Pride2015.ino">Pride2015</a> adapted for 2D and palettes (shown in rainbow mode). A fantastic effect! Note that in Pride With Pal 2 the colors move orthogonal to the original effect. This cannot be well represented on the two segment sample, but looks like <a href="https://imgur.com/pBlXfo7">this effect</a> (credit to Jason Coon for the inspiration!)</td>
+<td>No</td>
 </tr>
 
 </table>
 
 ## Effect Sample Notes:
+
+### Color Mode Fill Notes:
+The segment set was configured to shift the color mode gradient using the following setup:
+
+```C++
+mainSegments.runOffset = true;
+mainSegments.gradSegVal = 5;
+mainSegments.offsetRateOrig = 80;
+```
 
 ### Color Wipe (Seg):
 
@@ -273,3 +359,18 @@ SegmentSetPS halfSegsSet( leds, NUM_LEDS, halfSegs_arr, SIZE(halfSegs_arr) );
 
 The Larson Scanner effect uses an instance of the [Particles](https://github.com/AlbertGBarber/PixelSpork/wiki/Particles-(Seg-Line)) effect. Particles supports color modes, but they are not set directly in the Larson Scanner effect. 
 
+### Pattern Shifter Pattern:
+The following shift pattern was used for the Pattern Shifter sample:
+
+```C++
+uint16_t wavePattern_arr[(2 + 2) * 6] = { //<--(<<how long each "row"is>>) * <<number of rows>>
+    0, 2,    0, 255,
+    2, 4,    1, 255,
+    4, 6,    2, 255,
+    6, 8,   255, 2,
+    8, 10,  255, 1,
+    10, 12, 255, 0,
+};
+
+shiftPatternPS wavePattern(mainSegments, mainSegments.numSegs, wavePattern_arr, SIZE(wavePattern_arr));
+```
