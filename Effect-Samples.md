@@ -215,7 +215,7 @@ SegmentSetPS halfSegsSet( leds, NUM_LEDS, halfSegs_arr, SIZE(halfSegs_arr) );
 </td>
 <td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Gradient-Cycle-(Seg-Line)">Gradient Cycle (Seg Line)</a> and <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Gradient-Cycle-Fast-(Seg-Line)">Fast version</a></h4></td>
 <td>Cycles gradients across the segment set. Looks MUCH better IRL. Fast version is less CPU intensive, but has restrictions.</td>
-<td>Yes</td>
+<td>No</td>
 </tr>
 
 <tr align="center">
@@ -327,6 +327,15 @@ SegmentSetPS halfSegsSet( leds, NUM_LEDS, halfSegs_arr, SIZE(halfSegs_arr) );
 
 <tr align="center">
 <td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/PoliceStrobeSL.gif" alt="Police Strobe">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Police-Strobe-(Seg-Line-or-Seg)">Police Strobe (Seg Line or Seg)</a></h4></td>
+<td>A strobe to mimic police lights. Multiple strobe modes avalible. Options for using dual colors (shown) or a palette.</td>
+<td>Yes</td>
+</tr>
+
+<tr align="center">
+<td>
    <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/PrideWPalSL.gif" alt="Pride With Pal (Seg Line)">
 </td>
 <td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Pride-With-Pal-(Seg-Line)">Pride With Pal (Seg Line)</a> and <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Wipe-(Seg)">Pride With Pal 2 (Seg Line)</a></h4></td>
@@ -335,6 +344,73 @@ SegmentSetPS halfSegsSet( leds, NUM_LEDS, halfSegs_arr, SIZE(halfSegs_arr) );
 In Pride With Pal 2 the colors move orthogonal to the original effect. This cannot be well represented on the two segment sample, but looks like <a href="https://imgur.com/pBlXfo7">this effect</a> (credit to Jason Coon for the inspiration!)</td>
 <td>No</td>
 </tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/RainbowCycle.gif" alt="Rainbow Cycle">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle">Rainbow Cycle</a></h4></td>
+<td>A very simple, but classic effect. A good place to start. Configurable rainbow length.</td>
+<td>No</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/RainbowCycleSLSeg.gif" alt="Rainbow Cycle (Seg Line or Seg)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Cycle-(Seg-Line-or-Seg)">Rainbow Cycle (Seg Line or Seg)</a></h4></td>
+<td>2D version of the Rainbow Cycle effect. Can be configured to draw along segments or segment lines.</td>
+<td>No</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/RainbowFontsSL.gif" alt="Rainbow Fonts (Seg Line)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Rainbow-Fonts-(Seg-Line)">Rainbow Fonts (Seg Line)</a></h4></td>
+<td>Based on the <a href="https://electromage.com/patterns">Pixel Blaze</a> pattern of the same name. Rainbow waves that grow and shrink. Mostly the same as the original effect, but adapted for 2D. More smooth IRL.</td>
+<td>No</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/RainSeg.gif" alt="Rain (Seg)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Rain-(Seg)">Rain (Seg)</a> and <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Rain-(Seg-Line)">Rain (Seg Line)</a></h4></td>
+<td>Falling rain drops that either fall along segment lines or segments (segments version shown). Multiple trail options. Fading trails look much better IRL.</td>
+<td>Yes</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/RollingWavesSL.gif" alt="Rolling Waves (Seg Line)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Rolling-Waves-(Seg-Line)">Rolling Waves (Seg Line)</a> and <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Rolling-Waves-Fast-(Seg-Line)">Fast version</a></h4></td>
+<td>Cycles waves across the strip. Leading, trailing, and double wave options. Looks MUCH better IRL, with clearer fades. Fast version is less CPU intensive, but has restrictions.</td>
+<td>Yes</td>
+</tr>
+
+<tr align="center">
+<td>
+<div>Shift Mode 0</div>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ShiftingSeaSL_Mode0.gif" alt="Shifting Sea (Seg Line) Mode 0">
+<div>Shift Mode 1</div>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ShiftingSeaSL_Mode1.gif" alt="Shifting Sea (Seg Line) Mode 1">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Shifting-Sea-(Seg-Line)">Shifting Sea (Seg Line)</a></h4></td>
+<td>Creates a sea of changing colors by blending each segment line through the palette colors. The lines can be given a random offset (mode 0), or a limit range (mode 1). Also has a rainbow mode and options for inserting a backgound color in the cycle. Looks MUCH better IRL.</td>
+<td>No</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/StreamerSL.gif" alt="Streamer (Seg Line)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-(Seg-Line)">Streamer (Seg Line)</a> and <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-Fast-(Seg-Line)">its fast version</a>, AND <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Waves-(Seg)">Segment Waves</a> and <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Waves-Fast-(Seg)">its fast version</a></h4></td>
+<td>Lengths of color that smoothly move across segment lines (Streamer effect, shown), or whole segments (Segment Waves).</td>
+<td>Yes</td>
+</tr>
+
 
 </table>
 
