@@ -398,8 +398,17 @@ In Pride With Pal 2 the colors move orthogonal to the original effect. This cann
    <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ScannerSL.gif" alt="Scanner (Seg Line)">
 </td>
 <td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Scanner-(Seg-Line)">Scanner (Seg Line)</a></h4></td>
-<td></td>
+<td>Creates a set of "scanner" waves. Lots of options for trails, configuring wave start positions, color swapping, bouncing, etc.</td>
 <td>Yes</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/SegWaves.gif" alt="Segment Waves">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Waves-(Seg)">Segment Waves</a> and <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Waves-Fast-(Seg)">its fast version</a></h4></td>
+<td>Lengths of color that smoothly move across whole segments, like <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples/#streamer-seg-line-and-its-fast-version" >Streamer</a> but for segments.</td>
+<td>Yes<a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#segement-waves-color-mode-restrictions">*</a></td>
 </tr>
 
 <tr align="center">
@@ -420,17 +429,69 @@ Looks MUCH better IRL.</td>
 
 <tr align="center">
 <td>
-   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/StreamerSL.gif" alt="Streamer (Seg Line)">
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ShimmerSL.gif" alt="Shimmer (Seg Line)">
 </td>
-<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-(Seg-Line)">Streamer (Seg Line)</a> and <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-Fast-(Seg-Line)">its fast version</a>, 
-
-AND
-
-<a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Waves-(Seg)">Segment Waves</a> and <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Waves-Fast-(Seg)">its fast version</a></h4></td>
-<td>Lengths of color that smoothly move across segment lines (Streamer effect, shown), or whole segments (Segment Waves).</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Shimmer-(Seg-Line)">Shimmer (Seg Line)</a></h4></td>
+<td>Randomly dims each pixel or segment line (configurable). Shown in CRGB::Red for clarity, but is palette compatible.</td>
 <td>Yes</td>
 </tr>
 
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/SoftTwinkleSL.gif" alt="Soft Twinkle (Seg Line)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Soft-Twinkle-(Seg-Line)">Soft Twinkle (Seg Line)</a></h4></td>
+<td>A very simple effect that mimics classic white incandescent Christmas lights that gently twinkle on/off. Color is fixed. Shown in 1D.</td>
+<td>No</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/StreamerSL.gif" alt="Streamer (Seg Line)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-(Seg-Line)">Streamer (Seg Line)</a> and <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Streamer-Fast-(Seg-Line)">its fast version</a></td>
+<td>Lengths of color that smoothly move across segment lines.</td>
+<td>Yes</td>
+</tr>
+
+<tr align="center">
+<td>
+<div>A Simple Strobe</div>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/StrobeSLSeg.gif" alt="Strobe (Seg Line or Seg)">
+<div>More Complex</div>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/StrobeSLSeg_2.gif" alt="Strobe (Seg Line or Seg) 2">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Strobe-(Seg-Line-or-Seg)">Strobe (Seg Line or Seg)</a></h4></td>
+<td>A 2D strobing effect with a lot of options, and multiple modes. See <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#strobe-sample-config">here</a> for second sample config.</td>
+<td>Yes</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/TheaterChaseSL.gif" alt="Theater Chase (Seg Line)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Theater-Chase-(Seg-Line)">Theater Chase (Seg Line)</a></h4></td>
+<td>A simpler version of <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples/#streamer-seg-line-and-its-fast-version">Streamer</a>. Customizable color lengths and spacing, but only supports one color at a time.</td>
+<td>Yes</td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/TwinkleSL.gif" alt="Twinkle (Seg Line)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-(Seg-Line)">Twinkle (Seg Line)</a>, <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-Fast-(Seg-Line)">its fast version</a>, and <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-2-(Seg-Line-or-Seg)">Twinkle 2</a>.</td>
+<td>Shown in 1D. Randomly fades pixels in and out using a configurable number of steps. Twinkle 2 is a more advanced version of the effect, with more customization, and can use single pixels, segment lines, or whole segments.</td>
+<td>Yes<a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#twinkle-2-color-mode-restrictions">*</a></td>
+</tr>
+
+<tr align="center">
+<td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/XmasLightsSLSeg.gif" alt="Xmas Lights (Seg Line or Seg)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/XmasLights-(Seg-Line-or-Seg)">Xmas Lights (Seg Line or Seg)</a></h4></td>
+<td>Mimics classic colored twinkling Christmas Lights by drawing a pattern of colors and toggling random pixels on/off. Can be drawn on segment lines, whole segments, or in 1D. Configurable pattern, twinkle color, density, etc.</td>
+<td>Yes</td>
+</tr>
 
 </table>
 
@@ -472,3 +533,23 @@ uint16_t wavePattern_arr[(2 + 2) * 6] = { //<--(<<how long each "row"is>>) * <<n
 
 shiftPatternPS wavePattern(mainSegments, mainSegments.numSegs, wavePattern_arr, SIZE(wavePattern_arr));
 ```
+
+### Segement Waves Color Mode Restrictions:
+
+The effect is only compatible with Color Modes 2, 4, 5, 7, 9, and 10. 
+
+### Strobe Sample Config:
+
+The following settings were applied to the strobe effect to produce the second sample:
+
+```C++
+strobe.sMode3Freq = 3;
+strobe.randMode = 2;
+strobe.alternate = true; 
+strobe.fillBg = false;
+strobe.fillBGOnPause = false; 
+```
+
+### Twinkle 2 Color Mode Restrictions:
+
+When twinkling whole segments, the [Twinkle 2](https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-2-(Seg-Line-or-Seg)) effect is not compatible with Color Modes 1, 6, 2, 7, 3, 8. (No restrictions if twinkling segment lines or individual pixels. 
