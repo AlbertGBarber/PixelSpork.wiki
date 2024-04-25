@@ -395,6 +395,15 @@ In Pride With Pal 2 the colors move orthogonal to the original effect. This cann
 
 <tr align="center">
 <td>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ScannerSL.gif" alt="Scanner (Seg Line)">
+</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Scanner-(Seg-Line)">Scanner (Seg Line)</a></h4></td>
+<td></td>
+<td>Yes</td>
+</tr>
+
+<tr align="center">
+<td>
 <div>Shift Mode 0</div>
    <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ShiftingSeaSL_Mode0.gif" alt="Shifting Sea (Seg Line) Mode 0">
 <div>Shift Mode 1</div>
