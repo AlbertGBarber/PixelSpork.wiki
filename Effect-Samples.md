@@ -477,7 +477,10 @@ Looks MUCH better IRL.</td>
 
 <tr align="center">
 <td>
+<div>Twinkle<div>
    <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/TwinkleSL.gif" alt="Twinkle (Seg Line)">
+<div>Twinkle 2 in 2D w/ Long Fades</div>
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/Twinkle2SLSeg.gif" alt="Twinkle2 (Seg Line or Seg)">
 </td>
 <td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-(Seg-Line)">Twinkle (Seg Line)</a>, <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-Fast-(Seg-Line)">its fast version</a>, 
 
