@@ -407,7 +407,7 @@ In Pride With Pal 2 the colors move orthogonal to the original effect. This cann
    <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/SegWaves.gif" alt="Segment Waves">
 </td>
 <td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Waves-(Seg)">Segment Waves</a> and <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Waves-Fast-(Seg)">its fast version</a></h4></td>
-<td>Lengths of color that smoothly move across whole segments, like <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples/#streamer-seg-line-and-its-fast-version" >Streamer</a> but for segments.</td>
+<td>Lengths of color that smoothly move across whole segments, like <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#streamer-seg-line-and-its-fast-version" >Streamer</a> but for segments.</td>
 <td>Yes<a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#segement-waves-color-mode-restrictions">*</a></td>
 </tr>
 
@@ -471,7 +471,7 @@ Looks MUCH better IRL.</td>
    <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/TheaterChaseSL.gif" alt="Theater Chase (Seg Line)">
 </td>
 <td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Theater-Chase-(Seg-Line)">Theater Chase (Seg Line)</a></h4></td>
-<td>A simpler version of <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples/#streamer-seg-line-and-its-fast-version">Streamer</a>. Customizable color lengths and spacing, but only supports one color at a time.</td>
+<td>A simpler version of <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#streamer-seg-line-and-its-fast-version">Streamer</a>. Customizable color lengths and spacing, but only supports one color at a time.</td>
 <td>Yes</td>
 </tr>
 
@@ -479,7 +479,11 @@ Looks MUCH better IRL.</td>
 <td>
    <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/TwinkleSL.gif" alt="Twinkle (Seg Line)">
 </td>
-<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-(Seg-Line)">Twinkle (Seg Line)</a>, <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-Fast-(Seg-Line)">its fast version</a>, and <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-2-(Seg-Line-or-Seg)">Twinkle 2</a>.</td>
+<td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-(Seg-Line)">Twinkle (Seg Line)</a>, <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-Fast-(Seg-Line)">its fast version</a>, 
+
+and 
+
+<a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Twinkle-2-(Seg-Line-or-Seg)">Twinkle 2</a>.</td>
 <td>Shown in 1D. Randomly fades pixels in and out using a configurable number of steps. Twinkle 2 is a more advanced version of the effect, with more customization, and can use single pixels, segment lines, or whole segments.</td>
 <td>Yes<a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#twinkle-2-color-mode-restrictions">*</a></td>
 </tr>
