@@ -2,7 +2,9 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 
 <table align="center">
 <tr>
-<td align="center">Utility Cycling Through cybPnkPal_PS on Streamer Effect (see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for Segment layout info) (palette colors are moving backwards)</td>
+<td align="center">Utility Cycling Through cybPnkPal_PS Palette on Streamer Effect (palette colors are moving backwards) 
+
+(see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for Segment layout info)</td>
 </tr>
 <tr>
 <td align="center">
