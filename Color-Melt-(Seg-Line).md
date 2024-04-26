@@ -1,5 +1,16 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+<table align="center">
+<tr>
+<td align="center">Effect Sample (see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for sample info)</td>
+</tr>
+<tr>
+<td align="center">
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ColorMeltSL.gif" alt="Color Melt Sample">
+</td>
+</tr>
+</table>
+
 ## Description:
 An effect based on the "RainbowMelt" pattern in [PixelBlaze](https://electromage.com/patterns) which produces rainbow bands that shift in an out. Basically a whole mess of rainbows. You can also supply your own colors with a palette. The effect is mostly the same as the original, but I've added the ability to change the melting frequency to speed up or slow down the melts, and also to slowly shift the melts across the strip.
 
