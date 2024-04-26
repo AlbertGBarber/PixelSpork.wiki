@@ -1,5 +1,7 @@
 > Jump to the [Effect Sample Gifs](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#effect-samples).
 
+### WARNING: Page Contains Flashing Lights.
+
 ## Overview
 This page shows an example of each effect in action and some quick reference info for each. 
 
