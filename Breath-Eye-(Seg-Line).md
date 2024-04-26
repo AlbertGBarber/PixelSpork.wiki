@@ -1,5 +1,16 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+<table align="center">
+<tr>
+<td align="center">Effect Sample (see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for sample info)</td>
+</tr>
+<tr>
+<td align="center">
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/BreathEyeSL.gif" alt="Breath Eye Sample">
+</td>
+</tr>
+</table>
+
 ## Description:
 Similar to the [Breath effect](https://github.com/AlbertGBarber/PixelSpork/wiki/Breath), but instead of using a single uniform color for the whole segment set, the breath radiates out from a central segment line. This creates something akin to a robotic glowing eye that fades in and out. The are some specific settings for the "eye", but otherwise, the effect is largely identical to [Breath](https://github.com/AlbertGBarber/PixelSpork/wiki/Breath). 
 
