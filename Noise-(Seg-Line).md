@@ -1,5 +1,16 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+<table align="center">
+<tr>
+<td align="center">Effect Sample (see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for sample info)</td>
+</tr>
+<tr>
+<td align="center">
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/NoiseSL.gif" alt="Effect Sample Gif">
+</td>
+</tr>
+</table>
+
 ## Description:
 
 An effect that maps 2D Perlin noise to a segment set by drawing the noise onto the segment lines (made simpler because a segment set acts like a matrix with dimensions `numLines x numSegs`). Much of this code is based on the FastLED noise example [here](https://github.com/FastLED/FastLED/blob/master/examples/NoisePlusPalette/NoisePlusPalette.ino). Overall, this effect is a sort of 2D noise playground, producing spots of color that shift and morph across the segment set. You have a number of options for tuning the noise an how it changes through time. The output colors can either be taken from a palette, or set to one of two rainbow modes. You can read more about FastLED noise [here](https://github.com/s-marley/FastLED-basics/tree/main/6.%20Noise).
