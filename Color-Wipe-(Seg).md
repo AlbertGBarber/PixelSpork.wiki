@@ -1,5 +1,16 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+<table align="center">
+<tr>
+<td align="center">Effect Samples (see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for sample info)</td>
+</tr>
+<tr>
+<td align="center">
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ColorWipeSeg.gif" alt="Effect Sample Gif">
+</td>
+</tr>
+</table>
+
 ## Description:
 
 An effect that colors one segment pixel in after another until all segments in a set are colored. This effect is similar to [Color Wipe (Seg Line or Seg)](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Wipe-(Seg-Line-or-Seg)), but instead of wiping whole lines or segments, it wipes each pixel of each segment in order. ie for a set with five segments, the first would be wiped one pixel at a time, then the second segment, etc.
