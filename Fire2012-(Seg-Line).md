@@ -2,7 +2,7 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 
 <table align="center">
 <tr>
-<td align="center">Effect Sample (see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for sample info) (Seg version shown for clarity)</td>
+<td align="center">Effect looks like this sample, but drawn along segment lines</td>
 </tr>
 <tr>
 <td align="center">
