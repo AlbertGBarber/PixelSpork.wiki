@@ -1,5 +1,16 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+<table align="center">
+<tr>
+<td align="center">Effect Sample (see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for sample info)</td>
+</tr>
+<tr>
+<td align="center">
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/EdgeBurstSL.gif" alt="Effect Sample Gif">
+</td>
+</tr>
+</table>
+
 ## Description:
 
 An effect based on the "EdgeBurst" pattern in [PixelBlaze](https://electromage.com/patterns) that produces a rainbow burst half-way along the strip, that then expands and reflects back. The effect is mostly the same as the original, but I've set the start point of the waves to be picked randomly (a random segment line) for each wave by default. This adds some nice variation to the effect. You can also set your own start point using `userOffset`. 
