@@ -1,5 +1,27 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+<table align="center">
+<tr>
+<td align="center" colSpan="3">Effect Sample (see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for sample info) (Trails look much better IRL)</td>
+</tr>
+<tr>
+<td align="center">
+<div>Single Trails (in 1D)</div>
+   <img align="center" width="90%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ParticlesSL.gif" alt="Effect Sample Gif 1">
+</td>
+
+<td align="center">
+<div>No Trails (in 2D)</div>
+   <img align="center" width="90%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ParticlesSL_2.gif" alt="Effect Sample Gif 2">
+</td>
+
+<td align="center">
+<div>No and Infinite Trails (in 2D)</div>
+   <img align="center" width="90%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ParticlesSL_3.gif" alt="Effect Sample Gif 3">
+</td>
+</tr>
+</table>
+
 ## Description:
  
 An effect for driving a set of particles. A particle is a moving pixel. A particle has a direction, speed, and can leave a trail that blends cleanly into the background color over the trail length (like waving a flame around, or a comet trail). Particles are grouped into particle sets. Each particle in a set has its own properties, so you can have multiple particles with different sizes, speeds, trails, etc. This effect animates a set of particles. For this effect, you have the option of using your own particle set, or have the effect create one for you. 
