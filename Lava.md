@@ -1,5 +1,16 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+<table align="center">
+<tr>
+<td align="center">Effect Sample (see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for sample info)</td>
+</tr>
+<tr>
+<td align="center">
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/Lava.gif" alt="Effect Sample Gif">
+</td>
+</tr>
+</table>
+
 ## Description:
 
 An effect based on the "Lava" code created by Scott Marley here: https://github.com/s-marley/FastLED-basics/tree/main/6.%20Noise/lava. A fairly simple, but great looking effect that uses FastLED noise functions to produce a lava-esque effect. You can also supply your own palette for the effect to add your own colors, choose to have a palette of random color be created, or use the rainbow for the colors. See more about FastLED noise [here](https://github.com/s-marley/FastLED-basics/tree/main/6.%20Noise).
