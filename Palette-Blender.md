@@ -2,7 +2,9 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 
 <table align="center">
 <tr>
-<td align="center">Three Color Palette Being Blended On Streamer (Seg Line) Effect (see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> Segment Set Layout info)</td>
+<td align="center">Streamer Effect Using 3 Color Palette Being Blended Through Random Colors
+
+(see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> segment layout info)</td>
 </tr>
 <tr>
 <td align="center">
