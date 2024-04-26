@@ -1,8 +1,4 @@
-<table align ="center">
-<tr align ="center"><td><h3>WARNING: Page Contains Flashing Lights.</h3></td></tr>
-</table>
-
-> Jump to the [Effect Sample Gifs](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#effect-samples).
+> Jump to the [Effect Sample Gifs](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#effect-samples-warning-contains-flashing-lights).
 
 ## Overview
 This page shows an example of each effect in action and some quick reference info for each. 
@@ -56,7 +52,7 @@ SegmentSetPS halfSegsSet( leds, NUM_LEDS, halfSegs_arr, SIZE(halfSegs_arr) );
 
 * Many effects are highly customizable. In some cases I may include multiple samples of an effect to help better demonstrate its capabilities. 
 
-## Effect Samples:
+## Effect Samples: (WARNING: Contains Flashing Lights)
 
 <table align="center">
 <tr align="center">
