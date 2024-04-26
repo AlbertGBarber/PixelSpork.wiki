@@ -1,5 +1,16 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+<table align="center">
+<tr>
+<td align="center">Effect Looks Like this Sample, But Drawn Along Segment Lines</td>
+</tr>
+<tr>
+<td align="center">
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/RainSeg.gif" alt="Effect Sample Gif">
+</td>
+</tr>
+</table>
+
 ## Description:
 
 An effect for producing a random set of falling particles, like rain, or the classic "Matrix" code animation. Drops spawn at the start (or end) of each _segment line_ in the segment set and "fall down" to the end of each line. The falling direction is configurable. This effect uses particles as the rain drops. See [Particles](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Struct-Info), and [Particle Utils page](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils) for the full details on particles. 
