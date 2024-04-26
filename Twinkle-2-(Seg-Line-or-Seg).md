@@ -1,5 +1,16 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+<table align="center">
+<tr>
+<td align="center">Effect Sample (see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for sample info)</td>
+</tr>
+<tr>
+<td align="center">
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/Twinkle2SLSeg.gif" alt="Effect Sample Gif">
+</td>
+</tr>
+</table>
+
 ## Description:
 Fades sets of randomly chosen segment lines, segments, or pixels in and out smoothly (like FastLED TwinkleFox). The effect gives you a lot of options to customize how the pixels fade in and out and also how they spawn and group together. The color of the pixels can be set to a single color, chosen randomly, of picked from a palette. See the Inputs Guide below for more details.
 
