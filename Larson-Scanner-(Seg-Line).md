@@ -1,5 +1,21 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+<table align="center">
+<tr>
+<td align="center" colSpan="2">Effect Sample (see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for sample info) (Trails are much more visible IRL)</td>
+</tr>
+<tr>
+<td align="center">
+<div>Scan Mode 0</div>
+   <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/LarsonScannerSL.gif" alt="Scan Mode 0 Sample Gif">
+</td>
+<td align="center">
+<div>Scan Mode 2</div>
+   <img align="center" width="70%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/LarsonScannerSL_2.gif" alt="Scan Mode 2 Sample Gif">
+</td>
+</tr>
+</table>
+
 ## Description:
 
 This effect is intended to be a short-hand for re-creating some classic scanner effects (Cylon, Kitt). Allows you to pick the scan type, color, the size of the scan particles, etc. 
