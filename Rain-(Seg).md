@@ -1,5 +1,16 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+<table align="center">
+<tr>
+<td align="center">Effect Sample (see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for sample info) (Trails look much better IRL)</td>
+</tr>
+<tr>
+<td align="center">
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-[Wiki](https://github.com/AlbertGBarber/Pixel-Spork-Wi" alt="Effect Sample Gif">
+</td>
+</tr>
+</table>
+
 ## Description:
 
 An effect for producing a random set of falling particles, like rain, or the classic "Matrix" code animation. Drops spawn at the start of each _segment_ in the segment set and "fall down" to the end of the segment. This effect uses particles as the rain drops. See [Particles](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Struct-Info), and [Particle Utils page](https://github.com/AlbertGBarber/PixelSpork/wiki/Particle-Utils) for the full details on particles.
