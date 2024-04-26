@@ -4,7 +4,7 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 <tr>
 <td align="center">Noise Palette on Twinkle Effect in 1D, Cycling Through Hues
 
-(see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for sample info)</td>
+(see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for segment layout info)</td>
 </tr>
 <tr>
 <td align="center">
