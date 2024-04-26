@@ -1,5 +1,22 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+<table align="center">
+<tr>
+<td align="center" colSpan="2">Effect Sample (see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for sample info)</td>
+</tr>
+<tr>
+<td align="center">
+<div>Shift Mode 0</div>
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ShiftingSeaSL_Mode0.gif" alt="Mode 0 Gif">
+</td>
+
+<td align="center">
+<div>Shift Mode 1</div>
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ShiftingSeaSL_Mode1.gif" alt="Mode 1 Gif">
+</td>
+</tr>
+</table>
+
 ## Description:
 
 Blends each pixel through a pattern of colors. Each pixel is given an random offset to place it somewhere mid-fade between two colors, so the result is a shifting sea of colors. The pattern colors are taken from passed in palette. There are constructor options for just using a palette
