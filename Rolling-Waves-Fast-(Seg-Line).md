@@ -1,5 +1,16 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+<table align="center">
+<tr>
+<td align="center">Effect Sample (see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for sample info) (Waves look much better IRL)</td>
+</tr>
+<tr>
+<td align="center">
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/RollingWavesSL.gif" alt="Effect Sample Gif">
+</td>
+</tr>
+</table>
+
 ## Description:
 
 This effect is the "Fast" version of [Rolling Waves](https://github.com/AlbertGBarber/PixelSpork/wiki/Rolling-Waves-(Seg-Line)).
