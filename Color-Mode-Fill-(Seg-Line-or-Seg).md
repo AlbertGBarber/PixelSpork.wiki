@@ -1,5 +1,31 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+<table align="center">
+<tr>
+<td align="center" colSpan="2" >Effect Sample (see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for sample info)</td>
+</tr>
+<tr>
+<td align="center">
+<div>Mode 1</div>
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ColorModeFill_1.gif" alt="Mode 1">
+</td>
+<td align="center">
+<div>Mode 2</div>
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ColorModeFill_2.gif" alt="Mode 2">
+</td>
+</tr>
+<tr>
+<td align="center">
+<div>Mode 3</div>
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ColorModeFill_3.gif" alt="Mode 3">
+</td>
+<td align="center">
+<div>Mode 4</div>
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ColorModeFill_4.gif" alt="Mode 4">
+</td>
+</tr>
+</table>
+
 ## Description:
 
 Not a full effect, but could be used as one. Fills in the Segment Set using the specified `colorMode` (see [colorModes ](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes)) at the specified rate. Useful for drawing simple rainbow shifting effects on a Segment Set using color modes or filling in a background before drawing an effect. For shifting rainbows, remember to set your Segment Set `runOffset` to true!
