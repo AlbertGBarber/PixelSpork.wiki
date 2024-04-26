@@ -1,5 +1,18 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+<table align="center">
+<tr>
+<td align="center">Noise Palette on Twinkle Effect in 1D, Cycling Through Hues
+
+(see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for sample info)</td>
+</tr>
+<tr>
+<td align="center">
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Utility%20Samples/NoisePalette_onTwinkle.gif" alt="Effect Sample Gif">
+</td>
+</tr>
+</table>
+
 ## Description:
 
 Generates a palette where the colors vary over time using FastLED [Perlin noise](https://github.com/s-marley/FastLED-basics/tree/main/6.%20Noise). You pick the size of the palette, a base hue, and how much the hue can vary by, and the utility does the rest. This allows you to create "themed or mood" palettes, such as a an ocean or forest palette, where all the colors vary between different blues or greens. 
