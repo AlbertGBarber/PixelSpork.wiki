@@ -1,5 +1,16 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+<table align="center">
+<tr>
+<td align="center">Utility Cycling Colors of cybPnkPal_PS Palette on Streamer Effect (Slider Palette of Length 2) (see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for segment layout info)</td>
+</tr>
+<tr>
+<td align="center">
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Utility%20Samples/PaletteSlider_onStreamer.gif" alt="Effect Sample Gif">
+</td>
+</tr>
+</table>
+
 ## Description:
 A utility that takes an input palette and produces an output palette that is a "window" of the input. The window shifts across the input palette over time, smoothly blending between its colors. For example, lets say you have a palette that contains a bunch of themed colors, like for Christmas, Halloween, etc. You also have an effect that you'd like to use with the palette, but not use all the colors at once. Maybe you'd only like to have two colors at a time, such as red/green for Christmas, and then cycle through pairs of colors. This utility allows you to do that by creating an output palette that shifts through sections of the input over time.
 
