@@ -1,5 +1,7 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+#### Effect looks very similar to [this video](https://imgur.com/pBlXfo7), credit to [Jason Coon](https://www.evilgeniuslabs.org/).
+
 ## Description:
 
 An effect based on [Pride2015](https://gist.github.com/kriegsman) by Mark Kriegsman, and the work done by Jason Coon [here](https://github.com/jasoncoon/fibonacci-demoreel). This version of the effect draws bands of color that shift out/in along segment lines, while brightness waves rotate around the segment set (each pixel gets one brightness that changes over time) creating ever-changing waves of color that shift and blend. I have further adapted the effect use a palette for colors (although you can still achieve the original Pride2015 effect using rainbow mode). Overall it looks similar to Jason Coon's Pride version as applied to his fibonacci: [here](https://www.youtube.com/watch?list=PLUYGVM-2vDxJpEjrSeHCH8u1hxFz4qawU&v=b4lfvXZvJuk&feature=emb_title).
