@@ -1,5 +1,16 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+<table align="center">
+<tr>
+<td align="center">Effect Sample (see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for sample info) (Shown in 1D)</td>
+</tr>
+<tr>
+<td align="center">
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/TwinkleSL.gif" alt="Effect Sample Gif">
+</td>
+</tr>
+</table>
+
 ## Description:
 Fades random pixels in and out (like FastLED TwinkleFox). The color of the pixels can be set to a single color, chosen randomly, or picked from a palette. The number of fade in and out steps is set by `fadeInSteps` and `fadeOutSteps`, allowing you full customization over how the effect pixels look. Try a single fade in step, with 5+ fade out steps for a "rain drop" type look.
 
