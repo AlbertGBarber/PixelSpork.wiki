@@ -1,5 +1,26 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+
+<table align="center">
+<tr>
+<td align="center" colSpan="3">Effect Sample (see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for sample info)</td>
+</tr>
+<tr>
+<td align="center">
+<div>Mode 0</div>
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/FairyLightsSLSeg_0.gif" alt="Mode 0 Gif">
+</td>
+<td align="center">
+<div>Mode 1</div>
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/FairyLightsSLSeg_1.gif" alt="Mode 1 Gif">
+</td>
+<td align="center">
+<div>Mode 2</div>
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/FairyLightsSLSeg_2.gif" alt="Mode 2 Gif">
+</td>
+</tr>
+</table>
+
 ## Description:
 
 Fills in a set number of random segment lines, segments, or single pixels one at a time before turning them off in sequence. There a multiple sequence modes for turning the pixels on/off. Overall, the effect is meant to be similar to some classic fairy light twinkle modes. The color of the twinkles can be set to a single color, chosen randomly, or picked from a palette.
