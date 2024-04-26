@@ -2,7 +2,9 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 
 <table align="center">
 <tr>
-<td align="center">Utility Cycling Colors of cybPnkPal_PS Palette on Streamer Effect (Slider Palette of Length 2) (see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for segment layout info)</td>
+<td align="center">Utility Cycling Colors of cybPnkPal_PS Palette on Streamer Effect (Slider Palette of Length 2)
+
+(see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for segment layout info)</td>
 </tr>
 <tr>
 <td align="center">
