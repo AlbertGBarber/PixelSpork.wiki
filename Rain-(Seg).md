@@ -6,7 +6,7 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 </tr>
 <tr>
 <td align="center">
-   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-[Wiki](https://github.com/AlbertGBarber/Pixel-Spork-Wi" alt="Effect Sample Gif">
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/RainSeg.gif" alt="Effect Sample Gif">
 </td>
 </tr>
 </table>
