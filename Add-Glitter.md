@@ -1,5 +1,18 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+<table align="center">
+<tr>
+<td align="center">Utility Drawing White Glitter On Top Of Color Mode Fill Effect (mode 3)
+
+(see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for sample info)</td>
+</tr>
+<tr>
+<td align="center">
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Utility%20Samples/AddGlitterPS_onColorModeFill_3.gif" alt="Effect Sample Gif">
+</td>
+</tr>
+</table>
+
 ## Description:
 A utility effect that lights up random pixels to add "glitter" to an existing effect. The utility is specifically built to run on the same segment set as another effect and includes several mechanisms to help sync the effects.
 
