@@ -1,5 +1,16 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+<table align="center">
+<tr>
+<td align="center">Effect Sample (see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for sample info)</td>
+</tr>
+<tr>
+<td align="center">
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/XmasLightsSLSeg.gif" alt="Effect Sample Gif">
+</td>
+</tr>
+</table>
+
 ## Description:
 
 The goal of this effect is to mimic classic twinkling Christmas lights. Ie, a pattern of repeating colors where lights blink on and off occasionally. I implemented this by using random chance to toggle the state of each pixel during each update cycle, with different probabilities for a pixel turning off vs turning on. By playing around with the two chance values, you can produce a wide variety of twinkling effects with different on/off ratios.
