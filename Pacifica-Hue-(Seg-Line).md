@@ -1,5 +1,16 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+<table align="center">
+<tr>
+<td align="center">Effect Sample (see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for sample info) (Shown cycling through hues)</td>
+</tr>
+<tr>
+<td align="center">
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/PacificaHueSL.gif" alt="Effect Sample Gif">
+</td>
+</tr>
+</table>
+
 ## Description:
 
 An effect based on the pacific code [here](https://github.com/FastLED/FastLED/blob/master/examples/PacificaSL/PacificaSL.ino). This is an alternate version of the original [Pacifica](https://github.com/AlbertGBarber/PixelSpork/wiki/Pacifica), that I've adapted to work in 2D, while also allowing you to change the overall color of the waves. This produces uniform waves that shift across the whole segment set, which shift between a colors in a limited hue range. 
