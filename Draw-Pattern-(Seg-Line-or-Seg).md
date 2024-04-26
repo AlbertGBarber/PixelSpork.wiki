@@ -1,5 +1,17 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+<table align="center">
+<tr>
+<td align="center">Effect Sample (see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for sample info)</td>
+</tr>
+<tr>
+<td align="center">
+<div>The Effect Draws a Static Pattern</div>
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/Draw%20PatternSLSeg.PNG" alt="Effect Sample">
+</td>
+</tr>
+</table>
+
 ## Description:
 
 Draws a fixed color pattern at a set refresh rate. Useful for backgrounds, or maybe combining with a palette utility to change colors.
