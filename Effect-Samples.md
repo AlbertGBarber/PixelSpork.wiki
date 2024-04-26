@@ -1,4 +1,6 @@
-### WARNING: Page Contains Flashing Lights.
+<table align ="center">
+<tr align ="center"><td><h3>WARNING: Page Contains Flashing Lights.</h3></td></tr>
+</table>
 
 > Jump to the [Effect Sample Gifs](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#effect-samples).
 
