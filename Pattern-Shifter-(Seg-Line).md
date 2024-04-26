@@ -1,5 +1,16 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+<table align="center">
+<tr>
+<td align="center">Effect Sample (see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for sample info and <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#pattern-shifter-pattern">here</a> for the Shift Pattern used)</td>
+</tr>
+<tr>
+<td align="center">
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/PatternShifterSL.gif" alt="Effect Sample Gif">
+</td>
+</tr>
+</table>
+
 You must understand [shift patterns](https://github.com/AlbertGBarber/PixelSpork/wiki/Shift-Patterns) to use this effect! This effect is really only useful for segment set with multiple segments (2D).
 
 ## Description:
