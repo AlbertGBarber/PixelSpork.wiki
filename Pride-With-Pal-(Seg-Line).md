@@ -1,5 +1,16 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+<table align="center">
+<tr>
+<td align="center">Effect Sample (see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> for sample info)</td>
+</tr>
+<tr>
+<td align="center">
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/PrideWPalSL.gif" alt="Effect Sample Gif">
+</td>
+</tr>
+</table>
+
 ## Description:
 
 An effect based on [Pride2015](https://gist.github.com/kriegsman) by Mark Kriegsman, and the work done by Jason Coon [here](https://github.com/jasoncoon/fibonacci-demoreel). Like the original effect, this version draws bands of color and brightness, creating ever-changing waves of color that shift and blend, however, I have adapted the effect to work in 2D using segment lines, and to use a palette for colors (the original effect can still be achieved by using a 1D segment set and rainbow mode).
