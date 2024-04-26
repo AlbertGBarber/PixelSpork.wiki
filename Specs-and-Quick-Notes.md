@@ -1,4 +1,3 @@
-Needs videos link in "Effects"
 
 Below I'll list various specs, limits, and quick notes for Pixel Spork. Use these as a quick reference. 
 
@@ -82,6 +81,8 @@ Jump to: [Performance](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-an
 
 * [Effect Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics) wiki page.
 
+* To view a short sample of each effect, see [Effect Samples](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples).
+
 * All effects are class-based. 
 
 * All effects require a Segment Set on which to draw. Multiple effects on the same Segment Set are not supported, but simultaneous effects on different Segment Sets are. 
@@ -91,8 +92,6 @@ Jump to: [Performance](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-an
 * Effects tagged with **Seg** or **Seg Line** ("Seg" or "SL" in the effect's name in code) will automatically be drawn in 2D when given a 2D Segment Set. 
 
 * Each effect has its own dedicated wiki page, see the drop down "Effect List" in the right-hand wiki sidebar.
-
-* To view a short clip of each effect, see here.
 
 ### Utility Classes:
 
