@@ -7,12 +7,12 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 <tr>
 <td align="center">
 <div>Shift Mode 0</div>
-   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ShiftingSeaSL_Mode0.gif" alt="Mode 0 Gif">
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ShiftingSeaSL_Mode0.gif" alt="Mode 0 Gif">
 </td>
 
 <td align="center">
 <div>Shift Mode 1</div>
-   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ShiftingSeaSL_Mode1.gif" alt="Mode 1 Gif">
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/ShiftingSeaSL_Mode1.gif" alt="Mode 1 Gif">
 </td>
 </tr>
 </table>
