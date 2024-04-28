@@ -1,3 +1,9 @@
+> Jump to
+* [My Code Doesn't Compile](https://github.com/AlbertGBarber/PixelSpork/wiki/Getting-Help#my-code-doesnt-compile).
+* [My Code Compiles But Nothing Happens](https://github.com/AlbertGBarber/PixelSpork/wiki/Getting-Help#my-code-compiles-but-nothing-happens).
+* [My LEDs Light Up But The Output Doesn't Look Right or Crashes](https://github.com/AlbertGBarber/PixelSpork/wiki/Getting-Help#my-leds-light-up-but-the-output-doesnt-look-right-or-crashes).
+* [Reaching Out](https://github.com/AlbertGBarber/PixelSpork/wiki/Getting-Help#reaching-out).
+
 ## Overview:
 
 This page is intended to serve as a general debugging and troubleshooting guide. The goal of this guide is more to help you pin-point where a bug is occurring rather than to provide specific fixes, as it's impossible to cover every circumstance. 
@@ -40,7 +46,7 @@ Generally the Arduino compiler will give you an error message about why your cod
      
       * If an effect doesn't work, try to adjust the input arguments or settings to pin-point which setting is causing the issue and/or try running the effect's examples from its wiki page. All effects should work as long as their inputs/settings are reasonable (not out of range, un-initlized, etc). If you find an input/setting combo that should work, but doesn't, you may have found a bug, please open an issue using Github.
 
-## My Code Lights Up the LEDs, but the Output Doesn't Look Right or Crashes:
+## My LEDs Light Up But The Output Doesn't Look Right or Crashes:
 
 1. If your colors are wrong, you may have the wrong RGB order for your LEDs. Check the FastLED "RGBCalibrate" example for more info.
 
@@ -58,7 +64,9 @@ Generally the Arduino compiler will give you an error message about why your cod
 
 4. If a specific effect runs, but looks wrong, try to adjust its settings or inputs. Some effect's settings can have strange/complex affects, so make sure you double check the effect's wiki page. If you cannot adjust/correct the output please open an issue on Github (including a video if possible).
 
-5. If nothing above has helped, try reaching out for help on Discord or [Reddit](https://www.reddit.com/r/FastLED/). Remember to include your code using Gist, Pastebin, etc. 
+## Reaching Out:
+
+If nothing above has helped, try reaching out for help on Discord or [Reddit](https://www.reddit.com/r/FastLED/). Remember to include your code using Gist, Pastebin, etc. 
 
 
 
