@@ -1,5 +1,18 @@
 See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes) for help understanding each page section.
 
+<table align="center">
+<tr>
+<td align="center">Fading In and Out Between Two Streamer Effects (Fading Looks Much Better IRL)
+
+(see <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples#overview">here</a> segment layout info)</td>
+</tr>
+<tr>
+<td align="center">
+   <img align="center" width="50%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Utility%20Samples/EffectFader_onStreamers.gif" alt="Effect Sample Gif">
+</td>
+</tr>
+</table>
+
 ## Description:
 A utility class for fading effects in and out, allowing a smooth transitioning between effects, like when a song fades out as it ends. It is intended to be used as part of an [Effect Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set) to fade the effects in the set. The utility will automatically fade effects in the set in and out as the set approaches its `runTime`. You can configure the utility's fade time, and if the effects fade in, out, or both.
 
