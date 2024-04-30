@@ -8,7 +8,7 @@
 
 This page is intended to serve as a general debugging and troubleshooting guide. The goal of this guide is more to help you pin-point where a bug is occurring rather than to provide specific fixes, as it's impossible to cover every circumstance. 
 
-While I am happy to help, please use this guide before posting to [Reddit](https://www.reddit.com/r/FastLED/) (I try to check this daily), Discord, etc, or opening an issue on Github. 
+While I am happy to help personally, please use this guide before posting to [Reddit](https://www.reddit.com/r/FastLED/) (I try to check this daily), Discord, etc, or opening an issue on Github. Likewise, I'm going to be most helpful about Pixel Spork specific issues, and not general programming (I just end up Googling most stuff!).
 
 When asking for help online, please include your code, either by using a Gist, Pastebin, or some other text host.
 
