@@ -8,17 +8,19 @@
 
 This page is intended to serve as a general debugging and troubleshooting guide. The goal of this guide is more to help you pin-point where a bug is occurring rather than to provide specific fixes, as it's impossible to cover every circumstance. 
 
-While I am happy to help, please use this guide before opening an issue on Github or posting to [Reddit](https://www.reddit.com/r/FastLED/), Discord, etc. 
+While I am happy to help, please use this guide before posting to [Reddit](https://www.reddit.com/r/FastLED/) (I try to check this daily), Discord, etc, or opening an issue on Github. 
+
+When asking for help online, please include your code, either by using a Gist, Pastebin, or some other text host.
+
+When opening an issue on Github, please use the search to check if the issue has already been reported.
 
 ## In General:
-
-* When asking about an issue online, please include your code, either by using a Gist, Pastebin, or some other text host.
 
 * Always start your code small and scale up bit by bit. Complex pieces of code can have multiple bugs, so solving one won't necessarily get your code running. Starting small helps you tackle issues one at a time, saving you time overall.
 
 * The Arduino compiler CANNOT catch runtime errors. You code may compile just fine, but then still break when running. Such issues can be tricky to de-bug, but are often caused by things like: reading off then end of an array, trying to use a object before it is initialized (entries are null), various pointer issues.
 
-* Many effects dynamically allocate objects, which requires RAM space. The Arduino compiler's memory report doesn't include dynamic allocations, so if you are close to the memory cap and experiencing crashes, an effect may be overflowing the RAM. 
+* Many effects dynamically allocate objects, which requires RAM. The Arduino compiler's memory report doesn't include dynamic allocations, so if you are close to the memory cap and experiencing crashes, an effect may be overflowing the RAM. 
 
 ## My Code Doesn't Compile:
 
@@ -35,14 +37,14 @@ Generally the Arduino compiler will give you an error message about why your cod
 
  3. Try running the "Basic Setup" Pixel Spork example. If this doesn't work (unlikely if the FastLED example worked), then there's possibly a problem with your Pixel Spork install? If the install seems correct, shoot me a note either on Discord or by opening an issue on Github. 
 
-* My code runs basic examples, but nothing happens when I run my own code:
+* My micro-controller runs the basic examples, but nothing happens when I run my own code:
 
   Try:
   1. Double check your segment set(s). It's possible to create a segment set that is longer than your physical strip, which can cause your program to crash. Try using the "mainSegments" segment set from the "Basic Setup" starter example; if your code runs, then your segment set is probably the issue.  
 
   2. Try to pin-point which effect or utility is causing the issue by paring back your code. Try running each effect separately using the "Simple Effect Tester" example. If your effects are using inputs from a utility (such as a blending palette), try running the effects with a pre-built palette or fixed input. When testing utilities, try testing them with the Streamer effect in the example. 
 
-      * If each effect works independently, then your issue is somewhere in your own code's logic. Unfortunately that's out of the scope of the guide, but you are welcome to seek help on [Reddit](https://www.reddit.com/r/FastLED/) or Discord. If you are using a Pixel Spork utility class with an output, you may have a pointer argument mis-match when you input it into you effect; double check the utility's wiki page for an example of using the utility's output.
+      * If each effect works independently, then your issue is somewhere in your own code's logic. Unfortunately that's out of the scope of this guide, but you are welcome to seek help on [Reddit](https://www.reddit.com/r/FastLED/) or Discord. If you are using a Pixel Spork utility class with an output, you may have a pointer argument mis-match when you input it into you effect; double check the utility's wiki page for an example of using the utility's output.
      
       * If an effect doesn't work, try to adjust the input arguments or settings to pin-point which setting is causing the issue and/or try running the effect's examples from its wiki page. All effects should work as long as their inputs/settings are reasonable (not out of range, un-initlized, etc). If you find an input/setting combo that should work, but doesn't, you may have found a bug, please open an issue using Github.
 
@@ -54,15 +56,15 @@ Generally the Arduino compiler will give you an error message about why your cod
 
 3. If your code is crashing, try to pin-point where, and with what effect or utility. 
 
-   * Make sure all effect inputs are initialized (not null or undefined) when you create the effect (not when you start drawing it!). 
+   * Make sure all effect inputs are initialized (not null or undefined) when you _create_ the effect (not when you start drawing it!). 
 
-   * Make sure all your lengths are correct so you aren't writing/reading off the end of an array. 
+   * Make sure any array/object lengths are correct so you aren't writing/reading off the end of an array. 
 
    * Likewise, if you are changing any effect settings during run-time, make sure you don't need to use one of the effect's functions to do so.
 
    * If one of your effect's inputs is from a utility, try running the effect without. Confirm that the input argument is formed correctly using examples from the utility's wiki page (using the correct pointer form, etc).
 
-4. If a specific effect runs, but looks wrong, try to adjust its settings or inputs. Some effect's settings can have strange/complex affects, so make sure you double check the effect's wiki page. If you cannot adjust/correct the output please open an issue on Github (including a video if possible).
+4. If a specific effect runs, but looks wrong, try to adjust its settings or inputs. Some settings can have strange/complex effects, so make sure you double check the effect's wiki page. If you cannot adjust/correct the output please open an issue on Github (including a video if possible).
 
 ## Reaching Out:
 
