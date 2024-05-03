@@ -1,9 +1,14 @@
 
 Below I'll list various specs, limits, and quick notes for Pixel Spork. Use these as a quick reference. 
 
-Jump to: [Performance](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-and-Quick-Notes#performance), [Compatability](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-and-Quick-Notes#compatibility), [Pixel Spork Class Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-and-Quick-Notes#pixel-spork-classes-and-more).
+Jump to:
+* [Library Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-and-Quick-Notes#library-basics)
+* [Installation](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-and-Quick-Notes#installation)
+* [Performance](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-and-Quick-Notes#performance).
+* [Compatability](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-and-Quick-Notes#compatibility)
+* [Pixel Spork Classes and More](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-and-Quick-Notes#pixel-spork-classes-and-more).
 
-## General Stuff:
+## Library Basics:
 
 * Pixel Spork is an Arduino library for controlling addressable LED's such as the popular WS2812 series.
 
@@ -16,6 +21,10 @@ Jump to: [Performance](https://github.com/AlbertGBarber/PixelSpork/wiki/Specs-an
 * While Pixel Spork inherits all of the benefits of FastLED, it also inherits its limitations, see [here](https://github.com/FastLED/FastLED/wiki/Platform-limitations), [here](https://github.com/FastLED/FastLED/wiki/Interrupt-problems), and [here](https://github.com/FastLED/FastLED/wiki/ESP8266-notes) for FastLEDs notes on known issues.
 
 * For a list of all global variables and class names, see the "keywords.txt" file in the code. 
+
+## Installation:
+
+* Pixel Spork is programmed using the [Arduino IDE](https://www.arduino.cc/en/software). You can install the library by searching for "Pixel Spork" in the IDE's library manager, or via [the .zip file from the latest release](https://github.com/AlbertGBarber/PixelSpork/releases). For more info, see the [Arduino library installation docs](https://docs.arduino.cc/software/ide-v1/tutorials/installing-libraries). You'll also need to install the [FastLED](https://github.com/FastLED/FastLED) library in a similar fashion.
 
 ## Compatibility:
 
