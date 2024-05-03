@@ -8,7 +8,7 @@
 
 This page is intended to serve as a general debugging and troubleshooting guide. The goal of this guide is more to help you pin-point where a bug is occurring rather than to provide specific fixes, as it's impossible to cover every circumstance. 
 
-While I am happy to help personally, please use this guide before posting to [Reddit](https://www.reddit.com/r/FastLED/) (I try to check this daily), Discord, etc, or opening an issue on Github. Likewise, I'm going to be most helpful about Pixel Spork specific issues, and not general programming (I just end up Googling most stuff!).
+While I am happy to help personally, please use this guide before posting to [Discord](https://discord.gg/xZHcvXqq), DM'ing me [here](https://discord.com/users/abarb_255), etc, or opening an issue on Github. Likewise, I'm going to be most helpful about Pixel Spork specific issues, and not general programming (I just end up Googling most stuff!).
 
 When asking for help online, please include your code, either by using a Gist, Pastebin, or some other text host.
 
@@ -68,7 +68,7 @@ Generally the Arduino compiler will give you an error message about why your cod
 
 ## Reaching Out:
 
-If nothing above has helped, try reaching out for help on Discord or [Reddit](https://www.reddit.com/r/FastLED/). Remember to include your code using Gist, Pastebin, etc. 
+If nothing above has helped, try reaching out for help on [Discord](https://discord.gg/xZHcvXqq) or DM me [here](https://discord.com/users/abarb_255). Remember to include your code using Gist, Pastebin, etc. 
 
 
 
