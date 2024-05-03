@@ -1,6 +1,3 @@
-## Under Construction! 
-
-Needs links!
 
 <p align="center">
    <img align="center" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Logo/Logo%20Rainbow.png" alt="Pixel Spork Logo">
@@ -40,7 +37,7 @@ Use the right-hand navigation bar to move through the wiki. If this is your firs
 
 Pixel Spork started its life many years ago as just a collection of effects, grouped together so that I could re-use them more easily. Over time I added more effects and features, like the Segment system, and eventually it got big enough that I thought it was worth sharing properly. It has been a lot of effort to get to this point, and I really hope you find Pixel Spork useful! 
 
-I always love seeing LED creations, so if you do happen to use Pixel Spork and want to share, you can reach me at the [FastLED subreddit](https://www.reddit.com/r/FastLED/) (I try to check it daily), via the Pixel Spork Discord Server (coming soon!), or at my socials (<<<add link>>>). At the end of the day, I just really like twinkly lights :). 
+I always love seeing LED creations, so if you do happen to use Pixel Spork, you can share via the Pixel Spork [Discord Server](https://discord.gg/xZHcvXqq), or DM me directly [here](https://discord.com/users/abarb_255). At the end of the day, I just really like twinkly lights :). 
 
 What about the name? 
 
