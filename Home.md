@@ -27,7 +27,7 @@ Features:
 
 ## Installation:
 
-Pixel Spork is programmed using the [Arduino IDE](https://www.arduino.cc/en/software). You can install the library by searching for "Pixel Spork" in the IDE's library manager, or via [the .zip file from the latest release](https://github.com/AlbertGBarber/PixelSpork/releases). For more info, see the [Arduino library installation docs](https://docs.arduino.cc/software/ide-v1/tutorials/installing-libraries). You'll also need to install the [FastLED](https://github.com/FastLED/FastLED) library in a similar fashion.
+Pixel Spork is programmed using the [Arduino IDE](https://www.arduino.cc/en/software). You can install the library by searching for "Pixel Spork" in the IDE's library manager, or manually via [the .zip file from the latest release](https://github.com/AlbertGBarber/PixelSpork/releases). If you install it manually, be sure to re-name the folder to "Pixel_Spork". For more info, see the [Arduino library installation docs](https://docs.arduino.cc/software/ide-v1/tutorials/installing-libraries). You'll also need to install the [FastLED](https://github.com/FastLED/FastLED) library in a similar fashion.
 
 ## Using the Wiki:
 
