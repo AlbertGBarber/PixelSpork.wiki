@@ -38,6 +38,9 @@ Also, remember that the pattern length is limited to 65,025 (uint16_t max), so m
 
 Finally, the effect needs to store a CRGB array of size `numSegs + 1` for random modes. This is also allocated dynamically, however, this will only needs to be adjusted if you change the number of segments in your segment set. It is re-sized when calling `reset()`.
 
+### Rainbow Waves:
+The effect has a special constructor which will automatically create a rainbow palette and pattern that is spread evenly across the segment set. Note that if the number of segments in the set is greater than 255, the rainbow will cap at 255, and repeat. There is no spacing for this mode. Should you need to, you can re-create the rainbow pattern/palette by calling `makeRainbowWaves()`.
+
 ### Random Modes: 
 `randMode` controls how pattern colors are chosen. For `randMode`'s other than 0, colors are chosen at random as they enter the first segment, and are then shifted across the segments. 
 
@@ -166,7 +169,12 @@ SegWaves(SegmentSetPS &SegSet, uint8_t FadeSteps, bool Direct, uint16_t Rate);
   void makeSingleWave(); 
   ```
   Creates a wave pattern such that there's a single wave of length 1 active on the segment set at one time. All the pattern colors will still be used.
-    
+
+* ```C++
+  void makeRainbowWaves(); 
+  ```
+  Uses the effect's local pattern and palette (`patternTemp` and `paletteTemp`) to create an evenly distributed a rainbow across the segment set. Note that if the number of segments in the set is greater than 255, the rainbow will cap at 255, and repeat.
+
 * ```C++
   void reset();
   ```
