@@ -38,6 +38,8 @@ Jump to:
 
   * Should support all the same chipsets as FastLED, [listed here](https://github.com/FastLED/FastLED/wiki/Overview#supported-chipsets).
 
+> Note: when compiling using the Arduino IDE, if you have your "compiler warnings" (found in "preferences") set to "More" or "All" you may get a few warnings when you first compile a sketch. These should mainly concern the possible non-usage of various static variables, and are expected. They will not prevent the code from running!
+
 ## Performance:
 
 * In terms of performance, you mainly want your code to update faster than your effects need. In other words, your code can draw a "frame" before its meant to be drawing the next one.
