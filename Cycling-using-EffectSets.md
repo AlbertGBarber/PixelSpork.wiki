@@ -15,6 +15,8 @@ For this example, we'll re-do the previous [Cycling Multiple Effects](https://gi
 </tr>
 </table>
 
+> Note: when compiling using the Arduino IDE, if you have your "compiler warnings" (found in "preferences") set to "More" or "All" you may get a few warnings when you first compile a sketch. These should mainly concern the possible non-usage of various static variables, and are expected. They will not prevent the code from running!
+
 ## Effect Sets:
 
 Effect Sets group multiple effects and utilities together in a single array. The Effect Set then uses the effect array to control the effects and utilities all at once, allowing you to update them all with a single function call. Effect Sets also track how much time has passed, and can automatically stop updating once a time threshold has been reached. 
