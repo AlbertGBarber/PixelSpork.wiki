@@ -24,9 +24,9 @@ When opening an issue on Github, please use the search to check if the issue has
 
 ## My Code Doesn't Compile:
 
-> Note: when compiling using the Arduino IDE, if you have your "compiler warnings" (found in "preferences") set to "More" or "All" you may get a few warnings when you first compile a sketch. These should mainly concern the possible non-usage of various static variables, and are expected. They will not prevent the code from running!
-
 Generally the Arduino compiler will give you an error message about why your code won't compile. The messages can be pretty esoteric, but usually it's a syntax issue. If you can't guess at the issue, try googling parts of the statement. When working with Pixel Spork, I usually get errors about pointers. These usually come in the form of "xyz type doesn't match ijk argument". In these cases try adding/removing "*" or "&" from the start of the argument. You should also read up on pointers [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers). 
+
+> Note: when compiling using the Arduino IDE, if you have your "compiler warnings" (found in "preferences") set to "More" or "All" you may get a few warnings when you first compile a sketch. These should mainly concern the possible non-usage of various static variables, and are expected. They will not prevent the code from running!
 
 ## My Code Compiles But Nothing Happens:
 
