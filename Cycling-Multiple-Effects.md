@@ -17,6 +17,8 @@ We'll use a basic Segment Set, which just replicates the strip as a 1D line matc
 </tr>
 </table>
 
+> Note: when compiling using the Arduino IDE, if you have your "compiler warnings" (found in "preferences") set to "More" or "All" you may get a few warnings when you first compile a sketch. These should mainly concern the possible non-usage of various static variables, and are expected. They will not prevent the code from running!
+
 ## The Core Code:
 
 To begin, we need to create our effects and utility class:
