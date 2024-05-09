@@ -17,6 +17,8 @@ Much of the library is class-based, so some knowledge of object-oriented program
 
 Finally, to run the code examples in this guide, you'll need some hardware. This is detailed in the next section: [Wiring and Prerequisites](https://github.com/AlbertGBarber/PixelSpork/wiki/Wiring-LEDs-and-Prerequisites).
 
+> Note: when compiling using the Arduino IDE, if you have your "compiler warnings" (found in "preferences") set to "More" or "All" you may get a few warnings when you first compile a sketch. These should mainly concern the possible non-usage of various static variables, and are expected. They will not prevent the code from running!
+
 ## Pixel Spork's Core Features:
 
 The sections below gives you a brief intro into Pixel Spork's core aspects. We'll go over these aspects in more detail in the code examples later. 
