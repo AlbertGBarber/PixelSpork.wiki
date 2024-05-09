@@ -20,6 +20,8 @@ We'll re-use the same Segment Set as in the "Basic Setup" example, replicating t
 </tr>
 </table>
 
+> Note: when compiling using the Arduino IDE, if you have your "compiler warnings" (found in "preferences") set to "More" or "All" you may get a few warnings when you first compile a sketch. These should mainly concern the possible non-usage of various static variables, and are expected. They will not prevent the code from running!
+
 ## Palettes:
 
 In Pixel Spork, a palette is a set of FastLED [CRGB](https://github.com/FastLED/FastLED/wiki/Pixel-reference#crgb-reference) colors. Typically, an effect will use a palette as the source of its colors. For example, if we had a palette containing red, green, and blue, any effects using the palette would use red, green, and blue for their colors. 
