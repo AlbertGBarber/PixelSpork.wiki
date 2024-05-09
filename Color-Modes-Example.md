@@ -30,6 +30,8 @@ Note that to understand each Color Mode, you'll want to have a good understandin
 </tr>
 </table>
 
+> Note: when compiling using the Arduino IDE, if you have your "compiler warnings" (found in "preferences") set to "More" or "All" you may get a few warnings when you first compile a sketch. These should mainly concern the possible non-usage of various static variables, and are expected. They will not prevent the code from running!
+
 ## Color Modes:
 
 Color modes are a special setting included in many effects. They replace the effect's colors with either a rainbow or custom gradient. Allowing you to create rainbow effects with very little extra work.
