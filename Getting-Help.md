@@ -22,6 +22,8 @@ When opening an issue on Github, please use the search to check if the issue has
 
 * Many effects dynamically allocate objects, which requires RAM. The Arduino compiler's memory report doesn't include dynamic allocations, so if you are close to the memory cap and experiencing crashes, an effect may be overflowing the RAM. 
 
+* If you a newer to addressable LEDs, taking a look at Adafruit's [Neopixel uber-guide](https://learn.adafruit.com/adafruit-neopixel-uberguide/the-magic-of-neopixels) may help you with hardware issues.
+
 ## My Code Doesn't Compile:
 
 Generally the Arduino compiler will give you an error message about why your code won't compile. The messages can be pretty esoteric, but usually it's a syntax issue. If you can't guess at the issue, try googling parts of the statement. When working with Pixel Spork, I usually get errors about pointers. These usually come in the form of "xyz type doesn't match ijk argument". In these cases try adding/removing "*" or "&" from the start of the argument. You should also read up on pointers [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers). 
@@ -46,7 +48,7 @@ Generally the Arduino compiler will give you an error message about why your cod
 
   2. Try to pin-point which effect or utility is causing the issue by paring back your code. Try running each effect separately using the "Simple Effect Tester" example. If your effects are using inputs from a utility (such as a blending palette), try running the effects with a pre-built palette or fixed input. When testing utilities, try testing them with the Streamer effect in the example. 
 
-      * If each effect works independently, then your issue is somewhere in your own code's logic. Unfortunately that's out of the scope of this guide, but you are welcome to seek help on [Reddit](https://www.reddit.com/r/FastLED/) or Discord. If you are using a Pixel Spork utility class with an output, you may have a pointer argument mis-match when you input it into you effect; double check the utility's wiki page for an example of using the utility's output.
+      * If each effect works independently, then your issue is somewhere in your own code's logic. Unfortunately that's out of the scope of this guide, but you are welcome to seek help on [Reddit](https://www.reddit.com/r/FastLED/) or Discord. If you are using a Pixel Spork utility class with an output, you may have a pointer argument miss-match when you input it into you effect; double check the utility's wiki page for an example of using the utility's output.
      
       * If an effect doesn't work, try to adjust the input arguments or settings to pin-point which setting is causing the issue and/or try running the effect's examples from its wiki page. All effects should work as long as their inputs/settings are reasonable (not out of range, un-initlized, etc). If you find an input/setting combo that should work, but doesn't, you may have found a bug, please open an issue using Github.
 
@@ -54,9 +56,12 @@ Generally the Arduino compiler will give you an error message about why your cod
 
 1. If your colors are wrong, you may have the wrong RGB order for your LEDs. Check the FastLED "RGBCalibrate" example for more info.
 
-2. Double check your segment set configuration. You can confirm its layout using the [Segment Set Check](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Check) utility. Try removing any segment set settings changes you may be making during runtime (if you find a settings change that causes a crash/bug, please open an issue on Github). 
+2. If your LEDs flicker or display random colors, you probably have a wiring, data transmission, or power issue. You can read more about wiring [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Wiring-LEDs-and-Prerequisites#wiring-and-connecting-leds). Confusingly, some effects seem to cause these issues more than others, so don't immediately assume it's a bug with a specific effect! 
+    * Note that when using WS2811 "bullet" pixels with an ESP8266 and version 3.0.0+ of the ESP8266 Arduino board's library, there is a know FastLED data transmission bug that causes flickering. To fix this, revert to ESP8266 boards version 2.7.4 in the Arduino IDE. See [here](https://github.com/FastLED/FastLED/issues/1599) for more info.
 
-3. If your code is crashing, try to pin-point where, and with what effect or utility. 
+3. Double check your segment set configuration. You can confirm its layout using the [Segment Set Check](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Check) utility. Try removing any segment set settings changes you may be making during runtime (if you find a settings change that causes a crash/bug, please open an issue on Github). 
+
+4. If your code is crashing, try to pin-point where, and with what effect or utility. 
 
    * Make sure all effect inputs are initialized (not null or undefined) when you _create_ the effect (not when you start drawing it!). 
 
@@ -66,7 +71,7 @@ Generally the Arduino compiler will give you an error message about why your cod
 
    * If one of your effect's inputs is from a utility, try running the effect without. Confirm that the input argument is formed correctly using examples from the utility's wiki page (using the correct pointer form, etc).
 
-4. If a specific effect runs, but looks wrong, try to adjust its settings or inputs. Some settings can have strange/complex effects, so make sure you double check the effect's wiki page. If you cannot adjust/correct the output please open an issue on Github (including a video if possible).
+5. If a specific effect runs, but looks wrong, try to adjust its settings or inputs. Some settings can have strange/complex effects, so make sure you double check the effect's wiki page. If you cannot adjust/correct the output please open an issue on Github (including a video if possible).
 
 ## Reaching Out:
 
