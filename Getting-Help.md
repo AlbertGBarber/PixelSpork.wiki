@@ -8,7 +8,7 @@
 
 This page is intended to serve as a general debugging and troubleshooting guide. The goal of this guide is more to help you pin-point where a bug is occurring rather than to provide specific fixes, as it's impossible to cover every circumstance. 
 
-While I am happy to help personally, please use this guide before posting to [Discord](https://discord.gg/HVeD8BgVTW), DM'ing me [on Discord](https://discord.com/users/abarb_255) or on [Reddit](https://www.reddit.com/user/splat2385/), etc, or opening an issue on Github. Likewise, I'm going to be most helpful about Pixel Spork specific issues, and not general programming (I just end up Googling most stuff!).
+While I am happy to help personally, please use this guide before posting to [Discord](https://discord.gg/uBas4smXKW), DM'ing me [on Discord](https://discord.com/users/abarb_255) or on [Reddit](https://www.reddit.com/user/splat2385/), etc, or opening an issue on Github. Likewise, I'm going to be most helpful about Pixel Spork specific issues, and not general programming (I just end up Googling most stuff!).
 
 When asking for help online, please include your code, either by using a Gist, Pastebin, or some other text host.
 
