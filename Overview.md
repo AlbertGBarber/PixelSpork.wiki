@@ -41,7 +41,7 @@ To read about effects, see the wiki pages under "Effects" in the right-hand side
 
 Every effect has its own wiki page, you can find a list by toggling the "Effect List" in the right-hand wiki sidebar. Each page explains the effect in detail including all its inputs, functions, etc. I also include multiple example effect setups, which you can (almost!) plug right into your own code to try out the effect. Likewise, you can view short animated snippets of all the effects on the [Effect Samples](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples) page.
 
-I do encourage you to experiment and play around with effects! Likweise, I always love seeing LED creations, so if you do happen to use Pixel Spork, you can share via the Pixel Spork [Discord Server](https://discord.gg/xZHcvXqq), or DM me directly on [Discord](https://discord.com/users/abarb_255) or [Reddit](https://www.reddit.com/user/splat2385/). After all, I didn't write this library because I hate looking at twinkling LEDs haha!
+I do encourage you to experiment and play around with effects! Likweise, I always love seeing LED creations, so if you do happen to use Pixel Spork, you can share via the Pixel Spork [Discord Server](https://discord.gg/HVeD8BgVTW), or DM me directly on [Discord](https://discord.com/users/abarb_255) or [Reddit](https://www.reddit.com/user/splat2385/). After all, I didn't write this library because I hate looking at twinkling LEDs haha!
 
 ### Utility Classes:
 
