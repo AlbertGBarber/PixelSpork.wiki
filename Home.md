@@ -9,7 +9,7 @@ Pixel Spork is an Arduino library for controlling addressable LEDs. It aims to s
 
 Features:
 
-* Over 40 class-based, deeply customizable effects. 
+* Over 40 class-based, [deeply customizable effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples). 
 
 * Virtually re-arrange your LEDs into 1D or 2D shapes using [Segment Sets](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics).
 
