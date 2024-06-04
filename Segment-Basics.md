@@ -1,5 +1,16 @@
 > For the full, raw code specs segment sets, segments, and sections, see [Segment Set Class Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes), [Segment Class Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Class-Notes), and [Section Struct Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Section-Struct-Notes).
 
+Jump To:
+
+* [What and Why Are Segment Sets](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basicst#what-and-why-are-segments-sets)
+* [The Building Blocks of Segment Sets](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics#the-building-blocks-of-segment-sets)
+* [Segment Sections](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics#sections)
+* [Segments](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics#segments)
+* [Segment Sets](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics#segment-sets)
+* [Using Segment Sets](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics#using-segment-sets)
+* [How are Segment Sets 2D?](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics#how-are-segment-sets-2d)
+* [Advanced Topics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics#advanced-topics)
+
 ## What and Why Are Segments Sets:
 
 "Segments Sets" are basically the reason for this library's existence. Many years ago, when I first started working with addressable LEDs, I quickly ran into some frustrating limitations because, while addressable LEDs are undoubtedly smart, they are also purposefully dumb. Each LED knows nothing of its location within all the LEDs -- it only knows is how to light-up and pass-on lighting info to the next LED in line. Overall this is not a bad thing, it keeps the LEDs cheap and fast, while making it easy to connect and write to them. However, you are limited to using the LEDs as a single line in whatever orientation you wired them in. 
