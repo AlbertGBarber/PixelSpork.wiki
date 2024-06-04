@@ -20,6 +20,8 @@ Jump to:
 
 * While Pixel Spork inherits all of the benefits of FastLED, it also inherits its limitations, see [here](https://github.com/FastLED/FastLED/wiki/Platform-limitations), [here](https://github.com/FastLED/FastLED/wiki/Interrupt-problems), and [here](https://github.com/FastLED/FastLED/wiki/ESP8266-notes) for FastLEDs notes on known issues.
 
+* Pixel Spork runs as a companion to FastLED; you are free to use native FastLED code an functions alongside Pixel Spork. This also should extend to other FastLED-based libraries, although you'll have to double check that the library doesn't block/modify any FastLED functions.
+
 * For a list of all global variables and class names, see the "keywords.txt" file in the code. 
 
 ## Installation:
