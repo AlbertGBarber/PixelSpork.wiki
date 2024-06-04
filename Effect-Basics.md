@@ -1,3 +1,12 @@
+> Jump To:
+* [Creating Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics#creating-effects)
+* [Segment Sets and Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics#segment-sets-and-effects)
+* [Updating and Drawing Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics#updating-and-drawing-effects)
+* [Changing Effect Variables](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics#changing-effect-settings)
+* [Common Variables](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics#common-variables)
+* [Effect Naming Conventions](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics#effect-naming-conventions)
+* ["Fast" Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics#fast-effects)
+
 ## Creating Effects:
 
 In Pixel Spork, every effect is contained in its own class. To create an instance of an effect, you call its constructor.
