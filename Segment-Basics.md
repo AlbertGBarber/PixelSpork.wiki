@@ -1,6 +1,6 @@
 > For the full, raw code specs segment sets, segments, and sections, see [Segment Set Class Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes), [Segment Class Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Class-Notes), and [Section Struct Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Section-Struct-Notes).
 
-Jump To:
+> Jump To:
 
 * [What and Why Are Segment Sets](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basicst#what-and-why-are-segments-sets)
 * [The Building Blocks of Segment Sets](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics#the-building-blocks-of-segment-sets)
