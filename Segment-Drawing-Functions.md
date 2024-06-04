@@ -1,4 +1,4 @@
-> Jump to the the namespace functions: 
+> Jump to a specific set of namespace functions: 
 * [Functions for Filling Some or All of a Segment Set](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions#functions-for-filling-some-or-all-of-a-segment-set).
 * [Functions for Drawing Segment Lines](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions#functions-for-drawing-segment-lines).
 * [Functions for Finding the Physical Address of a Pixel](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions#functions-for-finding-the-physical-address-of-an-led-differing-levels-of-knowledge-about-its-local-location).
