@@ -132,6 +132,8 @@ This works the same for both mixed and continuous sections. The final `true` arg
 
 As far as segment sets and effects are concerned, a "single" section _is_ a single LED -- it being the starting LED for continuous sections, or the first LED in the section array for mixed sections. When the "single" LED is colored, the color is copied to all the other "hidden" LEDs in the section. In other words, if I have a line of 10 LEDs that I place into a "single" section, all 10 of those LEDs will always be the same color and will be treated as a single LED by all effects and segment set functions. 
 
+You can see an example usage of "single" sections on the [Rings Segment Examples](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example#example-3-each-ring-as-a-single-section) page.
+
 ## Segments Sets Are Secretly a Matrix (and can you transpose them?):
 
 When you build a segment set, you are secretly creating a matrix with dimensions (number of segments) x (number of segment lines). This matrix is not stored in code directly, rather it is constantly worked out on the fly whenever you ask what pixel is at x segment and y line number (see the [segment drawing functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions)). Be aware that since segment sets don't need to have equal segments, a single pixel can be a member of multiple segment lines. This information is probably only useful if you'd like to program an effect, but it does lead to an important question.
