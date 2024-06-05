@@ -119,7 +119,7 @@ In the setup below, we make each ring a "single" section, with the yellow line o
 //Place all the rings in one segment, each as a separate section, 
 //Each ring is treated as one pixel (indicated by the additional "true" in the section definitions)
 //You'll notice that the sections are the same as the rings from the 2D disk example
-const PROGMEM segmentSecCont ringSingleSec[] = { {0, 24, true}, {24, 16, true}, {40, 12, true}, {52, 8, true}, {60, 1} };
+const PROGMEM segmentSecCont ringSingleSec[] = { {0, 24, true}, {24, 16, true}, {40, 12, true}, {52, 8, true}, {60, 1, true} };
 
 //Create the single segment
 SegmentPS ringSingleSeg = { ringSingleSec, SIZE(ringSingleSec), false };
