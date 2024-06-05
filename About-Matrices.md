@@ -141,4 +141,15 @@ Finally, as you may have already guessed, and as shown in the image below, in th
 
 ## Bonus - Vertical Matrix Using "Single" Segments:
 
-Pixel Spork gives you the capability to treat a line of pixels as a single LED by marking the line section as "single". This is explained more on the [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#single-segment-sections) page. 
+Pixel Spork allows you to treat a line of pixels as a single LED by marking the line section as "single". This is explained more on the [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#single-segment-sections) page, but in short, we make a section "single" buy setting a flag when we make the section, when drawing, the code copies the color of the first LED into all the others in the section.
+
+By using single sections, we can "cheat" in creating the vertical matrix above by using a set of single sections to represent the segment lines. To do this, we'll re-use the segment sections from the horizontal matrix, but set them to be single. We'll place the sections in a single segment as the left most column of the matrix. Note that because our matrix is serpentine, we'll have to use some negative lengths to define the reversed sections, read more about that [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#reversed-sections).
+
+In Code:
+```PHP
+const PROGMEM segmentSecCont colSingleSec[] = { {0, 7}, {15, -7}, {16, 7}, {31, -7}, {32, 7}, {47, -7}, {48, 7}, {63, -7} };
+
+
+SegmentPS *rows_arr[] = { &rowSegment0, &rowSegment1, &rowSegment2, &rowSegment3, &rowSegment4, &rowSegment5, &rowSegment6, &rowSegment7 };
+SegmentSetPS horzMatrix( leds, SIZE(leds), rows_arr, SIZE(rows_arr) );
+```
