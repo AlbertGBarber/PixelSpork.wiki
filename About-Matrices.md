@@ -147,9 +147,15 @@ By using single sections, we can "cheat" in creating the vertical matrix above b
 
 In Code:
 ```PHP
-const PROGMEM segmentSecCont colSingleSec[] = { {0, 7}, {15, -7}, {16, 7}, {31, -7}, {32, 7}, {47, -7}, {48, 7}, {63, -7} };
+//Create an array of "single" segments, with starting LEDs down the left most column
+//Note the additional "true" flag in each section, this marks the section as "single"
+const PROGMEM segmentSecCont colSingleSec[] = { {0, 7, true}, {15, -7, true}, {16, 7, true}, {31, -7, true}, 
+                                                {32, 7, true}, {47, -7, true}, {48, 7, true}, {63, -7, true} };
 
+//Create the single segment using the array of single sections
+SegmentPS colSingleSegment = { colSingleSec, SIZE(colSingleSec), true };
 
-SegmentPS *rows_arr[] = { &rowSegment0, &rowSegment1, &rowSegment2, &rowSegment3, &rowSegment4, &rowSegment5, &rowSegment6, &rowSegment7 };
-SegmentSetPS horzMatrix( leds, SIZE(leds), rows_arr, SIZE(rows_arr) );
+//Create the segment set
+SegmentPS *singleColSeg_arr[] = { &colSingleSegment };
+SegmentSetPS singleVertMatrix( leds, SIZE(leds), singleColSeg_arr, SIZE(singleColSeg_arr) );
 ```
