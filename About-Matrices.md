@@ -33,7 +33,6 @@ Overall, the examples below should be easy enough to extend to any sized matrix,
 In this orientation, the matrix direction follows the same direction as the continuous "rows" of LEDs. To create the matrix, we'll split each row into a segment, combining them all into a segment set. This is by far the easiest way to represent the matrix as we can use one continuous section for each segment, using the starting LED of each row and the row's length. 
 
 In code:
-
 ```PHP
 //Create a segment for each row using continuous sections.
 //Note that because the LEDs connected in serpentine, the direction of every other
@@ -69,9 +68,77 @@ SegmentPS *rows_arr[] = { &rowSegment0, &rowSegment1, &rowSegment2, &rowSegment3
 SegmentSetPS horzMatrix( leds, SIZE(leds), rows_arr, SIZE(rows_arr) );
 ```
 
-The code above creates the horizontal representation of the matrix, sorting is as the `horzMatrix` segment set. Note that because the LEDs connected in serpentine, the direction of every other segment needs to alternate (true, false, true, etc...), so that virtually, the segments are all pointing in the same direction, left to right. If your matrix doesn't zigzag, simply change any "false" directions to true. Remember that you can also change the directions of the segments during runtime using the [Segment Set Direction Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#segment-direction-setting-and-getting-functions).
+The code above creates the horizontal representation of the matrix, storing is as the `horzMatrix` segment set. Note that because the LEDs connected in serpentine, the direction of every other segment needs to alternate (true, false, true, etc...), so that virtually, the segments are all pointing in the same direction, left to right. If your matrix doesn't zigzag, simply change any "false" directions to true. Remember that you can also change the directions of the segments during runtime using the [Segment Set Direction Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#segment-direction-setting-and-getting-functions).
 
-Finally, note that, as shown in the image below, in this orientation the segment lines will point vertically down the matrix. For most effects, this means they will be drawn moving from left to right. 
+Finally, note that, as shown in the image below, in this orientation the segment lines will point vertically down the matrix. For most effects, this means they will be drawn moving from left to right across the matrix. 
 
 ## Vertical Orientation:
 
+This orientation is the same as horizontal, but rotated clockwise by 90 degrees, so that the matrix's "rows" are now vertical columns. To create this matrix, we'll create a segment for each column using a single mixed section for each. Recall that for mixed sections, we list all the pixels in the section in order. This will make defining the matrix quite a bit more tedious as we essentially have to re-write out all the pixel addresses. 
+
+In code:
+```PHP
+//Create a segment for each column using mixed sections.
+
+//Segment 0
+const PROGMEM uint16_t col0_sec_arr = { 0, 8, 16, 24, 32, 40, 48, 56 }; //The array of LED addresses for the column
+//Create the segment using a single mixed section formed from the address array above
+const PROGMEM segmentSecMix colSegment0_arr[] = { {col0_sec_arr , SIZE(col0_sec_arr)} };
+SegmentPS colSegment0 = {colSegment0_arr, SIZE(colSegment0_arr), true};
+
+//Segment 1
+const PROGMEM uint16_t col1_sec_arr = { 1, 9, 17, 25, 33, 41, 49, 57 }; //The array of LED addresses for the column
+//Create the segment using a single mixed section formed from the address array above
+const PROGMEM segmentSecMix colSegment1_arr[] = { {col1_sec_arr , SIZE(col1_sec_arr)} };
+SegmentPS colSegment1 = {colSegment1_arr, SIZE(colSegment1_arr), true};
+
+//Segment 2
+const PROGMEM uint16_t col2_sec_arr = { 2, 10, 18, 26, 34, 42, 50, 58 }; //The array of LED addresses for the column
+//Create the segment using a single mixed section formed from the address array above
+const PROGMEM segmentSecMix colSegment2_arr[] = { {col2_sec_arr , SIZE(col2_sec_arr)} };
+SegmentPS colSegment2 = {colSegment2_arr, SIZE(colSegment2_arr), true};
+
+//Segment 3
+const PROGMEM uint16_t col3_sec_arr = { 3, 11, 19, 27, 35, 43, 51, 59 }; //The array of LED addresses for the column
+//Create the segment using a single mixed section formed from the address array above
+const PROGMEM segmentSecMix colSegment3_arr[] = { {col3_sec_arr , SIZE(col3_sec_arr)} };
+SegmentPS colSegment3 = {colSegment3_arr, SIZE(colSegment3_arr), true};
+
+//Segment 4
+const PROGMEM uint16_t col4_sec_arr = { 4, 12, 20, 28, 36, 44, 52, 60 }; //The array of LED addresses for the column
+//Create the segment using a single mixed section formed from the address array above
+const PROGMEM segmentSecMix colSegment4_arr[] = { {col4_sec_arr , SIZE(col4_sec_arr)} };
+SegmentPS colSegment4 = {colSegment4_arr, SIZE(colSegment4_arr), true};
+
+//Segment 5
+const PROGMEM uint16_t col5_sec_arr = { 5, 13, 21, 29, 37, 45, 53, 61 }; //The array of LED addresses for the column
+//Create the segment using a single mixed section formed from the address array above
+const PROGMEM segmentSecMix colSegment5_arr[] = { {col5_sec_arr , SIZE(col5_sec_arr)} };
+SegmentPS colSegment5 = {colSegment5_arr, SIZE(colSegment5_arr), true};
+
+//Segment 6
+const PROGMEM uint16_t col6_sec_arr = { 6, 14, 22, 30, 38, 46, 52, 62 }; //The array of LED addresses for the column
+//Create the segment using a single mixed section formed from the address array above
+const PROGMEM segmentSecMix colSegment6_arr[] = { {col6_sec_arr , SIZE(col6_sec_arr)} };
+SegmentPS colSegment6 = {colSegment6_arr, SIZE(colSegment6_arr), true};
+
+//Segment 7
+const PROGMEM uint16_t col7_sec_arr = { 7, 15, 23, 31, 39, 47, 53, 63 }; //The array of LED addresses for the column
+//Create the segment using a single mixed section formed from the address array above
+const PROGMEM segmentSecMix colSegment7_arr[] = { {col7_sec_arr , SIZE(col7_sec_arr)} };
+SegmentPS colSegment7 = {colSegment7_arr, SIZE(colSegment7_arr), true};
+
+//The columns are grouped together into a segment set to form the matrix
+SegmentPS *cols_arr[] = { &colSegment0, &colSegment1, &colSegment2, &colSegment3, &colSegment4, &colSegment5, &colSegment6, &colSegment7 };
+SegmentSetPS vertMatrix( leds, SIZE(leds), cols_arr, SIZE(cols_arr) );
+```
+
+The code above creates the vertically oriented matrix, storing is as the `vertMatrix` segment set. Note that unlike with the horizontal matrix, the segment directions are all the same. This is because with mixed sections we are setting the order of the LEDs manually, so we can have the all point in the same direction. In this case I have arranged them from top to bottom, but like with the horizontal matrix, you can change the segment directions during runtime using the [Segment Set Direction Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#segment-direction-setting-and-getting-functions). 
+
+Although defining this segment set is a bit tedious, remember that you only have to do it once, and can re-use it in any of your programs. In fact, if you're using an 8x8, you can just copy the code above!
+
+Finally, as you may have already guessed, and as shown in the image below, in this orientation the segment lines will point horizontally across the matrix. For most effects, this means they will be drawn moving from top to bottom down the matrix.
+
+## Bonus - Vertical Matrix Using "Single" Segments:
+
+Pixel Spork gives you the capability to treat a line of pixels as a single LED by marking the line section as "single". This is explained more on the [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#single-segment-sections) page. 
