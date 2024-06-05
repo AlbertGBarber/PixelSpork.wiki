@@ -24,11 +24,27 @@ SegmentSetPS(CRGB *Leds, uint16_t LedArrSize, SegmentPS **SegArr, uint16_t NumSe
 
 > Note, these functions deal with the nitty-gritty of managing segments. With the exception of the direction getting/setting functions, and maybe `setbrightness()`, using these functions should be uncommon. Instead you should try to use the segment drawing functions [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions) if possible.
 
+You use these functions as you would any other class function, for example:
+
+```C++
+//Sets the direction of all the segments in the segment set to false
+yourSegmentSet.setAllSegDirection( false );
+```
+
 #### Common Function Inputs:
 
 * `segNum` is a segment's position in the segment set segment array. 
 
 * `secNum` is a section's position in a segment's section array.
+
+> Jump To Functions for:
+
+* [Setting/Getting Segment Directions](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notest#segment-direction-setting-and-getting-functions)
+* [Setting/Getting Segment Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#functions-for-getting-and-setting-segment-vars)
+* [Setting Reference Vars](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#functions-for-setting-reference-vars)
+* [Replacing Whole Segments](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#functions-for-replacing-whole-segments)
+* [Getting Pixel Locations](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#functions-for-getting-pixel-locations)
+* [Handling "Single" Segments](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#functions-for-handling-single-segments-see-advanced-segment-usage)
 
 ### Segment Direction Setting and Getting Functions:
 
@@ -112,7 +128,7 @@ These functions set the core segment set reference values. They are called autom
   ```
   Fills in the `segProgLengths` array, see Reference Vars below.
 
-### Functions for Changing Segments:
+### Functions for Replacing Whole Segments:
 
 * ```C++
   void setSegment(SegmentPS &newSegment, uint16_t segNum);
