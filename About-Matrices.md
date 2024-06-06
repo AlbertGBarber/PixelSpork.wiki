@@ -22,17 +22,29 @@ Overall, while Pixel Spork's matrix support may be limited, keep in mind that th
 
 ## 8x8 Matrix Segment Set Example:
 
-For this example, we'll be taking a common 8x8 WS2812b matrix, as pictured to below, and re-creating it virtually in Pixel Spork. We'll assume that the board's LEDs are physically connected in a serpentine line, zigzagging down the board, as pictured. 
+<p align="center">
+   <img align="right" width="25%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20LED%20Matrix%20W%20Sepentine%20layout.jpg" alt="8x8 LED Matrix In Serpentine Configuration">
+</p>
+
+For this example, we'll be taking a common 8x8 WS2812b matrix, as pictured to to the left, and re-creating it virtually in Pixel Spork. As shown in the image, we'll assume that the board's LEDs are physically connected in a serpentine line, zigzagging down the board.
 
 To create the matrix, we'll use two separate Segment Sets, one for a horizontal matrix orientation, and one for vertical. Currently, there is no way to transpose a segment set in Pixel Spork, which is why two segment sets are required. Note that, in your own code, you may only want to use one orientation, so you can skip the other segment set. Likewise, you can reverse each matrix's direction by adjusting it's segment directions (see [Segments](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics#segments) for more info).
 
 Overall, the examples below should be easy enough to extend to any sized matrix, and will hopefully serve as a good starting point. 
 
+<br clear="right"/>
+
 ## Horizontal Orientation:
+
+<p align="center">
+   <img align="left" width="30%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20LED%20Matrix%20Horz%20W%20Segs%20Title.jpg" alt="8x8 LED Matrix In Serpentine Configuration">
+</p>
 
 In this orientation, the matrix direction follows the same direction as the continuous "rows" of LEDs. To create the matrix, we'll split each row into a segment, combining them all into a segment set. This is by far the easiest way to represent the matrix as we can use one continuous section for each segment, using the starting LED of each row and the row's length. 
 
-In code:
+<br clear="left"/>
+
+#### In code:
 ```PHP
 //Create a segment for each row using continuous sections.
 //Note that because the LEDs connected in serpentine, the direction of every other
@@ -68,15 +80,27 @@ SegmentPS *rows_arr[] = { &rowSegment0, &rowSegment1, &rowSegment2, &rowSegment3
 SegmentSetPS horzMatrix( leds, SIZE(leds), rows_arr, SIZE(rows_arr) );
 ```
 
+<p align="center">
+   <img align="right" width="35%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20LED%20Horz%20Matrix%20W%20Segs%20and%20Lines.jpeg" alt="8x8 LED Matrix In Serpentine Configuration">
+</p>
+
 The code above creates the horizontal representation of the matrix, storing is as the `horzMatrix` segment set. Note that because the LEDs connected in serpentine, the direction of every other segment needs to alternate (true, false, true, etc...), so that virtually, the segments are all pointing in the same direction, left to right. If your matrix doesn't zigzag, simply change any "false" directions to true. Remember that you can also change the directions of the segments during runtime using the [Segment Set Direction Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#segment-direction-setting-and-getting-functions).
 
-Finally, note that, as shown in the image below, in this orientation the segment lines will point vertically down the matrix. For most effects, this means they will be drawn moving from left to right across the matrix. 
+Finally, note that, as shown in the image to the right, in this orientation the segment lines will point vertically down the matrix. For most effects, this means they will be drawn moving from left to right across the matrix. 
+
+<br clear="right"/>
 
 ## Vertical Orientation:
 
+<p align="center">
+   <img align="left" width="30%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20LED%20Matrix%20Vert%20W%20Segs.jpg" alt="8x8 LED Matrix In Serpentine Configuration">
+</p>
+
 This orientation is the same as horizontal, but rotated clockwise by 90 degrees, so that the matrix's "rows" are now vertical columns. To create this matrix, we'll create a segment for each column using a single mixed section for each. Recall that for mixed sections, we list all the pixels in the section in order. This will make defining the matrix quite a bit more tedious as we essentially have to re-write out all the pixel addresses. 
 
-In code:
+<br clear="left"/>
+
+#### In Code:
 ```PHP
 //Create a segment for each column using mixed sections.
 
@@ -133,19 +157,31 @@ SegmentPS *cols_arr[] = { &colSegment0, &colSegment1, &colSegment2, &colSegment3
 SegmentSetPS vertMatrix( leds, SIZE(leds), cols_arr, SIZE(cols_arr) );
 ```
 
+<p align="center">
+   <img align="left" width="30%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20LED%20Matrix%20Vert%20W%20Segs%20and%20Lines.jpg" alt="8x8 LED Matrix In Serpentine Configuration">
+</p>
+
 The code above creates the vertically oriented matrix, storing is as the `vertMatrix` segment set. Note that unlike with the horizontal matrix, the segment directions are all the same. This is because with mixed sections we are setting the order of the LEDs manually, so we can have the all point in the same direction. In this case I have arranged them from top to bottom, but like with the horizontal matrix, you can change the segment directions during runtime using the [Segment Set Direction Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#segment-direction-setting-and-getting-functions). 
 
 Although defining this segment set is a bit tedious, remember that you only have to do it once, and can re-use it in any of your programs. In fact, if you're using an 8x8, you can just copy the code above!
 
-Finally, as you may have already guessed, and as shown in the image below, in this orientation the segment lines will point horizontally across the matrix. For most effects, this means they will be drawn moving from top to bottom down the matrix.
+Finally, as you may have already guessed, and as shown in the image to the right, in this orientation the segment lines will point horizontally across the matrix. For most effects, this means they will be drawn moving from top to bottom down the matrix.
+
+<br clear="left"/>
 
 ## Bonus - Vertical Matrix Using "Single" Segments:
+
+<p align="center">
+   <img align="right" width="25%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20Led%20Matrix%20Single%20Sections.jpg" alt="8x8 LED Matrix In Serpentine Configuration">
+</p>
 
 Pixel Spork allows you to treat a line of pixels as a single LED by marking the line section as "single". This is explained more on the [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#single-segment-sections) page, but in short, we make a section "single" buy setting a flag when we make the section, when drawing, the code copies the color of the section's first LED into all the others in the section.
 
 By using single sections, we can "cheat" in creating the vertical matrix above by using a set of single sections to represent the segment lines. To do this, we'll re-use the segment sections from the horizontal matrix, but set them to be single. We'll place the sections in a single segment as the left most column of the matrix. Note that because our matrix is serpentine, we'll have to use some negative lengths to define the reversed sections, read more about that [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#reversed-sections).
 
-In Code:
+<br clear="right"/>
+
+#### In Code:
 ```PHP
 //Create an array of "single" sections, with starting LEDs down the left most column
 //Note the additional "true" flag in each section, this marks the section as "single"
