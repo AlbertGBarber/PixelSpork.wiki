@@ -28,7 +28,7 @@ To create the matrix, we'll use two separate Segment Sets, one for a horizontal 
 
 Overall, the examples below should be easy enough to extend to any sized matrix, and will hopefully serve as a good starting point. 
 
-### Horizontal Orientation:
+## Horizontal Orientation:
 
 In this orientation, the matrix direction follows the same direction as the continuous "rows" of LEDs. To create the matrix, we'll split each row into a segment, combining them all into a segment set. This is by far the easiest way to represent the matrix as we can use one continuous section for each segment, using the starting LED of each row and the row's length. 
 
@@ -141,14 +141,16 @@ Finally, as you may have already guessed, and as shown in the image below, in th
 
 ## Bonus - Vertical Matrix Using "Single" Segments:
 
-Pixel Spork allows you to treat a line of pixels as a single LED by marking the line section as "single". This is explained more on the [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#single-segment-sections) page, but in short, we make a section "single" buy setting a flag when we make the section, when drawing, the code copies the color of the first LED into all the others in the section.
+Pixel Spork allows you to treat a line of pixels as a single LED by marking the line section as "single". This is explained more on the [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#single-segment-sections) page, but in short, we make a section "single" buy setting a flag when we make the section, when drawing, the code copies the color of the section's first LED into all the others in the section.
 
 By using single sections, we can "cheat" in creating the vertical matrix above by using a set of single sections to represent the segment lines. To do this, we'll re-use the segment sections from the horizontal matrix, but set them to be single. We'll place the sections in a single segment as the left most column of the matrix. Note that because our matrix is serpentine, we'll have to use some negative lengths to define the reversed sections, read more about that [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#reversed-sections).
 
 In Code:
 ```PHP
-//Create an array of "single" segments, with starting LEDs down the left most column
+//Create an array of "single" sections, with starting LEDs down the left most column
 //Note the additional "true" flag in each section, this marks the section as "single"
+//Also because the matrix is serpentine we need to use negative lengths for the reversed direction rows
+//so that the first LED in each section is in the left most matrix column
 const PROGMEM segmentSecCont colSingleSec[] = { {0, 7, true}, {15, -7, true}, {16, 7, true}, {31, -7, true}, 
                                                 {32, 7, true}, {47, -7, true}, {48, 7, true}, {63, -7, true} };
 
@@ -159,3 +161,29 @@ SegmentPS colSingleSegment = { colSingleSec, SIZE(colSingleSec), true };
 SegmentPS *singleColSeg_arr[] = { &colSingleSegment };
 SegmentSetPS singleVertMatrix( leds, SIZE(leds), singleColSeg_arr, SIZE(singleColSeg_arr) );
 ```
+
+The code above creates the segment set, `singleVertMatrix`, which contains our lone segment of "single" sections. As far as effects are concerned, the segment set consists only of the left most column of the matrix, consisting of 8 LEDs: { 0, 15, 16, 31, 32, 47, 38, 63 }. When the effect is drawn, Pixel Spork's `show()` function will copy the colors of the 8 LEDs down each row, so that each row is a single color. 
+
+The pros and cons of defining the matrix this way are as follows:
+
+Pros:
+
+* Defining the matrix this way requires less memory that the previous vertical definition.
+
+* Because the matrix is now a single line, some effects may run a bit faster.
+ 
+* Many 2D effects work by extending themselves along segment lines, using a single color for each line. For these effect's, their output will be the same as with a fully 2D matrix definition. This applies to most effects tagged with "Seg Line".
+
+Cons:
+
+* Because you lose the 2D aspect of the matrix, any effects that vary their colors along segment lines, or draw on whole segments, will not work properly.
+
+* Most [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes) vary colors along segment lines, or look best with multiple segments, so they will not work well with the single segment in the definition.
+
+Overall, this example is probably more illustrative than useful as you're probably better off taking the memory/performance hit than working around the restrictions of a "single" line matrix. However, "single" sections are a useful thing to know about, particularly when working with more "wacky" shapes. 
+
+
+
+
+
+
