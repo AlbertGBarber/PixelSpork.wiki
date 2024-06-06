@@ -270,7 +270,7 @@ For live examples of how different segment sets change how effects look see the 
 Segment lines are lines that connect single pixel from every segment while trying to keep the line as straight as possible. They are "perpendicular" to the segment's direction. They are always determined dynamically, so if you modify the segment set, the segment lines will change too. So far, this probably makes little sense, but looking at the picture below should help.
 
 <p align="center">
-   <img align="right" width="45%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20LED%20Matrix%20W%20Seg%20Lines.jpeg" alt="8x8 LED Matrix with Segment Lines Labeled">
+   <img align="right" width="45%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20LED%20Horz%20Matrix%20W%20Segs%20and%20Lines.jpeg" alt="8x8 Horizontal LED Matrix with Segment Lines Labeled">
 </p>
 
 In the image, we have an typical 8x8 matrix of addressable LEDs. In code, the matrix will be represented by a segment set consisting of 8 segments -- one for each of the matrix's rows. The segment lines are the colored lines in the image; they are the columns of the matrix, but why? For each pixel in the first (0th) segment, the code tries to draw a _straight_ line from that pixel, through one pixel in every segment, to a pixel in the final segment. Because the 8x8 matrix is square, the segment lines are the _straight_ columns of the matrix; each pixel in each segment corresponds to exactly one line.
