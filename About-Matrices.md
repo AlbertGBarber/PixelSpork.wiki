@@ -23,7 +23,7 @@ Overall, while Pixel Spork's matrix support may be limited, keep in mind that th
 ## 8x8 Matrix Segment Set Example:
 
 <p align="center">
-   <img align="right" width="25%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20LED%20Matrix%20W%20Sepentine%20layout.jpg" alt="8x8 LED Matrix In Serpentine Configuration">
+   <img align="right" width="30%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20LED%20Matrix%2020Sepentine%20layout.jpg" alt="8x8 LED Matrix In Serpentine Configuration">
 </p>
 
 For this example, we'll be taking a common 8x8 WS2812b matrix, as pictured to to the left, and re-creating it virtually in Pixel Spork. As shown in the image, we'll assume that the board's LEDs are physically connected in a serpentine line, zigzagging down the board.
@@ -37,7 +37,7 @@ Overall, the examples below should be easy enough to extend to any sized matrix,
 ## Horizontal Orientation:
 
 <p align="center">
-   <img align="left" width="30%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20LED%20Matrix%20Horz%20W%20Segs%20Title.jpg" alt="8x8 LED Matrix In Serpentine Configuration">
+   <img align="left" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20LED%20Matrix%20Horz%20W%20Segs%20Title.jpg" alt="8x8 LED Matrix In Serpentine Configuration">
 </p>
 
 In this orientation, the matrix direction follows the same direction as the continuous "rows" of LEDs. To create the matrix, we'll split each row into a segment, combining them all into a segment set. This is by far the easiest way to represent the matrix as we can use one continuous section for each segment, using the starting LED of each row and the row's length. 
@@ -76,12 +76,13 @@ const PROGMEM segmentSecCont rowSegment7_arr[] = { {56, 7} }; //Segment 5, LEDs 
 SegmentPS rowSegment7 = {rowSegment7_arr, SIZE(rowSegment7_arr), false};
 
 //The "rows" are grouped together into a segment set to form the matrix
-SegmentPS *rows_arr[] = { &rowSegment0, &rowSegment1, &rowSegment2, &rowSegment3, &rowSegment4, &rowSegment5, &rowSegment6, &rowSegment7 };
+SegmentPS *rows_arr[] = { &rowSegment0, &rowSegment1, &rowSegment2, &rowSegment3, 
+                          &rowSegment4, &rowSegment5, &rowSegment6, &rowSegment7 };
 SegmentSetPS horzMatrix( leds, SIZE(leds), rows_arr, SIZE(rows_arr) );
 ```
 
 <p align="center">
-   <img align="right" width="35%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20LED%20Horz%20Matrix%20W%20Segs%20and%20Lines.jpeg" alt="8x8 LED Matrix In Serpentine Configuration">
+   <img align="right" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20LED%20Horz%20Matrix%20W%20Segs%20and%20Lines.jpeg" alt="8x8 LED Matrix In Serpentine Configuration">
 </p>
 
 The code above creates the horizontal representation of the matrix, storing is as the `horzMatrix` segment set. Note that because the LEDs connected in serpentine, the direction of every other segment needs to alternate (true, false, true, etc...), so that virtually, the segments are all pointing in the same direction, left to right. If your matrix doesn't zigzag, simply change any "false" directions to true. Remember that you can also change the directions of the segments during runtime using the [Segment Set Direction Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#segment-direction-setting-and-getting-functions).
@@ -93,7 +94,7 @@ Finally, note that, as shown in the image to the right, in this orientation the 
 ## Vertical Orientation:
 
 <p align="center">
-   <img align="left" width="30%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20LED%20Matrix%20Vert%20W%20Segs.jpg" alt="8x8 LED Matrix In Serpentine Configuration">
+   <img align="left" width="35%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20LED%20Matrix%20Vert%20W%20Segs.jpg" alt="8x8 LED Matrix In Serpentine Configuration">
 </p>
 
 This orientation is the same as horizontal, but rotated clockwise by 90 degrees, so that the matrix's "rows" are now vertical columns. To create this matrix, we'll create a segment for each column using a single mixed section for each. Recall that for mixed sections, we list all the pixels in the section in order. This will make defining the matrix quite a bit more tedious as we essentially have to re-write out all the pixel addresses. 
@@ -153,12 +154,13 @@ const PROGMEM segmentSecMix colSegment7_arr[] = { {col7_sec_arr , SIZE(col7_sec_
 SegmentPS colSegment7 = {colSegment7_arr, SIZE(colSegment7_arr), true};
 
 //The columns are grouped together into a segment set to form the matrix
-SegmentPS *cols_arr[] = { &colSegment0, &colSegment1, &colSegment2, &colSegment3, &colSegment4, &colSegment5, &colSegment6, &colSegment7 };
+SegmentPS *cols_arr[] = { &colSegment0, &colSegment1, &colSegment2, &colSegment3, 
+                          &colSegment4, &colSegment5, &colSegment6, &colSegment7 };
 SegmentSetPS vertMatrix( leds, SIZE(leds), cols_arr, SIZE(cols_arr) );
 ```
 
 <p align="center">
-   <img align="left" width="30%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20LED%20Matrix%20Vert%20W%20Segs%20and%20Lines.jpg" alt="8x8 LED Matrix In Serpentine Configuration">
+   <img align="left" width="35%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20LED%20Matrix%20Vert%20W%20Segs%20and%20Lines.jpg" alt="8x8 LED Matrix In Serpentine Configuration">
 </p>
 
 The code above creates the vertically oriented matrix, storing is as the `vertMatrix` segment set. Note that unlike with the horizontal matrix, the segment directions are all the same. This is because with mixed sections we are setting the order of the LEDs manually, so we can have the all point in the same direction. In this case I have arranged them from top to bottom, but like with the horizontal matrix, you can change the segment directions during runtime using the [Segment Set Direction Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#segment-direction-setting-and-getting-functions). 
@@ -172,7 +174,7 @@ Finally, as you may have already guessed, and as shown in the image to the right
 ## Bonus - Vertical Matrix Using "Single" Segments:
 
 <p align="center">
-   <img align="right" width="25%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20Led%20Matrix%20Single%20Sections.jpg" alt="8x8 LED Matrix In Serpentine Configuration">
+   <img align="right" width="30%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20Led%20Matrix%20Single%20Sections.jpg" alt="8x8 LED Matrix In Serpentine Configuration">
 </p>
 
 Pixel Spork allows you to treat a line of pixels as a single LED by marking the line section as "single". This is explained more on the [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#single-segment-sections) page, but in short, we make a section "single" buy setting a flag when we make the section, when drawing, the code copies the color of the section's first LED into all the others in the section.
