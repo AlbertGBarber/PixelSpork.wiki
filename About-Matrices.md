@@ -82,7 +82,7 @@ SegmentSetPS horzMatrix( leds, SIZE(leds), rows_arr, SIZE(rows_arr) );
 ```
 
 <p align="center">
-   <img align="right" width="40%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20LED%20Horz%20Matrix%20W%20Segs%20and%20Lines.jpeg" alt="8x8 LED Matrix In Serpentine Configuration">
+   <img align="right" width="45%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20LED%20Horz%20Matrix%20W%20Segs%20and%20Lines.jpeg" alt="8x8 LED Matrix In Serpentine Configuration">
 </p>
 
 The code above creates the horizontal representation of the matrix, storing is as the `horzMatrix` segment set. Note that because the LEDs connected in serpentine, the direction of every other segment needs to alternate (true, false, true, etc...), so that virtually, the segments are all pointing in the same direction, left to right. If your matrix doesn't zigzag, simply change any "false" directions to true. Remember that you can also change the directions of the segments during runtime using the [Segment Set Direction Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes#segment-direction-setting-and-getting-functions).
@@ -174,7 +174,7 @@ Finally, as you may have already guessed, and as shown in the image to the right
 ## Bonus - Vertical Matrix Using "Single" Segments:
 
 <p align="center">
-   <img align="right" width="30%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20Led%20Matrix%20Single%20Sections.jpg" alt="8x8 LED Matrix In Serpentine Configuration">
+   <img align="right" width="35%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20Led%20Matrix%20Single%20Sections.jpg" alt="8x8 LED Matrix In Serpentine Configuration">
 </p>
 
 Pixel Spork allows you to treat a line of pixels as a single LED by marking the line section as "single". This is explained more on the [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage#single-segment-sections) page, but in short, we make a section "single" buy setting a flag when we make the section, when drawing, the code copies the color of the section's first LED into all the others in the section.
