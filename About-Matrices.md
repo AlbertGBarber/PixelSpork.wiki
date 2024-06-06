@@ -23,7 +23,7 @@ Overall, while Pixel Spork's matrix support may be limited, keep in mind that th
 ## 8x8 Matrix Segment Set Example:
 
 <p align="center">
-   <img align="right" width="30%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20LED%20Matrix%2020Sepentine%20layout.jpg" alt="8x8 LED Matrix In Serpentine Configuration">
+   <img align="right" width="30%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/8x8%20LED%20Matrix%20W%20Sepentine%20layout.jpg" alt="8x8 LED Matrix In Serpentine Configuration">
 </p>
 
 For this example, we'll be taking a common 8x8 WS2812b matrix, as pictured to to the left, and re-creating it virtually in Pixel Spork. As shown in the image, we'll assume that the board's LEDs are physically connected in a serpentine line, zigzagging down the board.
