@@ -1,5 +1,11 @@
 > Note that all the utilities discussed on this page are class based, if you are looking for standalone utility functions, [general utils](https://github.com/AlbertGBarber/PixelSpork/wiki/General-Utils), [color utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Utils), [math utils](https://github.com/AlbertGBarber/PixelSpork/wiki/Math-Utils), [segment functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Vars-and-Functions), [pattern functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Functions), or [palette functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions) are where to look.
 
+> Jump To: 
+* [Intro and Types of Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics#intro-and-types-of-utility-classes)
+* [Creating Utility Classes](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics#creating-utility-classes)
+* [Updating Utilities](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics#updating-utilities)
+* [Using Utilities](https://github.com/AlbertGBarber/PixelSpork/wiki/Utility-Classes-Basics#using-utilities)
+
 ## Intro and Types of Utility Classes:
 
 Utility classes are helpers for your effects or overall program. They usually serve to enhance or manage some aspect of your effects. For example, the [Palette Cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Cycle) utility allows you to smoothly blend between a set of palettes, changing your effect's colors over time. 
