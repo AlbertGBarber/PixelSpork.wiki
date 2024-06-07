@@ -2,6 +2,10 @@
 
 While each effect and utility is different, there are some frequently repeated settings and functions, which I will group together here (rather than repeating them on every wiki page). Using common variable names should also help you understand an effect faster. 
 
+> Jump To Common:
+* [Variables](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-variables)
+* [Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Common-Effect-Variables-and-Functions#common-functions)
+
 ### Common Variables:
 
 * SegmentSet **[*segSet]()** -- Every effect (and a few utilities) has a `segSet` pointer variable. It is bound to the Segment Set supplied during the effect's construction. In general, you won't need to interact with this variable unless you want to replace the effect's Segment Set, or need to access the Segment Set via the effect, which should be uncommon. Below are some example interactions.
