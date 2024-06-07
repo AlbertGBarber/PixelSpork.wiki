@@ -1,6 +1,6 @@
 > Jump to:
-  * [Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Math-Utils-and-Macros/#functions).
-  * [Macros](https://github.com/AlbertGBarber/PixelSpork/wiki/Math-Utils-and-Macros/#macros).
+  * [Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Math-Utils-and-Macros#functions).
+  * [Macros](https://github.com/AlbertGBarber/PixelSpork/wiki/Math-Utils-and-Macros#macros).
 
 ## Intro:
 This page lists various helper math functions and general macros. Unlike other utility function sets, these functions are _not_ part of a namespace, so you can just call them directly. Keep in mind that FastLED already provides a large number of math functions, with the functions on this page filling in any gaps. 
