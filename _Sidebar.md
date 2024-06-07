@@ -26,6 +26,7 @@
 
   * [Segment Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics)
     * [Ring Segments Example](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example)
+    * [About Matrices](https://github.com/AlbertGBarber/PixelSpork/wiki/About-Matrices)
     * [Quick Segment Reference Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Quick-Segment-Reference-Notes)
   * [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage)
   * Segment Classes:
