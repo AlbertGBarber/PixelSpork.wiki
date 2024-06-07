@@ -1,7 +1,7 @@
-> Jump to the Functions:
-  * [Functions for Getting Colors from Palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions/#functions-for-getting-colors-from-palettes).
-  * [Functions for Changing Palette Aspects (Colors, Order, etc)](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions/#functions-for-changing-palettes).
-  * [Functions for Creating Quick Palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions/#functions-for-quickly-creating-palettes).
+> Jump to Functions for:
+  * [Getting Colors from Palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions#functions-for-getting-colors-from-palettes).
+  * [Changing Palette Aspects (Colors, Order, etc)](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions#functions-for-changing-palettes).
+  * [Creating Quick Palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions#functions-for-quickly-creating-palettes).
 
 ## Intro:
 
