@@ -1,6 +1,6 @@
 > Jump to:
-  * [Functions for Matching Patterns to Palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/General-Utils/#functions-for-matching-patterns-to-palettes). 
-  * [Other Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/General-Utils/#other-functions).
+  * [Functions for Matching Patterns to Palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/General-Utils#functions-for-matching-patterns-to-palettes). 
+  * [Other Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/General-Utils#other-functions).
 
 ## Intro:
 This page lists various functions for that don't fit into another category. It mainly consists of functions that work with both Palettes and Patterns at the same time. These functions are stored under the namespace, `generalUtilsPS`. You may find the functions useful for automated Pattern creation, but most effects are already capable of creating the Patterns they need so........
