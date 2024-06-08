@@ -1,4 +1,10 @@
-## Patterns:
+> Jump to:
+* [Patterns Overview](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics#patterns-overview)
+* [Pattern Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics#pattern-functions)
+* [Patterns in Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics#patterns-in-effects)
+* [Advanced Stuff](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Basics#advanced-stuff)
+
+## Patterns Overview:
 
 Patterns are used in certain effects to allow you to customize how colors are arranged. Patterns are always used in combination with a [palette](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics/). The pattern sets the order for the colors, while the palette stores the actual [CRGB colors](https://github.com/FastLED/FastLED/wiki/Pixel-reference). 
 
@@ -49,10 +55,10 @@ Note that because effects point to a pattern, changing the original pattern will
 
 ## Advanced Stuff:
 
-* The pattern get and set functions (in [paletteUtilsPS](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions)) prevent you from reading off the end of a pattern by wrapping. For example if we try to get the color index from a pattern with two indexes by calling `paletteUtilsPS::getPatternVal(yourPattern, 2)`, we will get the first (0th index) color index instead. The "2" index is wrapped back round to 0 via `inputIndex % patternLength`. This helps prevent program crashes, and makes working with patterns a little more flexible. 
+* The pattern get and set functions (in the [patternUtilsPS](https://github.com/AlbertGBarber/PixelSpork/wiki/Pattern-Functions) namespace) prevent you from reading off the end of a pattern by wrapping. For example if we try to get the color index from a pattern with two indexes by calling `patternUtilsPS::getPatternVal(yourPattern, 2)`, we will get the first (0th index) color index instead. The "2" index is wrapped back round to 0 via `inputIndex % patternLength`. This helps prevent program crashes, and makes working with patterns a little more flexible. 
 
 * 255 is often used to indicate a blank space in a pattern so the 255th palette color may be ignored (why would you even have a palette with 255 colors!?).
 
-* The index array is tied to the palette using a pointer, `patternArr`, whose address is set to the index array's when the pattern is created. This means that any changes to the original index array will be reflected in the pattern (the pattern's index array and the original index array being one and the same).
+* The index array is tied to the pattern using a pointer, `patternArr`, whose address is set to the index array's when the pattern is created. This means that any changes to the original index array will be reflected in the pattern (the pattern's index array and the original index array being one and the same).
 
 * Because a pattern's `length` is defined manually, a trick you can do is set the length to a smaller value than the actual length of the pattern array. The pattern will act as a smaller pattern, but you can increase its `length` at any time and "reveal" more colors. However, most effects don't expect the pattern length to change, so it may cause bugs. Likewise, make sure you do not touch the pattern's `maxLength` value, which stores the true length of the pattern array.
