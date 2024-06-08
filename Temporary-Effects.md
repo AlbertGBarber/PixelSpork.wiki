@@ -1,4 +1,8 @@
-## Temporary Effects:
+> Jump to:
+* [Intro to Temporary Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Temporary-Effects#intro-to-temporary-effects)
+* [Creating, Using, and Destroying Temporary Effects](https://github.com/AlbertGBarber/PixelSpork/wiki/Temporary-Effects#creating-using-and-destroying-temporary-effects)
+
+## Intro to Temporary Effects:
 
 > For a working example of temporary effects, see the "Temporary Effects" example in the library code.
 
@@ -25,7 +29,7 @@ Because:
 
 **_Overall, you should avoid using temporary effects unless you absolutely need them._**
 
-### Creating Temporary Effects:
+## Creating, Using, and Destroying Temporary Effects:
 
 I'll demonstrate temporary effects using an example below. In the example, I'll use an [Effect set](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set) (see [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Cycling-Using-EffectSets) for an effect set example), which is a utility class that helps manage groups of effects and/or other utilities. The class also includes some features that make it easier to work with temporary effects.
 
