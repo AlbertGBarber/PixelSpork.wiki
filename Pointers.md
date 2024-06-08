@@ -9,7 +9,7 @@ Pointers can be one of the more intimidating aspects of C/C++, especially for ne
 
 ## Pointer Basics:
 
-> You can skip this section if you are already familiar with pointers ([skip](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#common-pointer-usage-in-this-library)).
+> You can skip this section if you are already familiar with pointers ([skip](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#common-pointer-usage-in-pixel-spork)).
 
 ### What are Pointers?:
 
@@ -131,7 +131,7 @@ There are a number of other common pointer bugs, but you probably won't run into
 
 ## Common Pointer Usage in Pixel Spork:
 
-#### There are three common ways you may encounter or use pointers in this library:
+#### There are three common ways you may encounter or use pointers in Pixel Spork:
 
 ### 1. For pointing an effect variable, such as a background color, the update rate, etc to a variable outside the effect. 
 
