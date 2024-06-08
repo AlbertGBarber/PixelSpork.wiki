@@ -1,4 +1,11 @@
-## Palettes  
+> Jump to:
+* [Palettes Overview](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics#palettes-overview)
+* [Manipulating Palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics#manipulating-palettes)
+* [Using Palettes](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics#using-palettes)
+* [Advanced Stuff](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics#advanced-stuff)
+* [Palette Sets](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics#palette-sets)
+
+## Palettes Overview: 
 > Jump to [palette sets](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Basics#palette-sets)
 
 A Pixel Spork Palette is a struct that stores an array of [FastLED](https://github.com/FastLED/FastLED/wiki/Pixel-reference) colors and the array's length. They are commonly used as the source of colors for effects. For instance, if we had a Palette containing red, green, and blue, any effects using the Palette would use red, green, and blue for their colors. 
@@ -76,7 +83,7 @@ Note that because effects point to a palette, changing the original palette will
 
 * Because a palette's `length` is defined manually, a trick you can do is set the length to a smaller value than the actual color array. The palette will act as a smaller palette, but you can increase its `length` at any time and "reveal" more colors. However, most effects don't expect the palette length to change, so it may cause bugs. 
 
-## Palette Sets
+## Palette Sets:
 
 A `paletteSetPS` is a struct for storing an array of palette pointers. A set contains a pointer to an array of palette addresses and the length of the array (number of palettes). The struct's structure is very similar to a palette itself, having both an array, `paletteArr`, and a `length`, but instead of storing colors, the array stores whole palettes (via pointers). This struct is mainly used for the [palette cycle](https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Cycle) utility class.
 
