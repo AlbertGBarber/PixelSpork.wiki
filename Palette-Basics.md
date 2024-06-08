@@ -76,7 +76,7 @@ Note that because effects point to a palette, changing the original palette will
 
 ## Advanced Stuff:
 
-* The palette get and set functions prevent you from reading off the end of a palette by wrapping. For example if we try to get the third color from a palette with two colors by calling `paletteUtilsPS::getPaletteColor(yourPalette, 2)`, we will get the first (0th index) color instead. The "2" index is wrapped back round to 0 via `inputIndex % paletteLength`. This helps prevent program crashes, and makes working with palettes a little more flexible. 
+* The palette get and set functions (in the [paletteUtilsPS] namespace (https://github.com/AlbertGBarber/PixelSpork/wiki/Palette-Functions)) prevent you from reading off the end of a palette by wrapping. For example if we try to get the third color from a palette with two colors by calling `paletteUtilsPS::getPaletteColor(yourPalette, 2)`, we will get the first (0th index) color instead. The "2" index is wrapped back round to 0 via `inputIndex % paletteLength`. This helps prevent program crashes, and makes working with palettes a little more flexible. 
 
 * The color array is tied to the palette using a pointer, `paletteArr`, whose address is set to the color array's when the palette is created. This means that any changes to the original color array will be reflected in the palette (the palette's color array and the original color array being one and the same).
 
