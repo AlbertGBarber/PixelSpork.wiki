@@ -1,4 +1,7 @@
-> Jump to [the functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Utils#the-functions).
+> Jump to: 
+* [Intro](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Utils#intro)
+* [Random Color Range Settings](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Utils#random-color-range-settings)
+* [Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Utils#functions)
 
 ## Intro:
 This page lists various functions for manipulating CRGB colors. They mostly deal with blending multiple colors together or fetching colors from a rainbow. These functions are stored under the namespace, `colorUtilsPS`.
@@ -11,7 +14,7 @@ CRGB myColor = colorUtilsPS::randColor(); //sets myColor to a random color
 
 _You can also find these functions in "colorUtilsPS.h" and "colorUtilsPS.cpp"._
 
-### Random Color Ranges:
+### Random Color Range Settings:
 
 Pixel Spork has a simple random color function, `randColor()`. The function returns a CRGB color using [HSV](https://github.com/FastLED/FastLED/wiki/Pixel-reference#setting-hsv-colors-) color values, randomizing the hue completely, while randomizing the saturation between a limited range.
 
@@ -32,7 +35,7 @@ colorUtilsPS::randSatMin = 150;
 
 Note that I do not give you a HSV "value" range (it is maxed at 255) because tweaking the value only seems to dim colors without changing them significantly. However, Pixel Spork also provides an alternate random color function, with fully customizable ranges for both saturation and value (see below).
 
-## The Functions:
+## Functions:
 
 * ```C++
   CRGB randColor();
