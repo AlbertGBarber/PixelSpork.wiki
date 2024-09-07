@@ -46,10 +46,10 @@ To illustrate this visually:
 graph TD;
     SegmentSet-->Segment1;
     SegmentSet-->Segment2;
-    Segment1-->Sec1(Section 1 - 1st group of LEDs);
-    Segment1-->Sec2(Section 2 - 2nd group of LEDs);
-    Segment2-->Sec3(Section 3 - 3rd group of LEDs);
-    Segment2-->Sec4(Section 4 - 4th group of LEDs);
+    Segment1-->Sec1(Section 1-1st group of LEDs);
+    Segment1-->Sec2(Section 2-2nt group of LEDs);
+    Segment2-->Sec3(Section 3-3rd group of LEDs);
+    Segment2-->Sec4(Section 4-4th group of LEDs);
 ```
 
 In the diagram above, the segment set has two segments, who each have two sections. Note that this is just an example; segments sets and segments can have between 1 and 256 sub-components.
