@@ -4,7 +4,7 @@ Sections are structs that store the locations of groups of pixels. Multiple sect
 
 This page contains the raw technical specs for sections for reference.
 
-For a full description and tutorial of sections, see [segment basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics) and [advanced segment usage](defaulted to false, https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage).
+For a full description and tutorial of sections, see [segment basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics) and [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage).
 
 There are two types of section: continuous (`segmentSecCont`), and mixed (`segmentSecMix`). A segment can only use one type of section. Both section types store pixel locations, but in slightly different ways, allowing you to optimize your segments for speed, memory usage, and readability. 
 
@@ -16,7 +16,7 @@ Note that sections are stored in program memory, and so cannot be changed once a
 
 Continuous sections should be used to represent unbroken lengths of pixels. For example, if you wanted to split a LED strip into halves, you would use two continuous sections, one for each half. 
 
-Continuous sections are a struct containing a starting pixel (uint16_t `startPixel`), a length (int6_t `length`), and a bool for "single" sections (see [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage)).
+Continuous sections are a struct containing a starting pixel (uint16_t `startPixel`), a length (int6_t `length`), and a bool for "single" sections (defaulted to false, see [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage)).
 
 The start pixel is where the section starts, and the length is how long the section is. 
 
