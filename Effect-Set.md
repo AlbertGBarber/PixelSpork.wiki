@@ -62,8 +62,12 @@ You can set a fixed run time for the utility using `runtime`. After the run time
 
 You can also set the effects to run continuously either by setting the `infinite` setting to true, or by passing 0 as the `runTime` in the effect set constructor.
 
+### Removing Effects:
+
+Suppose that for you want to use multiple effects in one section of code, but then only a single effect in another. To run the multiple effects, your set will have multiple entries, but you need to remove the extra effects when running the single effect. To do this, you can set the extra effect slots in the effect set to `nullptr` by calling `setEffect( nullptr, <array number of effect you want to remove> )`. Any effects in the set with a `nullptr` value will be ignored. 
+
 ### Destructing Dynamic Effects: 
-Note, if you are not using any [dynamically allocated](https://github.com/AlbertGBarber/PixelSpork/wiki/Temporary-Effects) effects, you can ignore this section. (You are only dynamically allocating effects if you use the `new` keyword when creating them).
+This section is for advanced users, and is only relevant if you are using any [dynamically allocated](https://github.com/AlbertGBarber/PixelSpork/wiki/Temporary-Effects) effects. (You are only dynamically allocating effects if you use the `new` keyword when creating them).
 
 Effect sets include functions for destructing dynamically allocated effects, freeing their memory. However, in many cases, only some of your effects will be dynamic. This is particularly true for utilities, which are often shared between multiple effects. Destructing an pre-allocated effect/utility will usually cause a crash, so it is critical to carefully manage what effects/utilities you are destructing. 
 
