@@ -104,7 +104,7 @@ Mixed sections are used to group LEDs that are in different parts of the strip. 
 For example, referring back to the LED rings, lets say I wanted to form a segment for the outer ring, but I wanted to skip the LEDs on the 0th, 6th, 12th, and 18th LEDs. I could use a mixed section like:
 
 ```PHP
-const PROGMEM uint16_t ringSec0_arr = {1, 2, 3, 4, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23}; //The array of LED locations 
+const PROGMEM uint16_t ringSec0_arr[] = {1, 2, 3, 4, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23}; //The array of LED locations 
 const PROGMEM segmentSecMix ringMixSec0 = { ringSec0_arr, SIZE(ringSec0_arr) }; //SIZE() gets the length of the array (19)
 ```
 
@@ -165,7 +165,7 @@ Finally, let's create a segment using mixed sections:
 First make a mixed section:
 
 ```PHP
-const PROGMEM uint16_t myMixSec_arr = {1, 2, 3, 4, 5}; //The array of LED locations 
+const PROGMEM uint16_t myMixSec_arr[] = {1, 2, 3, 4, 5}; //The array of LED locations 
 const PROGMEM segmentSecMix myMixSec = { myMixSec_arr, SIZE(myMixSec_arr) }; //SIZE() gets the length of the array (19)
 ```
 
@@ -178,7 +178,7 @@ Note that like with continuous sections, you must place your mixed sections into
 
 Like with continuous sections, you can place the mixed section definition directly in the array:
 ```PHP
-const PROGMEM uint16_t myMixSec_arr = {1, 2, 3, 4, 5}; //The array of LED locations 
+const PROGMEM uint16_t myMixSec_arr[] = {1, 2, 3, 4, 5}; //The array of LED locations 
 const PROGMEM segmentSecMix myMixSec_sec_arr[] = { { myMixSec_arr, SIZE(myMixSec_arr) } };
 SegmentPS segment3 = { myMixSec_sec_arr, SIZE(myMixSec_sec_arr), true };
 ```
