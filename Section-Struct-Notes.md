@@ -4,7 +4,7 @@ Sections are structs that store the locations of groups of pixels. Multiple sect
 
 This page contains the raw technical specs for sections for reference.
 
-For a full description and tutorial of sections, see [segment basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics) and [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage).
+For a full description and tutorial of sections, see [segment basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics#sections) and [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage).
 
 There are two types of section: continuous (`segmentSecCont`), and mixed (`segmentSecMix`). A segment can only use one type of section. Both section types store pixel locations, but in slightly different ways, allowing you to optimize your segments for speed, memory usage, and readability. 
 
