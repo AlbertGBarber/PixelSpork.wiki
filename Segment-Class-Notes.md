@@ -4,7 +4,7 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 
 This page contains the raw technical specs for Segments for reference. Note that segments only contain a pointer to a section array, information about that array, and the segment's direction. While the direction can be modified, the section array cannot.
 
-For a full description and tutorial of segment sets, see [segment basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics) and [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage).
+For a full description and tutorial of segments, see [segment basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics#segments) and [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage).
 
 ## Constructor Definitions:
 ```C++
