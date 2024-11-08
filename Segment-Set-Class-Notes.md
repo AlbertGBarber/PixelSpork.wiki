@@ -4,7 +4,7 @@ See the [Documentation Guide](https://github.com/AlbertGBarber/PixelSpork/wiki/E
 
 This page contains the raw technical specs for segment sets for reference. 
 
-For a full description and tutorial of segment sets, see [segment basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics) and [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage).
+For a full description and tutorial of segment sets, see [segment basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Basics#segment-sets) and [advanced segment usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage).
 
 ## Constructor Definition:
 ```C++
