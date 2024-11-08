@@ -29,10 +29,10 @@
     * [About Matrices](https://github.com/AlbertGBarber/PixelSpork/wiki/About-Matrices)
     * [Quick Segment Reference Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Quick-Segment-Reference-Notes)
   * [Advanced Segment Usage](https://github.com/AlbertGBarber/PixelSpork/wiki/Advanced-Segment-Usage)
-  * Segment Classes:
-    * [Segment Set Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes)
-    * [Segment Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Class-Notes)
-    * [Section Notes](https://github.com/AlbertGBarber/PixelSpork/wiki/Section-Struct-Notes)
+  * Segment Class Specs:
+    * [Segment Sets](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Set-Class-Notes)
+    * [Segments](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Class-Notes)
+    * [Sections](https://github.com/AlbertGBarber/PixelSpork/wiki/Section-Struct-Notes)
   * [Segment Drawing Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions)
 
 <summary><b><u>Effects</u></b></summary> 
