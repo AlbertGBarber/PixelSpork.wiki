@@ -25,7 +25,9 @@ Also note, that calling `setSegment()` or `calcSetVars()` will re-size the `segP
 
 ## Reversed Sections:
 
-**This only applies to continuous sections!** Sometimes, you have a section that needs to be reversed to fit into a segment set, see [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example#example-5-rings-split-into-halves-each-half-is-one-segment-in-a-single-connected-line), for example. To save memory, sections don't have a direction setting, instead you can set their lengths to be negative. A negative length makes the section count in reverse from the starting LED. So if I had a section like:
+**This only applies to continuous sections!** 
+
+Sometimes, you have a section that needs to be reversed to fit into a segment set, see [here](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example#example-5-rings-split-into-halves-each-half-is-one-segment-in-a-single-connected-line), for example. To save memory, sections don't have a direction setting, instead you can set their lengths to be negative. A negative length makes the section count in reverse from the starting LED. So if I had a section like:
 
 ```PHP
 //A section that starts at LED 0, with length 12, ending at LED 11
