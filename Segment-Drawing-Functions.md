@@ -102,7 +102,7 @@ These functions fill different parts of the Segment Set with solid colors. There
   uint16_t fillSegSetLengthColor( SegmentSetPS &SegSet, uint16_t startSegPixel, uint16_t endPixel, 
                                   const CRGB &color, uint8_t colorMode ); 
   ```  
-  Sets part of a Segment Set to a single color. `startSegPixel` and `endPixel` mark the _local_ starting and ending pixel numbers.  
+  Sets part of a Segment Set to a single color. `startSegPixel` and `endPixel` mark the _local_ starting and ending pixel numbers. Counts from 0, ie to color pixels 1- 8 you'd do 0 and 7 as the start and end pixels. The final pixel is included in the color.  
 
 * ```C++
   uint16_t fillSegColor( SegmentSetPS &SegSet, uint16_t segNum, const CRGB &color, uint8_t colorMode );
