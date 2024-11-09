@@ -96,39 +96,30 @@ These functions fill different parts of the Segment Set with solid colors. There
 * ```C++
   void fillSegSetColor( SegmentSetPS &SegSet, const CRGB &color, uint8_t colorMode );
   ```
-  Sets a whole Segment Set to a single color.
+  Fills a _whole Segment Set_ with a single color.
 
 * ```C++
   uint16_t fillSegSetLengthColor( SegmentSetPS &SegSet, uint16_t startSegPixel, uint16_t endPixel, 
                                   const CRGB &color, uint8_t colorMode ); 
   ```  
-  Sets part of a Segment Set to a single color. `startSegPixel` and `endPixel` mark the _local_ starting and ending pixel numbers. Counts from 0, ie to color pixels 1- 8 you'd do 0 and 7 as the start and end pixels. The final pixel is included in the color.  
+  Fills part of a _Segment Set_ with a color. `startSegPixel` and `endPixel` mark the _local_ starting and ending pixel numbers. Counts from 0, ie to color pixels 1- 8 you'd do 0 and 7 as the start and end pixels. The final pixel is included in the color.  
 
 * ```C++
   uint16_t fillSegColor( SegmentSetPS &SegSet, uint16_t segNum, const CRGB &color, uint8_t colorMode );
   ``` 
-  Sets a single Segment in a Set to a single color.
+  Fills a _Segment_ in a _Segment Set_ with a single color.
 
 * ```C++
-  uint16_t fillSegSecColor( SegmentSetPS &SegSet, uint16_t segNum, uint8_t secNum, uint16_t lengthSoFar, 
+  uint16_t fillSegSecColor( SegmentSetPS &SegSet, uint16_t segNum, uint8_t secNum,
                             const CRGB &color, uint8_t colorMode );
   ```
-  Sets a single Section of a Segment to a single color. Note that `lengthSoFar` is the number of pixels in the segment up to the section we want to fill (`secNum`). We need this to get the correct address of the section's pixels. 
-
-  When calling this function for a single section you can calculate `lengthSoFar` like:
-  ```C++
-  uint16_t lengthSoFar = 0;
-  for(uint8_t i = 0; i < secNum; i++){
-      lengthSoFar += SegSet.getSecLength(segNum, i);
-  } 
-  ```
-  Where `secNum` is the section you want to color.
+  Fills a _Section_ in a _Segment_ with a single color.
 
 * ```C++
   uint16_t fillSegLengthColor( SegmentSetPS &SegSet, uint16_t segNum, uint16_t startSegPixel, uint16_t endPixel, 
                                const CRGB &color, uint8_t colorMode );
   ```
-  Sets part of a Segment in a Set to be a single color. `startSegPixel` and `endPixel` mark the _local_ starting and ending pixel numbers to that Segment.
+  Fills part of a _Segment_ in a _Segment Set_ with a single color. `startSegPixel` and `endPixel` mark the _local_ starting and ending pixel numbers to that _Segment_. Counts from 0, ie to color pixels 1- 8 you'd do 0 and 7 as the start and end pixels. The final pixel is included in the color.  
 
 ## Functions for Drawing Segment Lines:
 
@@ -293,6 +284,12 @@ This is automatically called by the `setPixelColor()` functions above, so you sh
 
   Doesn't interact with static color mode vars, see [Calculating Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions/#correctly-calculating-color-modes) above.
 
+* ```C++
+  uint16_t getSecLengthSoFar( SegmentSetPS &SegSet, uint16_t segNum, uint8_t secNum );
+  ```
+  Returns the location of the first LED in a Segment _Section_ local to the overall Segment. Takes into account the direction of the segment.
+  
+  For example, if I have a segment with two sections of lengths 5 and 8 like: {0, 5}, {5, 8} (assume the segment's direction is true, so we're counting from the start of the segment). I want the locations of LEDs in the second section, relative to the whole segment. To do this I need to know how long all of the preceding sections are. This function returns that answer (5 in this case).
 
 
 
