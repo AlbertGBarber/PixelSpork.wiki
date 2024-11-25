@@ -195,7 +195,7 @@ Color length and spacing are customizable. May work well with a blending palette
 
 <tr align="center">
 <td>
-   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/Fireworks.gif" alt="Fireworks (Seg Line)">
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Effect%20Samples/Fireworks.gif" alt="Fireworks">
 </td>
 <td><h4><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Fireworks">Fireworks (Seg Line)</a></h4></td>
 <td>1D only. Lots of options for controlling size, speed, etc of the "fireworks".</td>
