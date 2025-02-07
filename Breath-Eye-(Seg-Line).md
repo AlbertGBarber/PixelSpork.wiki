@@ -25,7 +25,7 @@ Note that the effect uses segment lines, so the eye will be 2d for a set with mu
 
 The effect is _not_ compatible with [Color Modes](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes).
 
-##Input Notes:
+## Inputs Guide:
 
 ### Breathing Frequency and Range:
 
