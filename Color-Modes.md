@@ -40,15 +40,15 @@ Also note that the gradients in these images look _a lot_ better in real life, t
 </tr>
 <tr>
 <td align="center">
-   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Color%20Mode%201.PNG" alt="Linearly Across all LEDs">
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Color%20Mode%201.PNG" alt="1: Linearly Across all LEDs">
 </td>
 <td align="center">
-   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Color%20mode%202.PNG" alt="Radial Gradient">
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Color%20mode%202.PNG" alt="2: Radial Gradient">
 </td>
 <td align="center">
-   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Color%20Mode%203.PNG" alt="Radial Gradient">
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Images/Color%20Mode%203.PNG" alt="3: Radial Gradient">
 <td align="center">
-   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Color%20Modes/Color%20Modes%204%20%26%205.gif" alt="Changing with Time">
+   <img align="center" width="80%" src = "https://github.com/AlbertGBarber/Pixel-Spork-Wiki-Images/blob/main/Gifs/Color%20Modes/Color%20Modes%204%20%26%205.gif" alt="4: Changing with Time">
 </td>
 </table>
 
