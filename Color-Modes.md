@@ -33,10 +33,10 @@ Also note that the gradients in these images look _a lot_ better in real life, t
 <td align="center" colspan="4">Color Modes 1 to 4 on a <a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example#example-2-2d-disk">2D Disk</a> Segment Set</td>
 </tr>
 <tr>
-<td align="center">Linearly Across all LEDs (Rings Spiral Inward Clockwise)</td>
-<td align="center">Radial Gradient</td>
-<td align="center">Linearly Across Segment Lines</td>
-<td align="center">Gradient Varying with Time (gif)</td>
+<td align="center">1: Linearly Across all LEDs (Rings Spiral Inward Clockwise)</td>
+<td align="center">2: Radial Gradient</td>
+<td align="center">3: Linearly Across Segment Lines</td>
+<td align="center">4: Gradient Varying with Time (gif)</td>
 </tr>
 <tr>
 <td align="center">
