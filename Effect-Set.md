@@ -73,6 +73,8 @@ Effect sets include functions for destructing dynamically allocated effects, fre
 
 So, to make it easy to avoid destructing your pre-allocated effect/utilities, I've added a limit to effect sets, `effectDestLimit`, and a helper function, `destructEffsAftLim()`. When calling the function, any effects/utilities **_AT and AFTER_** the limit in the set's effect array will be destructed. Any before the limit will be untouched. So you put all your pre-allocated effects and utilities at the beginning of the array, up to the limit, and use the rest of the array for your dynamically allocated effects. 
 
+Note that when an effect is destructed it is "deleted", completely freeing its memory, and setting its effect pointer to `nullptr`.
+
 For Example:
 If the `effectDestLimit` is 2 and the number of effects in the array is 5, ie {0, 1, 2, 3, 4}, then effects at indexes 2, 3, and 4 will be destructed, while those at 0 and 1 will not.
 
@@ -162,22 +164,22 @@ EffectSetPS(EffectBasePS **EffectArr, uint8_t NumEffects, uint8_t EffectDestLimi
 * ```C++
   void destructEffsAftLim();
   ```
-  Calls the destructor for all effects in the effect array _**AT AND AFTER**_ the current `effectDestLimit` (see "Destructing Effects" above).
+  Calls the destructor for all effects in the effect array _**AT AND AFTER**_ the current `effectDestLimit` (see "Destructing Effects" above). This deletes the effect and sets its pointer to `nullptr`.
 
 * ```C++
   void destructEffsAftLim( uint8_t limit );
   ```
-  Calls the destructor for all effects in the effect array **_AT AND AFTER_** the passed in limit (see "Destructing Effects" above).
+  Calls the destructor for all effects in the effect array **_AT AND AFTER_** the passed in limit (see "Destructing Effects" above). This deletes the effect and sets its pointer to `nullptr`.
     
 * ```C++
   void destructEffect( uint8_t effectNum );
   ```
-  Calls the destructor for the effect in the effect array at the passed in index.
+  Calls the destructor for the effect in the effect array at the passed in index. This deletes the effect and sets its pointer to `nullptr`.
 
 * ```C++
   void destructAllEffects();
   ```
-  Calls the destructor for ALL effects and/or utilities, _**IGNORES**_ the destruct limit.
+  Calls the destructor for ALL effects and/or utilities, _**IGNORES**_ the destruct limit. This deletes all effects and sets their pointers to `nullptr`.
 
 ## Reference Vars:
 
