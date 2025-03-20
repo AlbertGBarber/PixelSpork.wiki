@@ -26,7 +26,7 @@ Because:
 
 * **Creating and de-allocating effects takes time.** The micro-controller has to do work to create and de-allocate an effect. If you need to rapidly swap between effects, temporary effects may slow your program down. 
 
-**_Overall, you should avoid using temporary effects unless you absolutely need them._**
+Although I have written some utilities to help manage temporary effects (see below), **_overall, you should avoid using temporary effects unless you absolutely need them._**
 
 ## Creating, Using, and Destroying Temporary Effects:
 
