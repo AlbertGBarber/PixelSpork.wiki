@@ -35,7 +35,7 @@
     * [Sections](https://github.com/AlbertGBarber/PixelSpork/wiki/Section-Struct-Notes)
   * [Segment Drawing Functions](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Drawing-Functions)
 
-<summary><b><u>Effects</u></b></summary> 
+<summary><b><u>About Effects</u></b></summary> 
 
   * [Effect Basics](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Basics)
   * [Effects Advanced](https://github.com/AlbertGBarber/PixelSpork/wiki/Effects-Advanced)
@@ -49,7 +49,7 @@
     * [Effect Set Fader](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Set-Fader)
     * [Effect Fader](https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Fader)
 
-<summary><b><u>Effect Pages and Samples</u></b></summary>
+<summary><b><u>Effects List and Samples</u></b></summary>
 <ul>
 <li><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Samples">Effect Samples</a></li>
 <li><a href="https://github.com/AlbertGBarber/PixelSpork/wiki/Effect-Documentation-Notes">Documentation Notes</a></li>
