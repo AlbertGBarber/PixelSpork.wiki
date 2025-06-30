@@ -52,7 +52,6 @@ Also note that the gradients in these images look _a lot_ better in real life, t
 </td>
 </table>
 
-
 >Note that color modes work best for segment sets with multiple segments because you have more options for 2D gradients. For segment sets with a single segment, you can really only use a linear or time-based gradient (radial and gradients along segment lines will look the same as time based or linear gradients). 
 
 The gradient type is set in each effect using `colorMode` (or `bgColorMode` for the background pixels), while the length of the gradient and other variables are set in each segment set. Although this helps minimize the number of variables in each effect, it does mean that if multiple effects share the same segment set, their settings will overlap. You can always create a duplicate segment set with its own settings if needed!
@@ -78,6 +77,8 @@ You can also change the rainbow's [HSV](https://github.com/FastLED/FastLED/wiki/
 ### For the Time Varying Gradient (4D):
 
 * `*offsetRate` and `offsetRateOrig` (default 30ms) -- `offsetRate` is the speed, in ms, at which the time-based gradient changes color. Note that offset rate is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect), by default it is bound to `offsetRateOrig`. Note that 256 steps will be used for the rainbow/gradient. 
+
+  > Note that the `runOffset` setting can also be used to control the speed of the transition, see Shifting Gradients Over Time
 
 ### You Change Most Gradient Settings in the Segment Set, for Example: 
 ```C
@@ -132,8 +133,6 @@ Custom gradients can have more than 256 unique colors depending on how many colo
 
 ## Shifting Gradients Over Time:
 
-> Note that this doesn't apply to the time-based color modes: 4, 5, 9, 10. 
-
 Each segment set has a `gradOffset` variable (default value of 0). This sets a constant offset for rainbows and gradients by changing what gradient step each pixel is on. For rainbows there are 256 gradient steps, while the number of steps for custom gradients is set by `gradOffsetMax` (default 256) (see [Gradient Limits](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#gradient-limits) above). For example, to shift a gradient half-way along your segment set, you would set `gradOffset` to 128 (256/2) for rainbows or `gradOffsetMax/2` for custom gradients. This changes the first pixel to have a gradient step of 128, the next pixel, 129, etc. The gradient steps cycle back to 0 once they hit the final step, which causes the gradient to wrap. 
 
 By itself, `gradOffset` is only marginally useful. However, by varying it with time, you can create a flashy moving rainbow/gradient. Helpfully, this is already built into Pixel Spork.
@@ -141,6 +140,8 @@ By itself, `gradOffset` is only marginally useful. However, by varying it with t
 Setting `runOffset` in your segment set to `true` will set your gradient to move at the segment set's `offsetRate` (see notes in [overview](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#overview) ). By default, the gradient will move positively along your segment set, this can be changed by setting `offsetDirect = false` in the segment set (`true` is positive, `false` is negative). 
 
 The gradients are updated whenever an effect is updated (if it's using a color mode other than 0). This is great because you get cool shifting rainbows for very little extra code, but you can only shift gradients at the same rate as your effect updates. Most of the time that's fine, but occasionally you might want to speed up your gradients using the [Segment Offset Cycler](https://github.com/AlbertGBarber/PixelSpork/wiki/Segment-Offset-Cycler) utility.
+
+**IMPORTANT**, time-based color modes: 4, 5, 9, 10 already automatically shift over time. However, they _are_ effected when `runOffset` is true as the `gradOffset` increases/decreases. Essentially this means that you can increase/decrease the speed of the modes depending on the `offsetDirect` direction, and the value of `offsetStep` (see below). This also means you can increase/decrease their speeds without just decreasing the `offsetRate` (which also requires a higher frame-rate).
 
 Check out the gif below to see the color modes 1-4 in motion as applied to the 2D Disk segment set from the [rings segment example](https://github.com/AlbertGBarber/PixelSpork/wiki/Ring-Segments-Example). Note that the gradients in these images look _a lot_ better in real life, the simulation cannot capture their transitions smoothly.
 
