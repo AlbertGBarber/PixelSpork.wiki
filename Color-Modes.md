@@ -78,7 +78,7 @@ You can also change the rainbow's [HSV](https://github.com/FastLED/FastLED/wiki/
 
 * `*offsetRate` and `offsetRateOrig` (default 30ms) -- `offsetRate` is the speed, in ms, at which the time-based gradient changes color. Note that offset rate is a [pointer](https://github.com/AlbertGBarber/PixelSpork/wiki/Pointers#1-for-pointing-an-effect-variable-such-as-a-background-color-the-update-rate-etc-to-a-variable-outside-the-effect), by default it is bound to `offsetRateOrig`. Note that 256 steps will be used for the rainbow/gradient. 
 
-  > Note that the `runOffset` setting can also be used to control the speed of the transition, see Shifting Gradients Over Time
+  > Note that the `runOffset` setting can also be used to control the speed of the transition, see [Shifting Gradients Over Time](https://github.com/AlbertGBarber/PixelSpork/wiki/Color-Modes#shifting-gradients-over-time).
 
 ### You Change Most Gradient Settings in the Segment Set, for Example: 
 ```C
