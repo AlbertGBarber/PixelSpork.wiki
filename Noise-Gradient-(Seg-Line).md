@@ -71,11 +71,21 @@ NoiseGradSL noiseGrad(mainSegments, numColors, 0, minSteps, stepsRange, 10, 20, 
 
 NoiseGradSL noiseGrad(mainSegments, cybPnkPal_PS, 0, 8, 16, 5, 20, 10, 3000, 80);
 NoiseGradSL.bgColorMode = 6; //put in Arduino Setup()
-/*  Will produce an effect using colors from cybPnkPal_PS
+/*  Will produce an effect using colors from the cybPnkPal_PS palette
     The background is blank (but using bgColorMode of 6, ie a shifting rainbow)
     There are a minimum of 8 blendSteps and range of 16 for a maximum blendSteps of 24
     The phaseScale is 5, the freqScale is 20, and the briScale is 10.
     The blendSteps will be shifted every 3000ms (3 sec).
+    The effect updates at 80ms. */
+
+NoiseGradSL noiseGrad(mainSegments, cybPnkPal_PS, 0, 10, 0, 10, 20, 20, 3000, 80);
+NoiseGradSL.doBrightness = false; //put in Arduino Setup(), disables the brightness blobs
+/*  For this effect, the gradient length is fixed, 
+    so the gradient colors (from the cybPnkPal_PS palette) will just wobble back and forth across the segment set.
+    The background is blank, but the brightness blobs are disabled, so it isn't used.
+    There are a minimum of 10 blendSteps, but the range is 0, so the gradients will have a fixed length of 10
+    The phaseScale is 5, the freqScale is 20, and the briScale is 10.
+    The blendSteps are not shifted, because the blendStep range is 0 (so the 3000ms blendRate has no effect)
     The effect updates at 80ms. */
 ```
 
