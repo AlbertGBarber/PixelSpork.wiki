@@ -86,7 +86,7 @@ EdgeBurstSL(SegmentSetPS &SegSet, uint8_t numColors, bool RandomizePal, bool Ran
 
 ## Other Settings:
 
-* uin8t_ **[burstPause]()** (default 2, original code value was 4) -- Adjusts how long there is between bursts. Factors of 2 work best. 2 is almost no time, while 4 is roughly equal time between on and off. Note that higher values also increase wave speed, so you'll want to reduce your `burstFreq`.
+* uint8_t **[burstPause]()** (default 2, original code value was 4) -- Adjusts how long there is between bursts. Factors of 2 work best. 2 is almost no time, while 4 is roughly equal time between on and off. Note that higher values also increase wave speed, so you'll want to reduce your `burstFreq`.
 
 * bool **[rainbowMode]()** (default false) -- If true, colors from the rainbow will be used. This is set automatically to true for the rainbow mode constructor, and can be set in the random options constructor by passing 0 for `numColors`.
 
