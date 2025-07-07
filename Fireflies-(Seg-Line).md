@@ -69,29 +69,29 @@ By default, the fireflies vary their brightness randomly to "flicker". You can d
 
 ## Example Calls: 
 ```PHP
-FirefliesSL fireflies(mainSegments, CRGB(222, 144, 9), 15, 50, 2000, 3000, 8, 6, 80);
+FirefliesSL fireflies(mainSegments, CRGB(222, 144, 9), 15, 50, 2000, 3000, 8, 6, 40);
 /* Will do a set of fireflies using a yellow-orange color
    There are a maximum of 15 fireflies active at one time, and each has a 5 percent chance of spawning per cycle (50/1000)
    The fireflies have a base life of 2000ms, with a range of 3000ms (for a max life of 5000ms)
    The fireflies have a base speed of 8, with a range of 6 (for a max speed of 14)
-   The effect updates at 80ms
+   The effect updates at 40ms
    !!When using a single color constructor, if you use a pre-build FastLED color make sure you pass in as
    CRGB(*colorCode*), ex CRGB(CRGB::Red)
    Otherwise the compiler will get confused and call the random palette constructor */
 
-FirefliesSL fireflies(mainSegments, cybPnkPal_PS, 5, 200, 3000, 4000, 6, 14, 70);
+FirefliesSL fireflies(mainSegments, cybPnkPal_PS, 5, 200, 3000, 4000, 6, 14, 40);
 /* Will do a set of fireflies using colors from the cybPnkPal_PS palette
    There are a maximum of 5 fireflies active at one time, and each has a 20 percent chance of spawning per cycle (200/1000)
    The fireflies have a base life of 3000ms, with a range of 4000ms (for a max life of 7000ms)
    The fireflies have a base speed of 6, with a range of 14 (for a max speed of 20)
-   The effect updates at 70ms */
+   The effect updates at 40ms */
 
-FirefliesSL fireflies(mainSegments, 2, 20, 50, 3000, 3000, 4, 5, 80);
+FirefliesSL fireflies(mainSegments, 2, 20, 50, 3000, 3000, 4, 5, 40);
 /* Will do a set of fireflies using a random palette of 2 colors
    There are a maximum of 20 fireflies active at one time, and each has a 5 percent chance of spawning per cycle (50/1000)
    The fireflies have a base life of 3000ms, with a range of 3000ms (for a max life of 6000ms)
    The fireflies have a base speed of 4, with a range of 5 (for a max speed of 9)
-   The effect updates at 80ms */
+   The effect updates at 40ms */
 ```
 
 ## Constructor Definitions:
